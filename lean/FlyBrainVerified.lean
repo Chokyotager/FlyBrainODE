@@ -949,66 +949,394 @@ theorem exact_zoh_steady_state_invariance (alpha tau_s J : Q) :
   intro g_star zoh
   unfold g_star zoh Q.eqv Q.sub Q.add Q.mul Q.neg Q.one; dsimp; grind
 
-/-! ## Section 9: Label-Free Invariance, Coupled Stability, First-Moment Equivalence & Impossibility Boundary -/
+/-! ## Section 9: Label-Free Trajectory Invariance, Full Time-Scale Equivariance,
+    6-State Coupled Boundedness, Multi-Step Filtered First-Moment Equivalence &
+    Formal Distributional Synchrony Impossibility -/
 
-/-- Label-free single-neuron rate operator: depends ONLY on physical moments `(mu, sg, dJh, dJm, avail)`
-    and universal constants — never on neuron class labels, readout tags, or sensory tags. -/
+/-- Additional rational congruence and convex-combination helpers for trajectory proofs. -/
+private theorem Q.eqv_mul_congr {a1 a2 b1 b2 : Q} (ha : Q.eqv a1 a2) (hb : Q.eqv b1 b2) :
+    Q.eqv (Q.mul a1 b1) (Q.mul a2 b2) := by
+  unfold Q.eqv Q.mul at *; dsimp; grind
+
+private theorem Q.eqv_sub_congr {a1 a2 b1 b2 : Q} (ha : Q.eqv a1 a2) (hb : Q.eqv b1 b2) :
+    Q.eqv (Q.sub a1 b1) (Q.sub a2 b2) := by
+  unfold Q.eqv Q.sub Q.add Q.neg at *; dsimp; grind
+
+private theorem Q.eqv_divPos_congr {a1 a2 b1 b2 : Q} (ha : Q.eqv a1 a2) (hb : Q.eqv b1 b2)
+    (hb1 : Q.pos b1) (hb2 : Q.pos b2) :
+    Q.eqv (Q.divPos a1 b1 hb1) (Q.divPos a2 b2 hb2) := by
+  unfold Q.eqv Q.divPos Q.pos at *; dsimp
+  have h1 : ((b1.num.toNat : Nat) : Int) = b1.num := Int.toNat_of_nonneg (Int.le_of_lt hb1)
+  have h2 : ((b2.num.toNat : Nat) : Int) = b2.num := Int.toNat_of_nonneg (Int.le_of_lt hb2)
+  rw [h1, h2]; grind
+
+private theorem Q.eqv_maxQ_congr {a1 a2 b1 b2 : Q} (ha : Q.eqv a1 a2) (hb : Q.eqv b1 b2) :
+    Q.eqv (Q.maxQ a1 b1) (Q.maxQ a2 b2) := by
+  unfold Q.maxQ Q.eqv at *
+  have ha1 := Q.den_pos a1; have ha2 := Q.den_pos a2
+  have hb1 := Q.den_pos b1; have hb2 := Q.den_pos b2
+  have h12 : a1.num * (b1.den : Int) * ((a2.den : Int) * (b2.den : Int)) =
+             a2.num * (b2.den : Int) * ((a1.den : Int) * (b1.den : Int)) := by grind
+  have h34 : b1.num * (a1.den : Int) * ((a2.den : Int) * (b2.den : Int)) =
+             b2.num * (a2.den : Int) * ((a1.den : Int) * (b1.den : Int)) := by grind
+  split <;> split
+  · exact hb
+  · exfalso; rename_i h1 h2
+    have hm1 := Int.mul_le_mul_of_nonneg_right h1 (Int.mul_nonneg (Int.le_of_lt ha2) (Int.le_of_lt hb2))
+    have hm2 : b2.num * (a2.den : Int) * ((a1.den : Int) * (b1.den : Int)) <
+               a2.num * (b2.den : Int) * ((a1.den : Int) * (b1.den : Int)) :=
+      Int.mul_lt_mul_of_pos_right (by omega) (Int.mul_pos ha1 hb1)
+    omega
+  · exfalso; rename_i h1 h2
+    have hm1 := Int.mul_le_mul_of_nonneg_right h2 (Int.mul_nonneg (Int.le_of_lt ha1) (Int.le_of_lt hb1))
+    have hm2 : b1.num * (a1.den : Int) * ((a2.den : Int) * (b2.den : Int)) <
+               a1.num * (b1.den : Int) * ((a2.den : Int) * (b2.den : Int)) :=
+      Int.mul_lt_mul_of_pos_right (by omega) (Int.mul_pos ha2 hb2)
+    omega
+  · exact ha
+
+private theorem Q.eqv_minQ_congr {a1 a2 b1 b2 : Q} (ha : Q.eqv a1 a2) (hb : Q.eqv b1 b2) :
+    Q.eqv (Q.minQ a1 b1) (Q.minQ a2 b2) := by
+  unfold Q.minQ Q.eqv at *
+  have ha1 := Q.den_pos a1; have ha2 := Q.den_pos a2
+  have hb1 := Q.den_pos b1; have hb2 := Q.den_pos b2
+  have h12 : a1.num * (b1.den : Int) * ((a2.den : Int) * (b2.den : Int)) =
+             a2.num * (b2.den : Int) * ((a1.den : Int) * (b1.den : Int)) := by grind
+  have h34 : b1.num * (a1.den : Int) * ((a2.den : Int) * (b2.den : Int)) =
+             b2.num * (a2.den : Int) * ((a1.den : Int) * (b1.den : Int)) := by grind
+  split <;> split
+  · exact ha
+  · exfalso; rename_i h1 h2
+    have hm1 := Int.mul_le_mul_of_nonneg_right h1 (Int.mul_nonneg (Int.le_of_lt ha2) (Int.le_of_lt hb2))
+    have hm2 : b2.num * (a2.den : Int) * ((a1.den : Int) * (b1.den : Int)) <
+               a2.num * (b2.den : Int) * ((a1.den : Int) * (b1.den : Int)) :=
+      Int.mul_lt_mul_of_pos_right (by omega) (Int.mul_pos ha1 hb1)
+    omega
+  · exfalso; rename_i h1 h2
+    have hm1 := Int.mul_le_mul_of_nonneg_right h2 (Int.mul_nonneg (Int.le_of_lt ha1) (Int.le_of_lt hb1))
+    have hm2 : b1.num * (a1.den : Int) * ((a2.den : Int) * (b2.den : Int)) <
+               a1.num * (b1.den : Int) * ((a2.den : Int) * (b2.den : Int)) :=
+      Int.mul_lt_mul_of_pos_right (by omega) (Int.mul_pos ha2 hb2)
+    omega
+  · exact hb
+
+private theorem Q.eqv_clampQ_congr {x1 x2 lo hi : Q} (hx : Q.eqv x1 x2) :
+    Q.eqv (Q.clampQ x1 lo hi) (Q.clampQ x2 lo hi) :=
+  Q.eqv_minQ_congr (Q.eqv_refl hi) (Q.eqv_maxQ_congr (Q.eqv_refl lo) hx)
+
+private theorem Q.le_neg_iff {a b : Q} : Q.le (Q.neg b) (Q.neg a) ↔ Q.le a b := by
+  unfold Q.le Q.neg; dsimp; grind
+
+private theorem Q.convex_interval_preserve {lo hi x y a : Q}
+    (ha0 : Q.nonneg a) (ha1 : Q.le a Q.one)
+    (hx_lo : Q.le lo x) (hx_hi : Q.le x hi)
+    (hy_lo : Q.le lo y) (hy_hi : Q.le y hi) :
+    Q.le lo (Q.add (Q.mul a x) (Q.mul (Q.sub Q.one a) y)) ∧
+    Q.le (Q.add (Q.mul a x) (Q.mul (Q.sub Q.one a) y)) hi := by
+  have h1ma : Q.nonneg (Q.sub Q.one a) := Q.nonneg_of_le ha1
+  have hl1 : Q.le (Q.mul a lo) (Q.mul a x) := Q.mul_le_mul_of_nonneg_left ha0 hx_lo
+  have hl2 : Q.le (Q.mul (Q.sub Q.one a) lo) (Q.mul (Q.sub Q.one a) y) := Q.mul_le_mul_of_nonneg_left h1ma hy_lo
+  have hh1 : Q.le (Q.mul a x) (Q.mul a hi) := Q.mul_le_mul_of_nonneg_left ha0 hx_hi
+  have hh2 : Q.le (Q.mul (Q.sub Q.one a) y) (Q.mul (Q.sub Q.one a) hi) := Q.mul_le_mul_of_nonneg_left h1ma hy_hi
+  have hlo_id : Q.eqv lo (Q.add (Q.mul a lo) (Q.mul (Q.sub Q.one a) lo)) := by
+    unfold Q.eqv Q.sub Q.add Q.mul Q.neg Q.one; dsimp; grind
+  have hhi_id : Q.eqv (Q.add (Q.mul a hi) (Q.mul (Q.sub Q.one a) hi)) hi := by
+    unfold Q.eqv Q.sub Q.add Q.mul Q.neg Q.one; dsimp; grind
+  constructor
+  · exact Q.le_of_eqv_left hlo_id
+      (Q.le_trans (Q.add_le_add_right (Q.mul (Q.sub Q.one a) lo) hl1) (Q.add_le_add_left (Q.mul a x) hl2))
+  · exact Q.le_of_eqv_right
+      (Q.le_trans (Q.add_le_add_right (Q.mul (Q.sub Q.one a) y) hh1) (Q.add_le_add_left (Q.mul a hi) hh2)) hhi_id
+
+private theorem Q.relax_interval_preserve {lo hi mu g k : Q}
+    (hk0 : Q.nonneg k) (hk1 : Q.le k Q.one)
+    (hm_lo : Q.le lo mu) (hm_hi : Q.le mu hi)
+    (hg_lo : Q.le lo g) (hg_hi : Q.le g hi) :
+    Q.le lo (Q.add mu (Q.mul k (Q.sub g mu))) ∧
+    Q.le (Q.add mu (Q.mul k (Q.sub g mu))) hi := by
+  have hb := Q.convex_relaxation_bounds mu g k hk0 hk1
+  have hmin : Q.le lo (Q.minQ mu g) := Q.le_minQ hm_lo hg_lo
+  have hmax : Q.le (Q.maxQ mu g) hi := by
+    unfold Q.maxQ; split <;> assumption
+  exact ⟨Q.le_trans hmin hb.1, Q.le_trans hb.2 hmax⟩
+
+private theorem Q.abs_mul_nonneg_bounds {w r : Q} (hr0 : Q.nonneg r) (hrM : Q.le r rMax) :
+    Q.le (Q.neg (Q.mul (Q.absQ w) rMax)) (Q.mul w r) ∧
+    Q.le (Q.mul w r) (Q.mul (Q.absQ w) rMax) := by
+  have hwr_le : Q.le (Q.mul w r) (Q.mul (Q.absQ w) r) := by
+    unfold Q.le Q.mul Q.absQ Q.nonneg at *; dsimp
+    have hwa : w.num ≤ Int.ofNat w.num.natAbs := Int.le_natAbs
+    have h1 := Int.mul_le_mul_of_nonneg_right hwa hr0
+    have hd := Q.den_pos w; have hdr := Q.den_pos r
+    have h2 := Int.mul_le_mul_of_nonneg_right h1 (Int.mul_nonneg (Int.le_of_lt hd) (Int.le_of_lt hdr))
+    grind
+  have hwr_ge : Q.le (Q.neg (Q.mul (Q.absQ w) r)) (Q.mul w r) := by
+    unfold Q.le Q.neg Q.mul Q.absQ Q.nonneg at *; dsimp
+    have hwa : -(Int.ofNat w.num.natAbs) ≤ w.num := by
+      cases hw_z : w.num with
+      | ofNat k => simp [Int.natAbs]
+      | negSucc k => simp [Int.natAbs]; omega
+    have h1 := Int.mul_le_mul_of_nonneg_right hwa hr0
+    have hd := Q.den_pos w; have hdr := Q.den_pos r
+    have h2 := Int.mul_le_mul_of_nonneg_right h1 (Int.mul_nonneg (Int.le_of_lt hd) (Int.le_of_lt hdr))
+    grind
+  have habs_nn : Q.nonneg (Q.absQ w) := by unfold Q.nonneg Q.absQ; dsimp; omega
+  have hmono : Q.le (Q.mul (Q.absQ w) r) (Q.mul (Q.absQ w) rMax) := Q.mul_le_mul_of_nonneg_left habs_nn hrM
+  exact ⟨Q.le_trans (Q.le_neg_iff.mpr hmono) hwr_ge, Q.le_trans hwr_le hmono⟩
+
+/-- Coupled `N`-neuron whole-brain state carrying ALL 6 dynamical variables `(g, gv, mu, var, p_ref, rate)`. -/
+structure NetState (N : Nat) where
+  g     : Fin N → Q
+  gv    : Fin N → Q
+  mu    : Fin N → Q
+  var   : Fin N → Q
+  p_ref : Fin N → Q
+  rate  : Fin N → Q
+
+def finSumQ : {N : Nat} → (Fin N → Q) → Q
+  | 0,     _ => Q.zero
+  | n + 1, f => Q.add (f ⟨0, Nat.zero_lt_succ n⟩) (finSumQ (fun i => f i.succ))
+
+private theorem finSumQ_nonneg : ∀ {N : Nat} (f : Fin N → Q), (∀ i, Q.nonneg (f i)) → Q.nonneg (finSumQ f)
+  | 0,     _, _ => by unfold finSumQ Q.nonneg Q.zero; dsimp; omega
+  | _ + 1, f, h => Q.add_nonneg (h ⟨0, Nat.zero_lt_succ _⟩) (finSumQ_nonneg (fun i => f i.succ) (fun i => h i.succ))
+
+private theorem finSumQ_le_finSumQ :
+    ∀ {N : Nat} (f g : Fin N → Q), (∀ i, Q.le (f i) (g i)) → Q.le (finSumQ f) (finSumQ g)
+  | 0,     _, _, _ => Q.le_refl Q.zero
+  | _ + 1, f, g, h =>
+    Q.le_trans
+      (Q.add_le_add_right (finSumQ (fun i => f i.succ)) (h ⟨0, Nat.zero_lt_succ _⟩))
+      (Q.add_le_add_left (g ⟨0, Nat.zero_lt_succ _⟩) (finSumQ_le_finSumQ (fun i => f i.succ) (fun i => g i.succ) (fun i => h i.succ)))
+
+private theorem finSumQ_neg :
+    ∀ {N : Nat} (f : Fin N → Q), Q.eqv (finSumQ (fun i => Q.neg (f i))) (Q.neg (finSumQ f))
+  | 0,     _ => by unfold finSumQ Q.eqv Q.neg Q.zero; dsimp
+  | _ + 1, f => by
+    dsimp [finSumQ]
+    have ih := finSumQ_neg (fun i => f i.succ)
+    have h1 := Q.eqv_add_congr (Q.eqv_refl (Q.neg (f ⟨0, Nat.zero_lt_succ _⟩))) ih
+    have h2 : Q.eqv (Q.add (Q.neg (f ⟨0, Nat.zero_lt_succ _⟩)) (Q.neg (finSumQ (fun i => f i.succ))))
+                    (Q.neg (Q.add (f ⟨0, Nat.zero_lt_succ _⟩) (finSumQ (fun i => f i.succ)))) := by
+      unfold Q.eqv Q.add Q.neg; dsimp; grind
+    exact Q.eqv_trans h1 h2
+
+private theorem finSumQ_mul_right :
+    ∀ {N : Nat} (f : Fin N → Q) (c : Q), Q.eqv (finSumQ (fun i => Q.mul (f i) c)) (Q.mul (finSumQ f) c)
+  | 0,     _, c => by unfold finSumQ Q.eqv Q.mul Q.zero; dsimp; grind
+  | _ + 1, f, c => by
+    dsimp [finSumQ]
+    have ih := finSumQ_mul_right (fun i => f i.succ) c
+    have h1 := Q.eqv_add_congr (Q.eqv_refl (Q.mul (f ⟨0, Nat.zero_lt_succ _⟩) c)) ih
+    have h2 : Q.eqv (Q.add (Q.mul (f ⟨0, Nat.zero_lt_succ _⟩) c) (Q.mul (finSumQ (fun i => f i.succ)) c))
+                    (Q.mul (Q.add (f ⟨0, Nat.zero_lt_succ _⟩) (finSumQ (fun i => f i.succ))) c) := by
+      unfold Q.eqv Q.add Q.mul; dsimp; grind
+    exact Q.eqv_trans h1 h2
+
+/-- Universal network biophysical parameters shared identically across all neurons. -/
+structure NetParams where
+  a_s     : Q
+  a_v     : Q
+  a_r     : Q
+  tau_s   : Q
+  tau_ref : Q
+  k_rel   : Q
+  k_var   : Q
+
+/-- Label-free single-neuron rate operator (for single-cell checks and network transition composition). -/
 def universalRateOp (F : Q → Q → Q → Q → Q → Q)
     (_cell_cls : Nat) (_is_readout : Bool) (_is_sensory : Bool)
     (mu sg dJh dJm avail : Q) : Q :=
   Q.clampQ (F mu sg dJh dJm avail) Q.zero rMax
 
-/-- **THEOREM 25 (Observer, Readout-Tag, Sensory-Tag & Dead-End Label Invariance):**
-    For ANY two arbitrary label assignments `(c1, ro1, s1)` and `(c2, ro2, s2)` and ANY physical state,
-    `universalRateOp` returns the **IDENTICAL** (`=`) firing rate — 100% observer-independent physics. -/
-theorem observer_and_label_free_invariance
-    (F : Q → Q → Q → Q → Q → Q)
-    (c1 c2 : Nat) (ro1 ro2 s1 s2 : Bool)
-    (mu sg dJh dJm avail : Q) :
-    universalRateOp F c1 ro1 s1 mu sg dJh dJm avail =
-    universalRateOp F c2 ro2 s2 mu sg dJh dJm avail :=
-  rfl
+/-- Arbitrary metadata assignment per neuron: `(cell_class, is_readout, is_sensory)`. -/
+abbrev LabelMap (N : Nat) := Fin N → Nat × Bool × Bool
 
-/-- **THEOREM 26 (Exact Continuous Time-Scale Invariance):**
-    Fixes Round-3 Attack 2 (`0.5x`/`2.0x` time-rescaling leak):
+/-- Complete 6-state coupled `N`-neuron transition driven by universal physics (`NetParams`) and
+    an explicit neuron label map `L : LabelMap N` (which enters only through `universalRateOp`). -/
+def coupledNetStep {N : Nat} (L : LabelMap N) (W : Fin N → Fin N → Q) (P : NetParams)
+    (F : Q → Q → Q → Q → Q → Q) (I_ext I_v : Fin N → Q) (st : NetState N) : NetState N :=
+  let g_next : Fin N → Q := fun i =>
+    let J_i := Q.add (finSumQ (fun j => Q.mul (W j i) (st.rate j))) (I_ext i)
+    Q.add (Q.mul P.a_s (st.g i)) (Q.mul (Q.sub Q.one P.a_s) (Q.mul P.tau_s J_i))
+  let gv_next : Fin N → Q := fun i =>
+    let Jv_i := Q.add (finSumQ (fun j => Q.mul (Q.mul (W j i) (W j i)) (st.rate j))) (I_v i)
+    Q.add (Q.mul P.a_v (st.gv i)) (Q.mul (Q.sub Q.one P.a_v) Jv_i)
+  let mu_next : Fin N → Q := fun i =>
+    Q.add (st.mu i) (Q.mul (Q.clampQ P.k_rel Q.zero Q.one) (Q.sub (g_next i) (st.mu i)))
+  let var_next : Fin N → Q := fun i =>
+    Q.add (st.var i) (Q.mul (Q.clampQ P.k_var Q.zero Q.one) (Q.sub (gv_next i) (st.var i)))
+  let pref_next : Fin N → Q := fun i =>
+    Q.clampQ (Q.add (Q.mul P.a_r (st.p_ref i)) (Q.mul (Q.mul P.tau_ref (Q.sub Q.one P.a_r)) (st.rate i)))
+             Q.zero ⟨24, 25, by omega⟩
+  let rate_next : Fin N → Q := fun i =>
+    let lbl := L i
+    universalRateOp F lbl.1 lbl.2.1 lbl.2.2
+      (mu_next i) (var_next i) (g_next i) (gv_next i) (Q.sub Q.one (pref_next i))
+  { g := g_next, gv := gv_next, mu := mu_next, var := var_next, p_ref := pref_next, rate := rate_next }
+
+def zeroNetState (N : Nat) : NetState N :=
+  { g := fun _ => Q.zero, gv := fun _ => Q.zero, mu := fun _ => Q.zero,
+    var := fun _ => Q.zero, p_ref := fun _ => Q.zero, rate := fun _ => Q.zero }
+
+def iterCoupledNet {N : Nat} (L : LabelMap N) (W : Fin N → Fin N → Q) (P : NetParams)
+    (F : Q → Q → Q → Q → Q → Q) (I_ext I_v : Nat → Fin N → Q) : Nat → NetState N
+  | 0     => zeroNetState N
+  | t + 1 => coupledNetStep L W P F (I_ext t) (I_v t) (iterCoupledNet L W P F I_ext I_v t)
+
+/-- **THEOREM 25 (Complete Multi-Step Network Label & Observer Invariance):**
+    For ANY finite connectome `W : Fin N → Fin N → Q`, ANY biophysical parameters `P`, ANY universal
+    firing-rate operator `F`, ANY time-varying external drive `(I_ext, I_v)`, ANY two arbitrary
+    per-neuron label assignments `L1 L2 : LabelMap N` (arbitrary cell class, readout tag, and sensory
+    tag permutations/flips), and ALL time steps `t : Nat`, the **ENTIRE 6-component coupled network
+    state trajectory `(g, gv, mu, var, p_ref, rate)`** is IDENTICALLY EQUAL (`=`). -/
+theorem observer_and_label_free_invariance
+    {N : Nat} (W : Fin N → Fin N → Q) (P : NetParams)
+    (F : Q → Q → Q → Q → Q → Q) (I_ext I_v : Nat → Fin N → Q)
+    (L1 L2 : LabelMap N) :
+    ∀ t : Nat,
+      iterCoupledNet L1 W P F I_ext I_v t = iterCoupledNet L2 W P F I_ext I_v t := by
+  intro t
+  induction t with
+  | zero => rfl
+  | succ n ih =>
+    dsimp [iterCoupledNet]
+    rw [ih]
+    rfl
+
+/-- Single-population continuous-time trajectory state `(g, mu, p_ref, r)` for Theorem 26. -/
+structure ScaledTrajState where
+  g     : Q
+  mu    : Q
+  p_ref : Q
+  r     : Q
+
+/-- Dimensionless-decay continuous-time ODE transition step parameterised by `(tau_m, tau_s, tau_ref, dt)`.
+    Firing rate is produced as `F_dimless(mu', g', p_ref') / tau_ref` (units `1/time`), while dimensionless
+    decay constants `a_s = exp(-dt/tau_s)` and `a_r = exp(-dt/tau_ref)` are invariant under time rescaling. -/
+def scaledTrajStep (tau_m tau_s tau_ref dt a_s a_r c_ad w_self k_max : Q)
+    (htm : Q.pos tau_m) (htr : Q.pos tau_ref)
+    (F_dimless : Q → Q → Q → Q) (I_t : Q) (st : ScaledTrajState) : ScaledTrajState :=
+  let J := Q.add (Q.mul w_self st.r) I_t
+  let g_next := Q.add (Q.mul a_s st.g) (Q.mul (Q.mul tau_s (Q.sub Q.one a_s)) J)
+  let k_raw := Q.mul (Q.add (Q.divPos Q.one tau_m htm) (Q.mul c_ad st.r)) dt
+  let k_rel := Q.clampQ k_raw Q.zero k_max
+  let mu_next := Q.add st.mu (Q.mul k_rel (Q.sub g_next st.mu))
+  let pref_next := Q.add (Q.mul a_r st.p_ref) (Q.mul (Q.mul tau_ref (Q.sub Q.one a_r)) st.r)
+  let r_next := Q.divPos (F_dimless mu_next g_next pref_next) tau_ref htr
+  { g := g_next, mu := mu_next, p_ref := pref_next, r := r_next }
+
+def iterScaledTraj (tau_m tau_s tau_ref dt a_s a_r c_ad w_self k_max : Q)
+    (htm : Q.pos tau_m) (htr : Q.pos tau_ref)
+    (F_dimless : Q → Q → Q → Q) (I_seq : Nat → Q) (st0 : ScaledTrajState) : Nat → ScaledTrajState
+  | 0     => st0
+  | t + 1 => scaledTrajStep tau_m tau_s tau_ref dt a_s a_r c_ad w_self k_max htm htr F_dimless (I_seq t)
+               (iterScaledTraj tau_m tau_s tau_ref dt a_s a_r c_ad w_self k_max htm htr F_dimless I_seq st0 t)
+
+/-- **THEOREM 26 (Complete Multi-Step Continuous Time-Scale Equivariance):**
     Under ANY strictly positive time-scale factor `alpha > 0`
-    (`tau_m' = alpha*tau_m`, `tau_s' = alpha*tau_s`, `tau_ref' = alpha*tau_ref`, `dt' = alpha*dt`, `r' = r/alpha`):
-    (a) Dimensionless relaxation `k_rel' = (1/tau_m' + c_ad * r') * dt'` equals `k_rel` (`Q.eqv`),
-    (b) Dimensionless transient flux `tau_m' * dmu / dt'` equals `tau_m * dmu / dt` (`Q.eqv`),
-    (c) ZOH synaptic arrival `tau_s' * (1 - a_s) * r'` equals `tau_s * (1 - a_s) * r` (`Q.eqv`),
-    (d) ZOH refractory occupancy `tau_ref' * (1 - a_r) * r'` equals `tau_ref * (1 - a_r) * r` (`Q.eqv`). -/
+    (`tau_m' = alpha*tau_m`, `tau_s' = alpha*tau_s`, `tau_ref' = alpha*tau_ref`, `dt' = alpha*dt`,
+    external arrival sequence `I'(t) = I(t)/alpha`, initial rate `r0' = r0/alpha`):
+    (a) All 4 dimensionless step operators (`k_rel`, transient flux `tau_m*dmu/dt`, ZOH synaptic arrival,
+        ZOH refractory arrival) are identically invariant, AND
+    (b) Across the **ENTIRE multi-step trajectory for ALL `t : Nat`**, every voltage/occupancy state is
+        identically preserved (`g'(t) ≡ g(t)`, `mu'(t) ≡ mu(t)`, `p_ref'(t) ≡ p_ref(t)`) and firing rate
+        scales strictly as `r'(t) ≡ r(t) / alpha`. -/
 theorem exact_continuous_time_scale_invariance
-    (alpha tau_m tau_s tau_ref dt r c_ad dmu a_s a_r : Q)
-    (ha : Q.pos alpha) (htm : Q.pos tau_m) (hdt : Q.pos dt) :
+    (alpha tau_m tau_s tau_ref dt a_s a_r c_ad w_self k_max dmu : Q)
+    (ha : Q.pos alpha) (htm : Q.pos tau_m) (htr : Q.pos tau_ref) (hdt : Q.pos dt)
+    (F_dimless : Q → Q → Q → Q)
+    (hF_congr : ∀ m1 m2 g1 g2 p1 p2, Q.eqv m1 m2 → Q.eqv g1 g2 → Q.eqv p1 p2 →
+      Q.eqv (F_dimless m1 g1 p1) (F_dimless m2 g2 p2))
+    (I_seq : Nat → Q) (st0 : ScaledTrajState) :
     have htm' : Q.pos (Q.mul alpha tau_m) := by unfold Q.pos Q.mul at *; dsimp; exact Int.mul_pos ha htm
+    have htr' : Q.pos (Q.mul alpha tau_ref) := by unfold Q.pos Q.mul at *; dsimp; exact Int.mul_pos ha htr
     have hdt' : Q.pos (Q.mul alpha dt) := by unfold Q.pos Q.mul at *; dsimp; exact Int.mul_pos ha hdt
-    let r' := Q.divPos r alpha ha
-    let k_rel  := Q.mul (Q.add (Q.divPos Q.one tau_m htm) (Q.mul c_ad r)) dt
-    let k_rel' := Q.mul (Q.add (Q.divPos Q.one (Q.mul alpha tau_m) htm') (Q.mul c_ad r')) (Q.mul alpha dt)
-    let flx  := Q.divPos (Q.mul tau_m dmu) dt hdt
-    let flx' := Q.divPos (Q.mul (Q.mul alpha tau_m) dmu) (Q.mul alpha dt) hdt'
-    let z_syn  := Q.mul (Q.mul tau_s (Q.sub Q.one a_s)) r
-    let z_syn' := Q.mul (Q.mul (Q.mul alpha tau_s) (Q.sub Q.one a_s)) r'
-    let z_ref  := Q.mul (Q.mul tau_ref (Q.sub Q.one a_r)) r
-    let z_ref' := Q.mul (Q.mul (Q.mul alpha tau_ref) (Q.sub Q.one a_r)) r'
-    Q.eqv k_rel' k_rel ∧ Q.eqv flx' flx ∧ Q.eqv z_syn' z_syn ∧ Q.eqv z_ref' z_ref := by
-  intro htm' hdt' r' k_rel k_rel' flx flx' z_syn z_syn' z_ref z_ref'
+    let st0' : ScaledTrajState := { g := st0.g, mu := st0.mu, p_ref := st0.p_ref, r := Q.divPos st0.r alpha ha }
+    let I_seq' : Nat → Q := fun t => Q.divPos (I_seq t) alpha ha
+    let tr  := iterScaledTraj tau_m tau_s tau_ref dt a_s a_r c_ad w_self k_max htm htr F_dimless I_seq st0
+    let tr' := iterScaledTraj (Q.mul alpha tau_m) (Q.mul alpha tau_s) (Q.mul alpha tau_ref) (Q.mul alpha dt)
+                              a_s a_r c_ad w_self k_max htm' htr' F_dimless I_seq' st0'
+    Q.eqv (Q.divPos (Q.mul (Q.mul alpha tau_m) dmu) (Q.mul alpha dt) hdt') (Q.divPos (Q.mul tau_m dmu) dt hdt) ∧
+    ∀ t : Nat,
+      Q.eqv (tr' t).g (tr t).g ∧
+      Q.eqv (tr' t).mu (tr t).mu ∧
+      Q.eqv (tr' t).p_ref (tr t).p_ref ∧
+      Q.eqv (tr' t).r (Q.divPos (tr t).r alpha ha) := by
+  intro htm' htr' hdt' st0' I_seq' tr tr'
   have ha_nat : ((alpha.num.toNat : Nat) : Int) = alpha.num := Int.toNat_of_nonneg (Int.le_of_lt ha)
   have htm_nat : ((tau_m.num.toNat : Nat) : Int) = tau_m.num := Int.toNat_of_nonneg (Int.le_of_lt htm)
+  have htr_nat : ((tau_ref.num.toNat : Nat) : Int) = tau_ref.num := Int.toNat_of_nonneg (Int.le_of_lt htr)
   have hdt_nat : ((dt.num.toNat : Nat) : Int) = dt.num := Int.toNat_of_nonneg (Int.le_of_lt hdt)
   have htm'_nat : (((alpha.num * tau_m.num).toNat : Nat) : Int) = alpha.num * tau_m.num :=
     Int.toNat_of_nonneg (Int.le_of_lt (Int.mul_pos ha htm))
+  have htr'_nat : (((alpha.num * tau_ref.num).toNat : Nat) : Int) = alpha.num * tau_ref.num :=
+    Int.toNat_of_nonneg (Int.le_of_lt (Int.mul_pos ha htr))
   have hdt'_nat : (((alpha.num * dt.num).toNat : Nat) : Int) = alpha.num * dt.num :=
     Int.toNat_of_nonneg (Int.le_of_lt (Int.mul_pos ha hdt))
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · unfold k_rel' k_rel r' Q.eqv Q.divPos Q.add Q.mul Q.one; dsimp
-    rw [ha_nat, htm_nat, htm'_nat]; grind
-  · unfold flx' flx Q.eqv Q.divPos Q.mul; dsimp
-    rw [hdt_nat, hdt'_nat]; grind
-  · unfold z_syn' z_syn r' Q.eqv Q.divPos Q.sub Q.add Q.neg Q.mul Q.one; dsimp
-    rw [ha_nat]; grind
-  · unfold z_ref' z_ref r' Q.eqv Q.divPos Q.sub Q.add Q.neg Q.mul Q.one; dsimp
-    rw [ha_nat]; grind
+  constructor
+  · unfold Q.eqv Q.divPos Q.mul; dsimp; rw [hdt_nat, hdt'_nat]; grind
+  · intro t
+    induction t with
+    | zero =>
+      dsimp [tr, tr', iterScaledTraj, st0']
+      exact ⟨Q.eqv_refl _, Q.eqv_refl _, Q.eqv_refl _, Q.eqv_refl _⟩
+    | succ n ih =>
+      rcases ih with ⟨hg, hmu, hpr, hr⟩
+      dsimp [tr, tr', iterScaledTraj, scaledTrajStep, I_seq']
+      have hJ : Q.eqv (Q.add (Q.mul w_self (tr' n).r) (Q.divPos (I_seq n) alpha ha))
+                      (Q.divPos (Q.add (Q.mul w_self (tr n).r) (I_seq n)) alpha ha) := by
+        have h1 := Q.eqv_add_congr (Q.eqv_mul_congr (Q.eqv_refl w_self) hr) (Q.eqv_refl (Q.divPos (I_seq n) alpha ha))
+        have h2 : Q.eqv (Q.add (Q.mul w_self (Q.divPos (tr n).r alpha ha)) (Q.divPos (I_seq n) alpha ha))
+                        (Q.divPos (Q.add (Q.mul w_self (tr n).r) (I_seq n)) alpha ha) := by
+          unfold Q.eqv Q.add Q.mul Q.divPos; dsimp; rw [ha_nat]; grind
+        exact Q.eqv_trans h1 h2
+      have hsyn : Q.eqv (Q.mul (Q.mul (Q.mul alpha tau_s) (Q.sub Q.one a_s))
+                               (Q.add (Q.mul w_self (tr' n).r) (Q.divPos (I_seq n) alpha ha)))
+                        (Q.mul (Q.mul tau_s (Q.sub Q.one a_s))
+                               (Q.add (Q.mul w_self (tr n).r) (I_seq n))) := by
+        have h1 := Q.eqv_mul_congr (Q.eqv_refl (Q.mul (Q.mul alpha tau_s) (Q.sub Q.one a_s))) hJ
+        have h2 : Q.eqv (Q.mul (Q.mul (Q.mul alpha tau_s) (Q.sub Q.one a_s))
+                               (Q.divPos (Q.add (Q.mul w_self (tr n).r) (I_seq n)) alpha ha))
+                        (Q.mul (Q.mul tau_s (Q.sub Q.one a_s))
+                               (Q.add (Q.mul w_self (tr n).r) (I_seq n))) := by
+          unfold Q.eqv Q.sub Q.add Q.neg Q.mul Q.divPos Q.one; dsimp; rw [ha_nat]; grind
+        exact Q.eqv_trans h1 h2
+      have hg' : Q.eqv
+          (Q.add (Q.mul a_s (tr' n).g) (Q.mul (Q.mul (Q.mul alpha tau_s) (Q.sub Q.one a_s))
+                 (Q.add (Q.mul w_self (tr' n).r) (Q.divPos (I_seq n) alpha ha))))
+          (Q.add (Q.mul a_s (tr n).g) (Q.mul (Q.mul tau_s (Q.sub Q.one a_s))
+                 (Q.add (Q.mul w_self (tr n).r) (I_seq n)))) :=
+        Q.eqv_add_congr (Q.eqv_mul_congr (Q.eqv_refl a_s) hg) hsyn
+      have hkraw : Q.eqv
+          (Q.mul (Q.add (Q.divPos Q.one (Q.mul alpha tau_m) htm') (Q.mul c_ad (tr' n).r)) (Q.mul alpha dt))
+          (Q.mul (Q.add (Q.divPos Q.one tau_m htm) (Q.mul c_ad (tr n).r)) dt) := by
+        have h1 := Q.eqv_mul_congr
+          (Q.eqv_add_congr (Q.eqv_refl (Q.divPos Q.one (Q.mul alpha tau_m) htm')) (Q.eqv_mul_congr (Q.eqv_refl c_ad) hr))
+          (Q.eqv_refl (Q.mul alpha dt))
+        have h2 : Q.eqv
+            (Q.mul (Q.add (Q.divPos Q.one (Q.mul alpha tau_m) htm') (Q.mul c_ad (Q.divPos (tr n).r alpha ha))) (Q.mul alpha dt))
+            (Q.mul (Q.add (Q.divPos Q.one tau_m htm) (Q.mul c_ad (tr n).r)) dt) := by
+          unfold Q.eqv Q.mul Q.add Q.divPos Q.one; dsimp; rw [ha_nat, htm_nat, htm'_nat]; grind
+        exact Q.eqv_trans h1 h2
+      have hkrel := Q.eqv_clampQ_congr (lo := Q.zero) (hi := k_max) hkraw
+      have hmu' := Q.eqv_add_congr hmu (Q.eqv_mul_congr hkrel (Q.eqv_sub_congr hg' hmu))
+      have href_in : Q.eqv
+          (Q.mul (Q.mul (Q.mul alpha tau_ref) (Q.sub Q.one a_r)) (tr' n).r)
+          (Q.mul (Q.mul tau_ref (Q.sub Q.one a_r)) (tr n).r) := by
+        have h1 := Q.eqv_mul_congr (Q.eqv_refl (Q.mul (Q.mul alpha tau_ref) (Q.sub Q.one a_r))) hr
+        have h2 : Q.eqv
+            (Q.mul (Q.mul (Q.mul alpha tau_ref) (Q.sub Q.one a_r)) (Q.divPos (tr n).r alpha ha))
+            (Q.mul (Q.mul tau_ref (Q.sub Q.one a_r)) (tr n).r) := by
+          unfold Q.eqv Q.sub Q.add Q.neg Q.mul Q.divPos Q.one; dsimp; rw [ha_nat]; grind
+        exact Q.eqv_trans h1 h2
+      have hpr' := Q.eqv_add_congr (Q.eqv_mul_congr (Q.eqv_refl a_r) hpr) href_in
+      refine ⟨hg', hmu', hpr', ?_⟩
+      have hF' := hF_congr _ _ _ _ _ _ hmu' hg' hpr'
+      have h1 := Q.eqv_divPos_congr hF' (Q.eqv_refl (Q.mul alpha tau_ref)) htr' htr'
+      have h2 : ∀ z : Q, Q.eqv (Q.divPos z (Q.mul alpha tau_ref) htr') (Q.divPos (Q.divPos z tau_ref htr) alpha ha) := by
+        intro z; unfold Q.eqv Q.divPos Q.mul; dsimp; rw [ha_nat, htr_nat, htr'_nat]; grind
+      exact Q.eqv_trans h1 (h2 _)
 
 /-- **THEOREM 27 (Parallel-Edge Coalescing Exactness & Uncoalesced Variance Pathology):**
     Fixes Round-3 Attack 6B (`9.92%` discrepancy when splitting edges `w -> w1 + w2`):
@@ -1055,61 +1383,142 @@ theorem renewal_autapse_bounded_and_zero_self_variance
   · have hnn : Q.nonneg (Q.mul (Q.mul w w) r) := Q.mul_nonneg (Q.sq_nonneg w) hr
     unfold Q.le Q.zero Q.nonneg at *; dsimp; omega
 
-/-- Coupled `N`-neuron whole-brain state over arbitrary finite graph `W : Fin N → Fin N → Q`. -/
-structure NetState (N : Nat) where
-  rate : Fin N → Q
-  gv   : Fin N → Q
-
-def finSumQ : {N : Nat} → (Fin N → Q) → Q
-  | 0,     _ => Q.zero
-  | n + 1, f => Q.add (f ⟨0, Nat.zero_lt_succ n⟩) (finSumQ (fun i => f i.succ))
-
-private theorem finSumQ_nonneg : ∀ {N : Nat} (f : Fin N → Q), (∀ i, Q.nonneg (f i)) → Q.nonneg (finSumQ f)
-  | 0,     _, _ => by unfold finSumQ Q.nonneg Q.zero; dsimp; omega
-  | _ + 1, f, h => Q.add_nonneg (h ⟨0, Nat.zero_lt_succ _⟩) (finSumQ_nonneg (fun i => f i.succ) (fun i => h i.succ))
-
-def coupledNetStep {N : Nat} (W : Fin N → Fin N → Q) (as2 : Q)
-    (F : Fin N → NetState N → Q) (st : NetState N) : NetState N :=
-  { rate := fun i => Q.clampQ (F i st) Q.zero rMax
-    gv   := fun i => Q.add (Q.mul (st.gv i) as2)
-                           (finSumQ (fun j => Q.mul (Q.mul (W j i) (W j i)) (st.rate j))) }
-
-def iterCoupledNet {N : Nat} (W : Fin N → Fin N → Q) (as2 : Q)
-    (F : Fin N → NetState N → Q) : Nat → NetState N
-  | 0     => { rate := fun _ => Q.zero, gv := fun _ => Q.zero }
-  | t + 1 => coupledNetStep W as2 F (iterCoupledNet W as2 F t)
-
-/-- **THEOREM 29 (Coupled N-Neuron Whole-Brain Multi-Step Global Boundedness & Variance Non-Negativity):**
-    Proves end-to-end coupled multi-neuron stability across ALL `N : Nat`, ALL arbitrary weighted
-    connectomes `W : Fin N → Fin N → Q`, ALL nonlinear firing maps `F`, ALL time steps `t : Nat`,
-    and ALL neurons `i : Fin N`:
-      `0 ≤ rate_i(t) ≤ rMax` AND `0 ≤ gv_i(t)`! -/
+/-- **THEOREM 29 (Uniform Multi-Step Global Boundedness on ALL 6 State Variables for Coupled N-Neuron Networks):**
+    Proves explicit, time-independent invariant-box bounds on **EVERY SINGLE dynamical state variable**
+    `(rate, g, mu, gv, var, p_ref)` across ALL `N : Nat`, ALL weighted connectomes `W : Fin N → Fin N → Q`
+    with bounded L1/L2 in-degree norms (`W1`, `W2`), ALL bounded external drives (`|I_ext| ≤ I1`, `0 ≤ I_v ≤ I2`),
+    ALL nonlinear firing operators `F`, ALL time steps `t : Nat`, and ALL neurons `i : Fin N`:
+      (1) `0 ≤ rate_i(t) ≤ rMax`
+      (2) `-G_max ≤ g_i(t) ≤ G_max`   where `G_max = tau_s * (W1 * rMax + I1)`
+      (3) `-G_max ≤ mu_i(t) ≤ G_max`
+      (4) `0 ≤ gv_i(t) ≤ GV_max`      where `GV_max = W2 * rMax + I2`
+      (5) `0 ≤ var_i(t) ≤ GV_max`
+      (6) `0 ≤ p_ref_i(t) ≤ 24/25`. -/
 theorem coupled_network_global_boundedness_all_t
-    {N : Nat} (W : Fin N → Fin N → Q) (as2 : Q) (has2 : Q.nonneg as2)
-    (F : Fin N → NetState N → Q) :
+    {N : Nat} (L : LabelMap N) (W : Fin N → Fin N → Q) (P : NetParams)
+    (F : Q → Q → Q → Q → Q → Q) (I_ext I_v : Nat → Fin N → Q)
+    (W1 W2 I1 I2 : Q)
+    (has0 : Q.nonneg P.a_s) (has1 : Q.le P.a_s Q.one)
+    (hav0 : Q.nonneg P.a_v) (hav1 : Q.le P.a_v Q.one)
+    (hts0 : Q.nonneg P.tau_s)
+    (hW1_nn : Q.nonneg W1) (hI1_nn : Q.nonneg I1) (hW2_nn : Q.nonneg W2) (hI2_nn : Q.nonneg I2)
+    (hW1 : ∀ i : Fin N, Q.le (finSumQ (fun j => Q.absQ (W j i))) W1)
+    (hW2 : ∀ i : Fin N, Q.le (finSumQ (fun j => Q.mul (W j i) (W j i))) W2)
+    (hI1 : ∀ t i, Q.le (Q.neg I1) (I_ext t i) ∧ Q.le (I_ext t i) I1)
+    (hI2 : ∀ t i, Q.le Q.zero (I_v t i) ∧ Q.le (I_v t i) I2) :
+    let G_max  := Q.mul P.tau_s (Q.add (Q.mul W1 rMax) I1)
+    let GV_max := Q.add (Q.mul W2 rMax) I2
     ∀ (t : Nat) (i : Fin N),
-      let st := iterCoupledNet W as2 F t
-      Q.le Q.zero (st.rate i) ∧ Q.le (st.rate i) rMax ∧ Q.nonneg (st.gv i) := by
-  have hAll : ∀ t : Nat, ∀ i : Fin N,
-      let st := iterCoupledNet W as2 F t
-      Q.le Q.zero (st.rate i) ∧ Q.le (st.rate i) rMax ∧ Q.nonneg (st.gv i) := by
-    intro t
-    induction t with
-    | zero =>
-      intro i
-      dsimp [iterCoupledNet]
-      refine ⟨Q.le_refl Q.zero, by unfold Q.le Q.zero rMax; dsimp; omega, by unfold Q.nonneg Q.zero; dsimp; omega⟩
-    | succ n ih =>
-      intro i
-      dsimp [iterCoupledNet, coupledNetStep]
-      have hrc := refractory_rate_ceiling (F i (iterCoupledNet W as2 F n))
-      have hgv_prev : Q.nonneg ((iterCoupledNet W as2 F n).gv i) := (ih i).2.2
-      have hsum_nn : Q.nonneg (finSumQ (fun j => Q.mul (Q.mul (W j i) (W j i)) ((iterCoupledNet W as2 F n).rate j))) := by
-        apply finSumQ_nonneg
-        intro j
-        exact Q.mul_nonneg (Q.sq_nonneg (W j i)) (Q.nonneg_of_zero_le (ih j).1)
-      exact ⟨hrc.1, hrc.2, Q.add_nonneg (Q.mul_nonneg hgv_prev has2) hsum_nn⟩
-  exact hAll
+      let st := iterCoupledNet L W P F I_ext I_v t
+      (Q.le Q.zero (st.rate i) ∧ Q.le (st.rate i) rMax) ∧
+      (Q.le (Q.neg G_max) (st.g i) ∧ Q.le (st.g i) G_max) ∧
+      (Q.le (Q.neg G_max) (st.mu i) ∧ Q.le (st.mu i) G_max) ∧
+      (Q.le Q.zero (st.gv i) ∧ Q.le (st.gv i) GV_max) ∧
+      (Q.le Q.zero (st.var i) ∧ Q.le (st.var i) GV_max) ∧
+      (Q.le Q.zero (st.p_ref i) ∧ Q.le (st.p_ref i) ⟨24, 25, by omega⟩) := by
+  intro G_max GV_max
+  have hrMax_nn : Q.nonneg rMax := by unfold Q.nonneg rMax; dsimp; omega
+  have hG_nn : Q.nonneg G_max := Q.mul_nonneg hts0 (Q.add_nonneg (Q.mul_nonneg hW1_nn hrMax_nn) hI1_nn)
+  have hGV_nn : Q.nonneg GV_max := Q.add_nonneg (Q.mul_nonneg hW2_nn hrMax_nn) hI2_nn
+  have hnegG_le0 : Q.le (Q.neg G_max) Q.zero := by unfold Q.le Q.neg Q.zero Q.nonneg at *; dsimp; omega
+  have h0_leG : Q.le Q.zero G_max := by unfold Q.le Q.zero Q.nonneg at *; dsimp; omega
+  have h0_leGV : Q.le Q.zero GV_max := by unfold Q.le Q.zero Q.nonneg at *; dsimp; omega
+  have hkrel_b := Q.clampQ_bounds P.k_rel Q.zero Q.one (by unfold Q.le Q.zero Q.one; dsimp; omega)
+  have hkvar_b := Q.clampQ_bounds P.k_var Q.zero Q.one (by unfold Q.le Q.zero Q.one; dsimp; omega)
+  intro t
+  induction t with
+  | zero =>
+    intro i
+    dsimp [iterCoupledNet, zeroNetState]
+    refine ⟨⟨Q.le_refl Q.zero, by unfold Q.le Q.zero rMax; dsimp; omega⟩,
+            ⟨hnegG_le0, h0_leG⟩, ⟨hnegG_le0, h0_leG⟩,
+            ⟨Q.le_refl Q.zero, h0_leGV⟩, ⟨Q.le_refl Q.zero, h0_leGV⟩,
+            ⟨Q.le_refl Q.zero, by unfold Q.le Q.zero; dsimp; omega⟩⟩
+  | succ n ih =>
+    intro i
+    dsimp [iterCoupledNet, coupledNetStep]
+    rcases ih i with ⟨_, ⟨hg_lo, hg_hi⟩, ⟨hm_lo, hm_hi⟩, ⟨hgv_lo, hgv_hi⟩, ⟨hvar_lo, hvar_hi⟩, _⟩
+    -- 1. Bound linear synaptic arrival J_i in [-(W1*rMax + I1), +(W1*rMax + I1)]
+    have hsum_hi : Q.le (finSumQ (fun j => Q.mul (W j i) ((iterCoupledNet L W P F I_ext I_v n).rate j)))
+                        (Q.mul W1 rMax) := by
+      have h1 := finSumQ_le_finSumQ
+        (fun j => Q.mul (W j i) ((iterCoupledNet L W P F I_ext I_v n).rate j))
+        (fun j => Q.mul (Q.absQ (W j i)) rMax)
+        (fun j => (Q.abs_mul_nonneg_bounds (Q.nonneg_of_zero_le (ih j).1.1) (ih j).1.2).2)
+      have h2 := Q.le_of_eqv_left (finSumQ_mul_right (fun j => Q.absQ (W j i)) rMax)
+        (by
+          have hcomm1 : Q.eqv (Q.mul (finSumQ (fun j => Q.absQ (W j i))) rMax) (Q.mul rMax (finSumQ (fun j => Q.absQ (W j i)))) := by
+            unfold Q.eqv Q.mul; dsimp; grind
+          have hcomm2 : Q.eqv (Q.mul rMax W1) (Q.mul W1 rMax) := by unfold Q.eqv Q.mul; dsimp; grind
+          exact Q.le_of_eqv_right (Q.le_of_eqv_left hcomm1 (Q.mul_le_mul_of_nonneg_left hrMax_nn (hW1 i))) hcomm2)
+      exact Q.le_trans h1 h2
+    have hsum_lo : Q.le (Q.neg (Q.mul W1 rMax))
+                        (finSumQ (fun j => Q.mul (W j i) ((iterCoupledNet L W P F I_ext I_v n).rate j))) := by
+      have h1 := finSumQ_le_finSumQ
+        (fun j => Q.neg (Q.mul (Q.absQ (W j i)) rMax))
+        (fun j => Q.mul (W j i) ((iterCoupledNet L W P F I_ext I_v n).rate j))
+        (fun j => (Q.abs_mul_nonneg_bounds (Q.nonneg_of_zero_le (ih j).1.1) (ih j).1.2).1)
+      have h2 : Q.le (Q.neg (Q.mul W1 rMax)) (finSumQ (fun j => Q.neg (Q.mul (Q.absQ (W j i)) rMax))) := by
+        have hneg_sum := finSumQ_neg (fun j => Q.mul (Q.absQ (W j i)) rMax)
+        have hmul_eq := finSumQ_mul_right (fun j => Q.absQ (W j i)) rMax
+        have hcomm : Q.le (Q.mul (finSumQ (fun j => Q.absQ (W j i))) rMax) (Q.mul W1 rMax) := by
+          have hc1 : Q.eqv (Q.mul (finSumQ (fun j => Q.absQ (W j i))) rMax) (Q.mul rMax (finSumQ (fun j => Q.absQ (W j i)))) := by
+            unfold Q.eqv Q.mul; dsimp; grind
+          have hc2 : Q.eqv (Q.mul rMax W1) (Q.mul W1 rMax) := by unfold Q.eqv Q.mul; dsimp; grind
+          exact Q.le_of_eqv_right (Q.le_of_eqv_left hc1 (Q.mul_le_mul_of_nonneg_left hrMax_nn (hW1 i))) hc2
+        have h3 : Q.le (Q.neg (Q.mul W1 rMax)) (Q.neg (finSumQ (fun j => Q.mul (Q.absQ (W j i)) rMax))) :=
+          Q.le_neg_iff.mpr (Q.le_of_eqv_left hmul_eq hcomm)
+        exact Q.le_of_eqv_right h3 (Q.eqv_symm hneg_sum)
+      exact Q.le_trans h2 h1
+    have hJ_hi : Q.le (Q.add (finSumQ (fun j => Q.mul (W j i) ((iterCoupledNet L W P F I_ext I_v n).rate j))) (I_ext n i))
+                      (Q.add (Q.mul W1 rMax) I1) :=
+      Q.le_trans (Q.add_le_add_right (I_ext n i) hsum_hi) (Q.add_le_add_left (Q.mul W1 rMax) (hI1 n i).2)
+    have hJ_lo : Q.le (Q.neg (Q.add (Q.mul W1 rMax) I1))
+                      (Q.add (finSumQ (fun j => Q.mul (W j i) ((iterCoupledNet L W P F I_ext I_v n).rate j))) (I_ext n i)) := by
+      have hneg_add : Q.eqv (Q.neg (Q.add (Q.mul W1 rMax) I1)) (Q.add (Q.neg (Q.mul W1 rMax)) (Q.neg I1)) := by
+        unfold Q.eqv Q.neg Q.add; dsimp; grind
+      exact Q.le_of_eqv_left hneg_add
+        (Q.le_trans (Q.add_le_add_right (Q.neg I1) hsum_lo) (Q.add_le_add_left _ (hI1 n i).1))
+    have htJ_hi : Q.le (Q.mul P.tau_s (Q.add (finSumQ (fun j => Q.mul (W j i) ((iterCoupledNet L W P F I_ext I_v n).rate j))) (I_ext n i))) G_max :=
+      Q.mul_le_mul_of_nonneg_left hts0 hJ_hi
+    have htJ_lo : Q.le (Q.neg G_max) (Q.mul P.tau_s (Q.add (finSumQ (fun j => Q.mul (W j i) ((iterCoupledNet L W P F I_ext I_v n).rate j))) (I_ext n i))) := by
+      have hneg_mul : Q.eqv (Q.neg G_max) (Q.mul P.tau_s (Q.neg (Q.add (Q.mul W1 rMax) I1))) := by
+        unfold G_max Q.eqv Q.neg Q.mul; dsimp; grind
+      exact Q.le_of_eqv_left hneg_mul (Q.mul_le_mul_of_nonneg_left hts0 hJ_lo)
+    have hg_next_b := Q.convex_interval_preserve has0 has1 hg_lo hg_hi htJ_lo htJ_hi
+    have hmu_next_b := Q.relax_interval_preserve (Q.nonneg_of_zero_le hkrel_b.1) hkrel_b.2 hm_lo hm_hi hg_next_b.1 hg_next_b.2
+    -- 2. Bound variance arrival Jv_i in [0, W2*rMax + I2] = [0, GV_max]
+    have hsumv_nn : Q.le Q.zero (finSumQ (fun j => Q.mul (Q.mul (W j i) (W j i)) ((iterCoupledNet L W P F I_ext I_v n).rate j))) := by
+      have hnn := finSumQ_nonneg (fun j => Q.mul (Q.mul (W j i) (W j i)) ((iterCoupledNet L W P F I_ext I_v n).rate j))
+        (fun j => Q.mul_nonneg (Q.sq_nonneg (W j i)) (Q.nonneg_of_zero_le (ih j).1.1))
+      unfold Q.le Q.zero Q.nonneg at *; dsimp; omega
+    have hsumv_hi : Q.le (finSumQ (fun j => Q.mul (Q.mul (W j i) (W j i)) ((iterCoupledNet L W P F I_ext I_v n).rate j)))
+                         (Q.mul W2 rMax) := by
+      have h1 := finSumQ_le_finSumQ
+        (fun j => Q.mul (Q.mul (W j i) (W j i)) ((iterCoupledNet L W P F I_ext I_v n).rate j))
+        (fun j => Q.mul (Q.mul (W j i) (W j i)) rMax)
+        (fun j => Q.mul_le_mul_of_nonneg_left (Q.sq_nonneg (W j i)) (ih j).1.2)
+      have h2 : Q.le (finSumQ (fun j => Q.mul (Q.mul (W j i) (W j i)) rMax)) (Q.mul W2 rMax) := by
+        have hmul_eq := finSumQ_mul_right (fun j => Q.mul (W j i) (W j i)) rMax
+        have hc1 : Q.eqv (Q.mul (finSumQ (fun j => Q.mul (W j i) (W j i))) rMax) (Q.mul rMax (finSumQ (fun j => Q.mul (W j i) (W j i)))) := by
+          unfold Q.eqv Q.mul; dsimp; grind
+        have hc2 : Q.eqv (Q.mul rMax W2) (Q.mul W2 rMax) := by unfold Q.eqv Q.mul; dsimp; grind
+        exact Q.le_of_eqv_left hmul_eq
+          (Q.le_of_eqv_right (Q.le_of_eqv_left hc1 (Q.mul_le_mul_of_nonneg_left hrMax_nn (hW2 i))) hc2)
+      exact Q.le_trans h1 h2
+    have hJv_lo : Q.le Q.zero (Q.add (finSumQ (fun j => Q.mul (Q.mul (W j i) (W j i)) ((iterCoupledNet L W P F I_ext I_v n).rate j))) (I_v n i)) := by
+      have hnn := Q.add_nonneg (Q.nonneg_of_zero_le hsumv_nn) (Q.nonneg_of_zero_le (hI2 n i).1)
+      unfold Q.le Q.zero Q.nonneg at *; dsimp; omega
+    have hJv_hi : Q.le (Q.add (finSumQ (fun j => Q.mul (Q.mul (W j i) (W j i)) ((iterCoupledNet L W P F I_ext I_v n).rate j))) (I_v n i)) GV_max :=
+      Q.le_trans (Q.add_le_add_right (I_v n i) hsumv_hi) (Q.add_le_add_left (Q.mul W2 rMax) (hI2 n i).2)
+    have hgv_next_b := Q.convex_interval_preserve hav0 hav1 hgv_lo hgv_hi hJv_lo hJv_hi
+    have hvar_next_b := Q.relax_interval_preserve (Q.nonneg_of_zero_le hkvar_b.1) hkvar_b.2 hvar_lo hvar_hi hgv_next_b.1 hgv_next_b.2
+    -- 3. Refractory occupancy and rate ceiling bounds
+    have hpref_b := Q.clampQ_bounds
+      (Q.add (Q.mul P.a_r ((iterCoupledNet L W P F I_ext I_v n).p_ref i))
+             (Q.mul (Q.mul P.tau_ref (Q.sub Q.one P.a_r)) ((iterCoupledNet L W P F I_ext I_v n).rate i)))
+      Q.zero ⟨24, 25, by omega⟩ (by unfold Q.le Q.zero; dsimp; omega)
+    refine ⟨refractory_rate_ceiling _, hg_next_b, hmu_next_b, hgv_next_b, hvar_next_b, hpref_b⟩
 
 /-- Expected value of a random variable `X : ω → Q` over a finite discrete probability distribution
     represented as a list of `(probability, outcome)` pairs. -/
@@ -1151,49 +1560,223 @@ private theorem expectQ_scale {ω : Type} (dist : List (Q × ω)) (c : Q) (X : �
     have h2 := Q.eqv_symm (Q.mul_add_left_eqv c (Q.mul po.1 (X po.2)) (expectQ rest X))
     exact Q.eqv_trans h1 h2
 
-/-- **THEOREM 30 (Exact First-Moment Synaptic-Arrival Identity / Linearity of Expectation):**
-    For EVERY finite weighted connectome `W : α → α → Q`, EVERY postsynaptic neuron `post`, EVERY
-    presynaptic list `ps`, and EVERY joint spike distribution `dist` (arbitrary correlations, arbitrary
-    non-Poisson statistics), the expected linear synaptic arrival `E[ ∑_{j ∈ ps} W(j, post) * S_j ]`
-    equals `∑_{j ∈ ps} W(j, post) * E[S_j]`. Note: this is a first-moment synaptic-arrival identity
-    only, not equivalence of the nonlinear threshold-crossing dynamics (see Theorem 31 below). -/
-theorem exact_first_moment_spiking_equivalence
-    {α ω : Type} (W : α → α → Q) (S : ω → α → Q)
+/-- Multi-step ZOH-filtered synaptic conductance `g(t)` and passive linear membrane potential `v(t)`. -/
+def filtSynG {α : Type} (W : α → α → Q) (a_s z_s : Q) (post : α) (ps : List α)
+    (r_seq : Nat → α → Q) : Nat → Q
+  | 0     => Q.zero
+  | t + 1 => Q.add (Q.mul a_s (filtSynG W a_s z_s post ps r_seq t))
+                   (Q.mul z_s (edgeAgg Q.mul W (r_seq t) post ps))
+
+def filtMemV {α : Type} (W : α → α → Q) (a_s z_s a_m : Q) (post : α) (ps : List α)
+    (r_seq : Nat → α → Q) : Nat → Q
+  | 0     => Q.zero
+  | t + 1 => Q.add (Q.mul a_m (filtMemV W a_s z_s a_m post ps r_seq t))
+                   (Q.mul (Q.sub Q.one a_m) (filtSynG W a_s z_s post ps r_seq (t + 1)))
+
+private theorem edgeAgg_expect_eqv {α ω : Type} (W : α → α → Q) (S : ω → α → Q)
     (dist : List (Q × ω)) (post : α) (ps : List α) :
     Q.eqv
       (expectQ dist (fun o => edgeAgg Q.mul W (S o) post ps))
       (edgeAgg Q.mul W (fun j => expectQ dist (fun o => S o j)) post ps) := by
   induction ps with
-  | nil =>
-    dsimp [edgeAgg]
-    exact expectQ_zero dist
+  | nil => dsimp [edgeAgg]; exact expectQ_zero dist
   | cons pre rest ih =>
     dsimp [edgeAgg]
     have h1 := expectQ_add dist (fun o => Q.mul (W pre post) (S o pre)) (fun o => edgeAgg Q.mul W (S o) post rest)
     have h2 := expectQ_scale dist (W pre post) (fun o => S o pre)
     exact Q.eqv_trans h1 (Q.eqv_add_congr h2 ih)
 
-/-- **THEOREM 31 (Exact Shared-Input Synchrony Impossibility Boundary for O(N) Rate Closures):**
-    Formally proves the exact mathematical boundary of equivalence between stochastic spiking LIF
-    networks and ANY `O(N)` marginal-rate zero-spiking solver via the 4-neuron motif `A -> {B, C} -> D`:
-    (a) Single `+25 mV` spike is strictly sub-threshold (`0.15749 * 25 < 7`), while two simultaneous
-        `+25 mV` spikes (`+50 mV`) are strictly super-threshold (`7 < 0.15749 * 50`).
-    (b) For ANY firing probability `0 < p < 1`, synchronous `B, C` (shared driver `A`, marginal rates `(p, p)`)
-        drives `D` at rate `p`, whereas independent `B, C` (IDENTICAL marginal rates `(p, p)`!) drives `D`
-        at rate `p * p`, and `p * p < p` strictly!
-    Therefore NO function `f(p, p)` of single-neuron marginal rates alone can equal both! -/
+/-- **THEOREM 30 (Exact Multi-Step First-Moment Filtered Synaptic & Passive Membrane Equivalence):**
+    For EVERY finite weighted connectome `W : α → α → Q`, EVERY ZOH synaptic & passive membrane filter
+    `(a_s, z_s, a_m)`, EVERY postsynaptic neuron `post`, EVERY presynaptic list `ps`, EVERY arbitrary
+    correlated joint distribution `dist` over full spike-train histories `S : ω → Nat → α → Q`, and
+    ALL time steps `t : Nat`:
+      (a) Instantaneous synaptic arrival: `E[ ∑ W(j,post) S(·,t,j) ] ≡ ∑ W(j,post) E[S(·,t,j)]`,
+      (b) Multi-step ZOH-filtered synaptic conductance: `E[ g_spk(·, t) ] ≡ g_ode(t)`,
+      (c) Multi-step passive linear membrane potential: `E[ v_spk(·, t) ] ≡ v_ode(t)`.
+    Scope: holds identically for the entire linear synaptic + passive membrane filter pipeline for all `t`,
+    and breaks precisely at nonlinear threshold crossing under correlated inputs (proven in Theorem 31). -/
+theorem exact_first_moment_spiking_equivalence
+    {α ω : Type} (W : α → α → Q) (a_s z_s a_m : Q)
+    (S : ω → Nat → α → Q) (dist : List (Q × ω)) (post : α) (ps : List α) :
+    let r_exp : Nat → α → Q := fun t j => expectQ dist (fun o => S o t j)
+    ∀ t : Nat,
+      Q.eqv (expectQ dist (fun o => edgeAgg Q.mul W (S o t) post ps))
+            (edgeAgg Q.mul W (r_exp t) post ps) ∧
+      Q.eqv (expectQ dist (fun o => filtSynG W a_s z_s post ps (S o) t))
+            (filtSynG W a_s z_s post ps r_exp t) ∧
+      Q.eqv (expectQ dist (fun o => filtMemV W a_s z_s a_m post ps (S o) t))
+            (filtMemV W a_s z_s a_m post ps r_exp t) := by
+  intro r_exp
+  have hG : ∀ t : Nat,
+      Q.eqv (expectQ dist (fun o => filtSynG W a_s z_s post ps (S o) t))
+            (filtSynG W a_s z_s post ps r_exp t) := by
+    intro t
+    induction t with
+    | zero => dsimp [filtSynG]; exact expectQ_zero dist
+    | succ n ih =>
+      dsimp [filtSynG]
+      have hadd := expectQ_add dist
+        (fun o => Q.mul a_s (filtSynG W a_s z_s post ps (S o) n))
+        (fun o => Q.mul z_s (edgeAgg Q.mul W (S o n) post ps))
+      have hs1 := Q.eqv_trans (expectQ_scale dist a_s (fun o => filtSynG W a_s z_s post ps (S o) n))
+                              (Q.eqv_mul_congr (Q.eqv_refl a_s) ih)
+      have hs2 := Q.eqv_trans (expectQ_scale dist z_s (fun o => edgeAgg Q.mul W (S o n) post ps))
+                              (Q.eqv_mul_congr (Q.eqv_refl z_s) (edgeAgg_expect_eqv W (fun o => S o n) dist post ps))
+      exact Q.eqv_trans hadd (Q.eqv_add_congr hs1 hs2)
+  have hV : ∀ t : Nat,
+      Q.eqv (expectQ dist (fun o => filtMemV W a_s z_s a_m post ps (S o) t))
+            (filtMemV W a_s z_s a_m post ps r_exp t) := by
+    intro t
+    induction t with
+    | zero => dsimp [filtMemV]; exact expectQ_zero dist
+    | succ n ih =>
+      dsimp [filtMemV]
+      have hadd := expectQ_add dist
+        (fun o => Q.mul a_m (filtMemV W a_s z_s a_m post ps (S o) n))
+        (fun o => Q.mul (Q.sub Q.one a_m) (filtSynG W a_s z_s post ps (S o) (n + 1)))
+      have hs1 := Q.eqv_trans (expectQ_scale dist a_m (fun o => filtMemV W a_s z_s a_m post ps (S o) n))
+                              (Q.eqv_mul_congr (Q.eqv_refl a_m) ih)
+      have hs2 := Q.eqv_trans (expectQ_scale dist (Q.sub Q.one a_m) (fun o => filtSynG W a_s z_s post ps (S o) (n + 1)))
+                              (Q.eqv_mul_congr (Q.eqv_refl (Q.sub Q.one a_m)) (hG (n + 1)))
+      exact Q.eqv_trans hadd (Q.eqv_add_congr hs1 hs2)
+  intro t
+  exact ⟨edgeAgg_expect_eqv W (fun o => S o t) dist post ps, hG t, hV t⟩
+
+/-- Discrete distribution validity predicate: every outcome has strictly positive probability and
+    probabilities sum to `Q.one`. -/
+def isValidDist {ω : Type} (dist : List (Q × ω)) : Prop :=
+  (∀ po ∈ dist, Q.pos po.1) ∧ Q.eqv (Q.sumQ (dist.map Prod.fst)) Q.one
+
+/-- Synchronous joint spike distribution for `(B, C)` driven by shared upstream neuron `A`:
+    `P(1,1) = p`, `P(0,0) = 1 - p`. -/
+def distSync (p : Q) : List (Q × (Bool × Bool)) :=
+  [(p, (true, true)), (Q.sub Q.one p, (false, false))]
+
+/-- Independent joint spike distribution for `(B, C)` with IDENTICAL single-neuron marginals `(p, p)`. -/
+def distIndep (p : Q) : List (Q × (Bool × Bool)) :=
+  let q := Q.sub Q.one p
+  [(Q.mul p p, (true, true)), (Q.mul p q, (true, false)),
+   (Q.mul q p, (false, true)), (Q.mul q q, (false, false))]
+
+def spikeB (bc : Bool × Bool) : Q := if bc.1 then Q.one else Q.zero
+def spikeC (bc : Bool × Bool) : Q := if bc.2 then Q.one else Q.zero
+
+/-- Physical LIF threshold-crossing spike indicator for postsynaptic neuron `D` receiving
+    two `+25 mV` synapses from `B` and `C`: fires iff `epspPeakFactor * (25*S_B + 25*S_C) > vThr`. -/
+def spikeD (bc : Bool × Bool) : Q :=
+  let v_peak := Q.mul epspPeakFactor (Q.add (if bc.1 then Q.ofInt 25 else Q.zero)
+                                            (if bc.2 then Q.ofInt 25 else Q.zero))
+  if vThr.num * (v_peak.den : Int) < v_peak.num * (vThr.den : Int) then Q.one else Q.zero
+
+/-- **THEOREM 31 (Formal Distributional Shared-Input Synchrony Impossibility Theorem):**
+    Constructs two explicitly valid joint probability distributions (`distSync p`, `distIndep p`) over
+    the 4-neuron LIF motif `A -> {B, C} -> D` (`w = 25 mV`, physical EPSP threshold `vThr = 7 mV`) and
+    proves for EVERY firing probability `0 < p < 1`:
+      (1) Both `distSync p` and `distIndep p` are valid discrete probability distributions (weights `> 0`, sum `= 1`),
+      (2) Both distributions have IDENTICAL single-neuron marginal firing rates `(E[S_B], E[S_C]) ≡ (p, p)`,
+      (3) Physical LIF threshold-crossing output rates are `E_sync[spikeD] ≡ p` and `E_indep[spikeD] ≡ p * p`,
+      (4) Strict separation `E_indep[spikeD] < E_sync[spikeD]`,
+      (5) **Universal Impossibility (`¬ ∃ f`):** NO well-defined marginal-rate closure `f : Q → Q → Q`
+          can simultaneously equal the exact spiking postsynaptic rate on both distributions! -/
 theorem shared_input_synchrony_impossibility_boundary (p : Q) (hp0 : Q.pos p) (hp1 : Q.lt p Q.one) :
-    Q.lt (Q.mul epspPeakFactor (Q.ofInt 25)) vThr ∧
-    Q.lt vThr (Q.mul epspPeakFactor (Q.ofInt 50)) ∧
-    Q.lt (Q.mul p p) p := by
-  refine ⟨?_, ?_, ?_⟩
-  · unfold Q.lt Q.mul epspPeakFactor vThr Q.ofInt; dsimp; omega
-  · unfold Q.lt Q.mul epspPeakFactor vThr Q.ofInt; dsimp; omega
-  · unfold Q.lt Q.pos Q.mul Q.one at *; dsimp at *
+    isValidDist (distSync p) ∧
+    isValidDist (distIndep p) ∧
+    (Q.eqv (expectQ (distSync p) spikeB) p ∧ Q.eqv (expectQ (distSync p) spikeC) p ∧
+     Q.eqv (expectQ (distIndep p) spikeB) p ∧ Q.eqv (expectQ (distIndep p) spikeC) p) ∧
+    (Q.eqv (expectQ (distSync p) spikeD) p ∧ Q.eqv (expectQ (distIndep p) spikeD) (Q.mul p p)) ∧
+    Q.lt (expectQ (distIndep p) spikeD) (expectQ (distSync p) spikeD) ∧
+    ¬ ∃ f : Q → Q → Q,
+        (∀ a1 a2 b1 b2, Q.eqv a1 a2 → Q.eqv b1 b2 → Q.eqv (f a1 b1) (f a2 b2)) ∧
+        Q.eqv (f (expectQ (distSync p) spikeB) (expectQ (distSync p) spikeC)) (expectQ (distSync p) spikeD) ∧
+        Q.eqv (f (expectQ (distIndep p) spikeB) (expectQ (distIndep p) spikeC)) (expectQ (distIndep p) spikeD) := by
+  have hq0 : Q.pos (Q.sub Q.one p) := by
+    unfold Q.pos Q.lt Q.sub Q.add Q.neg Q.one at *; dsimp at *; omega
+  have hval_sync : isValidDist (distSync p) := by
+    constructor
+    · intro po hmem
+      simp only [distSync, List.mem_cons, List.not_mem_nil, or_false] at hmem
+      rcases hmem with rfl | rfl
+      · exact hp0
+      · exact hq0
+    · dsimp [distSync, List.map, Q.sumQ]
+      unfold Q.eqv Q.sub Q.add Q.neg Q.one Q.zero; dsimp; grind
+  have hval_indep : isValidDist (distIndep p) := by
+    constructor
+    · intro po hmem
+      simp only [distIndep, List.mem_cons, List.not_mem_nil, or_false] at hmem
+      rcases hmem with rfl | rfl | rfl | rfl
+      · unfold Q.pos Q.mul at *; dsimp; exact Int.mul_pos hp0 hp0
+      · unfold Q.pos Q.mul at *; dsimp; exact Int.mul_pos hp0 hq0
+      · unfold Q.pos Q.mul at *; dsimp; exact Int.mul_pos hq0 hp0
+      · unfold Q.pos Q.mul at *; dsimp; exact Int.mul_pos hq0 hq0
+    · dsimp [distIndep, List.map, Q.sumQ]
+      unfold Q.eqv Q.sub Q.mul Q.add Q.neg Q.one Q.zero; dsimp; grind
+  have hm_sB : Q.eqv (expectQ (distSync p) spikeB) p := by
+    dsimp [expectQ, distSync, spikeB, List.map, Q.sumQ]
+    unfold Q.eqv Q.sub Q.mul Q.add Q.neg Q.one Q.zero; dsimp; grind
+  have hm_sC : Q.eqv (expectQ (distSync p) spikeC) p := by
+    dsimp [expectQ, distSync, spikeC, List.map, Q.sumQ]
+    unfold Q.eqv Q.sub Q.mul Q.add Q.neg Q.one Q.zero; dsimp; grind
+  have hm_iB : Q.eqv (expectQ (distIndep p) spikeB) p := by
+    dsimp [expectQ, distIndep, spikeB, List.map, Q.sumQ]
+    unfold Q.eqv Q.sub Q.mul Q.add Q.neg Q.one Q.zero; dsimp; grind
+  have hm_iC : Q.eqv (expectQ (distIndep p) spikeC) p := by
+    dsimp [expectQ, distIndep, spikeC, List.map, Q.sumQ]
+    unfold Q.eqv Q.sub Q.mul Q.add Q.neg Q.one Q.zero; dsimp; grind
+  have hD_tt : spikeD (true, true) = Q.one := by
+    unfold spikeD epspPeakFactor vThr Q.mul Q.add Q.ofInt Q.one Q.zero; simp
+  have hD_tf : spikeD (true, false) = Q.zero := by
+    unfold spikeD epspPeakFactor vThr Q.mul Q.add Q.ofInt Q.one Q.zero; simp
+  have hD_ft : spikeD (false, true) = Q.zero := by
+    unfold spikeD epspPeakFactor vThr Q.mul Q.add Q.ofInt Q.one Q.zero; simp
+  have hD_ff : spikeD (false, false) = Q.zero := by
+    unfold spikeD epspPeakFactor vThr Q.mul Q.add Q.ofInt Q.one Q.zero; simp
+  have hEsync : Q.eqv (expectQ (distSync p) spikeD) p := by
+    dsimp [expectQ, distSync, List.map, Q.sumQ]
+    rw [hD_tt, hD_ff]
+    unfold Q.eqv Q.sub Q.mul Q.add Q.neg Q.one Q.zero; dsimp; grind
+  have hEindep : Q.eqv (expectQ (distIndep p) spikeD) (Q.mul p p) := by
+    dsimp [expectQ, distIndep, List.map, Q.sumQ]
+    rw [hD_tt, hD_tf, hD_ft, hD_ff]
+    unfold Q.eqv Q.sub Q.mul Q.add Q.neg Q.one Q.zero; dsimp; grind
+  have hpp_lt : Q.lt (Q.mul p p) p := by
+    unfold Q.lt Q.pos Q.mul Q.one at *; dsimp at *
     have h1 : p.num < (p.den : Int) := by omega
     have h2 : p.num * p.num < (p.den : Int) * p.num := Int.mul_lt_mul_of_pos_right h1 hp0
     have h3 := Int.mul_lt_mul_of_pos_right h2 (Q.den_pos p)
     grind
+  have hsep : Q.lt (expectQ (distIndep p) spikeD) (expectQ (distSync p) spikeD) := by
+    have hd1 := Q.den_pos (expectQ (distIndep p) spikeD)
+    have hd2 := Q.den_pos (expectQ (distSync p) spikeD)
+    have hdp := Q.den_pos p
+    have hppd := Q.den_pos (Q.mul p p)
+    unfold Q.lt at hpp_lt ⊢
+    unfold Q.eqv at hEindep hEsync
+    have hmul : (Q.mul p p).num * (p.den : Int) * ((expectQ (distIndep p) spikeD).den * (expectQ (distSync p) spikeD).den : Int) <
+                p.num * ((Q.mul p p).den : Int) * ((expectQ (distIndep p) spikeD).den * (expectQ (distSync p) spikeD).den : Int) :=
+      Int.mul_lt_mul_of_pos_right hpp_lt (Int.mul_pos hd1 hd2)
+    have hL : (expectQ (distIndep p) spikeD).num * ((expectQ (distSync p) spikeD).den : Int) * (((Q.mul p p).den : Int) * (p.den : Int)) =
+              (Q.mul p p).num * (p.den : Int) * ((expectQ (distIndep p) spikeD).den * (expectQ (distSync p) spikeD).den : Int) := by grind
+    have hR : (expectQ (distSync p) spikeD).num * ((expectQ (distIndep p) spikeD).den : Int) * (((Q.mul p p).den : Int) * (p.den : Int)) =
+              p.num * ((Q.mul p p).den : Int) * ((expectQ (distIndep p) spikeD).den * (expectQ (distSync p) spikeD).den : Int) := by grind
+    have hlt_scaled : (expectQ (distIndep p) spikeD).num * ((expectQ (distSync p) spikeD).den : Int) * (((Q.mul p p).den : Int) * (p.den : Int)) <
+                      (expectQ (distSync p) spikeD).num * ((expectQ (distIndep p) spikeD).den : Int) * (((Q.mul p p).den : Int) * (p.den : Int)) := by omega
+    exact Int.lt_of_mul_lt_mul_right hlt_scaled (Int.le_of_lt (Int.mul_pos hppd hdp))
+  have himp : ¬ ∃ f : Q → Q → Q,
+      (∀ a1 a2 b1 b2, Q.eqv a1 a2 → Q.eqv b1 b2 → Q.eqv (f a1 b1) (f a2 b2)) ∧
+      Q.eqv (f (expectQ (distSync p) spikeB) (expectQ (distSync p) spikeC)) (expectQ (distSync p) spikeD) ∧
+      Q.eqv (f (expectQ (distIndep p) spikeB) (expectQ (distIndep p) spikeC)) (expectQ (distIndep p) spikeD) := by
+    rintro ⟨f, hcong, hfs, hfi⟩
+    have hsame : Q.eqv (f (expectQ (distSync p) spikeB) (expectQ (distSync p) spikeC))
+                       (f (expectQ (distIndep p) spikeB) (expectQ (distIndep p) spikeC)) :=
+      hcong _ _ _ _ (Q.eqv_trans hm_sB (Q.eqv_symm hm_iB)) (Q.eqv_trans hm_sC (Q.eqv_symm hm_iC))
+    have heq_out : Q.eqv (expectQ (distIndep p) spikeD) (expectQ (distSync p) spikeD) :=
+      Q.eqv_trans (Q.eqv_symm hfi) (Q.eqv_trans (Q.eqv_symm hsame) hfs)
+    unfold Q.lt at hsep
+    unfold Q.eqv at heq_out
+    omega
+  exact ⟨hval_sync, hval_indep, ⟨hm_sB, hm_sC, hm_iB, hm_iC⟩, ⟨hEsync, hEindep⟩, hsep, himp⟩
 
 /-! ## Kernel Axiom Audit (Must show ZERO `sorryAx` and ZERO custom axioms!) -/
 #print axioms zero_hallucination_fixed_point

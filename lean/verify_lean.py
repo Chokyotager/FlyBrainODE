@@ -186,14 +186,14 @@ THEOREM_META = [
     ),
     (
         "observer_and_label_free_invariance",
-        "Observer, Readout-Tag, Sensory-Tag & Dead-End Label Invariance",
-        "Proves universalRateOp is identically equal (=) under ANY reassignment of neuron class, readout tag, sensory tag, or dead-end neurotransmitter label.",
+        "Complete Multi-Step Network Label & Observer Trajectory Invariance",
+        "Proves by induction on t : Nat that the ENTIRE 6-component coupled N-neuron network state trajectory (g, gv, mu, var, p_ref, rate) is identically equal (=) under ANY reassignment of neuron class, readout tag, or sensory tag labels.",
         "cpp/flybrain_ode.cpp / fly_brain.py",
     ),
     (
         "exact_continuous_time_scale_invariance",
-        "Exact Continuous Time-Scale Invariance",
-        "Proves rescaling (tau_m, tau_s, tau_ref, dt, 1/r) by ANY alpha > 0 leaves dimensionless k_rel, transient flux tau_m*dmu/dt, ZOH arrival, and ZOH refractory occupancy identically invariant.",
+        "Complete Multi-Step Continuous Time-Scale Trajectory Equivariance",
+        "Proves by induction on t : Nat that rescaling (tau_m, tau_s, tau_ref, dt, 1/I, 1/r0) by ANY alpha > 0 leaves every voltage/occupancy trajectory state (g, mu, p_ref) identically invariant and scales r'(t) = r(t)/alpha for ALL t : Nat.",
         "cpp/flybrain_ode.cpp / fly_brain.py",
     ),
     (
@@ -210,20 +210,20 @@ THEOREM_META = [
     ),
     (
         "coupled_network_global_boundedness_all_t",
-        "Coupled N-Neuron Whole-Brain Multi-Step Global Boundedness",
-        "Proves end-to-end coupled multi-neuron stability for ALL N, ALL weighted graphs W : Fin N -> Fin N -> Q, ALL t : Nat, and ALL neurons i : Fin N: 0 <= rate_i(t) <= rMax and gv_i(t) >= 0.",
+        "Uniform Multi-Step Global Boundedness on ALL 6 State Variables",
+        "Proves explicit time-independent invariant-box bounds for ALL N, ALL weighted graphs W, ALL t : Nat, and ALL neurons i : Fin N on all 6 state variables: rate in [0, rMax], g and mu in [-G_max, G_max], gv and var in [0, GV_max], and p_ref in [0, 24/25].",
         "cpp/flybrain_ode.cpp / fly_brain.py",
     ),
     (
         "exact_first_moment_spiking_equivalence",
-        "Exact First-Moment Synaptic-Arrival Identity (Linearity of Expectation)",
-        "Proves linearity of expected synaptic arrival E[sum W(j,i)*S_j] = sum W(j,i)*E[S_j] for any weighted graph and joint spike distribution (first-moment arrival identity, not nonlinear threshold-crossing equivalence; see Theorem 31).",
+        "Multi-Step First-Moment Filtered Synaptic & Passive Membrane Equivalence",
+        "Proves by induction on t : Nat for EVERY weighted connectome W and EVERY correlated joint spike-train history distribution: exact expectation equivalence of instantaneous synaptic arrival, multi-step ZOH-filtered synaptic conductance E[g_spk(t)] = g_ode(t), and passive linear membrane potential E[v_spk(t)] = v_ode(t) (linear filter pipeline only; threshold crossing separated in Theorem 31).",
         "cpp/shiu_sim.cpp <-> cpp/flybrain_ode.cpp",
     ),
     (
         "shared_input_synchrony_impossibility_boundary",
-        "Exact Shared-Input Synchrony Impossibility Boundary for O(N) Rate Closures",
-        "Formally proves the 4-neuron motif A -> {B,C} -> D (w=25 mV): single spike is sub-threshold (<7 mV), two synchronous spikes are super-threshold (>7 mV), and p^2 < p for all 0 < p < 1, proving no O(N) marginal-rate closure can equal both.",
+        "Formal Distributional Shared-Input Synchrony Impossibility Theorem",
+        "Constructs explicit valid joint probability distributions distSync(p) and distIndep(p) over the 4-neuron LIF motif A -> {B,C} -> D (w=25 mV, vThr=7 mV), proves identical marginals (p, p), exact physical firing rates p vs p^2, strict separation, and universal non-existence (not exists f : Q -> Q -> Q) of any marginal-rate closure matching both.",
         "cpp/shiu_sim.cpp <-> cpp/flybrain_ode.cpp",
     ),
 ]

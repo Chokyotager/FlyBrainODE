@@ -3,9 +3,9 @@ CXXFLAGS ?= -O3 -march=native -fopenmp -shared -fPIC -std=c++17
 PYTHON ?= python3
 TARGET ?= DNp02
 
-.PHONY: all build verify semantic benchmark lean fetch decompile clean
+.PHONY: all build verify semantic benchmark lean conformance reproduce fetch decompile clean
 
-all: build verify semantic lean
+all: build verify semantic lean conformance
 
 build: cpp/flybrain_ode.so cpp/shiu_sim.so
 
@@ -30,6 +30,12 @@ benchmark: build
 
 lean:
 	$(PYTHON) lean/verify_lean.py
+
+conformance: build
+	$(PYTHON) lean/check_conformance.py
+
+reproduce:
+	$(PYTHON) scripts/reproduce_all.py
 
 decompile:
 	$(PYTHON) fly_brain.py --decompile $(TARGET)

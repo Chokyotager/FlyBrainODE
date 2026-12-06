@@ -50,26 +50,22 @@
 ```bash
 pip install -r requirements.txt
 
-# 1. Zero-connectome standalone brains (0 external files)
-python3 decoded_fly_brain.py                   # Single-file Rung-4 brain (5 organs + 24 central hubs, ~30 ms)
-python3 semantic/lever5_multitrial_arena.py    # 3-trial embodied learning, predator escape & CX homing (~0.35 s)
-python3 fly_brain.py --verify                  # Fast smoke test (high_level_symbolic + symbolic + distilled)
+# 1. Zero-connectome quick verification (< 5 s: standalone brains + 41 Lean theorems + conformance)
+python3 scripts/reproduce_all.py --quick
 
-# 2. Machine-checked Lean 4.34.1 verification (41 / 41 theorems: 31 dynamical + 10 semantic)
-make lean
+# 2. Single-command full end-to-end reproduction (fetches FlyWire-783, compiles C++17, recalibrates
+#    all constants, regenerates decoded_fly_brain.py, benchmarks all rungs, verifies Lean + C++ bridge)
+python3 scripts/reproduce_all.py
 
-# 3. Full connectome reproduction (5 SHA-256-pinned FlyWire-783 Codex files incl. 3D coordinates)
-python3 scripts/fetch_flywire.py               # Builds data/flywire_783.npz & data/flywire_783_xyz.npz
-make build
-python3 scripts/benchmark.py                   # Full Rung-2 benchmark suite (~38 s)
+# 3. Or run individual components directly
+python3 decoded_fly_brain.py                   # Single-file Rung-4 brain (523 named rules, ~30 ms)
 python3 fly_brain.py --decompile DNp02         # Inspect any single neuron's ODE
-python3 functional/run_rung3_decompiler.py     # Reproduce Rung 3 pipeline
-python3 semantic/run_rung4_semantic.py         # Reproduce Rung 4 pipeline
+make lean && make conformance                  # 41 Lean 4.34.1 proofs + C++17/Python conformance bridge
 ```
 
 ## Formal Verification & Known Failure Boundaries
 
-* **Lean 4.34.1 ([`lean/verify_lean.py`](lean/verify_lean.py)):** **41 / 41 theorems** (`0 sorry`, `0` custom axioms, `0` warnings) across [`FlyBrainVerified.lean`](lean/FlyBrainVerified.lean) (31 dynamical invariants: zero-hallucination, refractory bounds, Campbell non-negativity, graph-isomorphism & time-scale invariance, coupled $N$-neuron boundedness, first-moment synaptic-arrival linearity, and the synchrony impossibility boundary) and [`SemanticFlyBrainProofs.lean`](lean/SemanticFlyBrainProofs.lean) (10 cognitive invariants: `HS/H2` exclusivity, sparse-KC LTD locality/bounds, `PFL3` Lyapunov descent, `PEN` antisymmetry, bistable hysteresis, `pC1` gain inversion, and apex looming veto bound).
+* **Lean 4.34.1 ([`lean/verify_lean.py`](lean/verify_lean.py)) + Executable Conformance ([`lean/check_conformance.py`](lean/check_conformance.py)):** **41 / 41 theorems** (`0 sorry`, `0` custom axioms, `0` warnings) across [`FlyBrainVerified.lean`](lean/FlyBrainVerified.lean) (31 dynamical theorems, including full 6-state coupled trajectory label invariance in Theorem 25, multi-step continuous time-scale equivariance in Theorem 26, uniform invariant-box bounds on all 6 state variables `(rate, g, mu, gv, var, p_ref)` in Theorem 29, multi-step ZOH-filtered synaptic & passive membrane first-moment equivalence in Theorem 30, and a formal distributional `¬ ∃ f` synchrony impossibility proof over explicit valid probability distributions in Theorem 31) and [`SemanticFlyBrainProofs.lean`](lean/SemanticFlyBrainProofs.lean) (10 cognitive invariants: `HS/H2` exclusivity, sparse-KC LTD locality/bounds, `PFL3` Lyapunov descent, `PEN` antisymmetry, bistable hysteresis, `pC1` gain inversion, and apex looming veto bound). [`lean/check_conformance.py`](lean/check_conformance.py) empirically checks Theorems 1, 17, 25 (`drift < 1.3e-7`), 26 (`0.0` error at `0.5×`/`2.0×`), 29, 31 (live 4-neuron motif in `cpp/shiu_sim.so`: `p_sync = 0.258` vs. `p_indep = 0.088`), and all 10 semantic invariants directly against the compiled C++17 and Python executables.
 * **Failure boundaries:** (1) Shared-input spike synchrony (PING gamma; formally proven impossibility for $O(N)$ marginal closures in Theorem 31). (2) Sparse microbursts (`fresh_sparse_microbursts`, `32-53%` L2) and dense VNC+GNG+AVLP interference (`unseen_vnc_gng_avlp_vs_feeding`, `r = 0.59-0.75`). (3) Additive point-neuron LIF cannot multiply spatiotemporal offsets on `T4/T5` without local dendritic shunting ([`lever1_shunting_vision.py`](semantic/lever1_shunting_vision.py)). (4) Wall-boundary chaotic divergence in 5 s autonomous arena rollouts (`99.6%` sensory-matched vs. `52.4%` autonomous). (5) Finite-basis compiled brains are reduced-order models, not lossless replacements for arbitrary single-neuron micro-interventions.
 
 ## Repository Layout
@@ -78,8 +74,8 @@ python3 semantic/run_rung4_semantic.py         # Reproduce Rung 4 pipeline
 * [`high_level_symbolic.py`](high_level_symbolic.py), [`symbolic_brain.py`](symbolic_brain.py), [`fly_brain.py`](fly_brain.py) - Rung-2 standalone ODEs, unified Python API, `--verify`, and `--decompile`.
 * [`cpp/flybrain_ode.cpp`](cpp/flybrain_ode.cpp) & [`cpp/shiu_sim.cpp`](cpp/shiu_sim.cpp) - C++17 OpenMP full-graph ODE engine and reference spiking LIF simulator (with live Swap-In hooks).
 * [`functional/`](functional/) & [`semantic/`](semantic/) - Rung 3 self-scaling functional decompiler and Rung 4 cognitive organ + 6-lever pipelines.
-* [`lean/`](lean/) - 41 Lean 4.34.1 theorems ([`FlyBrainVerified.lean`](lean/FlyBrainVerified.lean), [`SemanticFlyBrainProofs.lean`](lean/SemanticFlyBrainProofs.lean)) and automated kernel verifier.
-* [`scripts/`](scripts/) & [`results/`](results/) - SHA-256-pinned FlyWire-783 fetcher, calibration, distillation, benchmark scripts, pinned [`requirements-lock.txt`](requirements-lock.txt), and archived JSON/NPZ outputs.
+* [`lean/`](lean/) - 41 Lean 4.34.1 theorems ([`FlyBrainVerified.lean`](lean/FlyBrainVerified.lean), [`SemanticFlyBrainProofs.lean`](lean/SemanticFlyBrainProofs.lean)), kernel verifier, and C++17/Python conformance bridge ([`check_conformance.py`](lean/check_conformance.py)).
+* [`scripts/`](scripts/) & [`results/`](results/) - single-command master reproducer ([`reproduce_all.py`](scripts/reproduce_all.py)), SHA-256-pinned FlyWire-783 fetcher, calibration, distillation, benchmark scripts, pinned [`requirements-lock.txt`](requirements-lock.txt), and archived JSON/NPZ outputs.
 
 ## References & Licence
 
