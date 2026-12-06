@@ -32,16 +32,15 @@ from typing import Dict, List, Optional, Sequence, Tuple, Union
 import numpy as np
 import scipy.sparse as sp
 
-REPO_ROOT = Path(__file__).resolve().parent
-
-PORT_NAMES: Tuple[str, ...] = (
-    "sugar", "bitter",
-    "olf_appetitive", "olf_aversive", "olf_pheromone", "olf_broad",
-    "auditory", "wind_gravity", "grooming_bristle",
-    "thermo_hygro", "ascending_vnc",
-    "vis_looming", "vis_object_flow", "vis_compass",
+from symbolic_brain import (
+    PORT_NAMES,
+    RO_NAMES,
+    SYMBOLIC_PARAMS,
+    SymbolicFlyBrain,
+    classify_behaviour as _classify_behaviour,
 )
-RO_NAMES: Tuple[str, ...] = ("desc_left", "desc_right", "motor", "endocrine")
+
+REPO_ROOT = Path(__file__).resolve().parent
 
 # Only 4 universal dimensionless physical constants (calibrated on 14 FlyWire train regimes;
 # gain = 1.0, ro_scales = 1.0, thr = 0.0, c_flux = 0.0 strictly locked for all N neurons).
@@ -52,91 +51,6 @@ UNIVERSAL_PARAMS: Dict[str, float] = {
     "c_res": 0.7916,
     "c_var_scale": 0.5488,    # Resetting-LIF vs free-OU variance scaling
     "sigma_0": 0.0100,        # Minimal numerical diffusion floor
-}
-
-# 9-compartment (6 E + 3 I) anatomical inline Dale's-law ODE for `mode="symbolic"` (zero external files).
-# Compartments: E = (E_olf, E_sugar, E_mech, E_vis, E_body, E_premotor), I = (I_bitter, I_brake, I_adapt).
-SYMBOLIC_PARAMS: Dict[str, object] = {
-    "K": [2.9116, 0.1118, 1.6019, 2.1332, 1.9993, 2.4956, 2.3007, 1.9203, 3.3167, 2.8826, 3.0431, 3.7583, 3.2805, 2.0219],
-    "tau_s": [10.3865, 11.3316, 11.4894, 12.6688, 10.4740, 11.4042, 8.2422, 6.9860, 6.0345, 13.2415, 3.5915, 6.9445, 6.4145, 10.0808],
-    "g_ph": [0.0134, 0.2614, 0.3378, 0.0214, 0.1092, 0.0915, 0.0918, 0.0533, 0.0573, 0.0324, 0.7702, 0.5090, 0.8992, 0.5980],
-    "w_pe": [2.8627, 0.9737, 0.3320, 0.3874, 0.8551, 0.6490, 0.2225, 0.3397, 6.5018, 0.0572, 5.9023, 2.0327, 4.7882, 0.1910],
-    "w_pp": [0.1692, 1.6713, 0.2220, 0.2239, 0.1649, 1.2099, 0.1980, 0.0414, 5.3745, 1.5798, 3.5338, 0.2893, 2.6185, 0.3967],
-    "w_pb": [3.6935, 1.9131, 1.4148, 0.3349, 2.0226, 0.8664, 1.2791, 0.4333, 0.0646, 0.3205, 0.0715, 1.8223, 0.1247, 1.9255],
-    "w_bit": 1.5848,
-    "tau_e": [5.9352, 8.7041, 2.0446, 2.0748, 4.9540, 5.6491],
-    "tau_i": [8.8976, 7.1814, 7.2502],
-    "W_ee": [
-        [1.3492, 0.0658, 0.3809, 0.2210, 0.0999, 0.3061],
-        [0.0616, 1.7001, 0.1847, 0.0537, 0.0358, 0.1459],
-        [0.0824, 0.0370, 0.6066, 0.3328, 0.0425, 0.1121],
-        [0.7803, 0.0344, 0.5291, 0.8804, 0.0391, 0.0717],
-        [0.3256, 0.1569, 0.2204, 0.0684, 0.8296, 0.2060],
-        [0.4303, 0.4015, 0.3073, 0.2197, 0.0775, 0.4299],
-    ],
-    "W_ie_sub": [
-        [0.0738, 0.0229, 0.6067, 0.2306, 0.1507, 0.0592],
-        [0.1342, 0.1312, 0.0913, 0.3141, 0.1120, 0.0994],
-        [0.1215, 1.0023, 0.5050, 0.7524, 0.6500, 0.1945],
-    ],
-    "W_ie_sh": [
-        [1.0946, 0.8757, 0.2556, 0.0181, 0.0195, 0.2061],
-        [0.6633, 0.1115, 0.1816, 0.0780, 0.0166, 0.2645],
-        [0.9260, 0.7554, 0.2256, 0.1537, 0.0129, 0.0433],
-    ],
-    "W_ei": [
-        [0.2665, 0.7893, 0.1256],
-        [0.2885, 0.0454, 0.0585],
-        [0.2300, 0.1349, 0.9175],
-        [0.1080, 0.1745, 0.4052],
-        [0.4831, 0.0727, 0.3849],
-        [0.1483, 0.0671, 0.4577],
-    ],
-    "W_ii_sub": [
-        [0.2009, 0.9780, 0.2262],
-        [0.6208, 0.1267, 0.6090],
-        [0.1011, 0.1768, 0.1522],
-    ],
-    "W_ii_sh": [
-        [0.1122, 0.3134, 0.5212],
-        [0.1495, 0.6686, 0.0754],
-        [0.1669, 0.4314, 0.3451],
-    ],
-    "W_eo": [
-        [1.8786, 2.5335, 0.1721, 0.0914],
-        [0.8651, 0.3040, 3.4608, 0.1518],
-        [3.2938, 3.8157, 0.5240, 0.0664],
-        [5.1846, 4.3530, 0.0476, 0.7407],
-        [3.3207, 3.2972, 1.5461, 1.1236],
-        [1.8290, 1.6733, 1.2314, 0.1720],
-    ],
-    "W_so": [
-        [0.5530, 0.0277, 1.6625, 0.2113],
-        [0.0265, 0.0439, 0.7778, 2.4182],
-        [0.0941, 0.0784, 0.5274, 1.5489],
-        [0.1527, 0.0867, 0.0408, 1.2309],
-        [0.0615, 0.1028, 0.0169, 1.7920],
-        [0.7261, 0.2010, 0.0541, 0.0249],
-        [1.7390, 1.6750, 0.0251, 0.3520],
-        [0.3485, 4.7611, 0.4535, 0.2527],
-        [1.2975, 1.5233, 7.4541, 0.0245],
-        [1.0260, 1.8604, 0.0109, 0.0680],
-        [0.9521, 2.3323, 1.7385, 0.7166],
-        [0.0860, 1.2273, 0.0112, 1.1148],
-        [2.9251, 1.7653, 0.0137, 0.1657],
-        [0.4529, 0.0421, 1.6454, 0.0459],
-    ],
-    "W_io_sub": [
-        [0.3732, 0.1689, 0.0401, 0.3778],
-        [0.0971, 0.1048, 0.9019, 1.9876],
-        [0.0478, 0.7652, 0.0377, 0.8001],
-    ],
-    "W_io_sh": [
-        [0.0159, 0.0113, 0.1434, 0.0547],
-        [0.0141, 0.0280, 0.1264, 0.0519],
-        [0.0148, 0.0106, 0.0365, 0.0255],
-    ],
-    "out_scale": [7.8007, 7.4703, 5.3489, 1.1760],
 }
 
 EXC_NEUROPILS: Tuple[str, ...] = (
@@ -399,25 +313,7 @@ class BrainStepOutput:
     behaviour: str
 
 
-def _classify_behaviour(sens: Dict[str, float], dl: float, dr: float, mot: float) -> str:
-    tot_s = sum(float(v) for v in sens.values())
-    if tot_s < 10.0 and (dl + dr + mot) < 2.0:
-        return "SILENT_REST"
-    if sens.get("vis_looming", 0.0) > 50.0:
-        return "LOOMING_ESCAPE"
-    if sens.get("auditory", 0.0) > 50.0 and sens.get("olf_pheromone", 0.0) > 40.0:
-        return "COURTSHIP_SONG_TRACKING"
-    if sens.get("grooming_bristle", 0.0) > 50.0 and sens.get("sugar", 0.0) < 30.0:
-        return "GROOMING"
-    if sens.get("sugar", 0.0) > 40.0 and sens.get("bitter", 0.0) > 60.0:
-        return "BITTER_AVERSIVE_VETO"
-    if sens.get("sugar", 0.0) > 40.0 and mot > 0.45 * max(dl, dr, 1e-3):
-        return "SUGAR_FEEDING"
-    if (sens.get("vis_object_flow", 0.0) + sens.get("vis_compass", 0.0)) > 60.0 and sens.get("wind_gravity", 0.0) > 40.0:
-        return "FLIGHT_STABILISATION"
-    if (sens.get("olf_appetitive", 0.0) + sens.get("olf_aversive", 0.0) + sens.get("olf_broad", 0.0)) > 50.0:
-        return "ODOR_PLUME_TRACKING"
-    return "MULTIMODAL_NAVIGATION"
+# `_classify_behaviour` is imported from `symbolic_brain.py`.
 
 
 # =============================================================================
@@ -952,114 +848,8 @@ class ExactWholeBrainODE:
 
 
 # =============================================================================
-# 4. Inline 9-Compartment Symbolic ODE & Distilled 30-Neuropil ODE
+# 4. Distilled 30-Neuropil ODE (`SymbolicFlyBrain` lives in `symbolic_brain.py`)
 # =============================================================================
-
-class SymbolicFlyBrain:
-    """Zero-external-file, 9-compartment (6 E + 3 I) inline Dale's-Law ODE (~2 ms pure NumPy).
-
-    Anatomical compartments:
-      Excitatory (6): E_olf (AL PNs), E_sugar (SEZ), E_mech (JO), E_vis (Optic), E_body (VNC/Thermo), E_premotor (LAL/GNG)
-      Inhibitory (3): I_bitter (SEZ veto), I_brake (Wedge/PVLP global brake), I_adapt (recurrent adaptation)
-    """
-
-    def __init__(self):
-        P = SYMBOLIC_PARAMS
-        self.dt_internal_ms = 2.0
-        self.K = np.asarray(P["K"], dtype=np.float32)
-        self._dec_s = np.exp(-self.dt_internal_ms / np.asarray(P["tau_s"], dtype=np.float32)).astype(np.float32)
-        self._dec_e = np.exp(-self.dt_internal_ms / np.asarray(P["tau_e"], dtype=np.float32)).astype(np.float32)
-        self._dec_i = np.exp(-self.dt_internal_ms / np.asarray(P["tau_i"], dtype=np.float32)).astype(np.float32)
-        self._om_s = (1.0 - self._dec_s).astype(np.float32)
-        self._om_e = (1.0 - self._dec_e).astype(np.float32)
-        self._om_i = (1.0 - self._dec_i).astype(np.float32)
-        self.g_ph = np.asarray(P["g_ph"], dtype=np.float32)
-        self.w_pe = np.asarray(P["w_pe"], dtype=np.float32)
-        self.w_pp = np.asarray(P["w_pp"], dtype=np.float32)
-        self.w_pb = np.asarray(P["w_pb"], dtype=np.float32)
-        self.w_bit = float(P["w_bit"])
-        self.W_ee = np.asarray(P["W_ee"], dtype=np.float32)
-        self.W_ie_sub = np.asarray(P["W_ie_sub"], dtype=np.float32)
-        self.W_ie_sh = np.asarray(P["W_ie_sh"], dtype=np.float32)
-        self.W_ei = np.asarray(P["W_ei"], dtype=np.float32)
-        self.W_ii_sub = np.asarray(P["W_ii_sub"], dtype=np.float32)
-        self.W_ii_sh = np.asarray(P["W_ii_sh"], dtype=np.float32)
-        self.W_eo = np.asarray(P["W_eo"], dtype=np.float32)
-        self.W_so = np.asarray(P["W_so"], dtype=np.float32)
-        self.W_io_sub = np.asarray(P["W_io_sub"], dtype=np.float32)
-        self.W_io_sh = np.asarray(P["W_io_sh"], dtype=np.float32)
-        self.out_scale = np.asarray(P["out_scale"], dtype=np.float32)
-        self.M_anat = np.zeros((14, 5), dtype=np.float32)
-        self.M_anat[2:6, 0] = 1.0    # olf_app, olf_avr, olf_phe, olf_broad -> E_olf
-        self.M_anat[0, 1] = 1.0      # sugar -> E_sugar
-        self.M_anat[6:9, 2] = 1.0    # auditory, wind_gravity, grooming_bristle -> E_mech
-        self.M_anat[11:14, 3] = 1.0  # vis_looming, vis_object_flow, vis_compass -> E_vis
-        self.M_anat[9:11, 4] = 1.0   # thermo_hygro, ascending_vnc -> E_body
-        self.brake_gain = 1.0
-        self.bitter_gain = 1.0
-        self.last_endocrine = 0.0
-        self.reset()
-
-    def reset(self) -> None:
-        self.u1 = np.zeros(len(PORT_NAMES), dtype=np.float32)
-        self.u2 = np.zeros(len(PORT_NAMES), dtype=np.float32)
-        self.e = np.zeros(6, dtype=np.float32)
-        self.inh = np.zeros(3, dtype=np.float32)
-        self.last_endocrine = 0.0
-
-    def _step_2ms(self, x_norm: np.ndarray) -> np.ndarray:
-        p = x_norm / (self.K + x_norm + np.float32(1e-6))
-        self.u1 = self._dec_s * self.u1 + self._om_s * p
-        self.u2 = self._dec_s * self.u2 + self._om_s * self.u1
-        ue = self.u2 + self.g_ph * np.maximum(np.float32(0.0), self.u1 - self.u2)
-
-        d_e = np.empty(6, dtype=np.float32)
-        d_e[:5] = (ue * self.w_pe) @ self.M_anat
-        d_e[5] = float(np.dot(ue, self.w_pp))
-        d_i = np.array([ue[1] * self.w_bit, float(np.dot(ue, self.w_pb)), 0.0], dtype=np.float32)
-
-        ig = self.inh * np.array([self.bitter_gain, self.brake_gain, 1.0], dtype=np.float32)
-        e_tgt = np.maximum(np.float32(0.0), d_e + self.e @ self.W_ee - ig @ self.W_ie_sub) / (np.float32(1.0) + ig @ self.W_ie_sh)
-        i_tgt = np.maximum(np.float32(0.0), d_i + self.e @ self.W_ei - ig @ self.W_ii_sub) / (np.float32(1.0) + ig @ self.W_ii_sh)
-        self.e = self._dec_e * self.e + self._om_e * e_tgt
-        self.inh = self._dec_i * self.inh + self._om_i * i_tgt
-
-        ig = self.inh * np.array([self.bitter_gain, self.brake_gain, 1.0], dtype=np.float32)
-        return self.out_scale * np.maximum(np.float32(0.0), self.e @ self.W_eo + ue @ self.W_so - ig @ self.W_io_sub) / (np.float32(1.0) + ig @ self.W_io_sh)
-
-    def step(self, sens_hz: Dict[str, float], dt_ms: float = 10.0) -> Tuple[float, float, float, str]:
-        x = np.array([float(sens_hz.get(k, 0.0)) for k in PORT_NAMES], dtype=np.float32) * np.float32(1.0 / 200.0)
-        n_sub = max(1, int(round(dt_ms / self.dt_internal_ms)))
-        acc = np.zeros(len(RO_NAMES), dtype=np.float32)
-        for _ in range(n_sub):
-            acc += self._step_2ms(x)
-        out = acc / np.float32(n_sub)
-        dl, dr, mot, endo = float(out[0]), float(out[1]), float(out[2]), float(out[3])
-        self.last_endocrine = endo
-        return dl, dr, mot, _classify_behaviour(sens_hz, dl, dr, mot)
-
-    def run_waves(self, waves: Dict[str, np.ndarray], bin_steps: int = 20) -> Dict[str, object]:
-        self.reset()
-        T = len(next(iter(waves.values())))
-        n_bins = T // bin_steps
-        S_2ms = np.column_stack([
-            np.asarray(waves[k][:(T // 4) * 4], dtype=np.float32).reshape(-1, 4).mean(axis=1)
-            if k in waves else np.zeros(T // 4, dtype=np.float32)
-            for k in PORT_NAMES
-        ]) * np.float32(1.0 / 200.0)
-        sub_per_bin = max(1, bin_steps // 4)
-        mot_bins = np.zeros((n_bins, len(RO_NAMES)), dtype=np.float32)
-        modes: List[str] = []
-        for b in range(n_bins):
-            acc = np.zeros(len(RO_NAMES), dtype=np.float32)
-            for s in range(sub_per_bin):
-                idx = b * sub_per_bin + s
-                if idx < len(S_2ms):
-                    acc += self._step_2ms(S_2ms[idx])
-            mot_bins[b] = acc / np.float32(sub_per_bin)
-            s_hz = {k: float(waves[k][b * bin_steps:(b + 1) * bin_steps].mean()) if k in waves else 0.0 for k in PORT_NAMES}
-            modes.append(_classify_behaviour(s_hz, float(mot_bins[b, 0]), float(mot_bins[b, 1]), float(mot_bins[b, 2])))
-        return {"motor_bins": mot_bins, "behavioural_modes": modes, "spiking_neurons_used": 0, "backend": "symbolic"}
 
 
 class DistilledNeuropilODE:
