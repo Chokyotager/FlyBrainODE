@@ -3,7 +3,7 @@ CXXFLAGS ?= -O3 -march=native -fopenmp -shared -fPIC -std=c++17
 PYTHON ?= python3
 TARGET ?= DNp02
 
-.PHONY: all build verify lean fetch decompile clean
+.PHONY: all build verify benchmark lean fetch decompile clean
 
 all: build verify lean
 
@@ -20,6 +20,9 @@ fetch:
 
 verify:
 	$(PYTHON) fly_brain.py --verify
+
+benchmark: build
+	$(PYTHON) scripts/benchmark.py
 
 lean:
 	$(PYTHON) lean/verify_lean.py

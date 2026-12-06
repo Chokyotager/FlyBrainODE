@@ -1,0 +1,777 @@
+{
+  "seeds": {
+    "het_delay_graph": 20261204,
+    "train_base": 3000,
+    "heldout_base": 4000,
+    "ood_base": 5000,
+    "fresh8_base": 6000,
+    "fresh8_pink_stimulus": 99999,
+    "unpooled_139k_base": 7100,
+    "optogenetics_base": 1000,
+    "seed_stride_regime": 100,
+    "seed_stride_trial": 17
+  },
+  "suites": {
+    "single_trial_spiking_reference": {
+      "fresh_8": {
+        "r": 0.9928,
+        "rel_l2": 0.0891
+      },
+      "ood_5": {
+        "r": 0.9974,
+        "rel_l2": 0.0621
+      },
+      "held_out_4": {
+        "r": 0.991,
+        "rel_l2": 0.0932
+      }
+    },
+    "exact": {
+      "fresh_8": {
+        "r": 0.9921,
+        "rel_l2": 0.1062
+      },
+      "ood_5": {
+        "r": 0.9953,
+        "rel_l2": 0.0971
+      },
+      "held_out_4": {
+        "r": 0.9822,
+        "rel_l2": 0.139
+      },
+      "silent_max": 0.0,
+      "per_regime": {
+        "held_out": {
+          "heldout_wholebrain_mm": {
+            "r": 0.9889,
+            "rel_l2": 0.0963
+          },
+          "heldout_flight_looming": {
+            "r": 0.9945,
+            "rel_l2": 0.1983
+          },
+          "heldout_feed_groom_conflict": {
+            "r": 0.9839,
+            "rel_l2": 0.1183
+          },
+          "heldout_social_walk": {
+            "r": 0.9932,
+            "rel_l2": 0.0969
+          }
+        },
+        "ood": {
+          "ood_rapid_switch": {
+            "r": 0.9901,
+            "rel_l2": 0.1854
+          },
+          "ood_antiphase_osc": {
+            "r": 0.9907,
+            "rel_l2": 0.1108
+          },
+          "ood_double_startle": {
+            "r": 0.983,
+            "rel_l2": 0.2111
+          },
+          "ood_slow_ramp": {
+            "r": 0.9931,
+            "rel_l2": 0.0909
+          },
+          "ood_overdrive": {
+            "r": 0.9973,
+            "rel_l2": 0.0684
+          },
+          "ood_silent": {
+            "r": 0.0,
+            "rel_l2": 0.0
+          }
+        },
+        "fresh_8": {
+          "fresh_chirp_sweeps": {
+            "r": 0.9845,
+            "rel_l2": 0.1738
+          },
+          "fresh_sparse_microbursts": {
+            "r": 0.9341,
+            "rel_l2": 0.3217
+          },
+          "fresh_low_rate_threshold": {
+            "r": 0.986,
+            "rel_l2": 0.1471
+          },
+          "fresh_bitter_override_pulses": {
+            "r": 0.9883,
+            "rel_l2": 0.092
+          },
+          "fresh_thermo_asc_courtship": {
+            "r": 0.9963,
+            "rel_l2": 0.0622
+          },
+          "fresh_random_14port_pink": {
+            "r": 0.9972,
+            "rel_l2": 0.0801
+          },
+          "fresh_ultra_high_350hz": {
+            "r": 0.9967,
+            "rel_l2": 0.0639
+          },
+          "fresh_flight_avoidance": {
+            "r": 0.9959,
+            "rel_l2": 0.1207
+          }
+        }
+      }
+    },
+    "distilled": {
+      "fresh_8": {
+        "r": 0.9882,
+        "rel_l2": 0.1246
+      },
+      "ood_5": {
+        "r": 0.9934,
+        "rel_l2": 0.1097
+      },
+      "held_out_4": {
+        "r": 0.9731,
+        "rel_l2": 0.1735
+      },
+      "silent_max": 0.0,
+      "per_regime": {
+        "held_out": {
+          "heldout_wholebrain_mm": {
+            "r": 0.9829,
+            "rel_l2": 0.1203
+          },
+          "heldout_flight_looming": {
+            "r": 0.9938,
+            "rel_l2": 0.2509
+          },
+          "heldout_feed_groom_conflict": {
+            "r": 0.9848,
+            "rel_l2": 0.1262
+          },
+          "heldout_social_walk": {
+            "r": 0.9928,
+            "rel_l2": 0.123
+          }
+        },
+        "ood": {
+          "ood_rapid_switch": {
+            "r": 0.9791,
+            "rel_l2": 0.2223
+          },
+          "ood_antiphase_osc": {
+            "r": 0.991,
+            "rel_l2": 0.0994
+          },
+          "ood_double_startle": {
+            "r": 0.9647,
+            "rel_l2": 0.2912
+          },
+          "ood_slow_ramp": {
+            "r": 0.9877,
+            "rel_l2": 0.1191
+          },
+          "ood_overdrive": {
+            "r": 0.9963,
+            "rel_l2": 0.076
+          },
+          "ood_silent": {
+            "r": 0.0,
+            "rel_l2": 0.0
+          }
+        },
+        "fresh_8": {
+          "fresh_chirp_sweeps": {
+            "r": 0.9809,
+            "rel_l2": 0.1736
+          },
+          "fresh_sparse_microbursts": {
+            "r": 0.8996,
+            "rel_l2": 0.3677
+          },
+          "fresh_low_rate_threshold": {
+            "r": 0.9809,
+            "rel_l2": 0.1651
+          },
+          "fresh_bitter_override_pulses": {
+            "r": 0.9806,
+            "rel_l2": 0.1203
+          },
+          "fresh_thermo_asc_courtship": {
+            "r": 0.9967,
+            "rel_l2": 0.0567
+          },
+          "fresh_random_14port_pink": {
+            "r": 0.9939,
+            "rel_l2": 0.0944
+          },
+          "fresh_ultra_high_350hz": {
+            "r": 0.9935,
+            "rel_l2": 0.092
+          },
+          "fresh_flight_avoidance": {
+            "r": 0.9925,
+            "rel_l2": 0.1533
+          }
+        }
+      }
+    },
+    "symbolic": {
+      "fresh_8": {
+        "r": 0.983,
+        "rel_l2": 0.1395
+      },
+      "ood_5": {
+        "r": 0.9924,
+        "rel_l2": 0.1075
+      },
+      "held_out_4": {
+        "r": 0.9643,
+        "rel_l2": 0.2067
+      },
+      "silent_max": 0.0,
+      "per_regime": {
+        "held_out": {
+          "heldout_wholebrain_mm": {
+            "r": 0.9823,
+            "rel_l2": 0.1252
+          },
+          "heldout_flight_looming": {
+            "r": 0.9855,
+            "rel_l2": 0.3173
+          },
+          "heldout_feed_groom_conflict": {
+            "r": 0.9747,
+            "rel_l2": 0.1448
+          },
+          "heldout_social_walk": {
+            "r": 0.9908,
+            "rel_l2": 0.1208
+          }
+        },
+        "ood": {
+          "ood_rapid_switch": {
+            "r": 0.9761,
+            "rel_l2": 0.164
+          },
+          "ood_antiphase_osc": {
+            "r": 0.9921,
+            "rel_l2": 0.0932
+          },
+          "ood_double_startle": {
+            "r": 0.9197,
+            "rel_l2": 0.3826
+          },
+          "ood_slow_ramp": {
+            "r": 0.9808,
+            "rel_l2": 0.1815
+          },
+          "ood_overdrive": {
+            "r": 0.9968,
+            "rel_l2": 0.0602
+          },
+          "ood_silent": {
+            "r": 0.0,
+            "rel_l2": 0.0
+          }
+        },
+        "fresh_8": {
+          "fresh_chirp_sweeps": {
+            "r": 0.9618,
+            "rel_l2": 0.2307
+          },
+          "fresh_sparse_microbursts": {
+            "r": 0.7978,
+            "rel_l2": 0.5293
+          },
+          "fresh_low_rate_threshold": {
+            "r": 0.9733,
+            "rel_l2": 0.1638
+          },
+          "fresh_bitter_override_pulses": {
+            "r": 0.9716,
+            "rel_l2": 0.1541
+          },
+          "fresh_thermo_asc_courtship": {
+            "r": 0.9943,
+            "rel_l2": 0.0744
+          },
+          "fresh_random_14port_pink": {
+            "r": 0.9947,
+            "rel_l2": 0.0674
+          },
+          "fresh_ultra_high_350hz": {
+            "r": 0.9924,
+            "rel_l2": 0.0941
+          },
+          "fresh_flight_avoidance": {
+            "r": 0.991,
+            "rel_l2": 0.1495
+          }
+        }
+      }
+    },
+    "high_level_symbolic": {
+      "fresh_8": {
+        "r": 0.9676,
+        "rel_l2": 0.1912
+      },
+      "ood_5": {
+        "r": 0.984,
+        "rel_l2": 0.1583
+      },
+      "held_out_4": {
+        "r": 0.9636,
+        "rel_l2": 0.206
+      },
+      "silent_max": 0.0,
+      "per_regime": {
+        "held_out": {
+          "heldout_wholebrain_mm": {
+            "r": 0.9756,
+            "rel_l2": 0.1658
+          },
+          "heldout_flight_looming": {
+            "r": 0.9695,
+            "rel_l2": 0.2863
+          },
+          "heldout_feed_groom_conflict": {
+            "r": 0.9648,
+            "rel_l2": 0.1747
+          },
+          "heldout_social_walk": {
+            "r": 0.9851,
+            "rel_l2": 0.1378
+          }
+        },
+        "ood": {
+          "ood_rapid_switch": {
+            "r": 0.9298,
+            "rel_l2": 0.2882
+          },
+          "ood_antiphase_osc": {
+            "r": 0.9845,
+            "rel_l2": 0.1932
+          },
+          "ood_double_startle": {
+            "r": 0.9624,
+            "rel_l2": 0.2959
+          },
+          "ood_slow_ramp": {
+            "r": 0.926,
+            "rel_l2": 0.3301
+          },
+          "ood_overdrive": {
+            "r": 0.9912,
+            "rel_l2": 0.1054
+          },
+          "ood_silent": {
+            "r": 0.0,
+            "rel_l2": 0.0
+          }
+        },
+        "fresh_8": {
+          "fresh_chirp_sweeps": {
+            "r": 0.9185,
+            "rel_l2": 0.3637
+          },
+          "fresh_sparse_microbursts": {
+            "r": 0.7675,
+            "rel_l2": 0.5271
+          },
+          "fresh_low_rate_threshold": {
+            "r": 0.9693,
+            "rel_l2": 0.2968
+          },
+          "fresh_bitter_override_pulses": {
+            "r": 0.9476,
+            "rel_l2": 0.1835
+          },
+          "fresh_thermo_asc_courtship": {
+            "r": 0.9799,
+            "rel_l2": 0.1365
+          },
+          "fresh_random_14port_pink": {
+            "r": 0.9821,
+            "rel_l2": 0.133
+          },
+          "fresh_ultra_high_350hz": {
+            "r": 0.9829,
+            "rel_l2": 0.1438
+          },
+          "fresh_flight_avoidance": {
+            "r": 0.9819,
+            "rel_l2": 0.1621
+          }
+        }
+      }
+    }
+  },
+  "unpooled_139255_neurons": {
+    "r": 0.9822,
+    "rel_l2": 0.1818,
+    "pct_within_1_spike": 92.14
+  },
+  "optogenetics_shiu_2024": {
+    "passed": 8,
+    "total": 8,
+    "named_neuron_pearson_r": 0.9907,
+    "named_neuron_rel_l2": 0.1301,
+    "checks": [
+      {
+        "check": "1. Sugar drives proboscis MNs (>20 Hz)",
+        "gt_pass": true,
+        "exact_pass": true,
+        "agree": true
+      },
+      {
+        "check": "2. Bitter suppresses sugar feeding",
+        "gt_pass": true,
+        "exact_pass": true,
+        "agree": true
+      },
+      {
+        "check": "3. SEZ relay silencing drops feeding (>20%)",
+        "gt_pass": true,
+        "exact_pass": true,
+        "agree": true
+      },
+      {
+        "check": "4. Antennal JO-C/E recruits grooming DNs (>40 Hz)",
+        "gt_pass": true,
+        "exact_pass": true,
+        "agree": true
+      },
+      {
+        "check": "5. LC4+LPLC2 activates DNp02/04/11 (>150 Hz)",
+        "gt_pass": true,
+        "exact_pass": true,
+        "agree": true
+      },
+      {
+        "check": "6. Unilateral R-looming lateralises escape (R > L)",
+        "gt_pass": true,
+        "exact_pass": true,
+        "agree": true
+      },
+      {
+        "check": "7. Unilateral L-odour drives bilateral asymmetry (desc_R > desc_L)",
+        "gt_pass": true,
+        "exact_pass": true,
+        "agree": true
+      },
+      {
+        "check": "8. Direct MDN drives MDN (>100 Hz) with zero feeding cross-talk (<2 Hz)",
+        "gt_pass": true,
+        "exact_pass": true,
+        "agree": true
+      }
+    ],
+    "assays": [
+      {
+        "assay": "1_sugar_proboscis_activation",
+        "key_readout": "proboscis_MN",
+        "gt_key_hz": 83.33,
+        "exact_key_hz": 87.43,
+        "gt_hz": {
+          "proboscis_MN": 83.33,
+          "haustellum_MN": 0.0,
+          "DNp01_GF_chem": 0.0,
+          "DN_escape": 0.0,
+          "DN_escape_L": 0.0,
+          "DN_escape_R": 0.0,
+          "DN_groom_ant": 6.0,
+          "DNa01_02_L": 28.0,
+          "DNa01_02_R": 4.0,
+          "DNp09_walk": 0.0,
+          "MDN_back": 0.0,
+          "DNg02_flight": 0.0,
+          "desc_L": 6.4,
+          "desc_R": 4.3
+        },
+        "exact_hz": {
+          "proboscis_MN": 87.43,
+          "haustellum_MN": 0.92,
+          "DNp01_GF_chem": 0.0,
+          "DN_escape": 0.0,
+          "DN_escape_L": 0.0,
+          "DN_escape_R": 0.0,
+          "DN_groom_ant": 3.45,
+          "DNa01_02_L": 8.12,
+          "DNa01_02_R": 2.82,
+          "DNp09_walk": 0.0,
+          "MDN_back": 0.0,
+          "DNg02_flight": 0.0,
+          "desc_L": 5.94,
+          "desc_R": 3.93
+        }
+      },
+      {
+        "assay": "2_bitter_suppresses_feeding",
+        "key_readout": "proboscis_MN",
+        "gt_key_hz": 70.83,
+        "exact_key_hz": 72.09,
+        "gt_hz": {
+          "proboscis_MN": 70.83,
+          "haustellum_MN": 0.0,
+          "DNp01_GF_chem": 0.0,
+          "DN_escape": 0.0,
+          "DN_escape_L": 0.0,
+          "DN_escape_R": 0.0,
+          "DN_groom_ant": 4.5,
+          "DNa01_02_L": 15.33,
+          "DNa01_02_R": 0.67,
+          "DNp09_walk": 0.0,
+          "MDN_back": 0.0,
+          "DNg02_flight": 0.0,
+          "desc_L": 5.65,
+          "desc_R": 3.49
+        },
+        "exact_hz": {
+          "proboscis_MN": 72.09,
+          "haustellum_MN": 1.53,
+          "DNp01_GF_chem": 0.0,
+          "DN_escape": 0.0,
+          "DN_escape_L": 0.0,
+          "DN_escape_R": 0.0,
+          "DN_groom_ant": 3.12,
+          "DNa01_02_L": 6.85,
+          "DNa01_02_R": 4.27,
+          "DNp09_walk": 0.0,
+          "MDN_back": 0.0,
+          "DNg02_flight": 0.0,
+          "desc_L": 5.52,
+          "desc_R": 3.51
+        }
+      },
+      {
+        "assay": "3_sez_relay_silencing_blocks_feeding",
+        "key_readout": "proboscis_MN",
+        "gt_key_hz": 66.5,
+        "exact_key_hz": 59.46,
+        "gt_hz": {
+          "proboscis_MN": 66.5,
+          "haustellum_MN": 0.0,
+          "DNp01_GF_chem": 0.0,
+          "DN_escape": 0.0,
+          "DN_escape_L": 0.0,
+          "DN_escape_R": 0.0,
+          "DN_groom_ant": 2.67,
+          "DNa01_02_L": 2.0,
+          "DNa01_02_R": 0.0,
+          "DNp09_walk": 0.0,
+          "MDN_back": 0.0,
+          "DNg02_flight": 0.0,
+          "desc_L": 5.14,
+          "desc_R": 3.96
+        },
+        "exact_hz": {
+          "proboscis_MN": 59.46,
+          "haustellum_MN": 5.69,
+          "DNp01_GF_chem": 0.0,
+          "DN_escape": 0.0,
+          "DN_escape_L": 0.0,
+          "DN_escape_R": 0.0,
+          "DN_groom_ant": 2.14,
+          "DNa01_02_L": 2.72,
+          "DNa01_02_R": 5.7,
+          "DNp09_walk": 0.0,
+          "MDN_back": 0.0,
+          "DNg02_flight": 0.0,
+          "desc_L": 4.61,
+          "desc_R": 3.56
+        }
+      },
+      {
+        "assay": "4_antennal_grooming_circuit",
+        "key_readout": "DN_groom_ant",
+        "gt_key_hz": 91.17,
+        "exact_key_hz": 85.81,
+        "gt_hz": {
+          "proboscis_MN": 0.0,
+          "haustellum_MN": 0.0,
+          "DNp01_GF_chem": 0.0,
+          "DN_escape": 3.33,
+          "DN_escape_L": 0.0,
+          "DN_escape_R": 6.67,
+          "DN_groom_ant": 91.17,
+          "DNa01_02_L": 0.0,
+          "DNa01_02_R": 0.0,
+          "DNp09_walk": 0.0,
+          "MDN_back": 0.0,
+          "DNg02_flight": 0.0,
+          "desc_L": 0.79,
+          "desc_R": 2.19
+        },
+        "exact_hz": {
+          "proboscis_MN": 0.0,
+          "haustellum_MN": 0.0,
+          "DNp01_GF_chem": 0.0,
+          "DN_escape": 3.28,
+          "DN_escape_L": 0.0,
+          "DN_escape_R": 6.55,
+          "DN_groom_ant": 85.81,
+          "DNa01_02_L": 0.31,
+          "DNa01_02_R": 1.89,
+          "DNp09_walk": 0.0,
+          "MDN_back": 0.0,
+          "DNg02_flight": 0.0,
+          "desc_L": 0.8,
+          "desc_R": 2.22
+        }
+      },
+      {
+        "assay": "5_looming_escape_takeoff",
+        "key_readout": "DN_escape",
+        "gt_key_hz": 253.56,
+        "exact_key_hz": 245.91,
+        "gt_hz": {
+          "proboscis_MN": 4.5,
+          "haustellum_MN": 3.67,
+          "DNp01_GF_chem": 0.0,
+          "DN_escape": 253.56,
+          "DN_escape_L": 273.33,
+          "DN_escape_R": 233.78,
+          "DN_groom_ant": 3.33,
+          "DNa01_02_L": 9.33,
+          "DNa01_02_R": 0.0,
+          "DNp09_walk": 0.0,
+          "MDN_back": 0.67,
+          "DNg02_flight": 0.0,
+          "desc_L": 6.37,
+          "desc_R": 5.76
+        },
+        "exact_hz": {
+          "proboscis_MN": 3.58,
+          "haustellum_MN": 4.4,
+          "DNp01_GF_chem": 0.96,
+          "DN_escape": 245.91,
+          "DN_escape_L": 272.25,
+          "DN_escape_R": 219.56,
+          "DN_groom_ant": 8.78,
+          "DNa01_02_L": 9.57,
+          "DNa01_02_R": 1.58,
+          "DNp09_walk": 0.08,
+          "MDN_back": 0.21,
+          "DNg02_flight": 0.0,
+          "desc_L": 6.91,
+          "desc_R": 6.47
+        }
+      },
+      {
+        "assay": "6_unilateral_right_looming_asymmetry",
+        "key_readout": "DN_escape_R",
+        "gt_key_hz": 247.56,
+        "exact_key_hz": 245.69,
+        "gt_hz": {
+          "proboscis_MN": 2.72,
+          "haustellum_MN": 0.33,
+          "DNp01_GF_chem": 62.67,
+          "DN_escape": 123.78,
+          "DN_escape_L": 0.0,
+          "DN_escape_R": 247.56,
+          "DN_groom_ant": 0.0,
+          "DNa01_02_L": 38.67,
+          "DNa01_02_R": 0.0,
+          "DNp09_walk": 0.0,
+          "MDN_back": 85.67,
+          "DNg02_flight": 0.0,
+          "desc_L": 4.66,
+          "desc_R": 4.51
+        },
+        "exact_hz": {
+          "proboscis_MN": 1.9,
+          "haustellum_MN": 1.78,
+          "DNp01_GF_chem": 77.41,
+          "DN_escape": 122.85,
+          "DN_escape_L": 0.0,
+          "DN_escape_R": 245.69,
+          "DN_groom_ant": 0.03,
+          "DNa01_02_L": 32.16,
+          "DNa01_02_R": 0.08,
+          "DNp09_walk": 0.07,
+          "MDN_back": 19.9,
+          "DNg02_flight": 0.0,
+          "desc_L": 5.17,
+          "desc_R": 5.41
+        }
+      },
+      {
+        "assay": "7_unilateral_left_odour_steering",
+        "key_readout": "DNa01_02_L",
+        "gt_key_hz": 38.0,
+        "exact_key_hz": 46.48,
+        "gt_hz": {
+          "proboscis_MN": 0.0,
+          "haustellum_MN": 0.0,
+          "DNp01_GF_chem": 0.0,
+          "DN_escape": 0.0,
+          "DN_escape_L": 0.0,
+          "DN_escape_R": 0.0,
+          "DN_groom_ant": 28.17,
+          "DNa01_02_L": 38.0,
+          "DNa01_02_R": 20.0,
+          "DNp09_walk": 0.0,
+          "MDN_back": 0.0,
+          "DNg02_flight": 0.0,
+          "desc_L": 3.73,
+          "desc_R": 4.05
+        },
+        "exact_hz": {
+          "proboscis_MN": 0.09,
+          "haustellum_MN": 0.14,
+          "DNp01_GF_chem": 0.01,
+          "DN_escape": 0.0,
+          "DN_escape_L": 0.0,
+          "DN_escape_R": 0.0,
+          "DN_groom_ant": 34.49,
+          "DNa01_02_L": 46.48,
+          "DNa01_02_R": 32.31,
+          "DNp09_walk": 0.01,
+          "MDN_back": 0.0,
+          "DNg02_flight": 0.0,
+          "desc_L": 3.63,
+          "desc_R": 3.96
+        }
+      },
+      {
+        "assay": "8_direct_mdn_moonwalker_activation",
+        "key_readout": "MDN_back",
+        "gt_key_hz": 183.0,
+        "exact_key_hz": 177.27,
+        "gt_hz": {
+          "proboscis_MN": 0.0,
+          "haustellum_MN": 0.0,
+          "DNp01_GF_chem": 0.0,
+          "DN_escape": 0.0,
+          "DN_escape_L": 0.0,
+          "DN_escape_R": 0.0,
+          "DN_groom_ant": 0.0,
+          "DNa01_02_L": 0.0,
+          "DNa01_02_R": 0.0,
+          "DNp09_walk": 0.0,
+          "MDN_back": 183.0,
+          "DNg02_flight": 0.0,
+          "desc_L": 0.81,
+          "desc_R": 0.94
+        },
+        "exact_hz": {
+          "proboscis_MN": 0.0,
+          "haustellum_MN": 0.0,
+          "DNp01_GF_chem": 0.0,
+          "DN_escape": 0.0,
+          "DN_escape_L": 0.0,
+          "DN_escape_R": 0.0,
+          "DN_groom_ant": 0.0,
+          "DNa01_02_L": 0.0,
+          "DNa01_02_R": 0.01,
+          "DNp09_walk": 0.0,
+          "MDN_back": 177.27,
+          "DNg02_flight": 0.0,
+          "desc_L": 0.76,
+          "desc_R": 0.91
+        }
+      }
+    ]
+  }
+}
