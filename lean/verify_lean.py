@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""Run Lean 4.34.1 kernel verification on FlyBrainVerified.lean and save JSON certificate."""
+
+import glob
+import json
+import os
+import re
+import shutil
+import subprocess
+import time
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+LEAN_FILE = os.path.join(ROOT, "FlyBrainVerified.lean")
+OUT_JSON = os.path.join(ROOT, "lean_verification_report.json")
+
+
+def _find_lean_bin() -> str:
+    candidates = []
+    env_bin = os.environ.get("LEAN_BIN")
+    if env_bin:
+        candidates.append(env_bin)
+    which_bin = shutil.which("lean")
+    if which_bin:
+        candidates.append(which_bin)
+    home = os.path.expanduser("~")
+    candidates.extend(sorted(glob.glob(os.path.join(home, ".elan", "toolchains", "*", "bin", "lean")), reverse=True))
+    for cand in candidates:
+        if os.path.isfile(cand):
+            try:
+                if subprocess.run([cand, "--version"], capture_output=True).returncode == 0:
+                    return cand
+            except OSError:
+                pass
+    raise FileNotFoundError("Working Lean 4 binary not found. Install Lean 4 via elan or set LEAN_BIN=/path/to/lean.")
+
+
+LEAN_BIN = _find_lean_bin()
+
+THEOREM_META = [
+    (
+        "zero_hallucination_fixed_point",
+        "Zero-Hallucination / Resting Fixed-Point Theorem",
+        "Under zero sensory input and resting initial state, for ALL t : Nat, g = gv = mu_v = var_v = rate = 0 identically.",
+        "cpp/flybrain_ode.cpp / fly_brain.py",
+    ),
+    (
+        "refractory_rate_ceiling",
+        "Refractory Firing-Rate Ceiling Invariant",
+        "For all raw rates, clamped output strictly obeys 0 <= rate <= 2/5 = 0.40 spk/ms (tau_ref = 2.5 ms).",
+        "cpp/flybrain_ode.cpp / fly_brain.py",
+    ),
+    (
+        "refractory_availability_bounds",
+        "Refractory Availability Lower/Upper Bound",
+        "Clamping p_ref in [0, 24/25] guarantees strictly positive non-refractory availability avail in [1/25, 1].",
+        "cpp/flybrain_ode.cpp",
+    ),
+    (
+        "campbell_variance_nonneg",
+        "Campbell Membrane-Filtered Variance Non-Negativity",
+        "For arbitrary excitatory or inhibitory weights w and r >= 0, gv >= 0 and var_v >= 0 for ALL t : Nat (no sqrt domain errors).",
+        "cpp/flybrain_ode.cpp / fly_brain.py",
+    ),
+    (
+        "exact_epsp_superthreshold_criterion",
+        "Exact Single-Spike Super-Threshold Jump Criterion",
+        "For tau_m=20ms, tau_s=5ms (peak factor 0.15749), w=44.45 mV crosses v_thr=7.0 mV and external Poisson w=68.75 mV strictly exceeds 10.8 mV.",
+        "cpp/flybrain_ode.cpp",
+    ),
+    (
+        "brunel_sergi_threshold_monotone",
+        "Brunel-Sergi Colored-Noise Threshold Monotonicity",
+        "Effective colored-noise threshold theta_eff(sigma) = 7 + c_bs * sigma >= 7 and increases monotonically with membrane noise sigma.",
+        "cpp/flybrain_ode.cpp",
+    ),
+    (
+        "kramers_contraction_soundness",
+        "Kramers Sub-Threshold Contraction Soundness",
+        "Any Kramers barrier factor k in [0, 1] preserves non-negativity and contracts sub-threshold firing rates (0 <= k*r <= r).",
+        "cpp/flybrain_ode.cpp / fly_brain.py",
+    ),
+    (
+        "richardson_adaptive_relaxation_stable",
+        "Richardson Adaptive LIF Relaxation Overshoot-Freedom",
+        "Clamping k_rel in [0, 17/20] guarantees convex relaxation mu' in [min(mu, g), max(mu, g)] with zero numerical oscillation.",
+        "cpp/flybrain_ode.cpp",
+    ),
+    (
+        "dales_law_bitter_veto_monotone",
+        "Dale's Law Monotone Bitter-Veto Theorem",
+        "Increasing inhibitory bitter drive monotonically suppresses feeding_motor output under positive sugar drive.",
+        "fly_brain.py",
+    ),
+    (
+        "master_brake_disinhibition",
+        "Master Brake Disinhibition & Odour-Feeding Veto Theorem",
+        "Lesioning the Wedge/PVLP/AVLP Global Brake strictly increases positive motor output.",
+        "fly_brain.py",
+    ),
+    (
+        "bilateral_mirror_twin_symmetry",
+        "Bilateral Mirror-Twin Exact Symmetry Theorem",
+        "Under symmetric L/R inputs and mirror-symmetric bilateral weights, desc_L = desc_R identically and steering bias = 0.",
+        "fly_brain.py",
+    ),
+    (
+        "connectome_accounting_and_noise_ceiling_certificate",
+        "100.00% FlyWire-783 Disjoint Partition Certificate",
+        "Exact kernel-verified arithmetic proving 139,255/139,255 disjoint coverage: 85,557 visual + 32,903 central + 19,300 sensory/ascending + 1,495 outputs = 139,255.",
+        "fly_brain.py",
+    ),
+    (
+        "asymmetric_flux_pathology_and_symmetric_passivity",
+        "Asymmetric Flux Pathology vs. Symmetric Flux Cycle Passivity",
+        "Proves one-sided rectified flux c*max(0, dmu) injects strictly positive DC bias on any cycle, while symmetric flux sums to EXACTLY 0 on any closed cycle of arbitrary length.",
+        "cpp/flybrain_ode.cpp / fly_brain.py",
+    ),
+    (
+        "unit_readout_scale_exact_conservation",
+        "Unit Readout Scale Conservation & Unpooled Bias Elimination",
+        "Proves ro_scale = 1 guarantees exact pooled = unpooled sum conservation across all neurons, while any ro_scale > 1 strictly distorts pooled vs. individual neuron firing rates.",
+        "cpp/flybrain_ode.cpp / fly_brain.py",
+    ),
+    (
+        "delta_rate_propagation_exact_and_linf_bound",
+        "Exact Delay-Ring Delta-Rate Propagation & l_inf Error Bound",
+        "Proves incremental delta-rate accumulation A(t)=A(t-1)+dA(t) is identically exact for eps=0 across heterogeneous delays, and strictly bounded by |A_exact - A_delta| <= eps * sum(|w_j|) for eps >= 0.",
+        "cpp/flybrain_ode.cpp (8-stripe OpenMP)",
+    ),
+    (
+        "subthreshold_contraction_monotone_decay",
+        "Sub-Threshold Contraction & Monotone Extinction Invariant",
+        "Proves passive sub-threshold contraction 0 <= rho <= 1 ensures non-negative monotone decay x_{t+1} <= x_t for all t : Nat, ruling out spurious post-stimulus re-ignition.",
+        "cpp/flybrain_ode.cpp / fly_brain.py",
+    ),
+    (
+        "connectome_isomorphism_equivariance",
+        "Exact Connectome Graph-Isomorphism Equivariance & Edge-Order Invariance",
+        "Proves for ANY neuron relabelling bijection pi, ANY weight graph W, ANY rate field r, and ANY cumulant kernel K (w*r, w^2*r, w^3*r, jump), relabelled aggregation is IDENTICALLY EQUAL (=) and invariant to edge storage order.",
+        "cpp/flybrain_ode.cpp / fly_brain.py",
+    ),
+    (
+        "connectome_topology_invariant_physics_bundle",
+        "Universal Connectome-Topology Independence of All Biophysical Invariants",
+        "Certifies that all core invariants (refractory bounds, availability, Richardson stability, cycle passivity, unit readout conservation, delta-rate l_inf bound, monotone extinction) hold universally for EVERY finite weighted connectome.",
+        "lean/FlyBrainVerified.lean / fly_brain.py",
+    ),
+    (
+        "dynamic_ring_delay_exact_no_aliasing",
+        "Dynamic Ring-Buffer Exact Delay Scheduling & Zero Aliasing",
+        "Proves for any max delay D_max and ring size R > D_max, scheduled arrivals never alias onto current slot t % R and distinct delays map to strictly distinct slots.",
+        "cpp/flybrain_ode.cpp / fly_brain.py",
+    ),
+    (
+        "competing_risks_jump_no_double_counting_and_exact_sparse_limit",
+        "Competing-Risks Jump-Diffusion: Exact Sparse Limit & Zero Double-Counting",
+        "Proves maxQ(r_sieg, r_jump) gives exact unattenuated jump rate when r_sieg = 0, never double-counts (<= r_sieg + r_jump), and preserves refractory ceiling <= rMax.",
+        "cpp/flybrain_ode.cpp / fly_brain.py",
+    ),
+    (
+        "voltage_scale_invariance",
+        "Exact Dimensionless Voltage-Scale Invariance",
+        "Proves scaling all voltages, thresholds, weights, and noise by ANY lambda > 0 leaves every dimensionless ratio (v_thr - mu)/sigma and scaled synaptic arrival identically invariant.",
+        "cpp/flybrain_ode.cpp (fp_set_biophysics)",
+    ),
+    (
+        "graph_embedding_and_zero_padding_invariance",
+        "Graph-Embedding & Disconnected-Neuron Padding Invariance",
+        "Proves embedding any connectome inside an arbitrarily larger graph by appending disconnected or zero-weight neurons leaves every active neuron's synaptic arrival identically equivalent.",
+        "cpp/flybrain_ode.cpp / fly_brain.py",
+    ),
+    (
+        "probabilistic_union_jump_exact_bounds",
+        "Probabilistic Union Jump-Diffusion Exact Algebraic Laws",
+        "Proves all 4 laws of r_u = a + b - a*b/rMax: exact sparse limit r_u(0,b)=b, exact super-threshold limit r_u(a,0)=a, refractory ceiling 0 <= r_u <= rMax, and exact sub-additivity max(a,b) <= r_u <= a+b.",
+        "cpp/flybrain_ode.cpp / fly_brain.py",
+    ),
+    (
+        "exact_zoh_steady_state_invariance",
+        "Exact Zero-Order-Hold Discretisation Steady-State Time-Constant Invariance",
+        "Proves g' = alpha*g + tau_s*(1-alpha)*J has exact fixed point g* = tau_s*J identically for ALL dt > 0 and ALL tau_s > 0.",
+        "cpp/flybrain_ode.cpp / fly_brain.py",
+    ),
+    (
+        "observer_and_label_free_invariance",
+        "Observer, Readout-Tag, Sensory-Tag & Dead-End Label Invariance",
+        "Proves universalRateOp is identically equal (=) under ANY reassignment of neuron class, readout tag, sensory tag, or dead-end neurotransmitter label.",
+        "cpp/flybrain_ode.cpp / fly_brain.py",
+    ),
+    (
+        "exact_continuous_time_scale_invariance",
+        "Exact Continuous Time-Scale Invariance",
+        "Proves rescaling (tau_m, tau_s, tau_ref, dt, 1/r) by ANY alpha > 0 leaves dimensionless k_rel, transient flux tau_m*dmu/dt, ZOH arrival, and ZOH refractory occupancy identically invariant.",
+        "cpp/flybrain_ode.cpp / fly_brain.py",
+    ),
+    (
+        "parallel_edge_coalescing_invariance",
+        "Parallel-Edge Coalescing Exactness & Uncoalesced Variance Pathology",
+        "Proves merging parallel synapses (w1+w2) preserves exact mean arrival while uncoalesced (w1^2+w2^2)*r strictly under-estimates simultaneous-arrival variance (w1+w2)^2*r by 2*w1*w2*r > 0.",
+        "cpp/flybrain_ode.cpp (fp_create_ex)",
+    ),
+    (
+        "renewal_autapse_bounded_and_zero_self_variance",
+        "Renewal-Process Autapse Bounded Attenuation & Zero Self-Poisson Variance",
+        "Proves post-refractory attenuated autapse drive stays bounded in [0, w*r] and eliminates spurious independent-Poisson self-variance w^2*r >= 0.",
+        "cpp/flybrain_ode.cpp (fp_phase2_stripe)",
+    ),
+    (
+        "coupled_network_global_boundedness_all_t",
+        "Coupled N-Neuron Whole-Brain Multi-Step Global Boundedness",
+        "Proves end-to-end coupled multi-neuron stability for ALL N, ALL weighted graphs W : Fin N -> Fin N -> Q, ALL t : Nat, and ALL neurons i : Fin N: 0 <= rate_i(t) <= rMax and gv_i(t) >= 0.",
+        "cpp/flybrain_ode.cpp / fly_brain.py",
+    ),
+    (
+        "exact_first_moment_spiking_equivalence",
+        "Exact First-Moment Equivalence Between Spiking Simulator and FlyBrainODE",
+        "Proves for EVERY finite weighted connectome W and EVERY joint spike distribution (arbitrary correlations), E[sum W(j,i)*S_j] = sum W(j,i)*E[S_j] identically between shiu_sim.cpp and flybrain_ode.cpp.",
+        "cpp/shiu_sim.cpp <-> cpp/flybrain_ode.cpp",
+    ),
+    (
+        "shared_input_synchrony_impossibility_boundary",
+        "Exact Shared-Input Synchrony Impossibility Boundary for O(N) Rate Closures",
+        "Formally proves the 4-neuron motif A -> {B,C} -> D (w=25 mV): single spike is sub-threshold (<7 mV), two synchronous spikes are super-threshold (>7 mV), and p^2 < p for all 0 < p < 1, proving no O(N) marginal-rate closure can equal both.",
+        "cpp/shiu_sim.cpp <-> cpp/flybrain_ode.cpp",
+    ),
+]
+
+
+def main():
+    ver = subprocess.check_output([LEAN_BIN, "--version"], text=True).strip()
+    t0 = time.time()
+    proc = subprocess.run([LEAN_BIN, LEAN_FILE], capture_output=True, text=True)
+    elapsed_s = time.time() - t0
+
+    axioms_map = {}
+    for m in re.finditer(r"'FlyBrainVerified\.([^']+)' depends on axioms: \[([^\]]*)\]", proc.stdout, re.S):
+        ax = [a.strip() for a in m.group(2).split(",") if a.strip()]
+        axioms_map[m.group(1)] = ax
+
+    allowed = {"propext", "Classical.choice", "Quot.sound"}
+    theorems = []
+    sorry_count = 0
+    forbidden_axioms = []
+    for name, title, statement, target in THEOREM_META:
+        ax = axioms_map.get(name, [])
+        has_sorry = "sorryAx" in ax
+        bad = [a for a in ax if a not in allowed]
+        if has_sorry:
+            sorry_count += 1
+        forbidden_axioms.extend(bad)
+        theorems.append({
+            "id": name,
+            "title": title,
+            "statement": statement,
+            "target_module": target,
+            "axioms": ax,
+            "verified": (proc.returncode == 0 and name in axioms_map and not bad),
+        })
+
+    report = {
+        "lean_version": ver,
+        "file": "lean/FlyBrainVerified.lean",
+        "exit_code": proc.returncode,
+        "elapsed_s": round(elapsed_s, 3),
+        "total_theorems": len(theorems),
+        "verified_theorems": sum(1 for t in theorems if t["verified"]),
+        "sorry_count": sorry_count,
+        "forbidden_axioms": sorted(set(forbidden_axioms)),
+        "all_passed": (
+            proc.returncode == 0
+            and sorry_count == 0
+            and len(forbidden_axioms) == 0
+            and len(theorems) == sum(1 for t in theorems if t["verified"])
+        ),
+        "stdout": proc.stdout.strip(),
+        "stderr": proc.stderr.strip(),
+        "theorems": theorems,
+    }
+    with open(OUT_JSON, "w") as f:
+        json.dump(report, f, indent=2)
+    print(json.dumps({k: v for k, v in report.items() if k not in ("stdout", "theorems")}, indent=2))
+    assert report["all_passed"], f"Lean verification failed: {report['stderr']}"
+
+
+if __name__ == "__main__":
+    main()
