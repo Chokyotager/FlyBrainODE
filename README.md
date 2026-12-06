@@ -31,7 +31,7 @@
 
 ## Rung 4: Whole-Brain Semantic Brain ([`decoded_fly_brain.py`](decoded_fly_brain.py) & [`semantic/`](semantic/))
 
-[`decoded_fly_brain.py`](decoded_fly_brain.py) packages the Rung-4 decoded brain into **one standalone NumPy file (0 external files)** combining all 5 cognitive organs with the 2-stage 25-module / 24-central-hub arbiter (`mean mod r = 0.8729`, `24-hub zero-shot r = 0.8599`, `116×` speedup):
+[`decoded_fly_brain.py`](decoded_fly_brain.py) packages the Rung-4 decoded brain into **one standalone NumPy file (0 external files, 0 dense black-box matrices)** combining all 5 cognitive organs with **523 explicit named sparse rules** (`96` Dale's-law bilateral sensory-to-hub rules + `331` motor drive rules + `96` shunting veto rules; [`lever6_symbolic_arbiter_decompiler.py`](semantic/lever6_symbolic_arbiter_decompiler.py)). Dropping `93.9%` (`16.4×`) of the `8,600` dense ridge-regressed entries actually improves zero-shot generalisation across 10 unseen 250 ms multi-modal stress tests (`Global r = 0.8500` vs. `0.8310`, `Global L2 = 46.91%` vs. `47.97%`, `24-Hub zero-shot r = 0.8806`):
 
 | Cognitive Organ / Lever | Mechanistic Result (FlyWire-783) | Source |
 |---|---|---|
@@ -73,7 +73,7 @@ python3 semantic/run_rung4_semantic.py         # Reproduce Rung 4 pipeline
 
 ## Repository Layout
 
-* [`decoded_fly_brain.py`](decoded_fly_brain.py) - **single-file Rung-4 decoded brain** (all 5 organs + 25-module / 24-hub arbiter, NumPy only, 0 external files).
+* [`decoded_fly_brain.py`](decoded_fly_brain.py) - **single-file zero-dense-matrix Rung-4 decoded brain** (all 5 organs + 523 explicit named symbolic rules for 24 central hubs & 50 bilateral commands, NumPy only, 0 external files).
 * [`high_level_symbolic.py`](high_level_symbolic.py), [`symbolic_brain.py`](symbolic_brain.py), [`fly_brain.py`](fly_brain.py) - Rung-2 standalone ODEs, unified Python API, `--verify`, and `--decompile`.
 * [`cpp/flybrain_ode.cpp`](cpp/flybrain_ode.cpp) & [`cpp/shiu_sim.cpp`](cpp/shiu_sim.cpp) - C++17 OpenMP full-graph ODE engine and reference spiking LIF simulator (with live Swap-In hooks).
 * [`functional/`](functional/) & [`semantic/`](semantic/) - Rung 3 self-scaling functional decompiler and Rung 4 cognitive organ + 6-lever pipelines.

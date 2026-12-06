@@ -1,0 +1,3786 @@
+{
+  "dense_baseline": {
+    "total_matrix_entries": 8600,
+    "global_r": 0.831,
+    "global_l2_pct": 47.97,
+    "mean_mod_r": 0.8404,
+    "hub_zeroshot_r": 0.893,
+    "per_test": {
+      "unseen_olf_vs_loom_pulse": {
+        "r": 0.9301,
+        "l2_pct": 28.93,
+        "hub_r": 0.9768
+      },
+      "unseen_feed_vs_groom_vs_loom": {
+        "r": 0.6162,
+        "l2_pct": 93.7,
+        "hub_r": 0.7461
+      },
+      "unseen_visual_pursuit_LR_swap": {
+        "r": 0.9473,
+        "l2_pct": 25.14,
+        "hub_r": 0.7286
+      },
+      "unseen_vnc_ips_broadcast_storm": {
+        "r": 0.7982,
+        "l2_pct": 57.08,
+        "hub_r": 0.6301
+      },
+      "unseen_vnc_gng_avlp_vs_feeding": {
+        "r": 0.8317,
+        "l2_pct": 55.59,
+        "hub_r": 0.6479
+      },
+      "unseen_deep_vis_M18_M19_M13": {
+        "r": 0.8092,
+        "l2_pct": 56.83,
+        "hub_r": 0.7597
+      },
+      "unseen_random_6mod_head_and_vnc": {
+        "r": 0.9278,
+        "l2_pct": 32.05,
+        "hub_r": 0.9207
+      },
+      "unseen_oscillating_conflict": {
+        "r": 0.8426,
+        "l2_pct": 42.84,
+        "hub_r": 0.8013
+      },
+      "unseen_vnc_multi_plus_auditory": {
+        "r": 0.8344,
+        "l2_pct": 56.41,
+        "hub_r": 0.5
+      },
+      "unseen_wholebrain_8mod_storm": {
+        "r": 0.8421,
+        "l2_pct": 46.71,
+        "hub_r": 0.9635
+      }
+    }
+  },
+  "sparsity_sweep": {
+    "ultra_sparse_k3_3_2": {
+      "config": {
+        "k_hub": 3,
+        "k_exc_extra": 3,
+        "k_shunt": 2,
+        "bilateral_hubs": true
+      },
+      "counts": {
+        "hub_rules": 66,
+        "cmd_lin_rules": 222,
+        "cmd_shunt_rules": 63,
+        "total_rules": 351
+      },
+      "compression_vs_dense": 24.5,
+      "metrics": {
+        "global_r": 0.8265,
+        "global_l2_pct": 49.47,
+        "mean_mod_r": 0.782,
+        "hub_zeroshot_r": 0.8783,
+        "per_test": {
+          "unseen_olf_vs_loom_pulse": {
+            "r": 0.8881,
+            "l2_pct": 43.94,
+            "hub_r": 0.9708
+          },
+          "unseen_feed_vs_groom_vs_loom": {
+            "r": 0.6647,
+            "l2_pct": 80.8,
+            "hub_r": 0.7359
+          },
+          "unseen_visual_pursuit_LR_swap": {
+            "r": 0.9004,
+            "l2_pct": 34.47,
+            "hub_r": 0.6599
+          },
+          "unseen_vnc_ips_broadcast_storm": {
+            "r": 0.8474,
+            "l2_pct": 48.06,
+            "hub_r": 0.6096
+          },
+          "unseen_vnc_gng_avlp_vs_feeding": {
+            "r": 0.6708,
+            "l2_pct": 95.2,
+            "hub_r": 0.6437
+          },
+          "unseen_deep_vis_M18_M19_M13": {
+            "r": 0.4272,
+            "l2_pct": 90.84,
+            "hub_r": 0.0
+          },
+          "unseen_random_6mod_head_and_vnc": {
+            "r": 0.9105,
+            "l2_pct": 39.29,
+            "hub_r": 0.9203
+          },
+          "unseen_oscillating_conflict": {
+            "r": 0.8304,
+            "l2_pct": 44.08,
+            "hub_r": 0.7948
+          },
+          "unseen_vnc_multi_plus_auditory": {
+            "r": 0.6944,
+            "l2_pct": 68.43,
+            "hub_r": -0.1074
+          },
+          "unseen_wholebrain_8mod_storm": {
+            "r": 0.9072,
+            "l2_pct": 32.32,
+            "hub_r": 0.9625
+          }
+        }
+      }
+    },
+    "symbolic_k4_5_3": {
+      "config": {
+        "k_hub": 4,
+        "k_exc_extra": 5,
+        "k_shunt": 3,
+        "bilateral_hubs": true
+      },
+      "counts": {
+        "hub_rules": 82,
+        "cmd_lin_rules": 279,
+        "cmd_shunt_rules": 87,
+        "total_rules": 448
+      },
+      "compression_vs_dense": 19.2,
+      "metrics": {
+        "global_r": 0.8359,
+        "global_l2_pct": 48.03,
+        "mean_mod_r": 0.7917,
+        "hub_zeroshot_r": 0.8767,
+        "per_test": {
+          "unseen_olf_vs_loom_pulse": {
+            "r": 0.9046,
+            "l2_pct": 38.13,
+            "hub_r": 0.9725
+          },
+          "unseen_feed_vs_groom_vs_loom": {
+            "r": 0.6759,
+            "l2_pct": 84.47,
+            "hub_r": 0.7405
+          },
+          "unseen_visual_pursuit_LR_swap": {
+            "r": 0.9081,
+            "l2_pct": 32.95,
+            "hub_r": 0.6545
+          },
+          "unseen_vnc_ips_broadcast_storm": {
+            "r": 0.8488,
+            "l2_pct": 45.0,
+            "hub_r": 0.6273
+          },
+          "unseen_vnc_gng_avlp_vs_feeding": {
+            "r": 0.7355,
+            "l2_pct": 76.57,
+            "hub_r": 0.6445
+          },
+          "unseen_deep_vis_M18_M19_M13": {
+            "r": 0.6255,
+            "l2_pct": 75.24,
+            "hub_r": 0.0
+          },
+          "unseen_random_6mod_head_and_vnc": {
+            "r": 0.9252,
+            "l2_pct": 33.44,
+            "hub_r": 0.9194
+          },
+          "unseen_oscillating_conflict": {
+            "r": 0.8031,
+            "l2_pct": 50.03,
+            "hub_r": 0.7933
+          },
+          "unseen_vnc_multi_plus_auditory": {
+            "r": 0.6928,
+            "l2_pct": 78.84,
+            "hub_r": -0.1074
+          },
+          "unseen_wholebrain_8mod_storm": {
+            "r": 0.8983,
+            "l2_pct": 33.45,
+            "hub_r": 0.9633
+          }
+        }
+      }
+    },
+    "rich_sparse_k5_8_4": {
+      "config": {
+        "k_hub": 5,
+        "k_exc_extra": 8,
+        "k_shunt": 4,
+        "bilateral_hubs": true
+      },
+      "counts": {
+        "hub_rules": 96,
+        "cmd_lin_rules": 331,
+        "cmd_shunt_rules": 96,
+        "total_rules": 523
+      },
+      "compression_vs_dense": 16.4,
+      "metrics": {
+        "global_r": 0.85,
+        "global_l2_pct": 46.91,
+        "mean_mod_r": 0.8097,
+        "hub_zeroshot_r": 0.8806,
+        "per_test": {
+          "unseen_olf_vs_loom_pulse": {
+            "r": 0.9033,
+            "l2_pct": 39.69,
+            "hub_r": 0.9736
+          },
+          "unseen_feed_vs_groom_vs_loom": {
+            "r": 0.6889,
+            "l2_pct": 82.94,
+            "hub_r": 0.7418
+          },
+          "unseen_visual_pursuit_LR_swap": {
+            "r": 0.9323,
+            "l2_pct": 28.46,
+            "hub_r": 0.7126
+          },
+          "unseen_vnc_ips_broadcast_storm": {
+            "r": 0.8616,
+            "l2_pct": 44.02,
+            "hub_r": 0.6289
+          },
+          "unseen_vnc_gng_avlp_vs_feeding": {
+            "r": 0.7143,
+            "l2_pct": 75.96,
+            "hub_r": 0.6447
+          },
+          "unseen_deep_vis_M18_M19_M13": {
+            "r": 0.7156,
+            "l2_pct": 68.03,
+            "hub_r": 0.0
+          },
+          "unseen_random_6mod_head_and_vnc": {
+            "r": 0.9257,
+            "l2_pct": 31.75,
+            "hub_r": 0.9205
+          },
+          "unseen_oscillating_conflict": {
+            "r": 0.8225,
+            "l2_pct": 47.9,
+            "hub_r": 0.7974
+          },
+          "unseen_vnc_multi_plus_auditory": {
+            "r": 0.6862,
+            "l2_pct": 87.34,
+            "hub_r": 0.0227
+          },
+          "unseen_wholebrain_8mod_storm": {
+            "r": 0.9282,
+            "l2_pct": 28.59,
+            "hub_r": 0.9626
+          }
+        }
+      }
+    },
+    "rich_sparse_k6_10_5": {
+      "config": {
+        "k_hub": 6,
+        "k_exc_extra": 10,
+        "k_shunt": 5,
+        "bilateral_hubs": true
+      },
+      "counts": {
+        "hub_rules": 109,
+        "cmd_lin_rules": 347,
+        "cmd_shunt_rules": 112,
+        "total_rules": 568
+      },
+      "compression_vs_dense": 15.1,
+      "metrics": {
+        "global_r": 0.8471,
+        "global_l2_pct": 46.94,
+        "mean_mod_r": 0.8193,
+        "hub_zeroshot_r": 0.8834,
+        "per_test": {
+          "unseen_olf_vs_loom_pulse": {
+            "r": 0.8974,
+            "l2_pct": 37.91,
+            "hub_r": 0.9736
+          },
+          "unseen_feed_vs_groom_vs_loom": {
+            "r": 0.6455,
+            "l2_pct": 86.67,
+            "hub_r": 0.7419
+          },
+          "unseen_visual_pursuit_LR_swap": {
+            "r": 0.9345,
+            "l2_pct": 27.99,
+            "hub_r": 0.7132
+          },
+          "unseen_vnc_ips_broadcast_storm": {
+            "r": 0.8324,
+            "l2_pct": 47.09,
+            "hub_r": 0.6298
+          },
+          "unseen_vnc_gng_avlp_vs_feeding": {
+            "r": 0.7229,
+            "l2_pct": 77.78,
+            "hub_r": 0.6564
+          },
+          "unseen_deep_vis_M18_M19_M13": {
+            "r": 0.7217,
+            "l2_pct": 67.93,
+            "hub_r": 0.0
+          },
+          "unseen_random_6mod_head_and_vnc": {
+            "r": 0.9303,
+            "l2_pct": 30.68,
+            "hub_r": 0.9221
+          },
+          "unseen_oscillating_conflict": {
+            "r": 0.8238,
+            "l2_pct": 47.45,
+            "hub_r": 0.7986
+          },
+          "unseen_vnc_multi_plus_auditory": {
+            "r": 0.6947,
+            "l2_pct": 78.62,
+            "hub_r": 0.2096
+          },
+          "unseen_wholebrain_8mod_storm": {
+            "r": 0.9236,
+            "l2_pct": 29.33,
+            "hub_r": 0.9625
+          }
+        }
+      }
+    }
+  },
+  "selected_symbolic_model": "rich_sparse_k5_8_4",
+  "selected_counts": {
+    "hub_rules": 96,
+    "cmd_lin_rules": 331,
+    "cmd_shunt_rules": 96,
+    "total_rules": 523
+  },
+  "selected_metrics": {
+    "global_r": 0.85,
+    "global_l2_pct": 46.91,
+    "mean_mod_r": 0.8097,
+    "hub_zeroshot_r": 0.8806,
+    "per_test": {
+      "unseen_olf_vs_loom_pulse": {
+        "r": 0.9033,
+        "l2_pct": 39.69,
+        "hub_r": 0.9736
+      },
+      "unseen_feed_vs_groom_vs_loom": {
+        "r": 0.6889,
+        "l2_pct": 82.94,
+        "hub_r": 0.7418
+      },
+      "unseen_visual_pursuit_LR_swap": {
+        "r": 0.9323,
+        "l2_pct": 28.46,
+        "hub_r": 0.7126
+      },
+      "unseen_vnc_ips_broadcast_storm": {
+        "r": 0.8616,
+        "l2_pct": 44.02,
+        "hub_r": 0.6289
+      },
+      "unseen_vnc_gng_avlp_vs_feeding": {
+        "r": 0.7143,
+        "l2_pct": 75.96,
+        "hub_r": 0.6447
+      },
+      "unseen_deep_vis_M18_M19_M13": {
+        "r": 0.7156,
+        "l2_pct": 68.03,
+        "hub_r": 0.0
+      },
+      "unseen_random_6mod_head_and_vnc": {
+        "r": 0.9257,
+        "l2_pct": 31.75,
+        "hub_r": 0.9205
+      },
+      "unseen_oscillating_conflict": {
+        "r": 0.8225,
+        "l2_pct": 47.9,
+        "hub_r": 0.7974
+      },
+      "unseen_vnc_multi_plus_auditory": {
+        "r": 0.6862,
+        "l2_pct": 87.34,
+        "hub_r": 0.0227
+      },
+      "unseen_wholebrain_8mod_storm": {
+        "r": 0.9282,
+        "l2_pct": 28.59,
+        "hub_r": 0.9626
+      }
+    }
+  },
+  "module_ids": [
+    "M01_olfa_ORN_D_to_DNge037",
+    "M02_visu_LC12_to_DNp70",
+    "M03_visu_LC10a_to_DNg100",
+    "M04_gust_accessory_pharyngeal_nerve_sensory_group1_to_CB0700",
+    "M05_mech_JO-FDA_to_DNg84",
+    "M06_visu_descending_to_DNp07",
+    "M07_visu_LLPC2_to_DNpe019",
+    "M08_visu_LC10d_to_DNa02",
+    "M09_mech_JO-EDP_to_DNpe017",
+    "M10_visu_JO-EVL_to_DNbe001",
+    "M11_mech_aPhM5_to_DNp04",
+    "M12_mech_JO-A_to_DNg29",
+    "M13_visu_LC19_to_DNa15",
+    "M14_visu_JO-EDC_to_DNge107",
+    "M15_mech_aPhM1_to_CB0700",
+    "M16_visu_LTe58_to_DNp32",
+    "M17_gust_pharyngeal_nerve_sensory_group2_to_DNpe049",
+    "M18_visu_MTe03_to_DNp42",
+    "M19_visu_LC40_to_DNb05",
+    "M20_mech_JO-CL_to_DNp33",
+    "M21_vasc_AN_GNG_to_DNg74",
+    "M22_vasc_AN_AVLP_to_DNge053",
+    "M23_vasc_AN_multi_to_DNge049",
+    "M24_vasc_AN_IPS_to_DNa02",
+    "M25_vasc_AN_VES_to_DNg13"
+  ],
+  "hub_names": [
+    "PP:CB",
+    "PP:AVLP",
+    "HL:LB0_anterior",
+    "PP:PVLP",
+    "PP:AOTU",
+    "PP:PS",
+    "PP:WED",
+    "PP:VES",
+    "HL:AOTUv1_ventral",
+    "HL:VLPl2_medial",
+    "PP:CRE",
+    "HL:VLPl1_or_VLPl5",
+    "HL:VLPl&p1_lateral",
+    "HL:CREa2_ventral",
+    "PP:IB",
+    "HL:LB19",
+    "PP:LAL",
+    "PP:CL",
+    "HL:DL2_dorsal",
+    "PP:LHAD",
+    "HL:LALv1_ventral",
+    "HL:AOTUv3_dorsal",
+    "PP:ALAS",
+    "HL:SMPpv2_ventral"
+  ],
+  "named_hub_equations": {
+    "PP:CB": {
+      "sat_hz": 39.63,
+      "drivers": [
+        [
+          "M04_accessory",
+          3,
+          28.63
+        ],
+        [
+          "M02_LC12",
+          1,
+          12.72
+        ],
+        [
+          "M21_AN",
+          20,
+          14.09
+        ],
+        [
+          "M05_JO-FDA",
+          4,
+          12.15
+        ],
+        [
+          "M24_AN",
+          23,
+          8.46
+        ]
+      ],
+      "equation": "39.6 * tanh((28.6*M04_accessory + 12.7*M02_LC12 + 14.1*M21_AN + 12.2*M05_JO-FDA + 8.5*M24_AN) / 39.6)"
+    },
+    "PP:AVLP": {
+      "sat_hz": 70.62,
+      "drivers": [
+        [
+          "M02_LC12",
+          1,
+          55.35
+        ],
+        [
+          "M03_LC10a",
+          2,
+          20.84
+        ],
+        [
+          "M22_AN",
+          21,
+          23.36
+        ],
+        [
+          "M07_LLPC2",
+          6,
+          14.57
+        ]
+      ],
+      "equation": "70.6 * tanh((55.4*M02_LC12 + 20.8*M03_LC10a + 23.4*M22_AN + 14.6*M07_LLPC2) / 70.6)"
+    },
+    "HL:LB0_anterior": {
+      "sat_hz": 37.83,
+      "drivers": [
+        [
+          "M02_LC12",
+          1,
+          22.54
+        ],
+        [
+          "M05_JO-FDA",
+          4,
+          24.18
+        ],
+        [
+          "M22_AN",
+          21,
+          26.85
+        ],
+        [
+          "M03_LC10a",
+          2,
+          15.79
+        ],
+        [
+          "M21_AN",
+          20,
+          13.08
+        ]
+      ],
+      "equation": "37.8 * tanh((22.5*M02_LC12 + 24.2*M05_JO-FDA + 26.9*M22_AN + 15.8*M03_LC10a + 13.1*M21_AN) / 37.8)"
+    },
+    "PP:PVLP": {
+      "sat_hz": 145.16,
+      "drivers": [
+        [
+          "M02_LC12",
+          1,
+          124.13
+        ],
+        [
+          "M03_LC10a",
+          2,
+          20.01
+        ]
+      ],
+      "equation": "145.2 * tanh((124.1*M02_LC12 + 20.0*M03_LC10a) / 145.2)"
+    },
+    "PP:AOTU": {
+      "sat_hz": 102.28,
+      "drivers": [
+        [
+          "M03_LC10a",
+          2,
+          99.54
+        ],
+        [
+          "M08_LC10d",
+          7,
+          83.71
+        ],
+        [
+          "M01_ORN",
+          0,
+          16.77
+        ]
+      ],
+      "equation": "102.3 * tanh((99.5*M03_LC10a + 83.7*M08_LC10d + 16.8*M01_ORN) / 102.3)"
+    },
+    "PP:PS": {
+      "sat_hz": 39.04,
+      "drivers": [
+        [
+          "M24_AN",
+          23,
+          28.85
+        ],
+        [
+          "M02_LC12",
+          1,
+          17.34
+        ],
+        [
+          "M03_LC10a",
+          2,
+          22.91
+        ],
+        [
+          "M06_descending",
+          5,
+          12.43
+        ],
+        [
+          "M09_JO-EDP",
+          8,
+          15.97
+        ]
+      ],
+      "equation": "39.0 * tanh((28.9*M24_AN + 17.3*M02_LC12 + 22.9*M03_LC10a + 12.4*M06_descending + 16.0*M09_JO-EDP) / 39.0)"
+    },
+    "PP:WED": {
+      "sat_hz": 76.47,
+      "drivers": [
+        [
+          "M03_LC10a",
+          2,
+          69.44
+        ],
+        [
+          "M07_LLPC2",
+          6,
+          46.69
+        ],
+        [
+          "M05_JO-FDA",
+          4,
+          27.15
+        ],
+        [
+          "M24_AN",
+          23,
+          19.25
+        ],
+        [
+          "M02_LC12",
+          1,
+          11.83
+        ]
+      ],
+      "equation": "76.5 * tanh((69.4*M03_LC10a + 46.7*M07_LLPC2 + 27.1*M05_JO-FDA + 19.2*M24_AN + 11.8*M02_LC12) / 76.5)"
+    },
+    "PP:VES": {
+      "sat_hz": 65.73,
+      "drivers": [
+        [
+          "M04_accessory",
+          3,
+          49.81
+        ],
+        [
+          "M02_LC12",
+          1,
+          47.39
+        ],
+        [
+          "M01_ORN",
+          0,
+          56.95
+        ],
+        [
+          "M24_AN",
+          23,
+          57.33
+        ],
+        [
+          "M03_LC10a",
+          2,
+          55.0
+        ]
+      ],
+      "equation": "65.7 * tanh((49.8*M04_accessory + 47.4*M02_LC12 + 57.0*M01_ORN + 57.3*M24_AN + 55.0*M03_LC10a) / 65.7)"
+    },
+    "HL:AOTUv1_ventral": {
+      "sat_hz": 24.17,
+      "drivers": [
+        [
+          "M24_AN",
+          23,
+          10.51
+        ],
+        [
+          "M03_LC10a",
+          2,
+          16.39
+        ],
+        [
+          "M06_descending",
+          5,
+          5.51
+        ],
+        [
+          "M10_JO-EVL",
+          9,
+          12.4
+        ]
+      ],
+      "equation": "24.2 * tanh((10.5*M24_AN + 16.4*M03_LC10a + 5.5*M06_descending + 12.4*M10_JO-EVL) / 24.2)"
+    },
+    "HL:VLPl2_medial": {
+      "sat_hz": 37.1,
+      "drivers": [
+        [
+          "M02_LC12",
+          1,
+          24.77
+        ],
+        [
+          "M22_AN",
+          21,
+          4.71
+        ]
+      ],
+      "equation": "37.1 * tanh((24.8*M02_LC12 + 4.7*M22_AN) / 37.1)"
+    },
+    "PP:CRE": {
+      "sat_hz": 36.73,
+      "drivers": [
+        [
+          "M04_accessory",
+          3,
+          29.33
+        ],
+        [
+          "M01_ORN",
+          0,
+          33.51
+        ],
+        [
+          "M02_LC12",
+          1,
+          20.22
+        ],
+        [
+          "M24_AN",
+          23,
+          27.81
+        ],
+        [
+          "M03_LC10a",
+          2,
+          22.75
+        ]
+      ],
+      "equation": "36.7 * tanh((29.3*M04_accessory + 33.5*M01_ORN + 20.2*M02_LC12 + 27.8*M24_AN + 22.8*M03_LC10a) / 36.7)"
+    },
+    "HL:VLPl1_or_VLPl5": {
+      "sat_hz": 23.81,
+      "drivers": [
+        [
+          "M02_LC12",
+          1,
+          11.25
+        ],
+        [
+          "M22_AN",
+          21,
+          11.45
+        ]
+      ],
+      "equation": "23.8 * tanh((11.2*M02_LC12 + 11.4*M22_AN) / 23.8)"
+    },
+    "HL:VLPl&p1_lateral": {
+      "sat_hz": 56.56,
+      "drivers": [
+        [
+          "M02_LC12",
+          1,
+          39.74
+        ],
+        [
+          "M03_LC10a",
+          2,
+          21.66
+        ]
+      ],
+      "equation": "56.6 * tanh((39.7*M02_LC12 + 21.7*M03_LC10a) / 56.6)"
+    },
+    "HL:CREa2_ventral": {
+      "sat_hz": 45.33,
+      "drivers": [
+        [
+          "M03_LC10a",
+          2,
+          43.15
+        ],
+        [
+          "M04_accessory",
+          3,
+          22.65
+        ],
+        [
+          "M01_ORN",
+          0,
+          27.8
+        ],
+        [
+          "M24_AN",
+          23,
+          23.97
+        ],
+        [
+          "M09_JO-EDP",
+          8,
+          21.92
+        ]
+      ],
+      "equation": "45.3 * tanh((43.1*M03_LC10a + 22.6*M04_accessory + 27.8*M01_ORN + 24.0*M24_AN + 21.9*M09_JO-EDP) / 45.3)"
+    },
+    "PP:IB": {
+      "sat_hz": 34.93,
+      "drivers": [
+        [
+          "M06_descending",
+          5,
+          21.15
+        ],
+        [
+          "M02_LC12",
+          1,
+          15.74
+        ],
+        [
+          "M03_LC10a",
+          2,
+          23.32
+        ],
+        [
+          "M24_AN",
+          23,
+          8.85
+        ],
+        [
+          "M22_AN",
+          21,
+          10.77
+        ]
+      ],
+      "equation": "34.9 * tanh((21.1*M06_descending + 15.7*M02_LC12 + 23.3*M03_LC10a + 8.8*M24_AN + 10.8*M22_AN) / 34.9)"
+    },
+    "HL:LB19": {
+      "sat_hz": 15.0,
+      "drivers": [
+        [
+          "M02_LC12",
+          1,
+          1.42
+        ],
+        [
+          "M21_AN",
+          20,
+          1.57
+        ],
+        [
+          "M23_AN",
+          22,
+          1.82
+        ],
+        [
+          "M03_LC10a",
+          2,
+          0.59
+        ]
+      ],
+      "equation": "15.0 * tanh((1.4*M02_LC12 + 1.6*M21_AN + 1.8*M23_AN + 0.6*M03_LC10a) / 15.0)"
+    },
+    "PP:LAL": {
+      "sat_hz": 46.78,
+      "drivers": [
+        [
+          "M24_AN",
+          23,
+          44.83
+        ],
+        [
+          "M03_LC10a",
+          2,
+          51.09
+        ],
+        [
+          "M04_accessory",
+          3,
+          20.33
+        ],
+        [
+          "M02_LC12",
+          1,
+          16.75
+        ],
+        [
+          "M01_ORN",
+          0,
+          22.06
+        ]
+      ],
+      "equation": "46.8 * tanh((44.8*M24_AN + 51.1*M03_LC10a + 20.3*M04_accessory + 16.8*M02_LC12 + 22.1*M01_ORN) / 46.8)"
+    },
+    "PP:CL": {
+      "sat_hz": 25.88,
+      "drivers": [
+        [
+          "M02_LC12",
+          1,
+          15.65
+        ],
+        [
+          "M01_ORN",
+          0,
+          6.22
+        ],
+        [
+          "M16_LTe58",
+          15,
+          6.48
+        ],
+        [
+          "M06_descending",
+          5,
+          3.81
+        ],
+        [
+          "M03_LC10a",
+          2,
+          5.84
+        ]
+      ],
+      "equation": "25.9 * tanh((15.7*M02_LC12 + 6.2*M01_ORN + 6.5*M16_LTe58 + 3.8*M06_descending + 5.8*M03_LC10a) / 25.9)"
+    },
+    "HL:DL2_dorsal": {
+      "sat_hz": 15.0,
+      "drivers": [
+        [
+          "M04_accessory",
+          3,
+          9.64
+        ],
+        [
+          "M01_ORN",
+          0,
+          8.38
+        ],
+        [
+          "M24_AN",
+          23,
+          6.1
+        ],
+        [
+          "M03_LC10a",
+          2,
+          5.65
+        ],
+        [
+          "M02_LC12",
+          1,
+          3.29
+        ]
+      ],
+      "equation": "15.0 * tanh((9.6*M04_accessory + 8.4*M01_ORN + 6.1*M24_AN + 5.7*M03_LC10a + 3.3*M02_LC12) / 15.0)"
+    },
+    "PP:LHAD": {
+      "sat_hz": 91.48,
+      "drivers": [
+        [
+          "M01_ORN",
+          0,
+          79.31
+        ],
+        [
+          "M04_accessory",
+          3,
+          13.15
+        ],
+        [
+          "M22_AN",
+          21,
+          20.61
+        ],
+        [
+          "M05_JO-FDA",
+          4,
+          15.3
+        ]
+      ],
+      "equation": "91.5 * tanh((79.3*M01_ORN + 13.2*M04_accessory + 20.6*M22_AN + 15.3*M05_JO-FDA) / 91.5)"
+    },
+    "HL:LALv1_ventral": {
+      "sat_hz": 16.99,
+      "drivers": [
+        [
+          "M02_LC12",
+          1,
+          9.55
+        ],
+        [
+          "M24_AN",
+          23,
+          7.89
+        ],
+        [
+          "M03_LC10a",
+          2,
+          7.01
+        ],
+        [
+          "M22_AN",
+          21,
+          6.68
+        ],
+        [
+          "M23_AN",
+          22,
+          4.57
+        ]
+      ],
+      "equation": "17.0 * tanh((9.6*M02_LC12 + 7.9*M24_AN + 7.0*M03_LC10a + 6.7*M22_AN + 4.6*M23_AN) / 17.0)"
+    },
+    "HL:AOTUv3_dorsal": {
+      "sat_hz": 29.18,
+      "drivers": [
+        [
+          "M03_LC10a",
+          2,
+          18.77
+        ],
+        [
+          "M08_LC10d",
+          7,
+          12.67
+        ]
+      ],
+      "equation": "29.2 * tanh((18.8*M03_LC10a + 12.7*M08_LC10d) / 29.2)"
+    },
+    "PP:ALAS": {
+      "sat_hz": 311.8,
+      "drivers": [
+        [
+          "M01_ORN",
+          0,
+          348.53
+        ],
+        [
+          "M04_accessory",
+          3,
+          80.21
+        ]
+      ],
+      "equation": "311.8 * tanh((348.5*M01_ORN + 80.2*M04_accessory) / 311.8)"
+    },
+    "HL:SMPpv2_ventral": {
+      "sat_hz": 62.39,
+      "drivers": [
+        [
+          "M02_LC12",
+          1,
+          41.7
+        ],
+        [
+          "M04_accessory",
+          3,
+          25.12
+        ],
+        [
+          "M01_ORN",
+          0,
+          27.06
+        ],
+        [
+          "M24_AN",
+          23,
+          22.12
+        ],
+        [
+          "M22_AN",
+          21,
+          30.91
+        ]
+      ],
+      "equation": "62.4 * tanh((41.7*M02_LC12 + 25.1*M04_accessory + 27.1*M01_ORN + 22.1*M24_AN + 30.9*M22_AN) / 62.4)"
+    }
+  },
+  "named_command_rules": {
+    "M01_ORN_L": {
+      "channel": 0,
+      "sat_hz": 375.52,
+      "tau_ms": 17.0,
+      "k_half": 45.0,
+      "n_hill": 1.7,
+      "linear_rules": [
+        [
+          "M01_ORN_L",
+          0,
+          354.38
+        ],
+        [
+          "M01_ORN_R",
+          25,
+          250.59
+        ],
+        [
+          "HUB:PP:PS",
+          55,
+          249.54
+        ],
+        [
+          "M06_descending_L",
+          5,
+          290.17
+        ],
+        [
+          "M05_JO-FDA_L",
+          4,
+          183.36
+        ],
+        [
+          "M08_LC10d_L",
+          7,
+          182.64
+        ],
+        [
+          "M04_accessory_R",
+          28,
+          118.11
+        ],
+        [
+          "M12_JO-A_L",
+          11,
+          93.68
+        ],
+        [
+          "M09_JO-EDP_L",
+          8,
+          124.47
+        ],
+        [
+          "M04_accessory_L",
+          3,
+          102.43
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:VES",
+          57,
+          0.167
+        ],
+        [
+          "HUB:PP:PS",
+          55,
+          0.795
+        ]
+      ]
+    },
+    "M02_LC12_L": {
+      "channel": 1,
+      "sat_hz": 494.02,
+      "tau_ms": 8.0,
+      "k_half": 65.0,
+      "n_hill": 2.2,
+      "linear_rules": [
+        [
+          "M02_LC12_L",
+          1,
+          321.91
+        ],
+        [
+          "M02_LC12_R",
+          26,
+          394.25
+        ],
+        [
+          "HUB:HL:AOTUv3_dorsal",
+          71,
+          82.61
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:CRE",
+          60,
+          0.346
+        ],
+        [
+          "HUB:HL:LB0_anterior",
+          52,
+          0.479
+        ]
+      ]
+    },
+    "M03_LC10a_L": {
+      "channel": 2,
+      "sat_hz": 353.38,
+      "tau_ms": 17.0,
+      "k_half": 25.0,
+      "n_hill": 1.7,
+      "linear_rules": [
+        [
+          "M03_LC10a_L",
+          2,
+          408.84
+        ],
+        [
+          "M03_LC10a_R",
+          27,
+          54.92
+        ],
+        [
+          "HUB:HL:SMPpv2_ventral",
+          73,
+          227.06
+        ],
+        [
+          "M08_LC10d_L",
+          7,
+          230.02
+        ],
+        [
+          "M24_AN_L",
+          23,
+          145.71
+        ],
+        [
+          "M09_JO-EDP_L",
+          8,
+          52.09
+        ],
+        [
+          "M13_LC19_R",
+          37,
+          71.47
+        ],
+        [
+          "M07_LLPC2_L",
+          6,
+          66.68
+        ],
+        [
+          "HUB:PP:ALAS",
+          72,
+          -66.0
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:CRE",
+          60,
+          0.449
+        ],
+        [
+          "HUB:HL:SMPpv2_ventral",
+          73,
+          0.493
+        ]
+      ]
+    },
+    "M04_accessory_L": {
+      "channel": 3,
+      "sat_hz": 724.72,
+      "tau_ms": 15.0,
+      "k_half": 25.0,
+      "n_hill": 1.7,
+      "linear_rules": [
+        [
+          "M04_accessory_L",
+          3,
+          1482.86
+        ],
+        [
+          "M04_accessory_R",
+          28,
+          1468.03
+        ],
+        [
+          "M08_LC10d_R",
+          32,
+          114.82
+        ],
+        [
+          "M21_AN_L",
+          20,
+          170.8
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:CB",
+          50,
+          2.334
+        ],
+        [
+          "HUB:HL:SMPpv2_ventral",
+          73,
+          0.501
+        ]
+      ]
+    },
+    "M05_JO-FDA_L": {
+      "channel": 4,
+      "sat_hz": 706.64,
+      "tau_ms": 6.0,
+      "k_half": 90.0,
+      "n_hill": 2.8,
+      "linear_rules": [
+        [
+          "M05_JO-FDA_L",
+          4,
+          455.08
+        ],
+        [
+          "M12_JO-A_L",
+          11,
+          52.84
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:HL:LB0_anterior",
+          52,
+          0.093
+        ]
+      ]
+    },
+    "M06_descending_L": {
+      "channel": 5,
+      "sat_hz": 385.01,
+      "tau_ms": 7.0,
+      "k_half": 25.0,
+      "n_hill": 1.0,
+      "linear_rules": [
+        [
+          "M06_descending_L",
+          5,
+          708.06
+        ],
+        [
+          "HUB:HL:CREa2_ventral",
+          63,
+          225.73
+        ],
+        [
+          "M08_LC10d_L",
+          7,
+          131.75
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:CRE",
+          60,
+          0.447
+        ],
+        [
+          "HUB:PP:LAL",
+          66,
+          0.093
+        ]
+      ]
+    },
+    "M07_LLPC2_L": {
+      "channel": 6,
+      "sat_hz": 257.23,
+      "tau_ms": 6.0,
+      "k_half": 65.0,
+      "n_hill": 1.0,
+      "linear_rules": [
+        [
+          "M07_LLPC2_L",
+          6,
+          53.3
+        ],
+        [
+          "M07_LLPC2_R",
+          31,
+          109.45
+        ],
+        [
+          "M03_LC10a_L",
+          2,
+          174.09
+        ],
+        [
+          "M02_LC12_R",
+          26,
+          97.02
+        ],
+        [
+          "M08_LC10d_L",
+          7,
+          115.94
+        ],
+        [
+          "HUB:HL:CREa2_ventral",
+          63,
+          34.88
+        ],
+        [
+          "M10_JO-EVL_R",
+          34,
+          65.13
+        ],
+        [
+          "M09_JO-EDP_L",
+          8,
+          38.68
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:CRE",
+          60,
+          0.134
+        ]
+      ]
+    },
+    "M08_LC10d_L": {
+      "channel": 7,
+      "sat_hz": 401.37,
+      "tau_ms": 10.0,
+      "k_half": 90.0,
+      "n_hill": 1.3,
+      "linear_rules": [
+        [
+          "M08_LC10d_L",
+          7,
+          437.42
+        ],
+        [
+          "M08_LC10d_R",
+          32,
+          -9.25
+        ],
+        [
+          "HUB:PP:PS",
+          55,
+          268.53
+        ],
+        [
+          "HUB:PP:LHAD",
+          69,
+          213.46
+        ],
+        [
+          "M06_descending_L",
+          5,
+          287.65
+        ],
+        [
+          "M03_LC10a_L",
+          2,
+          227.39
+        ],
+        [
+          "M02_LC12_L",
+          1,
+          -109.7
+        ],
+        [
+          "M07_LLPC2_L",
+          6,
+          95.61
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:CRE",
+          60,
+          0.221
+        ],
+        [
+          "HUB:PP:IB",
+          64,
+          0.91
+        ]
+      ]
+    },
+    "M09_JO-EDP_L": {
+      "channel": 8,
+      "sat_hz": 246.9,
+      "tau_ms": 9.0,
+      "k_half": 65.0,
+      "n_hill": 2.8,
+      "linear_rules": [
+        [
+          "M09_JO-EDP_L",
+          8,
+          216.47
+        ],
+        [
+          "M09_JO-EDP_R",
+          33,
+          134.97
+        ],
+        [
+          "HUB:PP:IB",
+          64,
+          120.78
+        ],
+        [
+          "M03_LC10a_L",
+          2,
+          159.67
+        ],
+        [
+          "M21_AN_R",
+          45,
+          85.14
+        ],
+        [
+          "M23_AN_R",
+          47,
+          61.12
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:HL:LB0_anterior",
+          52,
+          0.311
+        ],
+        [
+          "HUB:PP:IB",
+          64,
+          0.474
+        ],
+        [
+          "HUB:HL:LALv1_ventral",
+          70,
+          0.462
+        ]
+      ]
+    },
+    "M10_JO-EVL_L": {
+      "channel": 9,
+      "sat_hz": 330.02,
+      "tau_ms": 9.0,
+      "k_half": 160.0,
+      "n_hill": 1.0,
+      "linear_rules": [
+        [
+          "M10_JO-EVL_L",
+          9,
+          504.45
+        ],
+        [
+          "M10_JO-EVL_R",
+          34,
+          14.5
+        ],
+        [
+          "M06_descending_L",
+          5,
+          216.24
+        ],
+        [
+          "HUB:HL:AOTUv3_dorsal",
+          71,
+          167.03
+        ],
+        [
+          "HUB:HL:CREa2_ventral",
+          63,
+          55.02
+        ],
+        [
+          "M08_LC10d_R",
+          32,
+          -64.9
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:CRE",
+          60,
+          0.128
+        ]
+      ]
+    },
+    "M11_aPhM5_L": {
+      "channel": 10,
+      "sat_hz": 918.26,
+      "tau_ms": 7.0,
+      "k_half": 90.0,
+      "n_hill": 1.3,
+      "linear_rules": [
+        [
+          "M11_aPhM5_L",
+          10,
+          381.39
+        ],
+        [
+          "M02_LC12_L",
+          1,
+          147.33
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:CRE",
+          60,
+          0.09
+        ]
+      ]
+    },
+    "M12_JO-A_L": {
+      "channel": 11,
+      "sat_hz": 67.01,
+      "tau_ms": 6.0,
+      "k_half": 90.0,
+      "n_hill": 2.8,
+      "linear_rules": [
+        [
+          "M12_JO-A_L",
+          11,
+          13.53
+        ],
+        [
+          "M09_JO-EDP_R",
+          33,
+          57.31
+        ],
+        [
+          "HUB:PP:PS",
+          55,
+          52.98
+        ],
+        [
+          "M20_JO-CL_L",
+          19,
+          31.05
+        ],
+        [
+          "HUB:PP:PVLP",
+          53,
+          -47.64
+        ],
+        [
+          "M21_AN_R",
+          45,
+          21.93
+        ],
+        [
+          "M20_JO-CL_R",
+          44,
+          30.06
+        ],
+        [
+          "M24_AN_L",
+          23,
+          -29.16
+        ],
+        [
+          "M03_LC10a_R",
+          27,
+          -20.68
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:VES",
+          57,
+          0.067
+        ],
+        [
+          "HUB:PP:IB",
+          64,
+          0.495
+        ]
+      ]
+    },
+    "M13_LC19_L": {
+      "channel": 12,
+      "sat_hz": 339.0,
+      "tau_ms": 17.0,
+      "k_half": 160.0,
+      "n_hill": 1.7,
+      "linear_rules": [
+        [
+          "M13_LC19_L",
+          12,
+          37.31
+        ],
+        [
+          "M13_LC19_R",
+          37,
+          51.07
+        ],
+        [
+          "HUB:PP:PS",
+          55,
+          183.54
+        ],
+        [
+          "M03_LC10a_L",
+          2,
+          328.93
+        ],
+        [
+          "M08_LC10d_L",
+          7,
+          206.14
+        ],
+        [
+          "HUB:PP:LHAD",
+          69,
+          106.57
+        ],
+        [
+          "M02_LC12_L",
+          1,
+          -155.8
+        ],
+        [
+          "M10_JO-EVL_R",
+          34,
+          83.9
+        ],
+        [
+          "M06_descending_L",
+          5,
+          54.34
+        ],
+        [
+          "M09_JO-EDP_L",
+          8,
+          75.12
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:HL:CREa2_ventral",
+          63,
+          0.645
+        ]
+      ]
+    },
+    "M14_JO-EDC_L": {
+      "channel": 13,
+      "sat_hz": 80.9,
+      "tau_ms": 10.0,
+      "k_half": 160.0,
+      "n_hill": 2.2,
+      "linear_rules": [
+        [
+          "M14_JO-EDC_L",
+          13,
+          17.53
+        ],
+        [
+          "M14_JO-EDC_R",
+          38,
+          -3.22
+        ],
+        [
+          "HUB:PP:AVLP",
+          51,
+          20.55
+        ],
+        [
+          "M09_JO-EDP_L",
+          8,
+          7.31
+        ],
+        [
+          "M02_LC12_R",
+          26,
+          7.31
+        ],
+        [
+          "M07_LLPC2_L",
+          6,
+          6.26
+        ],
+        [
+          "M23_AN_L",
+          22,
+          5.38
+        ],
+        [
+          "M03_LC10a_R",
+          27,
+          -4.81
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:HL:SMPpv2_ventral",
+          73,
+          0.095
+        ]
+      ]
+    },
+    "M15_aPhM1_L": {
+      "channel": 14,
+      "sat_hz": 247.2,
+      "tau_ms": 7.0,
+      "k_half": 25.0,
+      "n_hill": 1.0,
+      "linear_rules": [
+        [
+          "M15_aPhM1_L",
+          14,
+          3.49
+        ],
+        [
+          "M15_aPhM1_R",
+          39,
+          3.99
+        ],
+        [
+          "M04_accessory_R",
+          28,
+          340.23
+        ],
+        [
+          "M04_accessory_L",
+          3,
+          167.79
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "M04_accessory_L",
+          3,
+          0.663
+        ],
+        [
+          "HUB:PP:CRE",
+          60,
+          0.094
+        ]
+      ]
+    },
+    "M16_LTe58_L": {
+      "channel": 15,
+      "sat_hz": 152.12,
+      "tau_ms": 8.0,
+      "k_half": 160.0,
+      "n_hill": 1.3,
+      "linear_rules": [
+        [
+          "M16_LTe58_L",
+          15,
+          83.62
+        ],
+        [
+          "HUB:HL:VLPl2_medial",
+          59,
+          134.72
+        ],
+        [
+          "M23_AN_L",
+          22,
+          82.54
+        ],
+        [
+          "HUB:PP:ALAS",
+          72,
+          26.19
+        ],
+        [
+          "M02_LC12_L",
+          1,
+          60.49
+        ],
+        [
+          "M10_JO-EVL_L",
+          9,
+          39.06
+        ],
+        [
+          "M06_descending_L",
+          5,
+          21.39
+        ],
+        [
+          "M25_AN_L",
+          24,
+          32.42
+        ],
+        [
+          "M11_aPhM5_L",
+          10,
+          35.29
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:HL:SMPpv2_ventral",
+          73,
+          0.133
+        ],
+        [
+          "HUB:HL:LB0_anterior",
+          52,
+          0.252
+        ]
+      ]
+    },
+    "M17_pharyngeal_L": {
+      "channel": 16,
+      "sat_hz": 92.36,
+      "tau_ms": 10.0,
+      "k_half": 160.0,
+      "n_hill": 2.2,
+      "linear_rules": [
+        [
+          "M17_pharyngeal_L",
+          16,
+          69.51
+        ],
+        [
+          "M17_pharyngeal_R",
+          41,
+          51.14
+        ],
+        [
+          "M21_AN_R",
+          45,
+          125.82
+        ],
+        [
+          "M05_JO-FDA_L",
+          4,
+          35.5
+        ],
+        [
+          "M21_AN_L",
+          20,
+          22.99
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:HL:LB0_anterior",
+          52,
+          0.321
+        ],
+        [
+          "HUB:PP:CB",
+          50,
+          1.103
+        ]
+      ]
+    },
+    "M18_MTe03_L": {
+      "channel": 17,
+      "sat_hz": 150.25,
+      "tau_ms": 11.0,
+      "k_half": 160.0,
+      "n_hill": 2.8,
+      "linear_rules": [
+        [
+          "M18_MTe03_L",
+          17,
+          22.34
+        ],
+        [
+          "HUB:PP:LHAD",
+          69,
+          311.71
+        ],
+        [
+          "M06_descending_L",
+          5,
+          235.78
+        ],
+        [
+          "HUB:PP:PS",
+          55,
+          138.6
+        ],
+        [
+          "M08_LC10d_L",
+          7,
+          147.75
+        ],
+        [
+          "M07_LLPC2_L",
+          6,
+          121.95
+        ],
+        [
+          "M12_JO-A_L",
+          11,
+          60.47
+        ],
+        [
+          "M23_AN_L",
+          22,
+          94.16
+        ],
+        [
+          "M01_ORN_L",
+          0,
+          184.51
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:VES",
+          57,
+          0.091
+        ],
+        [
+          "HUB:HL:LB0_anterior",
+          52,
+          1.049
+        ],
+        [
+          "HUB:PP:CRE",
+          60,
+          0.128
+        ],
+        [
+          "HUB:PP:LAL",
+          66,
+          0.448
+        ]
+      ]
+    },
+    "M19_LC40_L": {
+      "channel": 18,
+      "sat_hz": 249.24,
+      "tau_ms": 17.0,
+      "k_half": 160.0,
+      "n_hill": 1.7,
+      "linear_rules": [
+        [
+          "M19_LC40_L",
+          18,
+          84.88
+        ],
+        [
+          "M19_LC40_R",
+          43,
+          18.59
+        ],
+        [
+          "HUB:HL:CREa2_ventral",
+          63,
+          178.05
+        ],
+        [
+          "M08_LC10d_L",
+          7,
+          276.4
+        ],
+        [
+          "M06_descending_L",
+          5,
+          166.66
+        ],
+        [
+          "M02_LC12_R",
+          26,
+          81.0
+        ],
+        [
+          "M25_AN_L",
+          24,
+          128.14
+        ],
+        [
+          "M01_ORN_L",
+          0,
+          189.64
+        ],
+        [
+          "M09_JO-EDP_L",
+          8,
+          88.59
+        ],
+        [
+          "M01_ORN_R",
+          25,
+          111.7
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:VES",
+          57,
+          0.093
+        ],
+        [
+          "HUB:HL:CREa2_ventral",
+          63,
+          0.834
+        ]
+      ]
+    },
+    "M20_JO-CL_L": {
+      "channel": 19,
+      "sat_hz": 151.14,
+      "tau_ms": 10.0,
+      "k_half": 160.0,
+      "n_hill": 2.8,
+      "linear_rules": [
+        [
+          "M20_JO-CL_L",
+          19,
+          86.65
+        ],
+        [
+          "M20_JO-CL_R",
+          44,
+          98.81
+        ],
+        [
+          "M06_descending_L",
+          5,
+          62.13
+        ],
+        [
+          "HUB:PP:LHAD",
+          69,
+          25.33
+        ],
+        [
+          "M08_LC10d_L",
+          7,
+          30.88
+        ],
+        [
+          "HUB:HL:CREa2_ventral",
+          63,
+          17.47
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:LAL",
+          66,
+          0.4
+        ]
+      ]
+    },
+    "M21_AN_L": {
+      "channel": 20,
+      "sat_hz": 297.16,
+      "tau_ms": 12.0,
+      "k_half": 120.0,
+      "n_hill": 2.2,
+      "linear_rules": [
+        [
+          "M21_AN_L",
+          20,
+          252.27
+        ],
+        [
+          "M21_AN_R",
+          45,
+          325.8
+        ],
+        [
+          "M02_LC12_R",
+          26,
+          139.73
+        ],
+        [
+          "M05_JO-FDA_L",
+          4,
+          167.26
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:CB",
+          50,
+          0.575
+        ],
+        [
+          "HUB:HL:LB0_anterior",
+          52,
+          0.174
+        ],
+        [
+          "HUB:PP:CRE",
+          60,
+          0.06
+        ]
+      ]
+    },
+    "M22_AN_L": {
+      "channel": 21,
+      "sat_hz": 303.88,
+      "tau_ms": 12.0,
+      "k_half": 120.0,
+      "n_hill": 2.8,
+      "linear_rules": [
+        [
+          "M22_AN_L",
+          21,
+          315.65
+        ],
+        [
+          "M22_AN_R",
+          46,
+          144.15
+        ],
+        [
+          "HUB:PP:CL",
+          67,
+          264.01
+        ],
+        [
+          "M05_JO-FDA_L",
+          4,
+          135.93
+        ],
+        [
+          "HUB:PP:CB",
+          50,
+          94.64
+        ],
+        [
+          "M09_JO-EDP_L",
+          8,
+          57.3
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:IB",
+          64,
+          0.312
+        ],
+        [
+          "HUB:PP:CRE",
+          60,
+          0.149
+        ]
+      ]
+    },
+    "M23_AN_L": {
+      "channel": 22,
+      "sat_hz": 225.14,
+      "tau_ms": 12.0,
+      "k_half": 90.0,
+      "n_hill": 1.0,
+      "linear_rules": [
+        [
+          "M23_AN_L",
+          22,
+          277.46
+        ],
+        [
+          "M23_AN_R",
+          47,
+          74.52
+        ],
+        [
+          "M25_AN_L",
+          24,
+          65.25
+        ],
+        [
+          "HUB:HL:LB0_anterior",
+          52,
+          19.19
+        ],
+        [
+          "M21_AN_L",
+          20,
+          36.42
+        ],
+        [
+          "M05_JO-FDA_L",
+          4,
+          25.08
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:VES",
+          57,
+          0.229
+        ]
+      ]
+    },
+    "M24_AN_L": {
+      "channel": 23,
+      "sat_hz": 363.83,
+      "tau_ms": 12.0,
+      "k_half": 90.0,
+      "n_hill": 1.3,
+      "linear_rules": [
+        [
+          "M24_AN_L",
+          23,
+          437.42
+        ],
+        [
+          "M24_AN_R",
+          48,
+          46.41
+        ],
+        [
+          "M03_LC10a_L",
+          2,
+          241.05
+        ],
+        [
+          "M08_LC10d_L",
+          7,
+          222.23
+        ],
+        [
+          "M23_AN_L",
+          22,
+          153.36
+        ],
+        [
+          "HUB:HL:SMPpv2_ventral",
+          73,
+          135.42
+        ],
+        [
+          "M06_descending_L",
+          5,
+          78.91
+        ],
+        [
+          "M09_JO-EDP_L",
+          8,
+          83.36
+        ],
+        [
+          "M02_LC12_L",
+          1,
+          -102.4
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:HL:SMPpv2_ventral",
+          73,
+          0.457
+        ],
+        [
+          "HUB:PP:LAL",
+          66,
+          0.139
+        ]
+      ]
+    },
+    "M25_AN_L": {
+      "channel": 24,
+      "sat_hz": 277.32,
+      "tau_ms": 12.0,
+      "k_half": 120.0,
+      "n_hill": 1.7,
+      "linear_rules": [
+        [
+          "M25_AN_L",
+          24,
+          272.72
+        ],
+        [
+          "M25_AN_R",
+          49,
+          14.73
+        ],
+        [
+          "HUB:HL:CREa2_ventral",
+          63,
+          378.72
+        ],
+        [
+          "M08_LC10d_L",
+          7,
+          344.08
+        ],
+        [
+          "M06_descending_L",
+          5,
+          198.85
+        ],
+        [
+          "HUB:HL:VLPl1_or_VLPl5",
+          61,
+          268.14
+        ],
+        [
+          "M09_JO-EDP_L",
+          8,
+          58.59
+        ],
+        [
+          "M01_ORN_L",
+          0,
+          153.53
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:VES",
+          57,
+          0.365
+        ],
+        [
+          "HUB:HL:SMPpv2_ventral",
+          73,
+          0.214
+        ]
+      ]
+    },
+    "M01_ORN_R": {
+      "channel": 25,
+      "sat_hz": 369.68,
+      "tau_ms": 17.0,
+      "k_half": 25.0,
+      "n_hill": 2.2,
+      "linear_rules": [
+        [
+          "M01_ORN_R",
+          25,
+          299.29
+        ],
+        [
+          "M01_ORN_L",
+          0,
+          347.29
+        ],
+        [
+          "HUB:PP:PS",
+          55,
+          453.22
+        ],
+        [
+          "M06_descending_R",
+          30,
+          355.6
+        ],
+        [
+          "M25_AN_R",
+          49,
+          217.83
+        ],
+        [
+          "M04_accessory_R",
+          28,
+          141.49
+        ],
+        [
+          "M08_LC10d_R",
+          32,
+          142.76
+        ],
+        [
+          "M09_JO-EDP_R",
+          33,
+          163.32
+        ],
+        [
+          "M07_LLPC2_R",
+          31,
+          106.24
+        ],
+        [
+          "HUB:PP:PVLP",
+          53,
+          -181.03
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:CRE",
+          60,
+          0.172
+        ],
+        [
+          "HUB:PP:PS",
+          55,
+          1.229
+        ]
+      ]
+    },
+    "M02_LC12_R": {
+      "channel": 26,
+      "sat_hz": 523.86,
+      "tau_ms": 8.0,
+      "k_half": 45.0,
+      "n_hill": 2.8,
+      "linear_rules": [
+        [
+          "M02_LC12_R",
+          26,
+          466.28
+        ],
+        [
+          "M02_LC12_L",
+          1,
+          503.41
+        ],
+        [
+          "HUB:HL:AOTUv3_dorsal",
+          71,
+          107.18
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:CRE",
+          60,
+          0.615
+        ],
+        [
+          "HUB:HL:LB0_anterior",
+          52,
+          0.48
+        ]
+      ]
+    },
+    "M03_LC10a_R": {
+      "channel": 27,
+      "sat_hz": 429.22,
+      "tau_ms": 17.0,
+      "k_half": 25.0,
+      "n_hill": 1.0,
+      "linear_rules": [
+        [
+          "M03_LC10a_R",
+          27,
+          504.64
+        ],
+        [
+          "M03_LC10a_L",
+          2,
+          -26.72
+        ],
+        [
+          "HUB:HL:LALv1_ventral",
+          70,
+          169.63
+        ],
+        [
+          "M08_LC10d_R",
+          32,
+          145.74
+        ],
+        [
+          "M13_LC19_L",
+          12,
+          122.7
+        ],
+        [
+          "M07_LLPC2_R",
+          31,
+          69.66
+        ],
+        [
+          "M24_AN_R",
+          48,
+          135.18
+        ],
+        [
+          "M25_AN_L",
+          24,
+          83.28
+        ],
+        [
+          "M22_AN_L",
+          21,
+          58.34
+        ],
+        [
+          "M02_LC12_R",
+          26,
+          118.97
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:CRE",
+          60,
+          0.581
+        ],
+        [
+          "HUB:PP:LAL",
+          66,
+          0.155
+        ],
+        [
+          "HUB:HL:LB0_anterior",
+          52,
+          0.436
+        ]
+      ]
+    },
+    "M04_accessory_R": {
+      "channel": 28,
+      "sat_hz": 433.82,
+      "tau_ms": 15.0,
+      "k_half": 25.0,
+      "n_hill": 1.3,
+      "linear_rules": [
+        [
+          "M04_accessory_R",
+          28,
+          1280.66
+        ],
+        [
+          "M04_accessory_L",
+          3,
+          1105.11
+        ],
+        [
+          "M08_LC10d_R",
+          32,
+          83.39
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:CB",
+          50,
+          1.75
+        ],
+        [
+          "HUB:HL:SMPpv2_ventral",
+          73,
+          0.917
+        ]
+      ]
+    },
+    "M05_JO-FDA_R": {
+      "channel": 29,
+      "sat_hz": 974.87,
+      "tau_ms": 6.0,
+      "k_half": 90.0,
+      "n_hill": 1.7,
+      "linear_rules": [
+        [
+          "M05_JO-FDA_R",
+          29,
+          407.15
+        ],
+        [
+          "M05_JO-FDA_L",
+          4,
+          30.65
+        ],
+        [
+          "HUB:HL:CREa2_ventral",
+          63,
+          105.12
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:HL:CREa2_ventral",
+          63,
+          0.37
+        ],
+        [
+          "HUB:PP:LAL",
+          66,
+          0.081
+        ]
+      ]
+    },
+    "M06_descending_R": {
+      "channel": 30,
+      "sat_hz": 460.61,
+      "tau_ms": 7.0,
+      "k_half": 25.0,
+      "n_hill": 1.3,
+      "linear_rules": [
+        [
+          "M06_descending_R",
+          30,
+          512.48
+        ],
+        [
+          "M06_descending_L",
+          5,
+          73.75
+        ],
+        [
+          "HUB:HL:CREa2_ventral",
+          63,
+          213.01
+        ],
+        [
+          "M10_JO-EVL_R",
+          34,
+          150.95
+        ],
+        [
+          "HUB:PP:AVLP",
+          51,
+          89.95
+        ],
+        [
+          "M07_LLPC2_R",
+          31,
+          72.11
+        ],
+        [
+          "M08_LC10d_R",
+          32,
+          77.95
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:CRE",
+          60,
+          0.225
+        ],
+        [
+          "HUB:PP:LAL",
+          66,
+          0.257
+        ],
+        [
+          "HUB:HL:CREa2_ventral",
+          63,
+          0.241
+        ]
+      ]
+    },
+    "M07_LLPC2_R": {
+      "channel": 31,
+      "sat_hz": 217.87,
+      "tau_ms": 6.0,
+      "k_half": 25.0,
+      "n_hill": 1.0,
+      "linear_rules": [
+        [
+          "M07_LLPC2_R",
+          31,
+          22.74
+        ],
+        [
+          "M07_LLPC2_L",
+          6,
+          139.98
+        ],
+        [
+          "M03_LC10a_R",
+          27,
+          212.49
+        ],
+        [
+          "M08_LC10d_R",
+          32,
+          89.37
+        ],
+        [
+          "M02_LC12_L",
+          1,
+          86.35
+        ],
+        [
+          "M24_AN_R",
+          48,
+          58.9
+        ],
+        [
+          "M10_JO-EVL_L",
+          9,
+          80.44
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:LAL",
+          66,
+          0.318
+        ]
+      ]
+    },
+    "M08_LC10d_R": {
+      "channel": 32,
+      "sat_hz": 297.71,
+      "tau_ms": 10.0,
+      "k_half": 90.0,
+      "n_hill": 2.2,
+      "linear_rules": [
+        [
+          "M08_LC10d_R",
+          32,
+          304.19
+        ],
+        [
+          "HUB:PP:PS",
+          55,
+          231.97
+        ],
+        [
+          "M06_descending_R",
+          30,
+          247.5
+        ],
+        [
+          "HUB:PP:LHAD",
+          69,
+          158.16
+        ],
+        [
+          "M07_LLPC2_R",
+          31,
+          109.39
+        ],
+        [
+          "M25_AN_R",
+          49,
+          99.33
+        ],
+        [
+          "M03_LC10a_R",
+          27,
+          147.64
+        ],
+        [
+          "M09_JO-EDP_R",
+          33,
+          54.03
+        ],
+        [
+          "M03_LC10a_L",
+          2,
+          -81.93
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:CRE",
+          60,
+          0.237
+        ],
+        [
+          "HUB:HL:LB0_anterior",
+          52,
+          0.434
+        ],
+        [
+          "HUB:PP:IB",
+          64,
+          0.414
+        ]
+      ]
+    },
+    "M09_JO-EDP_R": {
+      "channel": 33,
+      "sat_hz": 219.82,
+      "tau_ms": 9.0,
+      "k_half": 120.0,
+      "n_hill": 1.3,
+      "linear_rules": [
+        [
+          "M09_JO-EDP_R",
+          33,
+          326.15
+        ],
+        [
+          "M09_JO-EDP_L",
+          8,
+          6.08
+        ],
+        [
+          "HUB:PP:WED",
+          56,
+          47.04
+        ],
+        [
+          "M21_AN_R",
+          45,
+          133.63
+        ],
+        [
+          "M12_JO-A_R",
+          36,
+          104.44
+        ],
+        [
+          "M06_descending_L",
+          5,
+          80.86
+        ],
+        [
+          "M03_LC10a_R",
+          27,
+          179.68
+        ],
+        [
+          "M07_LLPC2_L",
+          6,
+          66.13
+        ],
+        [
+          "M10_JO-EVL_L",
+          9,
+          50.01
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:HL:LB0_anterior",
+          52,
+          0.636
+        ],
+        [
+          "HUB:PP:IB",
+          64,
+          0.618
+        ]
+      ]
+    },
+    "M10_JO-EVL_R": {
+      "channel": 34,
+      "sat_hz": 281.35,
+      "tau_ms": 9.0,
+      "k_half": 90.0,
+      "n_hill": 1.0,
+      "linear_rules": [
+        [
+          "M10_JO-EVL_R",
+          34,
+          371.29
+        ],
+        [
+          "M10_JO-EVL_L",
+          9,
+          41.15
+        ],
+        [
+          "M06_descending_R",
+          30,
+          200.54
+        ],
+        [
+          "HUB:HL:CREa2_ventral",
+          63,
+          45.18
+        ],
+        [
+          "HUB:HL:AOTUv3_dorsal",
+          71,
+          70.14
+        ],
+        [
+          "M12_JO-A_R",
+          36,
+          63.36
+        ],
+        [
+          "HUB:PP:IB",
+          64,
+          54.37
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:CRE",
+          60,
+          0.277
+        ]
+      ]
+    },
+    "M11_aPhM5_R": {
+      "channel": 35,
+      "sat_hz": 512.19,
+      "tau_ms": 7.0,
+      "k_half": 120.0,
+      "n_hill": 1.3,
+      "linear_rules": [
+        [
+          "M11_aPhM5_R",
+          35,
+          401.6
+        ],
+        [
+          "M02_LC12_R",
+          26,
+          90.28
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:VES",
+          57,
+          0.083
+        ],
+        [
+          "HUB:PP:AVLP",
+          51,
+          0.331
+        ]
+      ]
+    },
+    "M12_JO-A_R": {
+      "channel": 36,
+      "sat_hz": 252.47,
+      "tau_ms": 6.0,
+      "k_half": 120.0,
+      "n_hill": 1.0,
+      "linear_rules": [
+        [
+          "M12_JO-A_R",
+          36,
+          299.49
+        ],
+        [
+          "M12_JO-A_L",
+          11,
+          1.86
+        ],
+        [
+          "M09_JO-EDP_R",
+          33,
+          124.61
+        ],
+        [
+          "HUB:PP:WED",
+          56,
+          51.54
+        ],
+        [
+          "M21_AN_R",
+          45,
+          55.91
+        ],
+        [
+          "M09_JO-EDP_L",
+          8,
+          39.73
+        ],
+        [
+          "HUB:PP:PVLP",
+          53,
+          -54.96
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:CRE",
+          60,
+          0.263
+        ],
+        [
+          "HUB:HL:LB0_anterior",
+          52,
+          0.605
+        ]
+      ]
+    },
+    "M13_LC19_R": {
+      "channel": 37,
+      "sat_hz": 332.37,
+      "tau_ms": 17.0,
+      "k_half": 120.0,
+      "n_hill": 1.3,
+      "linear_rules": [
+        [
+          "M13_LC19_R",
+          37,
+          20.5
+        ],
+        [
+          "M13_LC19_L",
+          12,
+          100.64
+        ],
+        [
+          "HUB:PP:IB",
+          64,
+          374.77
+        ],
+        [
+          "M10_JO-EVL_L",
+          9,
+          215.71
+        ],
+        [
+          "M03_LC10a_R",
+          27,
+          290.71
+        ],
+        [
+          "M08_LC10d_R",
+          32,
+          115.39
+        ],
+        [
+          "M09_JO-EDP_L",
+          8,
+          57.8
+        ],
+        [
+          "M03_LC10a_L",
+          2,
+          -135.14
+        ],
+        [
+          "HUB:HL:VLPl2_medial",
+          59,
+          -107.24
+        ],
+        [
+          "M07_LLPC2_R",
+          31,
+          75.05
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:IB",
+          64,
+          0.766
+        ],
+        [
+          "HUB:PP:VES",
+          57,
+          0.187
+        ],
+        [
+          "HUB:HL:LB0_anterior",
+          52,
+          0.539
+        ]
+      ]
+    },
+    "M14_JO-EDC_R": {
+      "channel": 38,
+      "sat_hz": 179.27,
+      "tau_ms": 10.0,
+      "k_half": 160.0,
+      "n_hill": 2.8,
+      "linear_rules": [
+        [
+          "M14_JO-EDC_R",
+          38,
+          30.29
+        ],
+        [
+          "M14_JO-EDC_L",
+          13,
+          66.69
+        ],
+        [
+          "HUB:HL:VLPl1_or_VLPl5",
+          61,
+          10.81
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:PS",
+          55,
+          1.219
+        ]
+      ]
+    },
+    "M15_aPhM1_R": {
+      "channel": 39,
+      "sat_hz": 322.12,
+      "tau_ms": 7.0,
+      "k_half": 120.0,
+      "n_hill": 2.8,
+      "linear_rules": [
+        [
+          "M15_aPhM1_R",
+          39,
+          12.74
+        ],
+        [
+          "M04_accessory_R",
+          28,
+          413.77
+        ],
+        [
+          "M04_accessory_L",
+          3,
+          531.03
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "M04_accessory_L",
+          3,
+          1.24
+        ],
+        [
+          "HUB:PP:CRE",
+          60,
+          0.328
+        ]
+      ]
+    },
+    "M16_LTe58_R": {
+      "channel": 40,
+      "sat_hz": 326.6,
+      "tau_ms": 8.0,
+      "k_half": 25.0,
+      "n_hill": 2.8,
+      "linear_rules": [
+        [
+          "M16_LTe58_R",
+          40,
+          41.34
+        ],
+        [
+          "M02_LC12_R",
+          26,
+          96.79
+        ],
+        [
+          "M23_AN_R",
+          47,
+          37.05
+        ],
+        [
+          "M01_ORN_R",
+          25,
+          20.05
+        ],
+        [
+          "M02_LC12_L",
+          1,
+          17.82
+        ]
+      ],
+      "shunting_vetoes": []
+    },
+    "M17_pharyngeal_R": {
+      "channel": 41,
+      "sat_hz": 107.83,
+      "tau_ms": 10.0,
+      "k_half": 160.0,
+      "n_hill": 2.8,
+      "linear_rules": [
+        [
+          "M17_pharyngeal_R",
+          41,
+          42.45
+        ],
+        [
+          "M17_pharyngeal_L",
+          16,
+          51.78
+        ],
+        [
+          "M21_AN_L",
+          20,
+          126.38
+        ],
+        [
+          "M05_JO-FDA_L",
+          4,
+          56.61
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:HL:LB0_anterior",
+          52,
+          0.128
+        ],
+        [
+          "HUB:PP:CB",
+          50,
+          1.285
+        ],
+        [
+          "M05_JO-FDA_L",
+          4,
+          0.199
+        ]
+      ]
+    },
+    "M18_MTe03_R": {
+      "channel": 42,
+      "sat_hz": 159.1,
+      "tau_ms": 11.0,
+      "k_half": 160.0,
+      "n_hill": 2.8,
+      "linear_rules": [
+        [
+          "M18_MTe03_R",
+          42,
+          59.71
+        ],
+        [
+          "M18_MTe03_L",
+          17,
+          12.6
+        ],
+        [
+          "HUB:PP:CRE",
+          60,
+          78.12
+        ],
+        [
+          "M06_descending_R",
+          30,
+          216.79
+        ],
+        [
+          "M07_LLPC2_R",
+          31,
+          148.83
+        ],
+        [
+          "M16_LTe58_R",
+          40,
+          79.06
+        ],
+        [
+          "M08_LC10d_R",
+          32,
+          87.77
+        ],
+        [
+          "HUB:PP:LHAD",
+          69,
+          148.39
+        ],
+        [
+          "M25_AN_R",
+          49,
+          91.14
+        ],
+        [
+          "M09_JO-EDP_R",
+          33,
+          94.2
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:CRE",
+          60,
+          0.383
+        ],
+        [
+          "HUB:HL:LB0_anterior",
+          52,
+          0.38
+        ]
+      ]
+    },
+    "M19_LC40_R": {
+      "channel": 43,
+      "sat_hz": 189.35,
+      "tau_ms": 17.0,
+      "k_half": 160.0,
+      "n_hill": 2.8,
+      "linear_rules": [
+        [
+          "M19_LC40_R",
+          43,
+          32.2
+        ],
+        [
+          "M19_LC40_L",
+          18,
+          -50.36
+        ],
+        [
+          "HUB:PP:CRE",
+          60,
+          105.63
+        ],
+        [
+          "M25_AN_R",
+          49,
+          228.73
+        ],
+        [
+          "M06_descending_R",
+          30,
+          182.97
+        ],
+        [
+          "M08_LC10d_R",
+          32,
+          160.62
+        ],
+        [
+          "M09_JO-EDP_R",
+          33,
+          167.9
+        ],
+        [
+          "M01_ORN_L",
+          0,
+          144.19
+        ],
+        [
+          "M07_LLPC2_R",
+          31,
+          79.21
+        ],
+        [
+          "M02_LC12_L",
+          1,
+          77.39
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:VES",
+          57,
+          0.427
+        ]
+      ]
+    },
+    "M20_JO-CL_R": {
+      "channel": 44,
+      "sat_hz": 201.83,
+      "tau_ms": 10.0,
+      "k_half": 160.0,
+      "n_hill": 2.8,
+      "linear_rules": [
+        [
+          "M20_JO-CL_L",
+          19,
+          -5.15
+        ],
+        [
+          "HUB:PP:PS",
+          55,
+          66.4
+        ],
+        [
+          "M06_descending_R",
+          30,
+          111.52
+        ],
+        [
+          "M12_JO-A_R",
+          36,
+          107.33
+        ],
+        [
+          "M09_JO-EDP_L",
+          8,
+          63.85
+        ],
+        [
+          "HUB:PP:ALAS",
+          72,
+          83.94
+        ],
+        [
+          "M21_AN_R",
+          45,
+          66.08
+        ],
+        [
+          "M09_JO-EDP_R",
+          33,
+          86.89
+        ],
+        [
+          "M08_LC10d_R",
+          32,
+          49.38
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:VES",
+          57,
+          0.172
+        ],
+        [
+          "HUB:HL:SMPpv2_ventral",
+          73,
+          0.888
+        ],
+        [
+          "HUB:PP:PS",
+          55,
+          0.124
+        ]
+      ]
+    },
+    "M21_AN_R": {
+      "channel": 45,
+      "sat_hz": 304.34,
+      "tau_ms": 12.0,
+      "k_half": 90.0,
+      "n_hill": 1.7,
+      "linear_rules": [
+        [
+          "M21_AN_R",
+          45,
+          320.59
+        ],
+        [
+          "M21_AN_L",
+          20,
+          176.55
+        ],
+        [
+          "M02_LC12_R",
+          26,
+          117.03
+        ],
+        [
+          "M05_JO-FDA_R",
+          29,
+          57.23
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:CB",
+          50,
+          0.535
+        ],
+        [
+          "M05_JO-FDA_L",
+          4,
+          0.91
+        ]
+      ]
+    },
+    "M22_AN_R": {
+      "channel": 46,
+      "sat_hz": 234.97,
+      "tau_ms": 12.0,
+      "k_half": 90.0,
+      "n_hill": 1.3,
+      "linear_rules": [
+        [
+          "M22_AN_R",
+          46,
+          444.87
+        ],
+        [
+          "M22_AN_L",
+          21,
+          99.2
+        ],
+        [
+          "HUB:PP:PVLP",
+          53,
+          325.14
+        ],
+        [
+          "HUB:PP:CB",
+          50,
+          80.06
+        ],
+        [
+          "M05_JO-FDA_L",
+          4,
+          57.16
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:VES",
+          57,
+          0.469
+        ],
+        [
+          "HUB:HL:LB0_anterior",
+          52,
+          0.298
+        ]
+      ]
+    },
+    "M23_AN_R": {
+      "channel": 47,
+      "sat_hz": 197.27,
+      "tau_ms": 12.0,
+      "k_half": 120.0,
+      "n_hill": 2.8,
+      "linear_rules": [
+        [
+          "M23_AN_R",
+          47,
+          194.92
+        ],
+        [
+          "M23_AN_L",
+          22,
+          19.26
+        ],
+        [
+          "M21_AN_R",
+          45,
+          55.25
+        ],
+        [
+          "HUB:HL:LB0_anterior",
+          52,
+          32.15
+        ],
+        [
+          "M25_AN_R",
+          49,
+          36.45
+        ],
+        [
+          "M22_AN_R",
+          46,
+          17.21
+        ],
+        [
+          "HUB:PP:PS",
+          55,
+          -34.57
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:VES",
+          57,
+          0.187
+        ],
+        [
+          "HUB:HL:LALv1_ventral",
+          70,
+          0.195
+        ]
+      ]
+    },
+    "M24_AN_R": {
+      "channel": 48,
+      "sat_hz": 378.07,
+      "tau_ms": 12.0,
+      "k_half": 45.0,
+      "n_hill": 2.8,
+      "linear_rules": [
+        [
+          "M24_AN_R",
+          48,
+          383.53
+        ],
+        [
+          "M24_AN_L",
+          23,
+          59.13
+        ],
+        [
+          "HUB:PP:IB",
+          64,
+          191.73
+        ],
+        [
+          "M08_LC10d_R",
+          32,
+          162.04
+        ],
+        [
+          "M03_LC10a_R",
+          27,
+          237.31
+        ],
+        [
+          "M23_AN_R",
+          47,
+          145.33
+        ],
+        [
+          "M09_JO-EDP_R",
+          33,
+          98.74
+        ],
+        [
+          "M09_JO-EDP_L",
+          8,
+          58.96
+        ],
+        [
+          "M03_LC10a_L",
+          2,
+          -155.65
+        ],
+        [
+          "M13_LC19_L",
+          12,
+          86.96
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:PS",
+          55,
+          0.344
+        ],
+        [
+          "HUB:PP:IB",
+          64,
+          0.795
+        ]
+      ]
+    },
+    "M25_AN_R": {
+      "channel": 49,
+      "sat_hz": 289.21,
+      "tau_ms": 12.0,
+      "k_half": 120.0,
+      "n_hill": 1.3,
+      "linear_rules": [
+        [
+          "M25_AN_R",
+          49,
+          325.06
+        ],
+        [
+          "M25_AN_L",
+          24,
+          81.18
+        ],
+        [
+          "HUB:HL:CREa2_ventral",
+          63,
+          372.52
+        ],
+        [
+          "M06_descending_R",
+          30,
+          264.14
+        ],
+        [
+          "M08_LC10d_R",
+          32,
+          230.99
+        ],
+        [
+          "HUB:HL:VLPl1_or_VLPl5",
+          61,
+          315.27
+        ],
+        [
+          "M03_LC10a_L",
+          2,
+          -192.04
+        ],
+        [
+          "M23_AN_R",
+          47,
+          -239.73
+        ],
+        [
+          "M04_accessory_L",
+          3,
+          -83.48
+        ],
+        [
+          "M09_JO-EDP_R",
+          33,
+          71.82
+        ]
+      ],
+      "shunting_vetoes": [
+        [
+          "HUB:PP:VES",
+          57,
+          0.134
+        ],
+        [
+          "HUB:HL:SMPpv2_ventral",
+          73,
+          0.774
+        ]
+      ]
+    }
+  },
+  "elapsed_s": 33.26
+}
