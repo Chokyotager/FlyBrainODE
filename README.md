@@ -26,6 +26,12 @@ Adding Dale's-law neuropil compartments (`K = 6 → 9 → 12 → 18 → 30 → 4
 
 ![Asymptotic convergence with neuropil count](assets/neuropil_scaling.png)
 
+All scores compare 10 ms binned motor/descending/endocrine traces (`250 ms` rollouts) against the multi-seed mean of the 139,255-neuron spiking simulator using Pearson correlation `r` (waveform match) and relative L2 error `% L2` (`||y_ode - y_gt|| / ||y_gt||`; a single trial of the spiking simulator itself has `r = 0.992` / `9.3%` L2 against its own mean). Models are calibrated strictly on 14 basic training regimes (plus procedural probes for distilled/symbolic modes) and tested on three unseen suites:
+
+* **Held-Out-4:** 4 unseen multi-sensory combinations (whole-brain multimodal, flight + looming, feeding-grooming conflict, social walking).
+* **OOD-5:** 5 out-of-distribution temporal waveforms (rapid switching, antiphase oscillations, double startle, slow ramp, overdrive; plus a silent zero-input check).
+* **Fresh-8:** 8 adversarial stress tests (chirp sweeps, sparse microbursts, near-threshold low-rate drive, bitter-override pulses, thermo-courtship, 14-port pink noise, 350 Hz overdrive, flight avoidance).
+
 You can also inspect the exact continuous ODE generated for any individual FlyWire neuron by cell type, FlyWire root ID, or index (`0..139,254`):
 
 ```bash
