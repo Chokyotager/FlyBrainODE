@@ -39,6 +39,7 @@ from symbolic_brain import (
     SymbolicFlyBrain,
     classify_behaviour as _classify_behaviour,
 )
+from high_level_symbolic import HighLevelSymbolicBrain
 
 REPO_ROOT = Path(__file__).resolve().parent
 
@@ -939,7 +940,7 @@ class DistilledNeuropilODE:
 # =============================================================================
 
 class FlyBrainODE:
-    """Unified interface across `mode="exact"`, `mode="distilled"`, and `mode="symbolic"`."""
+    """Unified interface across `exact`, `distilled`, `symbolic`, and `high_level_symbolic`."""
 
     def __init__(
         self,
@@ -952,6 +953,7 @@ class FlyBrainODE:
     ):
         self.default_mode = mode
         self.symbolic = SymbolicFlyBrain()
+        self.high_level = HighLevelSymbolicBrain()
         self.distilled: Optional[DistilledNeuropilODE] = DistilledNeuropilODE(distilled_json) if mode == "distilled" else None
         self._distilled_json = distilled_json
         self.exact: Optional[ExactWholeBrainODE] = (
@@ -961,12 +963,16 @@ class FlyBrainODE:
 
     def reset(self) -> None:
         self.symbolic.reset()
+        self.high_level.reset()
         if self.distilled is not None:
             self.distilled.reset()
         if self.exact is not None:
             self.exact.reset()
 
     def step(self, sensory_hz: Dict[str, float], opto_stim: Optional[Union[str, Sequence[int], np.ndarray]] = None, opto_hz: float = 0.0) -> BrainStepOutput:
+        if self.default_mode == "high_level_symbolic":
+            dl, dr, mot, beh = self.high_level.step(sensory_hz, dt_ms=10.0)
+            return BrainStepOutput(dl, dr, mot, self.high_level.last_endocrine, mot, 0.0, 0.0, 0.0, dl, dr, beh)
         if self.default_mode == "distilled":
             if self.distilled is None:
                 self.distilled = DistilledNeuropilODE(self._distilled_json)
@@ -1000,7 +1006,9 @@ class FlyBrainODE:
             else:
                 waves[k] = np.full(T, float(v), dtype=np.float32)
         m = mode or self.default_mode
-        if m in ("symbolic", "readable"):
+        if m == "high_level_symbolic":
+            out = self.high_level.run_waves(waves, bin_steps=bin_steps)
+        elif m in ("symbolic", "readable"):
             out = self.symbolic.run_waves(waves, bin_steps=bin_steps)
         elif m == "distilled":
             if self.distilled is None:
@@ -1067,6 +1075,12 @@ def _run_self_verify(check_numpy_parity: bool = True) -> None:
     w_mm["vis_looming"] = (180.0 * ((t > 0.45) & (t < 0.75))).astype(np.float32)
 
     # Always test zero-connectome modes first
+    hl = FlyBrainODE(mode="high_level_symbolic")
+    assert float(hl.run(w_silent)["motor_bins"].sum()) == 0.0
+    t0 = time.time()
+    hl.run(w_mm)
+    print(f"[0] High-Level Symbolic ODE: PASS (silent=0.0, {(time.time() - t0)*1000:.2f} ms, 0 matrices, 115 const)")
+
     sym = FlyBrainODE(mode="symbolic")
     assert float(sym.run(w_silent)["motor_bins"].sum()) == 0.0
     t0 = time.time()

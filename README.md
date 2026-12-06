@@ -8,17 +8,19 @@
 
 ![FlyBrainODE vs. 139,255-neuron spiking connectome](assets/ode_vs_spiking.png)
 
-## Three Modes
+## Modes
 
 | Mode | Dynamical State | Parameters | Connectome Required? | Unseen Fresh-8 (`r` / L2) | Runtime (250 ms) |
 |---|---|---|---|---|---|
 | **`exact`** | 139,255 neurons × 5 ODE states | **4 universal constants** on the FlyWire graph | Yes (`flywire_783.npz`) | **0.991** (11.4%) | **~87 ms** (C++17) |
 | **`distilled`** | 30 Dale's-law neuropils (20 E + 10 I) | Plain JSON ([distilled_30neuropils.json](params/distilled_30neuropils.json)) | No | **0.989** (12.3%) | **~6 ms** (NumPy) |
-| **[`symbolic`](symbolic_brain.py)** | 9 named anatomical compartments (6 E + 3 I) | Standalone ([symbolic_brain.py](symbolic_brain.py), 0 external files) | No | **0.983** (14.0%) | **~5 ms** (NumPy) |
+| **[`symbolic`](symbolic_brain.py)** | 9 named anatomical compartments (6 E + 3 I) | Standalone ([symbolic_brain.py](symbolic_brain.py), 310 const) | No | **0.983** (14.0%) | **~5 ms** (NumPy) |
+| **[`high_level_symbolic`](high_level_symbolic.py)** | Zero recurrent matrices; 3 scalar brakes + 4 readout ODEs | Standalone ([high_level_symbolic.py](high_level_symbolic.py), 115 const) | No | **0.967** (19.3%) | **~3 ms** (Python) |
 
 * `exact` uses **zero** per-neuron, per-class, or readout-specific fitting (`0.00%` drift under neuron relabelling, readout-tag flips, sensory-tag flips, parallel-edge splitting, and continuous time-scale rescaling). Across all 139,255 individual neurons unpooled, it achieves `r = 0.9841` (`91.6%` within 1 spike), passes `8/8` Shiu et al. (2024) optogenetic assays (`r = 0.991`), and transfers zero-shot to a synthetic mammalian-cortex E/I network (`r = 0.964`, beating the single-trial spiking noise ceiling).
 * `distilled` compresses the 139,255-neuron ODE into 30 named excitatory/inhibitory neuropil compartments (`r = 0.994` OOD, `r = 0.989` Fresh-8) with zero overlap between distillation probes and held-out / OOD / adversarial test suites.
-* `symbolic` lives in a single self-contained file - **[`symbolic_brain.py`](symbolic_brain.py)** (NumPy only, zero external data) - implementing 9 named anatomical compartments (`E_olf`, `E_sugar`, `E_mech`, `E_vis`, `E_body`, `E_premotor`, `I_bitter`, `I_brake`, `I_adapt`) with Michaelis-Menten sensory saturation and 2-stage phasic/tonic filtering (`r = 0.993` OOD, `r = 0.983` Fresh-8).
+* `symbolic` lives in **[`symbolic_brain.py`](symbolic_brain.py)** (NumPy only, zero external files), implementing 9 named anatomical compartments (`E_olf`, `E_sugar`, `E_mech`, `E_vis`, `E_body`, `E_premotor`, `I_bitter`, `I_brake`, `I_adapt`) with Michaelis-Menten sensory saturation and 2-stage phasic/tonic filtering (`r = 0.993` OOD, `r = 0.983` Fresh-8).
+* `high_level_symbolic` lives in **[`high_level_symbolic.py`](high_level_symbolic.py)** - a pure equation-only reduction with **zero recurrent matrices** (115 explicit scalar terms written directly as arithmetic equations: hair-trigger `K_bitter`, shared modality timescales, 3 scalar inhibitory fields, and 4 Dale's-law readout ODEs; `r = 0.985` OOD, `r = 0.967` Fresh-8, `r = 0.963` Held-Out).
 
 ## Asymptotic Scaling with Neuropil Count
 
@@ -43,7 +45,8 @@ python3 fly_brain.py --decompile DNp02
 ```bash
 pip install -r requirements.txt
 
-# 1. Run the standalone 9-compartment symbolic ODE directly (NumPy only, 0 external files)
+# 1. Run the equation-only high-level ODE or 9-compartment symbolic ODE directly (0 external files)
+python3 high_level_symbolic.py
 python3 symbolic_brain.py
 
 # 2. Zero-connectome self-test (symbolic + distilled 30-neuropil modes)
@@ -82,6 +85,7 @@ An $O(N)$ marginal-rate ODE cannot - and does not claim to - capture every regim
 
 ## Repository Layout
 
+* [`high_level_symbolic.py`](high_level_symbolic.py) - standalone zero-matrix equation-only ODE (115 explicit scalar terms, `r = 0.985` OOD, `r = 0.967` Fresh-8).
 * [`symbolic_brain.py`](symbolic_brain.py) - standalone 9-compartment anatomical Dale's-law ODE (`r = 0.983` Fresh-8, `r = 0.993` OOD, NumPy only, zero external files).
 * [`fly_brain.py`](fly_brain.py) - unified Python interface (`exact`, `distilled`, `symbolic`), pure-NumPy solver, `--verify`, and `--decompile`.
 * [`cpp/flybrain_ode.cpp`](cpp/flybrain_ode.cpp) - C++17 OpenMP whole-brain ODE engine (`~87 ms` / 250 ms).
