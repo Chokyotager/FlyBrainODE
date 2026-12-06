@@ -9,7 +9,7 @@ Optimises ONLY the 4 universal constants (tau_base_ms, c_adapt_tau, c_bs, c_var_
 
 Usage:
   make build
-  python3 scripts/calibrate_exact.py --maxiter 60 --out data/calibrated_exact.json
+  python3 scripts/calibrate_full.py --maxiter 60 --out data/calibrated_full.json
 """
 from __future__ import annotations
 
@@ -69,8 +69,8 @@ def main():
 
     t0 = time.time()
     sim = ShiuSpikingSim()
-    brain = FlyBrainODE(mode="exact", backend="auto")
-    sp_p, ro_p = brain.exact.sens_ports, brain.exact.readout_ports
+    brain = FlyBrainODE(mode="full", backend="auto")
+    sp_p, ro_p = brain.full.sens_ports, brain.full.readout_ports
     train_reg, held_reg, ood_reg = build_repertoire_suite(T=500)
     fresh_reg = build_fresh8_suite(T=500)
 

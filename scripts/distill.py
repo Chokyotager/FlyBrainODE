@@ -3,7 +3,7 @@
 
 Trains compact continuous-time Dale's-law ODEs strictly from:
   1. The 14 basic training regimes (`Train-14`, 6-seed spiking GT from `cpp/shiu_sim.so`), AND
-  2. Procedural random multi-port probes (`seed = 77777`) rolled out by `mode="exact"`.
+  2. Procedural random multi-port probes (`seed = 77777`) rolled out by `mode="full"`.
 
 ZERO overlap with the held-out evaluation suites (`Held-Out-4`, `OOD-5`, `Fresh-8`).
 Requires PyTorch (`pip install torch`) in addition to `requirements.txt`.
@@ -383,8 +383,8 @@ def main():
     t0 = time.time()
     torch.manual_seed(args.seed)
     sim = ShiuSpikingSim()
-    exact_brain = FlyBrainODE(mode="exact", backend="auto")
-    sp_p, ro_p = exact_brain.exact.sens_ports, exact_brain.exact.readout_ports
+    full_brain = FlyBrainODE(mode="full", backend="auto")
+    sp_p, ro_p = full_brain.full.sens_ports, full_brain.full.readout_ports
     train_reg, held_reg, ood_reg = build_repertoire_suite(T=500)
     fresh_reg = build_fresh8_suite(T=500)
 
@@ -403,7 +403,7 @@ def main():
     Y_syn_ex = np.zeros((len(S_syn_1ms), 25, 4), dtype=np.float32)
     for i in range(len(S_syn_1ms)):
         waves_i = {k: np.repeat(S_syn_1ms[i, :, p], 2) for p, k in enumerate(PORT_NAMES)}
-        Y_syn_ex[i] = exact_brain.run(waves_i)["motor_bins"]
+        Y_syn_ex[i] = full_brain.run(waves_i)["motor_bins"]
 
     S_all = torch.from_numpy(np.concatenate([S_tr_1ms, S_syn_1ms], 0).reshape(-1, 125, 2, 14).mean(2))
     Y_all = torch.from_numpy(np.concatenate([Y_tr_gt, Y_syn_ex], 0))

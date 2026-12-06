@@ -2,9 +2,9 @@
 """FlyBrainODE - Zero-Spiking Continuous-Time ODE Reduction of the FlyWire-783 Drosophila LIF Connectome.
 
 Four transparent, zero-spiking continuous-time ODE scales in one clean Python interface:
-  1. `mode="exact"` (default):
-       Full 139,255-neuron, 2,753,584-synapse analytical Brunel-Sergi (2003) + Campbell
-       Poisson-overlap jump-diffusion ODE with ONLY 4 universal dimensionless constants
+  1. `mode="full"` (default):
+       Full-resolution 139,255-neuron, 2,753,584-synapse deterministic Brunel-Sergi (2003) + Campbell
+       Poisson-overlap jump-diffusion approximation with ONLY 4 universal dimensionless constants
        (`gain = 1`, `ro_scales = 1`, `thr = 0`, `c_flux = 0`). Connectome-invariant; runs in
        pure NumPy/SciPy (`backend="numpy"`) or via optional C++ OpenMP accelerator (`cpp/flybrain_ode.so`).
   2. `mode="distilled"`:
@@ -321,11 +321,11 @@ class BrainStepOutput:
 
 
 # =============================================================================
-# 3. Exact Whole-Brain Zero-Spiking ODE (139,255 Neurons, 4 Universal Constants)
+# 3. Full-Resolution Deterministic ODE Approximation (139,255 Neurons, 4 Universal Constants)
 # =============================================================================
 
-class ExactWholeBrainODE:
-    """Full 139,255-neuron, 0-spiking Brunel-Sergi + Poisson-overlap jump-diffusion ODE."""
+class FullGraphODE:
+    """Full-resolution 139,255-neuron deterministic Brunel-Sergi + Poisson-overlap jump-diffusion ODE."""
 
     PROP_MIN_FRAC = 2.5e-5
 
@@ -785,7 +785,7 @@ class ExactWholeBrainODE:
         elif cl in ("ALPN", "ALLN"):
             exact_mod, rd_np = f"antennal_lobe:{cl}", ("AL_LN_I" if cl == "ALLN" else "AL_PN_app")
         else:
-            exact_mod = f"central_brain:ExactWholeBrainODE({cl or sc})"
+            exact_mod = f"central_brain:FullGraphODE({cl or sc})"
             rd_np = "Wedge_Brake_I" if nt_code in (1, 2) else ("LAL_Left_E" if sd == "left" else ("LAL_Right_E" if sd == "right" else "SEZ_Feed_E"))
         return {
             "index": i, "root_id": int(self.meta["roots"][i]), "primary_type": pt, "super_class": sc,
@@ -942,35 +942,42 @@ class DistilledNeuropilODE:
 # 5. Unified Facade (`FlyBrainODE`) & Self-Verification CLI
 # =============================================================================
 
+ExactWholeBrainODE = FullGraphODE  # backwards-compatible alias
+
+
 class FlyBrainODE:
-    """Unified interface across `exact`, `distilled`, `symbolic`, and `high_level_symbolic`."""
+    """Unified interface across `full`, `distilled`, `symbolic`, and `high_level_symbolic`."""
 
     def __init__(
         self,
-        mode: str = "exact",
+        mode: str = "full",
         backend: str = "auto",
         flywire_npz: Optional[Union[str, Path]] = None,
         distilled_json: Optional[Union[str, Path]] = None,
         langevin_scale: float = 0.0,
         seed: int = 12345,
     ):
-        self.default_mode = mode
+        self.default_mode = "full" if mode == "exact" else mode
         self.symbolic = SymbolicFlyBrain()
         self.high_level = HighLevelSymbolicBrain()
-        self.distilled: Optional[DistilledNeuropilODE] = DistilledNeuropilODE(distilled_json) if mode == "distilled" else None
+        self.distilled: Optional[DistilledNeuropilODE] = DistilledNeuropilODE(distilled_json) if self.default_mode == "distilled" else None
         self._distilled_json = distilled_json
-        self.exact: Optional[ExactWholeBrainODE] = (
-            ExactWholeBrainODE(flywire_npz=flywire_npz, backend=backend, langevin_scale=langevin_scale, seed=seed)
-            if mode == "exact" else None
+        self.full: Optional[FullGraphODE] = (
+            FullGraphODE(flywire_npz=flywire_npz, backend=backend, langevin_scale=langevin_scale, seed=seed)
+            if self.default_mode == "full" else None
         )
+
+    @property
+    def exact(self) -> Optional[FullGraphODE]:
+        return self.full
 
     def reset(self) -> None:
         self.symbolic.reset()
         self.high_level.reset()
         if self.distilled is not None:
             self.distilled.reset()
-        if self.exact is not None:
-            self.exact.reset()
+        if self.full is not None:
+            self.full.reset()
 
     def step(self, sensory_hz: Dict[str, float], opto_stim: Optional[Union[str, Sequence[int], np.ndarray]] = None, opto_hz: float = 0.0) -> BrainStepOutput:
         if self.default_mode == "high_level_symbolic":
@@ -981,14 +988,14 @@ class FlyBrainODE:
                 self.distilled = DistilledNeuropilODE(self._distilled_json)
             dl, dr, mot, beh = self.distilled.step(sensory_hz, dt_ms=10.0)
             return BrainStepOutput(dl, dr, mot, self.distilled.last_endocrine, mot, 0.0, 0.0, 0.0, dl, dr, beh)
-        if self.exact is None:
+        if self.full is None:
             dl, dr, mot, beh = self.symbolic.step(sensory_hz, dt_ms=10.0)
             return BrainStepOutput(dl, dr, mot, self.symbolic.last_endocrine, mot, 0.0, 0.0, 0.0, dl, dr, beh)
         s_vec = np.array([float(sensory_hz.get(k, 0.0)) for k in PORT_NAMES], dtype=np.float32)
-        ext_idx = self.exact._resolve_indices(opto_stim) if (opto_stim is not None and opto_hz > 0.0) else None
+        ext_idx = self.full._resolve_indices(opto_stim) if (opto_stim is not None and opto_hz > 0.0) else None
         ext_hz = np.full(len(ext_idx), float(opto_hz), dtype=np.float32) if ext_idx is not None else None
-        ro = self.exact.step_raw(s_vec, ext_idx=ext_idx, ext_hz=ext_hz)
-        nr = self.exact.get_named_rates_hz()
+        ro = self.full.step_raw(s_vec, ext_idx=ext_idx, ext_hz=ext_hz)
+        nr = self.full.get_named_rates_hz()
         dl, dr, mot, endo = (float(ro[i]) for i in range(4))
         return BrainStepOutput(dl, dr, mot, endo, nr["proboscis_MN"], nr["DN_escape"], nr["DN_groom_ant"], nr["MDN_back"], nr["DNa01_02_L"], nr["DNa01_02_R"], _classify_behaviour(sensory_hz, dl, dr, mot))
 
@@ -1018,43 +1025,44 @@ class FlyBrainODE:
                 self.distilled = DistilledNeuropilODE(self._distilled_json)
             out = self.distilled.run_waves(waves, bin_steps=bin_steps)
         else:
-            if self.exact is None:
-                self.exact = ExactWholeBrainODE()
-            out = self.exact.run_waves(waves, bin_steps=bin_steps)
+            if self.full is None:
+                self.full = FullGraphODE()
+            out = self.full.run_waves(waves, bin_steps=bin_steps)
         mb = out["motor_bins"]
         out["totals"] = {name: round(float(mb[:, i].sum()), 2) for i, name in enumerate(RO_NAMES)}
         return out
 
     def run_optogenetics(self, stim: Union[str, Sequence[int], np.ndarray], hz: float = 200.0, silence: Optional[Union[str, Sequence[int], np.ndarray]] = None, dur_ms: int = 250) -> Dict[str, float]:
-        if self.exact is None:
-            raise RuntimeError("Optogenetics requires `mode='exact'`.")
-        return self.exact.run_optogenetics(stim=stim, hz=hz, silence=silence, dur_ms=dur_ms)
+        if self.full is None:
+            raise RuntimeError("Optogenetics requires `mode='full'`.")
+        return self.full.run_optogenetics(stim=stim, hz=hz, silence=silence, dur_ms=dur_ms)
 
     def silence_neurons(self, target: Union[str, Sequence[int], np.ndarray]) -> int:
-        if self.exact is None:
-            raise RuntimeError("Neuron-level silencing requires `mode='exact'`.")
-        idx = self.exact._resolve_indices(target)
-        self.exact.mod_gain[idx] = 0.0
-        self.exact.sync_mod_gain()
+        if self.full is None:
+            raise RuntimeError("Neuron-level silencing requires `mode='full'`.")
+        idx = self.full._resolve_indices(target)
+        self.full.mod_gain[idx] = 0.0
+        self.full.sync_mod_gain()
         return int(len(idx))
 
     def set_biophysics(self, tau_m: float = 20.0, tau_s: float = 5.0, v_thr: float = 7.0, tau_ref: float = 2.2, w_poi: float = 68.75) -> None:
-        if self.exact is None:
-            raise RuntimeError("Biophysics configuration requires `mode='exact'`.")
-        self.exact.set_biophysics(tau_m=tau_m, tau_s=tau_s, v_thr=v_thr, tau_ref=tau_ref, w_poi=w_poi)
+        if self.full is None:
+            raise RuntimeError("Biophysics configuration requires `mode='full'`.")
+        self.full.set_biophysics(tau_m=tau_m, tau_s=tau_s, v_thr=v_thr, tau_ref=tau_ref, w_poi=w_poi)
 
     def decompile_neuron(self, target: Union[int, str], top_k: int = 8) -> Dict[str, object]:
-        if self.exact is None:
-            raise RuntimeError("1-to-1 neuron inspection requires `mode='exact'`.")
-        return self.exact.decompile_neuron(target=target, top_k=top_k)
+        if self.full is None:
+            raise RuntimeError("1-to-1 neuron inspection requires `mode='full'`.")
+        return self.full.decompile_neuron(target=target, top_k=top_k)
 
     def restore_all(self) -> None:
         self.symbolic.brake_gain = self.symbolic.bitter_gain = 1.0
+        self.high_level.brake_gain = self.high_level.bitter_gain = 1.0
         if self.distilled is not None:
             self.distilled.brake_gain = self.distilled.bitter_gain = 1.0
-        if self.exact is not None:
-            self.exact.mod_gain[:] = 1.0
-            self.exact.sync_mod_gain()
+        if self.full is not None:
+            self.full.mod_gain[:] = 1.0
+            self.full.sync_mod_gain()
 
     @staticmethod
     def cx_compass_steering(heading_deg: float, goal_deg: float) -> Dict[str, object]:
@@ -1098,23 +1106,23 @@ def _run_self_verify(check_numpy_parity: bool = True) -> None:
 
     npz = _default_flywire_npz()
     if not npz.exists():
-        print(f"[!] {npz} not found — run `python3 scripts/fetch_flywire.py` to also verify 139,255n exact mode.")
+        print(f"[!] {npz} not found - run `python3 scripts/fetch_flywire.py` to also verify 139,255n full mode.")
         print("=" * 76)
         return
 
     t0 = time.time()
-    brain = FlyBrainODE(mode="exact", backend="auto")
-    print(f"[3] Loaded Exact 139k ODE  : PASS (backend={brain.exact.backend}, {brain.exact.n:,d}n, {brain.exact.nnz:,d} syn, {time.time() - t0:.2f}s)")
+    brain = FlyBrainODE(mode="full", backend="auto")
+    print(f"[3] Loaded Full 139k ODE   : PASS (backend={brain.full.backend}, {brain.full.n:,d}n, {brain.full.nnz:,d} syn, {time.time() - t0:.2f}s)")
     assert float(brain.run(w_silent)["motor_bins"].sum()) == 0.0
     t0 = time.time()
     r_auto = brain.run(w_mm)
     mb_a = r_auto["motor_bins"]
     r_ed = float(np.corrcoef(mb_a[2:].ravel(), r_dist["motor_bins"][2:].ravel())[0, 1])
-    assert r_ed > 0.96, f"Distilled vs exact drift: r={r_ed}"
-    print(f"[4] Exact Rollout & Parity : PASS ({r_auto['backend']}, {(time.time() - t0)*1000:.1f} ms, distilled-vs-exact r={r_ed:.4f})")
+    assert r_ed > 0.96, f"Distilled vs full drift: r={r_ed}"
+    print(f"[4] Full Rollout & Parity  : PASS ({r_auto['backend']}, {(time.time() - t0)*1000:.1f} ms, distilled-vs-full r={r_ed:.4f})")
 
-    if check_numpy_parity and brain.exact.backend == "cpp":
-        brain_np = FlyBrainODE(mode="exact", backend="numpy")
+    if check_numpy_parity and brain.full.backend == "cpp":
+        brain_np = FlyBrainODE(mode="full", backend="numpy")
         t0 = time.time()
         r_np = brain_np.run(w_mm)
         a, b = mb_a[2:].ravel(), r_np["motor_bins"][2:].ravel()
@@ -1124,7 +1132,7 @@ def _run_self_verify(check_numpy_parity: bool = True) -> None:
         print(f"[5] Pure-NumPy vs C++      : PASS (r={r_par:.6f}, rel={rel_par:.5f}, {(time.time() - t0)*1000:.0f} ms)")
 
     opto_sug = brain.run_optogenetics("sugar", hz=200.0)
-    opto_bit = brain.run_optogenetics(np.concatenate([brain.exact.sens_ports["sugar"], brain.exact.sens_ports["bitter"]]), hz=200.0)
+    opto_bit = brain.run_optogenetics(np.concatenate([brain.full.sens_ports["sugar"], brain.full.sens_ports["bitter"]]), hz=200.0)
     opto_mdn = brain.run_optogenetics("MDN_back", hz=200.0)
     assert opto_sug["proboscis_MN"] > 20.0 and opto_bit["proboscis_MN"] < opto_sug["proboscis_MN"] and opto_mdn["MDN_back"] > 100.0
     print(f"[6] Shiu 2024 Optogenetics : PASS (Sugar={opto_sug['proboscis_MN']:.1f} Hz, +Bitter={opto_bit['proboscis_MN']:.1f} Hz, MDN={opto_mdn['MDN_back']:.1f} Hz)")
@@ -1144,6 +1152,6 @@ if __name__ == "__main__":
     ap.add_argument("--decompile", type=str, default=None, help="Print 1-to-1 zero-spiking ODE for a neuron index, root_id, or cell type")
     args = ap.parse_args()
     if args.decompile is not None:
-        print(FlyBrainODE(mode="exact").decompile_neuron(args.decompile)["python_code"])
+        print(FlyBrainODE(mode="full").decompile_neuron(args.decompile)["python_code"])
     else:
         _run_self_verify(check_numpy_parity=not args.fast)

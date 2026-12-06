@@ -689,14 +689,14 @@ def main():
     print("=" * 84, flush=True)
 
     sim = ShiuSpikingSim()
-    exact_brain = FlyBrainODE(mode="exact", backend="auto")
+    full_brain = FlyBrainODE(mode="full", backend="auto")
     modes = {
-        "exact": exact_brain,
+        "full": full_brain,
         "distilled": FlyBrainODE(mode="distilled"),
         "symbolic": FlyBrainODE(mode="symbolic"),
         "high_level_symbolic": FlyBrainODE(mode="high_level_symbolic"),
     }
-    sp_ports, ro_ports = exact_brain.exact.sens_ports, exact_brain.exact.readout_ports
+    sp_ports, ro_ports = full_brain.full.sens_ports, full_brain.full.readout_ports
     _, held_reg, ood_reg = build_repertoire_suite(T=500)
     fresh_reg = build_fresh8_suite(T=500)
 
@@ -807,27 +807,27 @@ def main():
         gt_139k = np.zeros(sim.n, dtype=np.float64)
         for s in range(6):
             gt_139k += sim.run_binned(500, 500, all_idx, p_idx, p_hz, seed=SEEDS["unpooled_139k_base"] + s * SEEDS["seed_stride_trial"])[0] / 6.0
-        exact_brain.reset()
+        full_brain.reset()
         S_pink_1ms = np.column_stack([w_pink[k][:500].reshape(250, 2).mean(1).astype(np.float32) for k in PORT_NAMES])
         ex_139k = np.zeros(sim.n, dtype=np.float64)
         rb = np.zeros(sim.n, dtype=np.float32)
         for t_step in range(250):
-            exact_brain.exact.step_raw(S_pink_1ms[t_step])
-            if exact_brain.exact.backend == "cpp":
-                exact_brain.exact._lib.fp_get_rates(exact_brain.exact._h, sim.n, all_idx.ctypes.data_as(exact_brain.exact._pi32), rb.ctypes.data_as(exact_brain.exact._pf32))
+            full_brain.full.step_raw(S_pink_1ms[t_step])
+            if full_brain.full.backend == "cpp":
+                full_brain.full._lib.fp_get_rates(full_brain.full._h, sim.n, all_idx.ctypes.data_as(full_brain.full._pi32), rb.ctypes.data_as(full_brain.full._pf32))
                 ex_139k += rb
             else:
-                ex_139k += exact_brain.exact._r
+                ex_139k += full_brain.full._r
         r_all, rel_all = corr_and_rel(gt_139k, ex_139k)
         within_1 = float(np.mean(np.abs(gt_139k - ex_139k) <= 1.0) * 100.0)
-        print(f"  All 139,255 individual neurons: r = {r_all:.4f}, rel L2 = {rel_all*100:.2f}%, within 1 spike = {within_1:.1f}%", flush=True)
-        report["unpooled_139255_neurons"] = {"r": round(r_all, 4), "rel_l2": round(rel_all, 4), "pct_within_1_spike": round(within_1, 2)}
+        print(f"  All 139,255 individual neurons (250 ms accumulated counts): r = {r_all:.4f}, rel L2 = {rel_all*100:.2f}%, within 1 spike = {within_1:.1f}%", flush=True)
+        report["unpooled_139255_neurons"] = {"regime": "fresh_random_14port_pink", "metric": "250ms_accumulated_counts", "r": round(r_all, 4), "rel_l2": round(rel_all, 4), "pct_within_1_spike": round(within_1, 2)}
 
     if not args.skip_opto:
         print("\n[4] Shiu et al. (2024) 8 optogenetic activation & silencing assays...", flush=True)
-        opto = run_optogenetic_suite(sim, exact_brain, n_seeds=3)
+        opto = run_optogenetic_suite(sim, full_brain, n_seeds=3)
         for row in opto["assays"]:
-            print(f"  {row['assay']:38s} | {row['key_readout']:12s} | GT={row['gt_key_hz']:6.1f} Hz | Exact={row['exact_key_hz']:6.1f} Hz")
+            print(f"  {row['assay']:38s} | {row['key_readout']:12s} | GT={row['gt_key_hz']:6.1f} Hz | Full={row['exact_key_hz']:6.1f} Hz")
         print(f"  Summary: {opto['passed']}/{opto['total']} passed, named-neuron r = {opto['named_neuron_pearson_r']:.4f}", flush=True)
         report["optogenetics_shiu_2024"] = opto
 
@@ -835,12 +835,12 @@ def main():
         print("\n[5] Synthetic 15,000-neuron mammalian-cortex zero-shot transfer (tau_s=2ms, zero refit)...", flush=True)
         mam_res, mam_gt, mam_tr, mam_pr = run_mammalian_cortex_transfer(n_seeds=6)
         w20, w0 = mam_res["window_20_250ms"], mam_res["window_0_250ms"]
-        print(f"  20-250 ms: Exact ODE r={w20['exact_r']:.4f} ({w20['exact_rel_l2']*100:.2f}%) | Single-trial LOO ref r={w20['loo_ref_r']:.4f} ({w20['loo_ref_rel_l2']*100:.2f}%)")
-        print(f"   0-250 ms: Exact ODE r={w0['exact_r']:.4f} ({w0['exact_rel_l2']*100:.2f}%) | Single-trial LOO ref r={w0['loo_ref_r']:.4f} ({w0['loo_ref_rel_l2']*100:.2f}%)", flush=True)
+        print(f"  20-250 ms: Full ODE r={w20['exact_r']:.4f} ({w20['exact_rel_l2']*100:.2f}%) | Single-trial LOO ref r={w20['loo_ref_r']:.4f} ({w20['loo_ref_rel_l2']*100:.2f}%)")
+        print(f"   0-250 ms: Full ODE r={w0['exact_r']:.4f} ({w0['exact_rel_l2']*100:.2f}%) | Single-trial LOO ref r={w0['loo_ref_r']:.4f} ({w0['loo_ref_rel_l2']*100:.2f}%)", flush=True)
         report["mammalian_cortex_zero_shot"] = mam_res
         traj_archive["cortex_gt_mean"] = mam_gt
         traj_archive["cortex_gt_trials"] = mam_tr
-        traj_archive["cortex_exact"] = mam_pr
+        traj_archive["cortex_full"] = mam_pr
 
     print("\n[6] Systematic wall-clock runtime benchmark (median of 5 rollouts, 250 ms sim)...", flush=True)
     rt = benchmark_runtimes(sim, modes, sp_ports, ro_ports, fresh_reg["fresh_random_14port_pink"], n_runs=5)

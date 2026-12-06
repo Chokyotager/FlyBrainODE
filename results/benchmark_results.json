@@ -1,7 +1,7 @@
 {
   "environment": {
-    "timestamp_utc": "2026-12-06T19:51:18Z",
-    "git_commit": "372300f955ba71c269d52eed20128449f27910f9",
+    "timestamp_utc": "2026-12-06T20:03:21Z",
+    "git_commit": "7faec8897a9f787d6f4cfe699a8cafb8b9f0b42f",
     "git_dirty": true,
     "python": "3.12.16",
     "numpy": "2.5.4",
@@ -55,7 +55,7 @@
         }
       }
     },
-    "exact": {
+    "full": {
       "window_20_250ms": {
         "fresh_8": {
           "r": 0.9921,
@@ -645,6 +645,8 @@
     }
   },
   "unpooled_139255_neurons": {
+    "regime": "fresh_random_14port_pink",
+    "metric": "250ms_accumulated_counts",
     "r": 0.9822,
     "rel_l2": 0.1818,
     "pct_within_1_spike": 92.14
@@ -1035,24 +1037,24 @@
   },
   "runtimes_250ms": {
     "spiking_1seed_cpp": {
-      "median_ms": 254.62,
-      "min_ms": 252.99
+      "median_ms": 238.28,
+      "min_ms": 237.76
     },
-    "exact": {
-      "median_ms": 143.6,
-      "min_ms": 143.16
+    "full": {
+      "median_ms": 149.07,
+      "min_ms": 148.92
     },
     "distilled": {
       "median_ms": 5.74,
-      "min_ms": 5.74
+      "min_ms": 5.72
     },
     "symbolic": {
-      "median_ms": 5.5,
-      "min_ms": 5.48
+      "median_ms": 5.42,
+      "min_ms": 5.4
     },
     "high_level_symbolic": {
-      "median_ms": 2.12,
-      "min_ms": 2.11
+      "median_ms": 2.17,
+      "min_ms": 2.16
     }
   }
 }
