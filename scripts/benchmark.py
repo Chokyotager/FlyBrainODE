@@ -1,34 +1,45 @@
 #!/usr/bin/env python3
-"""Independent end-to-end reproduction of every headline number in FlyBrainODE.
+"""Independent end-to-end reproduction of every headline claim in FlyBrainODE.
 
-Builds the exact pinned sensory suites (`Train-14`, `Held-Out-4`, `OOD-5 + silent`, `Fresh-8`),
-runs the unmodified 139,255-neuron spiking LIF simulator (`cpp/shiu_sim.so`) with fixed random
-seeds, and evaluates all four zero-spiking ODE modes (`exact`, `distilled`, `symbolic`,
-`high_level_symbolic`), the single-trial spiking stochastic reference, all 139,255 individual
-neurons unpooled, and all 8 Shiu et al. (2024) optogenetic assays.
+Reproduces from scratch with pinned random seeds:
+  1. Unseen suites (`Held-Out-4`, `OOD-5 + silent`, `Fresh-8`) across all 4 zero-spiking ODE modes
+     and a true **leave-one-out** single-trial spiking stochastic reference, reported on BOTH the
+     active stimulus window (`20-250 ms`, excluding pre-onset baseline bins 0-1) AND the full
+     `0-250 ms` rollout.
+  2. Unpooled all-139,255 individual neuron firing-rate correlation on `fresh_random_14port_pink`.
+  3. Shiu et al. (2024) 8 optogenetic activation & silencing assays.
+  4. Zero-shot transfer to a synthetic 15,000-neuron mammalian-cortex E/I network (`tau_s = 2 ms`).
+  5. Systematic wall-clock runtime measurements across all 4 ODE modes and 1-seed spiking.
+  6. Full environment metadata, git commit hash, raw JSON metrics (`results/benchmark_results.json`),
+     and underlying binned simulation trajectories (`results/benchmark_trajectories.npz`).
 
 Usage:
   make build
   python3 scripts/fetch_flywire.py
-  python3 scripts/benchmark.py --out data/benchmark_results.json
+  python3 scripts/benchmark.py --out results/benchmark_results.json --traj-out results/benchmark_trajectories.npz
 """
 from __future__ import annotations
 
 import argparse
 import ctypes
+import datetime
 import json
+import os
+import platform
+import subprocess
 import sys
 import time
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 import numpy as np
+import scipy
 import scipy.sparse as sp
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
-from fly_brain import FlyBrainODE, PORT_NAMES, RO_NAMES, _default_flywire_npz
+from fly_brain import FlyBrainODE, PORT_NAMES, RO_NAMES, UNIVERSAL_PARAMS, _default_cpp_so, _default_flywire_npz
 
 NT_SIGN_FAST = np.array([+1.0, -1.0, -1.0, 0.0, 0.0, 0.0, 0.0], dtype=np.float32)
 
@@ -42,6 +53,8 @@ SEEDS = {
     "fresh8_pink_stimulus": 99999,
     "unpooled_139k_base": 7100,
     "optogenetics_base": 1000,
+    "mammalian_cortex_graph": 314159,
+    "mammalian_cortex_base": 8200,
     "seed_stride_regime": 100,
     "seed_stride_trial": 17,
 }
@@ -61,56 +74,70 @@ def _ptr(arr: Optional[np.ndarray], ctype):
     return arr.ctypes.data_as(ctypes.POINTER(ctype))
 
 
+def _load_shiu_lib(so_path: Optional[Path] = None):
+    so = Path(so_path) if so_path is not None else (REPO_ROOT / "cpp" / "shiu_sim.so")
+    if not so.exists():
+        raise FileNotFoundError(f"Missing {so}. Compile first with `make build`.")
+    lib = ctypes.CDLL(str(so))
+    pi64, pi32, pf32, pu8 = (ctypes.POINTER(t) for t in (ctypes.c_int64, ctypes.c_int32, ctypes.c_float, ctypes.c_uint8))
+    lib.sim_create.restype = ctypes.c_void_p
+    lib.sim_create.argtypes = [
+        ctypes.c_int32, ctypes.c_int64, pi64, pi32, pf32, pi32,
+        ctypes.c_float, ctypes.c_float, pf32, pf32, pi32, ctypes.c_int32,
+    ]
+    lib.sim_destroy.argtypes = [ctypes.c_void_p]
+    lib.sim_reset.argtypes = [
+        ctypes.c_void_p, pf32, pf32, pu8, pu8, pu8,
+        ctypes.c_int32, ctypes.c_int32, ctypes.c_uint64,
+    ]
+    lib.sim_run_binned.argtypes = [
+        ctypes.c_void_p, ctypes.c_int32, ctypes.c_int32,
+        ctypes.c_int32, pi32, pf32, ctypes.c_float,
+        ctypes.c_int32, pi32, pf32,
+        ctypes.c_int32, pi32, pi32,
+    ]
+    return lib
+
+
 class ShiuSpikingSim:
     """Thin ctypes interface to `cpp/shiu_sim.so` (Shiu et al. 2024 LIF with heterogeneous delays)."""
 
-    def __init__(self, npz_path: Optional[Path] = None, so_path: Optional[Path] = None):
-        npz = Path(npz_path) if npz_path is not None else _default_flywire_npz()
-        so = Path(so_path) if so_path is not None else (REPO_ROOT / "cpp" / "shiu_sim.so")
-        if not so.exists():
-            raise FileNotFoundError(f"Missing {so}. Compile first with `make build`.")
-        if not npz.exists():
-            raise FileNotFoundError(f"Missing {npz}. Fetch first with `python3 scripts/fetch_flywire.py`.")
-
-        lib = ctypes.CDLL(str(so))
-        pi64, pi32, pf32, pu8 = (ctypes.POINTER(t) for t in (ctypes.c_int64, ctypes.c_int32, ctypes.c_float, ctypes.c_uint8))
-        lib.sim_create.restype = ctypes.c_void_p
-        lib.sim_create.argtypes = [
-            ctypes.c_int32, ctypes.c_int64, pi64, pi32, pf32, pi32,
-            ctypes.c_float, ctypes.c_float, pf32, pf32, pi32, ctypes.c_int32,
-        ]
-        lib.sim_destroy.argtypes = [ctypes.c_void_p]
-        lib.sim_reset.argtypes = [
-            ctypes.c_void_p, pf32, pf32, pu8, pu8, pu8,
-            ctypes.c_int32, ctypes.c_int32, ctypes.c_uint64,
-        ]
-        lib.sim_run_binned.argtypes = [
-            ctypes.c_void_p, ctypes.c_int32, ctypes.c_int32,
-            ctypes.c_int32, pi32, pf32, ctypes.c_float,
-            ctypes.c_int32, pi32, pf32,
-            ctypes.c_int32, pi32, pi32,
-        ]
-        self._lib = lib
-
-        d = np.load(npz, allow_pickle=False)
-        self.n = int(len(d["roots"]))
-        self.dt = 0.5
-        self.tau_m = 20.0
-        self.tau_s = 5.0
-        self.v_thr = 7.0
-        self.tau_ref = 2.2
-        self.w_syn = 0.275
-        self.w_poi = 68.75  # 250 * 0.275 mV (Shiu et al. 2024 external Poisson drive)
-
-        src = d["src"].astype(np.int32)
-        dst = d["dst"].astype(np.int32)
-        syn = d["syn_count"].astype(np.float32)
-        signs = NT_SIGN_FAST[d["edge_nt"].astype(np.int32)]
-        keep_e = (syn >= 1.0) & (signs != 0.0)
-        src, dst, syn, signs = src[keep_e], dst[keep_e], syn[keep_e], signs[keep_e]
-        w = (syn * signs * self.w_syn).astype(np.float32)
-        rng = np.random.default_rng(SEEDS["het_delay_graph"])
-        dly = rng.integers(2, 7, size=len(src), dtype=np.int32)  # 1.0..3.0 ms in 0.5 ms ticks
+    def __init__(
+        self,
+        npz_path: Optional[Path] = None,
+        so_path: Optional[Path] = None,
+        custom_graph: Optional[dict] = None,
+    ):
+        self._lib = _load_shiu_lib(so_path)
+        if custom_graph is not None:
+            self.n = int(custom_graph["n"])
+            self.dt = float(custom_graph.get("dt", 0.5))
+            self.tau_m = float(custom_graph.get("tau_m", 20.0))
+            self.tau_s = float(custom_graph.get("tau_s", 5.0))
+            self.v_thr = float(custom_graph.get("v_thr", 7.0))
+            self.tau_ref = float(custom_graph.get("tau_ref", 2.2))
+            self.w_poi = float(custom_graph.get("w_poi", 68.75))
+            src = np.asarray(custom_graph["src"], dtype=np.int32)
+            dst = np.asarray(custom_graph["dst"], dtype=np.int32)
+            w = np.asarray(custom_graph["w"], dtype=np.float32)
+            dly = np.asarray(custom_graph["dly"], dtype=np.int32)
+        else:
+            npz = Path(npz_path) if npz_path is not None else _default_flywire_npz()
+            if not npz.exists():
+                raise FileNotFoundError(f"Missing {npz}. Fetch first with `python3 scripts/fetch_flywire.py`.")
+            d = np.load(npz, allow_pickle=False)
+            self.n = int(len(d["roots"]))
+            self.dt, self.tau_m, self.tau_s, self.v_thr, self.tau_ref = 0.5, 20.0, 5.0, 7.0, 2.2
+            self.w_poi = 68.75  # 250 * 0.275 mV (Shiu et al. 2024 external Poisson drive)
+            src = d["src"].astype(np.int32)
+            dst = d["dst"].astype(np.int32)
+            syn = d["syn_count"].astype(np.float32)
+            signs = NT_SIGN_FAST[d["edge_nt"].astype(np.int32)]
+            keep_e = (syn >= 1.0) & (signs != 0.0)
+            src, dst, syn, signs = src[keep_e], dst[keep_e], syn[keep_e], signs[keep_e]
+            w = (syn * signs * 0.275).astype(np.float32)
+            rng = np.random.default_rng(SEEDS["het_delay_graph"])
+            dly = rng.integers(2, 7, size=len(src), dtype=np.int32)
 
         order = np.lexsort((dst, src))
         src = np.ascontiguousarray(src[order], dtype=np.int32)
@@ -125,7 +152,7 @@ class ShiuSpikingSim:
         tm_arr = np.full(self.n, self.tau_m, dtype=np.float32)
         vt_arr = np.full(self.n, self.v_thr, dtype=np.float32)
         rf_arr = np.full(self.n, max(1, int(round(self.tau_ref / self.dt))), dtype=np.int32)
-        self._h = lib.sim_create(
+        self._h = self._lib.sim_create(
             self.n, len(dst),
             _ptr(ip, ctypes.c_int64), _ptr(dst, ctypes.c_int32),
             _ptr(w, ctypes.c_float), _ptr(dly, ctypes.c_int32),
@@ -381,6 +408,18 @@ def run_gt_suite(
     return names, arr.mean(axis=1), arr
 
 
+def single_trial_loo_ref(trials_arr: np.ndarray, idx_slice: Optional[List[int]] = None, start_bin: int = 2) -> Tuple[float, float]:
+    """True leave-one-out single-trial spiking reference (never includes trial s in its own mean)."""
+    tr = trials_arr if idx_slice is None else trials_arr[idx_slice]
+    n_s = tr.shape[1]
+    rs, rels = [], []
+    for s in range(n_s):
+        loo_mean = np.delete(tr, s, axis=1).mean(axis=1)
+        r, rel = corr_and_rel(loo_mean[:, start_bin:], tr[:, s, start_bin:])
+        rs.append(r); rels.append(rel)
+    return round(float(np.mean(rs)), 4), round(float(np.mean(rels)), 4)
+
+
 def run_optogenetic_suite(sim: ShiuSpikingSim, exact_brain: FlyBrainODE, n_seeds: int = 3) -> Dict[str, object]:
     meta = exact_brain.exact.meta
     sc, cc, sub, pt, sd, nt = (meta[k] for k in ("super_class", "class", "sub_class", "primary_type", "side", "neuron_nt"))
@@ -478,12 +517,9 @@ def run_optogenetic_suite(sim: ShiuSpikingSim, exact_brain: FlyBrainODE, n_seeds
     z_g, z_e = rm["3_sez_relay_silencing_blocks_feeding"]["gt_hz"]["proboscis_MN"], rm["3_sez_relay_silencing_blocks_feeding"]["exact_hz"]["proboscis_MN"]
     g_g, g_e = rm["4_antennal_grooming_circuit"]["gt_hz"]["DN_groom_ant"], rm["4_antennal_grooming_circuit"]["exact_hz"]["DN_groom_ant"]
     l_g, l_e = rm["5_looming_escape_takeoff"]["gt_hz"]["DN_escape"], rm["5_looming_escape_takeoff"]["exact_hz"]["DN_escape"]
-    r6_g = rm["6_unilateral_right_looming_asymmetry"]["gt_hz"]
-    r6_e = rm["6_unilateral_right_looming_asymmetry"]["exact_hz"]
-    r7_g = rm["7_unilateral_left_odour_steering"]["gt_hz"]
-    r7_e = rm["7_unilateral_left_odour_steering"]["exact_hz"]
-    r8_g = rm["8_direct_mdn_moonwalker_activation"]["gt_hz"]
-    r8_e = rm["8_direct_mdn_moonwalker_activation"]["exact_hz"]
+    r6_g, r6_e = rm["6_unilateral_right_looming_asymmetry"]["gt_hz"], rm["6_unilateral_right_looming_asymmetry"]["exact_hz"]
+    r7_g, r7_e = rm["7_unilateral_left_odour_steering"]["gt_hz"], rm["7_unilateral_left_odour_steering"]["exact_hz"]
+    r8_g, r8_e = rm["8_direct_mdn_moonwalker_activation"]["gt_hz"], rm["8_direct_mdn_moonwalker_activation"]["exact_hz"]
 
     checks = [
         _chk("1. Sugar drives proboscis MNs (>20 Hz)", s_g > 20, s_e > 20),
@@ -506,17 +542,151 @@ def run_optogenetic_suite(sim: ShiuSpikingSim, exact_brain: FlyBrainODE, n_seeds
     }
 
 
+def run_mammalian_cortex_transfer(n_seeds: int = 6) -> Tuple[Dict[str, object], np.ndarray, np.ndarray, np.ndarray]:
+    """Zero-shot transfer to a synthetic 15,000-neuron E/I mammalian cortex (`tau_m=10, tau_s=2, v_thr=15, tau_ref=2ms`)."""
+    rng = np.random.default_rng(SEEDS["mammalian_cortex_graph"])
+    n_c = 15000
+    nt_c = (rng.random(n_c) >= 0.80).astype(np.int32)
+    nt_c[:800] = 0
+    sp_c = {f"c{k}": np.arange(k * 200, (k + 1) * 200, dtype=np.int32) for k in range(4)}
+    rp_c = {f"o{k}": np.arange(n_c - (4 - k) * 250, n_c - (3 - k) * 250, dtype=np.int32) for k in range(4)}
+    s_c = np.repeat(np.arange(n_c, dtype=np.int32), 20)
+    d_c = rng.integers(0, n_c, size=len(s_c), dtype=np.int32)
+    syn_c = np.clip(np.round(np.exp(rng.normal(1.2, 0.9, len(s_c)))), 1.0, 150.0).astype(np.float32)
+    w_c = (syn_c * np.where(nt_c[s_c] == 0, 1.0, -1.0) * 1.90).astype(np.float32)
+    dl_c = rng.integers(2, 7, size=len(s_c), dtype=np.int32)
+
+    sim_c = ShiuSpikingSim(custom_graph=dict(n=n_c, src=s_c, dst=d_c, w=w_c, dly=dl_c, dt=0.5, tau_m=10.0, tau_s=2.0, v_thr=15.0, tau_ref=1.5, w_poi=150.0))
+    t_m = np.linspace(0.0, 1.0, 500)
+    w_mam = {
+        "c0": (180 * ((t_m > 0.08) & (t_m < 0.78))).astype(np.float32),
+        "c1": (160 * (0.5 + 0.5 * np.sin(2 * np.pi * 2.5 * t_m)) * (t_m > 0.10)).astype(np.float32),
+        "c2": (200 * ((t_m > 0.30) & (t_m < 0.85))).astype(np.float32),
+        "c3": (140 * ((t_m > 0.15) & (t_m < 0.65))).astype(np.float32),
+    }
+
+    ro_arrs = [rp_c[f"o{k}"] for k in range(4)]
+    rec_ro = np.concatenate(ro_arrs).astype(np.int32)
+    offs = np.cumsum([0] + [len(g) for g in ro_arrs])
+    p_idx, p_hz = make_port_stim(sp_c, w_mam)
+    trials = []
+    for s in range(n_seeds):
+        m = sim_c.run_binned(500, 20, rec_ro, p_idx, p_hz, seed=SEEDS["mammalian_cortex_base"] + s * SEEDS["seed_stride_trial"])
+        trials.append(np.column_stack([m[:, offs[g]:offs[g + 1]].sum(1) for g in range(4)]).astype(np.float32))
+    tr_arr = np.stack(trials, axis=0)  # [n_seeds, 25, 4]
+    gt_mean = tr_arr.mean(axis=0)
+
+    # Run `cpp/flybrain_ode.so` directly with the SAME 4 universal constants (zero refit!)
+    lib = ctypes.CDLL(str(_default_cpp_so()))
+    pi64, pi32, pf32, pu8, pi8 = (ctypes.POINTER(t) for t in (ctypes.c_int64, ctypes.c_int32, ctypes.c_float, ctypes.c_uint8, ctypes.c_int8))
+    lib.fp_create_ex.restype = ctypes.c_void_p
+    lib.fp_create_ex.argtypes = [ctypes.c_int32, ctypes.c_int64, pi64, pi32, pf32, pi32, pu8, ctypes.c_int32, pi8, ctypes.c_int32, pi8, ctypes.c_float, ctypes.c_float]
+    lib.fp_destroy.argtypes = [ctypes.c_void_p]
+    lib.fp_set_delta_eps.argtypes = [ctypes.c_void_p, ctypes.c_float, ctypes.c_float]
+    lib.fp_set_biophysics.argtypes = [ctypes.c_void_p] + [ctypes.c_float] * 5
+    lib.fp_set_params.argtypes = [ctypes.c_void_p] + [ctypes.c_float] * 11 + [pf32, pf32, pf32]
+    lib.fp_run_binned.argtypes = [ctypes.c_void_p, ctypes.c_int32, ctypes.c_int32, pf32, pf32]
+
+    po = np.full(n_c, -1, dtype=np.int8)
+    for k in range(4): po[sp_c[f"c{k}"]] = k
+    ro = np.full(n_c, -1, dtype=np.int8)
+    for k in range(4): ro[rp_c[f"o{k}"]] = k
+    cc = np.zeros(n_c, dtype=np.uint8)
+    h = lib.fp_create_ex(
+        n_c, len(sim_c.ix),
+        sim_c.ip.ctypes.data_as(pi64), sim_c.ix.ctypes.data_as(pi32),
+        sim_c.w.ctypes.data_as(pf32), sim_c.dly.ctypes.data_as(pi32),
+        cc.ctypes.data_as(pu8), 4, po.ctypes.data_as(pi8), 4, ro.ctypes.data_as(pi8),
+        ctypes.c_float(0.5), ctypes.c_float(1.0),
+    )
+    lib.fp_set_delta_eps(h, ctypes.c_float(5e-4), ctypes.c_float(0.02))
+    lib.fp_set_biophysics(h, ctypes.c_float(10.0), ctypes.c_float(2.0), ctypes.c_float(15.0), ctypes.c_float(2.0), ctypes.c_float(150.0))
+    ones4, zeros4 = np.ones(4, dtype=np.float32), np.zeros(4, dtype=np.float32)
+    p = UNIVERSAL_PARAMS
+    lib.fp_set_params(
+        h,
+        ctypes.c_float(p["tau_base_ms"]), ctypes.c_float(p["c_adapt_tau"]),
+        ctypes.c_float(p["c_bs"]), ctypes.c_float(p["c_res"]),
+        ctypes.c_float(p["c_var_scale"]), ctypes.c_float(1.0),
+        ctypes.c_float(0.0), ctypes.c_float(1.0), ctypes.c_float(1.0), ctypes.c_float(0.0),
+        ctypes.c_float(p["sigma_0"]),
+        ones4.ctypes.data_as(pf32), zeros4.ctypes.data_as(pf32), ones4.ctypes.data_as(pf32),
+    )
+    S_1ms = np.ascontiguousarray(np.column_stack([w_mam[f"c{k}"].reshape(250, 2).mean(1) for k in range(4)]), dtype=np.float32)
+    pred = np.zeros((25, 4), dtype=np.float32)
+    lib.fp_run_binned(h, 250, 10, S_1ms.ctypes.data_as(pf32), pred.ctypes.data_as(pf32))
+    lib.fp_destroy(h)
+
+    r20, e20 = corr_and_rel(gt_mean[2:], pred[2:])
+    r0, e0 = corr_and_rel(gt_mean, pred)
+    loo20 = single_trial_loo_ref(tr_arr[None], start_bin=2)
+    loo0 = single_trial_loo_ref(tr_arr[None], start_bin=0)
+    res = {
+        "n_neurons": n_c,
+        "biophysics": {"tau_m_ms": 10.0, "tau_s_ms": 2.0, "v_thr_mv": 15.0, "tau_ref_ms": 2.0, "w_poi_mv": 150.0},
+        "window_20_250ms": {"exact_r": round(r20, 4), "exact_rel_l2": round(e20, 4), "loo_ref_r": loo20[0], "loo_ref_rel_l2": loo20[1]},
+        "window_0_250ms": {"exact_r": round(r0, 4), "exact_rel_l2": round(e0, 4), "loo_ref_r": loo0[0], "loo_ref_rel_l2": loo0[1]},
+    }
+    return res, gt_mean, tr_arr, pred
+
+
+def benchmark_runtimes(sim: ShiuSpikingSim, modes: Dict[str, FlyBrainODE], sp_ports, ro_ports, w_probe: Dict[str, np.ndarray], n_runs: int = 5) -> Dict[str, Dict[str, float]]:
+    """Measure median wall-clock rollout time (ms) for 250 ms simulation across all modes + 1-seed spiking."""
+    ro_arrs = [ro_ports[k] for k in RO_NAMES]
+    rec_ro = np.concatenate(ro_arrs).astype(np.int32)
+    p_idx, p_hz = make_port_stim(sp_ports, w_probe)
+
+    # Warmup + timed runs for 1-seed spiking simulator
+    sim.run_binned(500, 20, rec_ro, p_idx, p_hz, seed=991)
+    ts_spk = []
+    for i in range(n_runs):
+        t0 = time.perf_counter()
+        sim.run_binned(500, 20, rec_ro, p_idx, p_hz, seed=992 + i)
+        ts_spk.append((time.perf_counter() - t0) * 1000.0)
+    out: Dict[str, Dict[str, float]] = {"spiking_1seed_cpp": {"median_ms": round(float(np.median(ts_spk)), 2), "min_ms": round(float(np.min(ts_spk)), 2)}}
+
+    for mname, mdl in modes.items():
+        mdl.run(w_probe)  # warmup
+        ts = []
+        for _ in range(n_runs):
+            t0 = time.perf_counter()
+            mdl.run(w_probe)
+            ts.append((time.perf_counter() - t0) * 1000.0)
+        out[mname] = {"median_ms": round(float(np.median(ts)), 2), "min_ms": round(float(np.min(ts)), 2)}
+    return out
+
+
+def collect_environment() -> Dict[str, object]:
+    def _git(args):
+        try:
+            return subprocess.check_output(["git", *args], cwd=str(REPO_ROOT), text=True, stderr=subprocess.DEVNULL).strip()
+        except Exception:
+            return "unknown"
+    return {
+        "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "git_commit": _git(["rev-parse", "HEAD"]),
+        "git_dirty": bool(_git(["status", "--porcelain"])),
+        "python": sys.version.split()[0],
+        "numpy": np.__version__,
+        "scipy": scipy.__version__,
+        "platform": platform.platform(),
+        "cpu_count": os.cpu_count(),
+    }
+
+
 def main():
     ap = argparse.ArgumentParser(description="Reproduce all FlyBrainODE benchmark suites from scratch.")
-    ap.add_argument("--out", type=str, default=str(REPO_ROOT / "data" / "benchmark_results.json"), help="Output JSON path")
+    ap.add_argument("--out", type=str, default=str(REPO_ROOT / "results" / "benchmark_results.json"), help="Output JSON path")
+    ap.add_argument("--traj-out", type=str, default=str(REPO_ROOT / "results" / "benchmark_trajectories.npz"), help="Output NPZ trajectories path")
     ap.add_argument("--skip-opto", action="store_true", help="Skip the 8 Shiu optogenetic assays")
     ap.add_argument("--skip-139k", action="store_true", help="Skip the 139,255 individual neuron scatter")
+    ap.add_argument("--skip-cortex", action="store_true", help="Skip synthetic mammalian cortex transfer")
     args = ap.parse_args()
 
     t0 = time.time()
-    print("=" * 78)
-    print("  FlyBrainODE Independent Benchmark Reproduction (Pinned Seeds)")
-    print("=" * 78, flush=True)
+    print("=" * 84)
+    print("  FlyBrainODE Independent Benchmark Reproduction (Pinned Seeds, True LOO Reference)")
+    print("=" * 84, flush=True)
 
     sim = ShiuSpikingSim()
     exact_brain = FlyBrainODE(mode="exact", backend="auto")
@@ -538,61 +708,96 @@ def main():
     act_ood = [i for i, nm in enumerate(ood_names) if nm != "ood_silent"]
     sil_idx = ood_names.index("ood_silent")
 
-    # Compute single-trial stochastic reference (mean over individual seeds vs. leave-one-out / ensemble mean)
-    def single_trial_ref(trials_arr, gt_mean, idx_slice=None):
-        tr = trials_arr if idx_slice is None else trials_arr[idx_slice]
-        gm = gt_mean if idx_slice is None else gt_mean[idx_slice]
-        rs, rels = [], []
-        for s in range(tr.shape[1]):
-            r, rel = corr_and_rel(gm[:, 2:], tr[:, s, 2:])
-            rs.append(r); rels.append(rel)
-        return round(float(np.mean(rs)), 4), round(float(np.mean(rels)), 4)
+    # True leave-one-out single-trial spiking stochastic reference on BOTH windows (20-250ms & 0-250ms)
+    loo_ho_20, loo_ho_0 = single_trial_loo_ref(Y_ho_tr, start_bin=2), single_trial_loo_ref(Y_ho_tr, start_bin=0)
+    loo_ood_20, loo_ood_0 = single_trial_loo_ref(Y_ood_tr, act_ood, start_bin=2), single_trial_loo_ref(Y_ood_tr, act_ood, start_bin=0)
+    loo_fr_20, loo_fr_0 = single_trial_loo_ref(Y_fr_tr, start_bin=2), single_trial_loo_ref(Y_fr_tr, start_bin=0)
 
-    ref_ho = single_trial_ref(Y_ho_tr, Y_ho_gt)
-    ref_ood = single_trial_ref(Y_ood_tr, Y_ood_gt, act_ood)
-    ref_fr = single_trial_ref(Y_fr_tr, Y_fr_gt)
-
-    print("\n[2] Evaluating all 4 zero-spiking ODE modes across Held-Out-4, OOD-5, Fresh-8:", flush=True)
-    header = f"  {'Model':22s} | {'Fresh-8 (r / L2)':18s} | {'OOD-5 (r / L2)':18s} | {'Held-Out-4 (r / L2)':19s} | {'Silent':8s}"
-    print(header)
-    print("  " + "-" * (len(header) - 2))
-    print(f"  {'Single-trial spiking':22s} | {ref_fr[0]:.4f} ({ref_fr[1]*100:5.2f}%)   | {ref_ood[0]:.4f} ({ref_ood[1]*100:5.2f}%)   | {ref_ho[0]:.4f} ({ref_ho[1]*100:5.2f}%)    | 0.000000")
+    print("\n[2] Active window 20-250 ms (bins 2..24, excluding pre-onset baseline 0-20 ms):", flush=True)
+    hdr = f"  {'Model':22s} | {'Fresh-8 (r / L2)':18s} | {'OOD-5 (r / L2)':18s} | {'Held-Out-4 (r / L2)':19s} | {'Silent':8s}"
+    print(hdr); print("  " + "-" * (len(hdr) - 2))
+    print(f"  {'Single-trial LOO ref':22s} | {loo_fr_20[0]:.4f} ({loo_fr_20[1]*100:5.2f}%)   | {loo_ood_20[0]:.4f} ({loo_ood_20[1]*100:5.2f}%)   | {loo_ho_20[0]:.4f} ({loo_ho_20[1]*100:5.2f}%)    | 0.000000")
 
     suite_summary: Dict[str, dict] = {
-        "single_trial_spiking_reference": {
-            "fresh_8": {"r": ref_fr[0], "rel_l2": ref_fr[1]},
-            "ood_5": {"r": ref_ood[0], "rel_l2": ref_ood[1]},
-            "held_out_4": {"r": ref_ho[0], "rel_l2": ref_ho[1]},
+        "single_trial_spiking_loo_reference": {
+            "window_20_250ms": {
+                "fresh_8": {"r": loo_fr_20[0], "rel_l2": loo_fr_20[1]},
+                "ood_5": {"r": loo_ood_20[0], "rel_l2": loo_ood_20[1]},
+                "held_out_4": {"r": loo_ho_20[0], "rel_l2": loo_ho_20[1]},
+            },
+            "window_0_250ms": {
+                "fresh_8": {"r": loo_fr_0[0], "rel_l2": loo_fr_0[1]},
+                "ood_5": {"r": loo_ood_0[0], "rel_l2": loo_ood_0[1]},
+                "held_out_4": {"r": loo_ho_0[0], "rel_l2": loo_ho_0[1]},
+            },
         }
     }
+
+    traj_archive: Dict[str, np.ndarray] = {
+        "heldout_names": np.asarray(ho_names),
+        "ood_names": np.asarray(ood_names),
+        "fresh8_names": np.asarray(fr_names),
+        "heldout_gt_mean": Y_ho_gt, "heldout_gt_trials": Y_ho_tr,
+        "ood_gt_mean": Y_ood_gt, "ood_gt_trials": Y_ood_tr,
+        "fresh8_gt_mean": Y_fr_gt, "fresh8_gt_trials": Y_fr_tr,
+    }
+    full_win_rows = []
 
     for mname, mdl in modes.items():
         y_ho = np.stack([mdl.run(w)["motor_bins"] for w in held_reg.values()], 0)
         y_ood = np.stack([mdl.run(w)["motor_bins"] for w in ood_reg.values()], 0)
         y_fr = np.stack([mdl.run(w)["motor_bins"] for w in fresh_reg.values()], 0)
+        traj_archive[f"heldout_{mname}"] = y_ho
+        traj_archive[f"ood_{mname}"] = y_ood
+        traj_archive[f"fresh8_{mname}"] = y_fr
 
         r_ho, e_ho = corr_and_rel(Y_ho_gt[:, 2:], y_ho[:, 2:])
         r_ood, e_ood = corr_and_rel(Y_ood_gt[act_ood, 2:], y_ood[act_ood, 2:])
         r_fr, e_fr = corr_and_rel(Y_fr_gt[:, 2:], y_fr[:, 2:])
+
+        r_ho0, e_ho0 = corr_and_rel(Y_ho_gt, y_ho)
+        r_ood0, e_ood0 = corr_and_rel(Y_ood_gt[act_ood], y_ood[act_ood])
+        r_fr0, e_fr0 = corr_and_rel(Y_fr_gt, y_fr)
         sil_max = float(np.abs(y_ood[sil_idx]).max())
+
         print(f"  {mname:22s} | {r_fr:.4f} ({e_fr*100:5.2f}%)   | {r_ood:.4f} ({e_ood*100:5.2f}%)   | {r_ho:.4f} ({e_ho*100:5.2f}%)    | {sil_max:.6f}", flush=True)
+        full_win_rows.append((mname, r_fr0, e_fr0, r_ood0, e_ood0, r_ho0, e_ho0, sil_max))
 
         per_reg = {}
         for s_lbl, r_names, y_g, y_p in [("held_out", ho_names, Y_ho_gt, y_ho), ("ood", ood_names, Y_ood_gt, y_ood), ("fresh_8", fr_names, Y_fr_gt, y_fr)]:
             per_reg[s_lbl] = {}
             for i, rn in enumerate(r_names):
-                rr, ee = corr_and_rel(y_g[i, 2:], y_p[i, 2:])
-                per_reg[s_lbl][rn] = {"r": round(rr, 4), "rel_l2": round(ee, 4)}
+                rr20, ee20 = corr_and_rel(y_g[i, 2:], y_p[i, 2:])
+                rr0, ee0 = corr_and_rel(y_g[i], y_p[i])
+                per_reg[s_lbl][rn] = {"r_20_250ms": round(rr20, 4), "rel_l2_20_250ms": round(ee20, 4), "r_0_250ms": round(rr0, 4), "rel_l2_0_250ms": round(ee0, 4)}
 
         suite_summary[mname] = {
-            "fresh_8": {"r": round(r_fr, 4), "rel_l2": round(e_fr, 4)},
-            "ood_5": {"r": round(r_ood, 4), "rel_l2": round(e_ood, 4)},
-            "held_out_4": {"r": round(r_ho, 4), "rel_l2": round(e_ho, 4)},
+            "window_20_250ms": {
+                "fresh_8": {"r": round(r_fr, 4), "rel_l2": round(e_fr, 4)},
+                "ood_5": {"r": round(r_ood, 4), "rel_l2": round(e_ood, 4)},
+                "held_out_4": {"r": round(r_ho, 4), "rel_l2": round(e_ho, 4)},
+            },
+            "window_0_250ms": {
+                "fresh_8": {"r": round(r_fr0, 4), "rel_l2": round(e_fr0, 4)},
+                "ood_5": {"r": round(r_ood0, 4), "rel_l2": round(e_ood0, 4)},
+                "held_out_4": {"r": round(r_ho0, 4), "rel_l2": round(e_ho0, 4)},
+            },
             "silent_max": sil_max,
             "per_regime": per_reg,
         }
 
-    report: Dict[str, object] = {"seeds": SEEDS, "suites": suite_summary}
+    print("\n[2b] Full window 0-250 ms (all 25 bins including onset transient):", flush=True)
+    print(hdr); print("  " + "-" * (len(hdr) - 2))
+    print(f"  {'Single-trial LOO ref':22s} | {loo_fr_0[0]:.4f} ({loo_fr_0[1]*100:5.2f}%)   | {loo_ood_0[0]:.4f} ({loo_ood_0[1]*100:5.2f}%)   | {loo_ho_0[0]:.4f} ({loo_ho_0[1]*100:5.2f}%)    | 0.000000")
+    for mname, r_fr0, e_fr0, r_ood0, e_ood0, r_ho0, e_ho0, sil_max in full_win_rows:
+        print(f"  {mname:22s} | {r_fr0:.4f} ({e_fr0*100:5.2f}%)   | {r_ood0:.4f} ({e_ood0*100:5.2f}%)   | {r_ho0:.4f} ({e_ho0*100:5.2f}%)    | {sil_max:.6f}")
+
+    report: Dict[str, object] = {
+        "environment": collect_environment(),
+        "seeds": SEEDS,
+        "window_note": "window_20_250ms excludes pre-onset baseline bins 0-1 (stimuli start at 12.5-25 ms); window_0_250ms includes all 25 bins.",
+        "suites": suite_summary,
+    }
 
     if not args.skip_139k:
         print("\n[3] Unpooled all-139,255 individual neuron check (`fresh_random_14port_pink`)...", flush=True)
@@ -609,11 +814,7 @@ def main():
         for t_step in range(250):
             exact_brain.exact.step_raw(S_pink_1ms[t_step])
             if exact_brain.exact.backend == "cpp":
-                exact_brain.exact._lib.fp_get_rates(
-                    exact_brain.exact._h, sim.n,
-                    all_idx.ctypes.data_as(exact_brain.exact._pi32),
-                    rb.ctypes.data_as(exact_brain.exact._pf32),
-                )
+                exact_brain.exact._lib.fp_get_rates(exact_brain.exact._h, sim.n, all_idx.ctypes.data_as(exact_brain.exact._pi32), rb.ctypes.data_as(exact_brain.exact._pf32))
                 ex_139k += rb
             else:
                 ex_139k += exact_brain.exact._r
@@ -630,11 +831,31 @@ def main():
         print(f"  Summary: {opto['passed']}/{opto['total']} passed, named-neuron r = {opto['named_neuron_pearson_r']:.4f}", flush=True)
         report["optogenetics_shiu_2024"] = opto
 
+    if not args.skip_cortex:
+        print("\n[5] Synthetic 15,000-neuron mammalian-cortex zero-shot transfer (tau_s=2ms, zero refit)...", flush=True)
+        mam_res, mam_gt, mam_tr, mam_pr = run_mammalian_cortex_transfer(n_seeds=6)
+        w20, w0 = mam_res["window_20_250ms"], mam_res["window_0_250ms"]
+        print(f"  20-250 ms: Exact ODE r={w20['exact_r']:.4f} ({w20['exact_rel_l2']*100:.2f}%) | Single-trial LOO ref r={w20['loo_ref_r']:.4f} ({w20['loo_ref_rel_l2']*100:.2f}%)")
+        print(f"   0-250 ms: Exact ODE r={w0['exact_r']:.4f} ({w0['exact_rel_l2']*100:.2f}%) | Single-trial LOO ref r={w0['loo_ref_r']:.4f} ({w0['loo_ref_rel_l2']*100:.2f}%)", flush=True)
+        report["mammalian_cortex_zero_shot"] = mam_res
+        traj_archive["cortex_gt_mean"] = mam_gt
+        traj_archive["cortex_gt_trials"] = mam_tr
+        traj_archive["cortex_exact"] = mam_pr
+
+    print("\n[6] Systematic wall-clock runtime benchmark (median of 5 rollouts, 250 ms sim)...", flush=True)
+    rt = benchmark_runtimes(sim, modes, sp_ports, ro_ports, fresh_reg["fresh_random_14port_pink"], n_runs=5)
+    for k, v in rt.items():
+        print(f"  {k:22s}: median = {v['median_ms']:6.2f} ms (min = {v['min_ms']:6.2f} ms)")
+    report["runtimes_250ms"] = rt
+
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, indent=2))
-    print(f"\nSaved raw benchmark results to {out_path} ({time.time() - t0:.1f}s)")
-    print("=" * 78)
+    traj_path = Path(args.traj_out)
+    traj_path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(traj_path, **traj_archive)
+    print(f"\nSaved metrics to {out_path} and trajectories ({traj_path.stat().st_size:,} bytes) to {traj_path} in {time.time() - t0:.1f}s")
+    print("=" * 84)
 
 
 if __name__ == "__main__":

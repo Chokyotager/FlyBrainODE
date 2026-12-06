@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-leak distillation script for FlyBrainODE compact ODEs (PyTorch).
+"""Zero-leak distillation, weight export, and neuropil-scaling sweep for FlyBrainODE (PyTorch).
 
 Trains compact continuous-time Dale's-law ODEs strictly from:
   1. The 14 basic training regimes (`Train-14`, 6-seed spiking GT from `cpp/shiu_sim.so`), AND
@@ -9,9 +9,10 @@ ZERO overlap with the held-out evaluation suites (`Held-Out-4`, `OOD-5`, `Fresh-
 Requires PyTorch (`pip install torch`) in addition to `requirements.txt`.
 
 Usage:
-  python3 scripts/distill.py --model high_level_symbolic --out data/distilled_hl.json
-  python3 scripts/distill.py --model symbolic --out data/distilled_sym.json
-  python3 scripts/distill.py --model distilled --out data/distilled_30np.json
+  python3 scripts/distill.py --model distilled --export data/distilled_30neuropils.json
+  python3 scripts/distill.py --model symbolic --export data/symbolic_params.json
+  python3 scripts/distill.py --model high_level_symbolic --export data/high_level_params.json
+  python3 scripts/distill.py --scaling-sweep --out data/scaling_sweep.json
 """
 from __future__ import annotations
 
@@ -146,11 +147,9 @@ class DistilledNeuropilNet(nn.Module):
         W_io_sub, W_io_sh = F.softplus(self.r_W_io_sub), F.softplus(self.r_W_io_sh)
         osc = torch.exp(self.log_out_scale)
 
-        s1 = torch.zeros(B, 14, device=S_2ms.device)
-        s2 = torch.zeros(B, 14, device=S_2ms.device)
+        s1 = torch.zeros(B, 14, device=S_2ms.device); s2 = torch.zeros_like(s1)
         p1p = torch.zeros_like(s1); p2p = torch.zeros_like(s2)
-        e = torch.zeros(B, self.n_e, device=S_2ms.device)
-        inh = torch.zeros(B, self.n_i, device=S_2ms.device)
+        e = torch.zeros(B, self.n_e, device=S_2ms.device); inh = torch.zeros(B, self.n_i, device=S_2ms.device)
         outs = []
         for t in range(T2):
             s1 = dec_s * s1 + (1.0 - dec_s) * p1p
@@ -162,6 +161,35 @@ class DistilledNeuropilNet(nn.Module):
             inh = dec_i * inh + (1.0 - dec_i) * i_inf
             outs.append(osc * F.relu(e @ W_eo.T + s1 @ W_so.T - inh @ W_io_sub.T) / (1.0 + inh @ W_io_sh.T))
         return torch.stack(outs, dim=1).reshape(B, 25, 5, 4).sum(dim=2)
+
+    def export_params(self) -> Dict[str, object]:
+        with torch.no_grad():
+            eye_e, eye_i = torch.eye(self.n_e), torch.eye(self.n_i)
+            return {
+                "dt_ms": self.dt_ms,
+                "exc_neuropils": list(EXC_NEUROPILS[:self.n_e]),
+                "inh_neuropils": list(INH_NEUROPILS[:self.n_i]),
+                "K1": torch.exp(self.log_K1).clamp(0.03, 5.0).numpy().round(4).tolist(),
+                "K2": torch.exp(self.log_K2).clamp(0.03, 5.0).numpy().round(4).tolist(),
+                "tau_s": (2.0 + 25.0 * torch.sigmoid(self.raw_tau_s)).numpy().round(4).tolist(),
+                "tau_e": (2.5 + 110.0 * torch.sigmoid(self.raw_tau_e)).numpy().round(4).tolist(),
+                "tau_i": (2.5 + 150.0 * torch.sigmoid(self.raw_tau_i)).numpy().round(4).tolist(),
+                "W_se1": F.softplus(self.r_W_se1).numpy().round(4).tolist(),
+                "W_se2": F.softplus(self.r_W_se2).numpy().round(4).tolist(),
+                "W_ee": (F.softplus(self.r_W_ee) * (1.0 - eye_e)).numpy().round(4).tolist(),
+                "W_ie_sub": F.softplus(self.r_W_ie_sub).numpy().round(4).tolist(),
+                "W_ie_sh": F.softplus(self.r_W_ie_sh).numpy().round(4).tolist(),
+                "W_si1": F.softplus(self.r_W_si1).numpy().round(4).tolist(),
+                "W_si2": F.softplus(self.r_W_si2).numpy().round(4).tolist(),
+                "W_ei": F.softplus(self.r_W_ei).numpy().round(4).tolist(),
+                "W_ii_sub": (F.softplus(self.r_W_ii_sub) * (1.0 - eye_i)).numpy().round(4).tolist(),
+                "W_ii_sh": (F.softplus(self.r_W_ii_sh) * (1.0 - eye_i)).numpy().round(4).tolist(),
+                "W_eo": F.softplus(self.r_W_eo).numpy().round(4).tolist(),
+                "W_so": F.softplus(self.r_W_so).numpy().round(4).tolist(),
+                "W_io_sub": F.softplus(self.r_W_io_sub).numpy().round(4).tolist(),
+                "W_io_sh": F.softplus(self.r_W_io_sh).numpy().round(4).tolist(),
+                "out_scale": torch.exp(self.log_out_scale).numpy().round(4).tolist(),
+            }
 
 
 class SymbolicAnatomicalNet(nn.Module):
@@ -221,9 +249,34 @@ class SymbolicAnatomicalNet(nn.Module):
             outs.append(osc * F.relu(e @ W_eo + ue @ W_so - inh @ W_io_sub) / (1.0 + inh @ W_io_sh))
         return torch.stack(outs, dim=1).reshape(B, 25, 5, 4).mean(dim=2)
 
+    def export_params(self) -> Dict[str, object]:
+        with torch.no_grad():
+            return {
+                "K": (0.08 + F.softplus(self.log_K)).numpy().round(4).tolist(),
+                "tau_s": (1.5 + F.softplus(self.log_tau_s)).numpy().round(4).tolist(),
+                "g_ph": F.softplus(self.raw_phasic).numpy().round(4).tolist(),
+                "w_pe": F.softplus(self.raw_w_pe).numpy().round(4).tolist(),
+                "w_pp": F.softplus(self.raw_w_pp).numpy().round(4).tolist(),
+                "w_pb": F.softplus(self.raw_w_pb).numpy().round(4).tolist(),
+                "w_bit": round(float(F.softplus(self.raw_w_bit).item()), 4),
+                "tau_e": (2.0 + F.softplus(self.log_tau_e)).numpy().round(4).tolist(),
+                "tau_i": (2.0 + F.softplus(self.log_tau_i)).numpy().round(4).tolist(),
+                "W_ee": F.softplus(self.raw_W_ee).numpy().round(4).tolist(),
+                "W_ie_sub": F.softplus(self.raw_W_ie_sub).numpy().round(4).tolist(),
+                "W_ie_sh": F.softplus(self.raw_W_ie_sh).numpy().round(4).tolist(),
+                "W_ei": F.softplus(self.raw_W_ei).numpy().round(4).tolist(),
+                "W_ii_sub": F.softplus(self.raw_W_ii_sub).numpy().round(4).tolist(),
+                "W_ii_sh": F.softplus(self.raw_W_ii_sh).numpy().round(4).tolist(),
+                "W_eo": F.softplus(self.raw_W_eo).numpy().round(4).tolist(),
+                "W_so": F.softplus(self.raw_W_so).numpy().round(4).tolist(),
+                "W_io_sub": F.softplus(self.raw_W_io_sub).numpy().round(4).tolist(),
+                "W_io_sh": F.softplus(self.raw_W_io_sh).numpy().round(4).tolist(),
+                "out_scale": F.softplus(self.log_out_scale).numpy().round(4).tolist(),
+            }
+
 
 class HighLevelSymbolicNet(nn.Module):
-    """Zero-matrix, equation-only high-level ODE (`high_level_symbolic.py`, prunable to 115 constants)."""
+    """Zero-matrix, equation-only high-level ODE (`high_level_symbolic.py`, pruned at thr=0.05 -> 115 constants)."""
 
     def __init__(self, dt_ms: float = 2.0):
         super().__init__()
@@ -272,14 +325,59 @@ class HighLevelSymbolicNet(nn.Module):
             outs.append(y)
         return torch.stack(outs, dim=1).reshape(B, 25, 5, 4).mean(dim=2)
 
+    def export_params(self, prune_thr: float = 0.05) -> Dict[str, object]:
+        with torch.no_grad():
+            def pr(t):
+                a = F.softplus(t).numpy()
+                return np.where(a >= prune_thr, a, 0.0).round(4).tolist()
+            return {
+                "prune_thr": prune_thr,
+                "K3": (0.05 + F.softplus(self.log_K3)).numpy().round(4).tolist(),
+                "tau3": (1.5 + F.softplus(self.log_tau3)).numpy().round(4).tolist(),
+                "ph3": F.softplus(self.raw_ph3).numpy().round(4).tolist(),
+                "tau_i": (2.0 + F.softplus(self.log_tau_i)).numpy().round(4).tolist(),
+                "tau_o": (1.5 + F.softplus(self.log_tau_o)).numpy().round(4).tolist(),
+                "w_bit": round(float(F.softplus(self.raw_w_bit).item()), 4),
+                "w_bi": round(float((0.35 * torch.sigmoid(self.raw_w_bilat)).item()), 4),
+                "w_brk": pr(self.raw_w_brk),
+                "w_adp": pr(self.raw_w_adp),
+                "W_so": pr(self.raw_W_so),
+                "W_sub": pr(self.raw_W_sub),
+                "W_sh": pr(self.raw_W_sh),
+            }
+
+
+def train_model(mdl: nn.Module, S_all: torch.Tensor, Y_all: torch.Tensor, W_t: torch.Tensor, epochs: int, l1_coef: float = 0.0) -> nn.Module:
+    opt = torch.optim.AdamW(mdl.parameters(), lr=2.5e-2, weight_decay=1e-4)
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs, eta_min=8e-4)
+    psc = torch.tensor([1.0, 1.0, 1.8, 8.0])[None, None, :]
+    best_l, best_st = 1e9, None
+    for _ in range(epochs):
+        opt.zero_grad()
+        pr = mdl(S_all)
+        df = pr[:, 1:] - Y_all[:, 1:]
+        loss = ((df * psc) ** 2 * W_t).mean() + 1.5 * ((df.abs() * psc) * W_t).mean()
+        if l1_coef > 0.0 and isinstance(mdl, HighLevelSymbolicNet):
+            loss = loss + l1_coef * (F.softplus(mdl.raw_W_so).mean() + F.softplus(mdl.raw_W_sub).mean() + F.softplus(mdl.raw_W_sh).mean())
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(mdl.parameters(), 10.0)
+        opt.step(); sched.step()
+        if float(loss.item()) < best_l:
+            best_l = float(loss.item())
+            best_st = {k: v.detach().clone() for k, v in mdl.state_dict().items()}
+    mdl.load_state_dict(best_st)
+    return mdl
+
 
 def main():
-    ap = argparse.ArgumentParser(description="Zero-leak distillation of FlyBrainODE compact models.")
+    ap = argparse.ArgumentParser(description="Zero-leak distillation & compartment-scaling sweep for FlyBrainODE.")
     ap.add_argument("--model", choices=("distilled", "symbolic", "high_level_symbolic"), default="high_level_symbolic")
+    ap.add_argument("--scaling-sweep", action="store_true", help="Reproduce K = 6, 12, 18, 30, 48 neuropil scaling sweep")
     ap.add_argument("--n-probes", type=int, default=300, help="Number of procedural random probes from exact ODE")
-    ap.add_argument("--epochs", type=int, default=600, help="Training epochs")
+    ap.add_argument("--epochs", type=int, default=550, help="Training epochs")
     ap.add_argument("--seed", type=int, default=42, help="PyTorch RNG seed")
-    ap.add_argument("--out", type=str, default=None, help="Optional output JSON path")
+    ap.add_argument("--export", type=str, default=None, help="Export full trained parameters JSON to path")
+    ap.add_argument("--out", type=str, default=None, help="Optional metrics summary JSON path")
     args = ap.parse_args()
 
     t0 = time.time()
@@ -314,49 +412,60 @@ def main():
     Sood2 = torch.from_numpy(stack_1ms(ood_reg).reshape(-1, 125, 2, 14).mean(2))
     Sfr2 = torch.from_numpy(stack_1ms(fresh_reg).reshape(-1, 125, 2, 14).mean(2))
 
-    mdl: nn.Module = {"distilled": DistilledNeuropilNet, "symbolic": SymbolicAnatomicalNet, "high_level_symbolic": HighLevelSymbolicNet}[args.model]()
+    if args.scaling_sweep:
+        sweep = []
+        for (ne, ni) in [(4, 2), (8, 4), (12, 6), (20, 10), (32, 16)]:
+            K = ne + ni
+            torch.manual_seed(args.seed + K)
+            mdl = train_model(DistilledNeuropilNet(n_e=ne, n_i=ni), S_all, Y_all, W_t, epochs=args.epochs)
+            with torch.no_grad():
+                r_fr, e_fr = corr_and_rel(Y_fr_gt[:, 2:], mdl(Sfr2).numpy()[:, 2:])
+                r_ood, e_ood = corr_and_rel(Y_ood_gt[act_ood, 2:], mdl(Sood2).numpy()[act_ood, 2:])
+                r_ho, e_ho = corr_and_rel(Y_ho_gt[:, 2:], mdl(Sho2).numpy()[:, 2:])
+            row = {"K": K, "n_e": ne, "n_i": ni, "fresh_8": [round(r_fr, 4), round(e_fr, 4)], "ood_5": [round(r_ood, 4), round(e_ood, 4)], "held_out_4": [round(r_ho, 4), round(e_ho, 4)]}
+            sweep.append(row)
+            print(f"  [Scale K={K:2d} ({ne}E+{ni}I)] Fresh-8 r={r_fr:.4f} ({e_fr*100:.2f}%) | OOD r={r_ood:.4f} ({e_ood*100:.2f}%) | HeldOut r={r_ho:.4f} ({e_ho*100:.2f}%)", flush=True)
+        if args.out:
+            Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.out).write_text(json.dumps({"seed": args.seed, "n_probes": args.n_probes, "epochs": args.epochs, "scaling_sweep": sweep}, indent=2))
+        return
+
+    mdl = {"distilled": DistilledNeuropilNet, "symbolic": SymbolicAnatomicalNet, "high_level_symbolic": HighLevelSymbolicNet}[args.model]()
+    l1_c = 0.08 if args.model == "high_level_symbolic" else 0.0
     print(f"[2] Training `{args.model}` ({sum(p.numel() for p in mdl.parameters())} params, {args.epochs} epochs)...", flush=True)
-    opt = torch.optim.AdamW(mdl.parameters(), lr=2.5e-2, weight_decay=1e-4)
-    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.epochs, eta_min=8e-4)
-    psc = torch.tensor([1.0, 1.0, 1.8, 8.0])[None, None, :]
-    best_l, best_st = 1e9, None
-    for ep in range(args.epochs):
-        opt.zero_grad()
-        pr = mdl(S_all)
-        df = pr[:, 1:] - Y_all[:, 1:]
-        loss = ((df * psc) ** 2 * W_t).mean() + 1.5 * ((df.abs() * psc) * W_t).mean()
-        loss.backward()
-        torch.nn.utils.clip_grad_norm_(mdl.parameters(), 10.0)
-        opt.step(); sched.step()
-        if float(loss.item()) < best_l:
-            best_l = float(loss.item())
-            best_st = {k: v.detach().clone() for k, v in mdl.state_dict().items()}
-    mdl.load_state_dict(best_st)
+    mdl = train_model(mdl, S_all, Y_all, W_t, epochs=args.epochs, l1_coef=l1_c)
 
     with torch.no_grad():
-        r_fr, e_fr = corr_and_rel(Y_fr_gt[:, 2:], mdl(Sfr2).numpy()[:, 2:])
-        r_ood, e_ood = corr_and_rel(Y_ood_gt[act_ood, 2:], mdl(Sood2).numpy()[act_ood, 2:])
-        r_ho, e_ho = corr_and_rel(Y_ho_gt[:, 2:], mdl(Sho2).numpy()[:, 2:])
+        yfr, yood, yho = mdl(Sfr2).numpy(), mdl(Sood2).numpy(), mdl(Sho2).numpy()
+        r_fr, e_fr = corr_and_rel(Y_fr_gt[:, 2:], yfr[:, 2:])
+        r_ood, e_ood = corr_and_rel(Y_ood_gt[act_ood, 2:], yood[act_ood, 2:])
+        r_ho, e_ho = corr_and_rel(Y_ho_gt[:, 2:], yho[:, 2:])
+        r_fr0, e_fr0 = corr_and_rel(Y_fr_gt, yfr)
+        r_ood0, e_ood0 = corr_and_rel(Y_ood_gt[act_ood], yood[act_ood])
+        r_ho0, e_ho0 = corr_and_rel(Y_ho_gt, yho)
         sil = float(mdl(torch.zeros(1, 125, 14)).abs().max().item())
 
     print(f"[3] Unseen evaluation ({time.time() - t0:.1f}s):")
-    print(f"    Fresh-8    : r = {r_fr:.4f} ({e_fr*100:.2f}% L2)")
-    print(f"    OOD-5      : r = {r_ood:.4f} ({e_ood*100:.2f}% L2)")
-    print(f"    Held-Out-4 : r = {r_ho:.4f} ({e_ho*100:.2f}% L2)")
+    print(f"    Fresh-8    : 20-250ms r={r_fr:.4f} ({e_fr*100:.2f}%) | 0-250ms r={r_fr0:.4f} ({e_fr0*100:.2f}%)")
+    print(f"    OOD-5      : 20-250ms r={r_ood:.4f} ({e_ood*100:.2f}%) | 0-250ms r={r_ood0:.4f} ({e_ood0*100:.2f}%)")
+    print(f"    Held-Out-4 : 20-250ms r={r_ho:.4f} ({e_ho*100:.2f}%) | 0-250ms r={r_ho0:.4f} ({e_ho0*100:.2f}%)")
     print(f"    Silent max : {sil:.8f}")
 
-    if args.out:
-        out_p = Path(args.out)
+    export_target = args.export or args.out
+    if export_target:
+        out_p = Path(export_target)
         out_p.parent.mkdir(parents=True, exist_ok=True)
         payload: Dict[str, object] = {
             "model": args.model,
             "seed": args.seed,
             "n_probes": args.n_probes,
             "epochs": args.epochs,
-            "metrics": {"fresh_8": [round(r_fr, 4), round(e_fr, 4)], "ood_5": [round(r_ood, 4), round(e_ood, 4)], "held_out_4": [round(r_ho, 4), round(e_ho, 4)], "silent_max": sil},
+            "metrics_20_250ms": {"fresh_8": [round(r_fr, 4), round(e_fr, 4)], "ood_5": [round(r_ood, 4), round(e_ood, 4)], "held_out_4": [round(r_ho, 4), round(e_ho, 4)], "silent_max": sil},
+            "metrics_0_250ms": {"fresh_8": [round(r_fr0, 4), round(e_fr0, 4)], "ood_5": [round(r_ood0, 4), round(e_ood0, 4)], "held_out_4": [round(r_ho0, 4), round(e_ho0, 4)]},
+            "params": mdl.export_params(),
         }
         out_p.write_text(json.dumps(payload, indent=2))
-        print(f"    Saved summary to {out_p}")
+        print(f"    Exported trained parameters & metrics to {out_p}")
 
 
 if __name__ == "__main__":

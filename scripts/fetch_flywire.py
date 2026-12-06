@@ -32,8 +32,8 @@ FILES = {
         "sha256": "e946b552f4056dfc977707be0674609832c3f64332a22d69dc0d9615e7aae663",
     },
     "consolidated_cell_types.csv.gz": {
-        "url": "https://storage.googleapis.com/flywire-data/codex/data/fafb/783/consolidated_cell_types.csv.gz",
-        "sha256": None,
+        "url": "https://storage.googleapis.com/flywire-data/codex/data/fafb/783/consolidated_cell_types.csv.gz?generation=1771945190208855",
+        "sha256": "8aba246d71dc40361677493629972ce3883048c3d02010adc42bda22962a1a2d",
     },
 }
 
