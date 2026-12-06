@@ -1,0 +1,138 @@
+{
+  "M18_visu_MTe03_to_DNp42": {
+    "motif": "deep_labelled_line_bottleneck",
+    "n_excised_neurons": 33,
+    "excised_types": [
+      "aMe20",
+      "PLP130",
+      "LTe56",
+      "PLP064_a",
+      "PLP004",
+      "cM08c",
+      "LHPV2i1a",
+      "PLP064_b",
+      "SLP003",
+      "Sm41"
+    ],
+    "auto_selected_grouping": "role_stage",
+    "n_ode_nodes": 4,
+    "unseen_intact_ceiling": {
+      "r": 0.9122,
+      "rel_l2": 0.3629
+    },
+    "unseen_lesion": {
+      "r": 0.0,
+      "rel_l2": 1.0,
+      "rate_drop_pct": 100.0
+    },
+    "unseen_live_swap_in": {
+      "r": 0.7896,
+      "rel_l2": 0.5751,
+      "r_30ms": 0.9247,
+      "rel_l2_30ms": 0.3277,
+      "rate_recovery_pct": 90.97
+    }
+  },
+  "M19_visu_LC40_to_DNb05": {
+    "motif": "deep_labelled_line_bottleneck",
+    "n_excised_neurons": 50,
+    "excised_types": [
+      "LTe42a",
+      "PLP095",
+      "VES014",
+      "AVLP043",
+      "CB0204",
+      "CB1891",
+      "Li32",
+      "VES004",
+      "LT51",
+      "Li33"
+    ],
+    "auto_selected_grouping": "role_stage",
+    "n_ode_nodes": 4,
+    "unseen_intact_ceiling": {
+      "r": 0.9059,
+      "rel_l2": 0.3811
+    },
+    "unseen_lesion": {
+      "r": 0.0,
+      "rel_l2": 1.0,
+      "rate_drop_pct": 100.0
+    },
+    "unseen_live_swap_in": {
+      "r": 0.6614,
+      "rel_l2": 0.7895,
+      "r_30ms": 0.716,
+      "rel_l2_30ms": 0.7014,
+      "rate_recovery_pct": 144.78
+    }
+  },
+  "M13_visu_LC19_to_DNa15": {
+    "motif": "contralateral_crossover_steerer",
+    "n_excised_neurons": 22,
+    "excised_types": [
+      "cL22b",
+      "PS010",
+      "cL12",
+      "PLP228",
+      "AOTUv3B_P02",
+      "LAL009",
+      "LAL018",
+      "PS018a",
+      "LAL141",
+      "PS059"
+    ],
+    "auto_selected_grouping": "cell_type",
+    "n_ode_nodes": 20,
+    "unseen_intact_ceiling": {
+      "r": 0.807,
+      "rel_l2": 0.4641
+    },
+    "unseen_lesion": {
+      "r": 0.5623,
+      "rel_l2": 0.6504,
+      "rate_drop_pct": 22.7
+    },
+    "unseen_live_swap_in": {
+      "r": 0.6783,
+      "rel_l2": 0.8262,
+      "r_30ms": 0.7721,
+      "rel_l2_30ms": 0.7237,
+      "rate_recovery_pct": 146.94
+    }
+  },
+  "M03_visu_LC10a_to_DNg100": {
+    "motif": "disinhibited_push_pull_gate",
+    "n_excised_neurons": 22,
+    "excised_types": [
+      "AOTU025",
+      "AOTU019",
+      "VES041",
+      "PS013",
+      "AVLP151",
+      "LAL018",
+      "Nod1",
+      "CB0359",
+      "WED075",
+      "TuTuAa"
+    ],
+    "auto_selected_grouping": "role_stage",
+    "n_ode_nodes": 4,
+    "unseen_intact_ceiling": {
+      "r": 0.9917,
+      "rel_l2": 0.082
+    },
+    "unseen_lesion": {
+      "r": 0.5232,
+      "rel_l2": 0.8,
+      "rate_drop_pct": 74.68
+    },
+    "unseen_live_swap_in": {
+      "r": 0.881,
+      "rel_l2": 0.3413,
+      "r_30ms": 0.8946,
+      "rel_l2_30ms": 0.3202,
+      "rate_recovery_pct": 81.3
+    }
+  }
+}

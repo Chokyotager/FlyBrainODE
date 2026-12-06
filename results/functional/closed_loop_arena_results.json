@@ -1,0 +1,150 @@
+{
+  "summary": {
+    "mean_sensory_matched_5s_r": 0.8424,
+    "mean_sensory_matched_5s_ethogram_pct": 87.6,
+    "mean_closed_loop_cmd_r": 0.7776,
+    "mean_ethogram_agreement_pct": 70.13,
+    "mean_2d_pos_diff_mm": 24.18,
+    "total_speedup": 75.1
+  },
+  "scenarios": {
+    "plume_forage_predator_ambush": {
+      "wall_ms_139k": 1607.46,
+      "wall_ms_functional": 23.85,
+      "speedup": 67.4,
+      "sensory_matched_5s_r": 0.8578,
+      "sensory_matched_5s_rel_l2": 0.4892,
+      "sensory_matched_5s_ethogram_agree_pct": 99.6,
+      "closed_loop_cmd_r": 0.6621,
+      "closed_loop_cmd_rel_l2": 0.6169,
+      "ethogram_agreement_pct": 52.4,
+      "mean_2d_pos_diff_mm": 44.08,
+      "final_2d_pos_diff_mm": 66.92,
+      "mean_heading_cos": 0.721,
+      "states_139k": {
+        "FORAGE": 162,
+        "FEED": 0,
+        "ESCAPE": 49,
+        "GROOM": 1,
+        "REVERSE": 288
+      },
+      "states_functional": {
+        "FORAGE": 399,
+        "FEED": 0,
+        "ESCAPE": 50,
+        "GROOM": 0,
+        "REVERSE": 51
+      },
+      "ethological_tasks": {
+        "escaped_predator": {
+          "139k": true,
+          "functional": true
+        },
+        "fed_on_sugar": {
+          "139k": false,
+          "functional": false
+        },
+        "groomed_dust": {
+          "139k": false,
+          "functional": false
+        },
+        "reversed_obstacle": {
+          "139k": true,
+          "functional": true
+        }
+      }
+    },
+    "toxic_border_groom_wall": {
+      "wall_ms_139k": 1148.35,
+      "wall_ms_functional": 23.69,
+      "speedup": 48.5,
+      "sensory_matched_5s_r": 0.949,
+      "sensory_matched_5s_rel_l2": 0.2635,
+      "sensory_matched_5s_ethogram_agree_pct": 90.6,
+      "closed_loop_cmd_r": 0.956,
+      "closed_loop_cmd_rel_l2": 0.2741,
+      "ethogram_agreement_pct": 90.6,
+      "mean_2d_pos_diff_mm": 9.01,
+      "final_2d_pos_diff_mm": 8.51,
+      "mean_heading_cos": 0.6252,
+      "states_139k": {
+        "FORAGE": 228,
+        "FEED": 135,
+        "ESCAPE": 0,
+        "GROOM": 87,
+        "REVERSE": 50
+      },
+      "states_functional": {
+        "FORAGE": 188,
+        "FEED": 170,
+        "ESCAPE": 0,
+        "GROOM": 89,
+        "REVERSE": 53
+      },
+      "ethological_tasks": {
+        "escaped_predator": {
+          "139k": false,
+          "functional": false
+        },
+        "fed_on_sugar": {
+          "139k": true,
+          "functional": true
+        },
+        "groomed_dust": {
+          "139k": true,
+          "functional": true
+        },
+        "reversed_obstacle": {
+          "139k": true,
+          "functional": true
+        }
+      }
+    },
+    "cx_goal_navigation_ambush": {
+      "wall_ms_139k": 1768.6,
+      "wall_ms_functional": 12.71,
+      "speedup": 139.2,
+      "sensory_matched_5s_r": 0.7204,
+      "sensory_matched_5s_rel_l2": 0.6452,
+      "sensory_matched_5s_ethogram_agree_pct": 72.6,
+      "closed_loop_cmd_r": 0.7147,
+      "closed_loop_cmd_rel_l2": 0.6563,
+      "ethogram_agreement_pct": 67.4,
+      "mean_2d_pos_diff_mm": 19.45,
+      "final_2d_pos_diff_mm": 32.07,
+      "mean_heading_cos": 0.4835,
+      "states_139k": {
+        "FORAGE": 275,
+        "FEED": 0,
+        "ESCAPE": 52,
+        "GROOM": 6,
+        "REVERSE": 167
+      },
+      "states_functional": {
+        "FORAGE": 368,
+        "FEED": 0,
+        "ESCAPE": 53,
+        "GROOM": 0,
+        "REVERSE": 79
+      },
+      "ethological_tasks": {
+        "escaped_predator": {
+          "139k": true,
+          "functional": true
+        },
+        "fed_on_sugar": {
+          "139k": false,
+          "functional": false
+        },
+        "groomed_dust": {
+          "139k": false,
+          "functional": false
+        },
+        "reversed_obstacle": {
+          "139k": true,
+          "functional": true
+        }
+      }
+    }
+  }
+}

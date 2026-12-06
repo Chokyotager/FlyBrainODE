@@ -1,0 +1,453 @@
+{
+  "n_central_other_scanned": 22635,
+  "n_recurrent_hubs_found": 90,
+  "top_recurrent_central_hubs": [
+    {
+      "cell_type": "CB0216",
+      "n": 2,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 124.57,
+      "mean_broadcast_w": 601.0,
+      "score": 797.31
+    },
+    {
+      "cell_type": "CB0756",
+      "n": 2,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 61.88,
+      "mean_broadcast_w": 848.0,
+      "score": 417.29
+    },
+    {
+      "cell_type": "PS061",
+      "n": 2,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 46.61,
+      "mean_broadcast_w": 673.6,
+      "score": 303.64
+    },
+    {
+      "cell_type": "CB0910",
+      "n": 2,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 43.18,
+      "mean_broadcast_w": 807.4,
+      "score": 289.06
+    },
+    {
+      "cell_type": "AVLP433_b",
+      "n": 2,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 25.71,
+      "mean_broadcast_w": 519.5,
+      "score": 160.83
+    },
+    {
+      "cell_type": "LAL200",
+      "n": 2,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 21.04,
+      "mean_broadcast_w": 403.2,
+      "score": 126.26
+    },
+    {
+      "cell_type": "AVLP315",
+      "n": 2,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 18.7,
+      "mean_broadcast_w": 753.0,
+      "score": 123.89
+    },
+    {
+      "cell_type": "CB0576",
+      "n": 2,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 20.21,
+      "mean_broadcast_w": 240.4,
+      "score": 110.89
+    },
+    {
+      "cell_type": "AVLP157",
+      "n": 2,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 16.09,
+      "mean_broadcast_w": 661.4,
+      "score": 104.5
+    },
+    {
+      "cell_type": "AVLP158",
+      "n": 2,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 16.64,
+      "mean_broadcast_w": 296.6,
+      "score": 94.76
+    },
+    {
+      "cell_type": "PVLP070",
+      "n": 5,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 14.63,
+      "mean_broadcast_w": 513.2,
+      "score": 91.33
+    },
+    {
+      "cell_type": "PS124",
+      "n": 2,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 12.38,
+      "mean_broadcast_w": 1377.1,
+      "score": 89.45
+    },
+    {
+      "cell_type": "AVLP154",
+      "n": 2,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 13.48,
+      "mean_broadcast_w": 722.0,
+      "score": 88.71
+    },
+    {
+      "cell_type": "LAL137",
+      "n": 2,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 13.75,
+      "mean_broadcast_w": 574.3,
+      "score": 87.38
+    },
+    {
+      "cell_type": "CB0908",
+      "n": 2,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 15.54,
+      "mean_broadcast_w": 266.3,
+      "score": 86.83
+    },
+    {
+      "cell_type": "CB3690",
+      "n": 2,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 13.89,
+      "mean_broadcast_w": 412.0,
+      "score": 83.65
+    },
+    {
+      "cell_type": "CL109",
+      "n": 2,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 12.93,
+      "mean_broadcast_w": 590.3,
+      "score": 82.49
+    },
+    {
+      "cell_type": "PLP093",
+      "n": 2,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 13.61,
+      "mean_broadcast_w": 404.1,
+      "score": 81.73
+    },
+    {
+      "cell_type": "AVLP520",
+      "n": 2,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 11.0,
+      "mean_broadcast_w": 1141.3,
+      "score": 77.45
+    },
+    {
+      "cell_type": "PLP231",
+      "n": 4,
+      "nt": "ACh(+)",
+      "mean_self_rec_w": 13.48,
+      "mean_broadcast_w": 310.5,
+      "score": 77.36
+    }
+  ],
+  "persistence_attractor_probes": {
+    "pC1_female_state": {
+      "n": 10,
+      "peak_hz": 184.0,
+      "post50ms_hz": 9.8,
+      "sustain_ms": 13
+    },
+    "mAL_social_gate": {
+      "n": 77,
+      "peak_hz": 173.9,
+      "post50ms_hz": 8.5,
+      "sustain_ms": 14
+    },
+    "NPF_hunger_rew": {
+      "n": 2,
+      "peak_hz": 179.2,
+      "post50ms_hz": 10.0,
+      "sustain_ms": 14
+    },
+    "endocrine_hub": {
+      "n": 80,
+      "peak_hz": 179.2,
+      "post50ms_hz": 10.0,
+      "sustain_ms": 14
+    },
+    "auto_rec_CB0216": {
+      "n": 2,
+      "peak_hz": 357.3,
+      "post50ms_hz": 322.2,
+      "sustain_ms": 200
+    },
+    "auto_rec_CB0756": {
+      "n": 2,
+      "peak_hz": 214.3,
+      "post50ms_hz": 0.8,
+      "sustain_ms": 6
+    },
+    "auto_rec_PS061": {
+      "n": 2,
+      "peak_hz": 286.9,
+      "post50ms_hz": 193.9,
+      "sustain_ms": 200
+    },
+    "auto_rec_CB0910": {
+      "n": 2,
+      "peak_hz": 278.3,
+      "post50ms_hz": 161.0,
+      "sustain_ms": 106
+    }
+  },
+  "state_gain_modulation_matrix": {
+    "pC1_female_state": {
+      "M01_olfa_ORN_D_to_DNge037": -1.3,
+      "M02_visu_LC12_to_DNp70": 1.8,
+      "M03_visu_LC10a_to_DNg100": 0.3,
+      "M04_gust_accessory_pharyngeal_nerve_sensory_group1_to_CB0700": -4.1,
+      "M05_mech_JO-FDA_to_DNg84": -0.2,
+      "M06_visu_descending_to_DNp07": 0.3,
+      "M07_visu_LLPC2_to_DNpe019": 129.1,
+      "M08_visu_LC10d_to_DNa02": 0.8,
+      "M09_mech_JO-EDP_to_DNpe017": -0.2,
+      "M10_visu_JO-EVL_to_DNbe001": 1.1,
+      "M11_mech_aPhM5_to_DNp04": -0.1,
+      "M12_mech_JO-A_to_DNg29": -4.1,
+      "M13_visu_LC19_to_DNa15": -32.7,
+      "M14_visu_JO-EDC_to_DNge107": 2.8,
+      "M15_mech_aPhM1_to_CB0700": -15.3,
+      "M16_visu_LTe58_to_DNp32": 52.9,
+      "M17_gust_pharyngeal_nerve_sensory_group2_to_DNpe049": -21.4,
+      "M18_visu_MTe03_to_DNp42": -63.3,
+      "M19_visu_LC40_to_DNb05": 5.5,
+      "M20_mech_JO-CL_to_DNp33": -1.9
+    },
+    "mAL_social_gate": {
+      "M01_olfa_ORN_D_to_DNge037": 0.8,
+      "M02_visu_LC12_to_DNp70": -0.5,
+      "M03_visu_LC10a_to_DNg100": 0.4,
+      "M04_gust_accessory_pharyngeal_nerve_sensory_group1_to_CB0700": 1.5,
+      "M05_mech_JO-FDA_to_DNg84": -0.1,
+      "M06_visu_descending_to_DNp07": 0.0,
+      "M07_visu_LLPC2_to_DNpe019": -1.2,
+      "M08_visu_LC10d_to_DNa02": 0.0,
+      "M09_mech_JO-EDP_to_DNpe017": -0.0,
+      "M10_visu_JO-EVL_to_DNbe001": -0.2,
+      "M11_mech_aPhM5_to_DNp04": 0.1,
+      "M12_mech_JO-A_to_DNg29": 0.3,
+      "M13_visu_LC19_to_DNa15": -0.4,
+      "M14_visu_JO-EDC_to_DNge107": -0.2,
+      "M15_mech_aPhM1_to_CB0700": 2.2,
+      "M16_visu_LTe58_to_DNp32": 19.5,
+      "M17_gust_pharyngeal_nerve_sensory_group2_to_DNpe049": -1.1,
+      "M18_visu_MTe03_to_DNp42": -4.2,
+      "M19_visu_LC40_to_DNb05": 0.5,
+      "M20_mech_JO-CL_to_DNp33": 0.0
+    },
+    "NPF_hunger_rew": {
+      "M01_olfa_ORN_D_to_DNge037": 0.0,
+      "M02_visu_LC12_to_DNp70": -0.0,
+      "M03_visu_LC10a_to_DNg100": -0.0,
+      "M04_gust_accessory_pharyngeal_nerve_sensory_group1_to_CB0700": 0.0,
+      "M05_mech_JO-FDA_to_DNg84": 0.0,
+      "M06_visu_descending_to_DNp07": 0.0,
+      "M07_visu_LLPC2_to_DNpe019": 0.0,
+      "M08_visu_LC10d_to_DNa02": -0.0,
+      "M09_mech_JO-EDP_to_DNpe017": 0.0,
+      "M10_visu_JO-EVL_to_DNbe001": 0.0,
+      "M11_mech_aPhM5_to_DNp04": 0.0,
+      "M12_mech_JO-A_to_DNg29": 0.0,
+      "M13_visu_LC19_to_DNa15": 0.0,
+      "M14_visu_JO-EDC_to_DNge107": 0.0,
+      "M15_mech_aPhM1_to_CB0700": 0.0,
+      "M16_visu_LTe58_to_DNp32": 0.1,
+      "M17_gust_pharyngeal_nerve_sensory_group2_to_DNpe049": 0.0,
+      "M18_visu_MTe03_to_DNp42": 0.0,
+      "M19_visu_LC40_to_DNb05": 0.0,
+      "M20_mech_JO-CL_to_DNp33": 0.0
+    },
+    "endocrine_hub": {
+      "M01_olfa_ORN_D_to_DNge037": -0.0,
+      "M02_visu_LC12_to_DNp70": -0.0,
+      "M03_visu_LC10a_to_DNg100": -0.1,
+      "M04_gust_accessory_pharyngeal_nerve_sensory_group1_to_CB0700": 0.0,
+      "M05_mech_JO-FDA_to_DNg84": -0.0,
+      "M06_visu_descending_to_DNp07": 0.0,
+      "M07_visu_LLPC2_to_DNpe019": 0.0,
+      "M08_visu_LC10d_to_DNa02": 0.0,
+      "M09_mech_JO-EDP_to_DNpe017": -0.0,
+      "M10_visu_JO-EVL_to_DNbe001": 0.0,
+      "M11_mech_aPhM5_to_DNp04": -0.0,
+      "M12_mech_JO-A_to_DNg29": 0.0,
+      "M13_visu_LC19_to_DNa15": 0.2,
+      "M14_visu_JO-EDC_to_DNge107": 0.0,
+      "M15_mech_aPhM1_to_CB0700": 0.0,
+      "M16_visu_LTe58_to_DNp32": 0.0,
+      "M17_gust_pharyngeal_nerve_sensory_group2_to_DNpe049": 0.0,
+      "M18_visu_MTe03_to_DNp42": 0.0,
+      "M19_visu_LC40_to_DNb05": 0.0,
+      "M20_mech_JO-CL_to_DNp33": 0.0
+    },
+    "auto_rec_CB0216": {
+      "M01_olfa_ORN_D_to_DNge037": -7.3,
+      "M02_visu_LC12_to_DNp70": -0.7,
+      "M03_visu_LC10a_to_DNg100": 0.4,
+      "M04_gust_accessory_pharyngeal_nerve_sensory_group1_to_CB0700": -4.8,
+      "M05_mech_JO-FDA_to_DNg84": 0.1,
+      "M06_visu_descending_to_DNp07": 0.0,
+      "M07_visu_LLPC2_to_DNpe019": 12.1,
+      "M08_visu_LC10d_to_DNa02": -1.8,
+      "M09_mech_JO-EDP_to_DNpe017": -0.1,
+      "M10_visu_JO-EVL_to_DNbe001": -0.1,
+      "M11_mech_aPhM5_to_DNp04": -0.1,
+      "M12_mech_JO-A_to_DNg29": 0.7,
+      "M13_visu_LC19_to_DNa15": 2.2,
+      "M14_visu_JO-EDC_to_DNge107": -0.0,
+      "M15_mech_aPhM1_to_CB0700": 33.3,
+      "M16_visu_LTe58_to_DNp32": -1.8,
+      "M17_gust_pharyngeal_nerve_sensory_group2_to_DNpe049": 55.0,
+      "M18_visu_MTe03_to_DNp42": -1.6,
+      "M19_visu_LC40_to_DNb05": -7.3,
+      "M20_mech_JO-CL_to_DNp33": 0.0
+    },
+    "auto_rec_CB0756": {
+      "M01_olfa_ORN_D_to_DNge037": 0.1,
+      "M02_visu_LC12_to_DNp70": -0.9,
+      "M03_visu_LC10a_to_DNg100": -2.1,
+      "M04_gust_accessory_pharyngeal_nerve_sensory_group1_to_CB0700": 52.0,
+      "M05_mech_JO-FDA_to_DNg84": -0.1,
+      "M06_visu_descending_to_DNp07": -0.1,
+      "M07_visu_LLPC2_to_DNpe019": 3.7,
+      "M08_visu_LC10d_to_DNa02": -0.5,
+      "M09_mech_JO-EDP_to_DNpe017": -0.0,
+      "M10_visu_JO-EVL_to_DNbe001": -0.0,
+      "M11_mech_aPhM5_to_DNp04": -0.0,
+      "M12_mech_JO-A_to_DNg29": -0.1,
+      "M13_visu_LC19_to_DNa15": 1.0,
+      "M14_visu_JO-EDC_to_DNge107": 0.0,
+      "M15_mech_aPhM1_to_CB0700": 2719.7,
+      "M16_visu_LTe58_to_DNp32": -0.0,
+      "M17_gust_pharyngeal_nerve_sensory_group2_to_DNpe049": -12.5,
+      "M18_visu_MTe03_to_DNp42": -0.1,
+      "M19_visu_LC40_to_DNb05": 0.1,
+      "M20_mech_JO-CL_to_DNp33": 0.0
+    },
+    "auto_rec_PS061": {
+      "M01_olfa_ORN_D_to_DNge037": -0.4,
+      "M02_visu_LC12_to_DNp70": 0.1,
+      "M03_visu_LC10a_to_DNg100": 2.6,
+      "M04_gust_accessory_pharyngeal_nerve_sensory_group1_to_CB0700": -0.3,
+      "M05_mech_JO-FDA_to_DNg84": -0.1,
+      "M06_visu_descending_to_DNp07": 1.5,
+      "M07_visu_LLPC2_to_DNpe019": -15.0,
+      "M08_visu_LC10d_to_DNa02": 2.7,
+      "M09_mech_JO-EDP_to_DNpe017": 3.5,
+      "M10_visu_JO-EVL_to_DNbe001": 4.5,
+      "M11_mech_aPhM5_to_DNp04": 0.1,
+      "M12_mech_JO-A_to_DNg29": 14.0,
+      "M13_visu_LC19_to_DNa15": -9.4,
+      "M14_visu_JO-EDC_to_DNge107": -2.1,
+      "M15_mech_aPhM1_to_CB0700": 0.0,
+      "M16_visu_LTe58_to_DNp32": 0.4,
+      "M17_gust_pharyngeal_nerve_sensory_group2_to_DNpe049": 0.1,
+      "M18_visu_MTe03_to_DNp42": 12.5,
+      "M19_visu_LC40_to_DNb05": -1.2,
+      "M20_mech_JO-CL_to_DNp33": 106.2
+    },
+    "auto_rec_CB0910": {
+      "M01_olfa_ORN_D_to_DNge037": 0.1,
+      "M02_visu_LC12_to_DNp70": 0.1,
+      "M03_visu_LC10a_to_DNg100": -1.6,
+      "M04_gust_accessory_pharyngeal_nerve_sensory_group1_to_CB0700": 47.1,
+      "M05_mech_JO-FDA_to_DNg84": -0.1,
+      "M06_visu_descending_to_DNp07": -0.0,
+      "M07_visu_LLPC2_to_DNpe019": 0.9,
+      "M08_visu_LC10d_to_DNa02": -0.5,
+      "M09_mech_JO-EDP_to_DNpe017": -0.0,
+      "M10_visu_JO-EVL_to_DNbe001": -0.0,
+      "M11_mech_aPhM5_to_DNp04": 0.0,
+      "M12_mech_JO-A_to_DNg29": 0.0,
+      "M13_visu_LC19_to_DNa15": 0.1,
+      "M14_visu_JO-EDC_to_DNge107": 0.0,
+      "M15_mech_aPhM1_to_CB0700": 2352.6,
+      "M16_visu_LTe58_to_DNp32": 0.1,
+      "M17_gust_pharyngeal_nerve_sensory_group2_to_DNpe049": -13.5,
+      "M18_visu_MTe03_to_DNp42": -0.1,
+      "M19_visu_LC40_to_DNb05": -1.0,
+      "M20_mech_JO-CL_to_DNp33": 0.0
+    }
+  },
+  "strong_state_gates": [
+    {
+      "state": "pC1_female_state",
+      "module": "M18_visu_MTe03_to_DNp42",
+      "base_hz": 31.4,
+      "state_alone_hz": 5.5,
+      "joint_hz": 11.5,
+      "gain_mod_pct": -63.3
+    },
+    {
+      "state": "pC1_female_state",
+      "module": "M13_visu_LC19_to_DNa15",
+      "base_hz": 90.8,
+      "state_alone_hz": 32.7,
+      "joint_hz": 61.2,
+      "gain_mod_pct": -32.7
+    },
+    {
+      "state": "pC1_female_state",
+      "module": "M17_gust_pharyngeal_nerve_sensory_group2_to_DNpe049",
+      "base_hz": 74.9,
+      "state_alone_hz": 0.0,
+      "joint_hz": 58.8,
+      "gain_mod_pct": -21.4
+    },
+    {
+      "state": "pC1_female_state",
+      "module": "M15_mech_aPhM1_to_CB0700",
+      "base_hz": 9.5,
+      "state_alone_hz": 0.0,
+      "joint_hz": 8.0,
+      "gain_mod_pct": -15.3
+    },
+    {
+      "state": "mAL_social_gate",
+      "module": "M16_visu_LTe58_to_DNp32",
+      "base_hz": 43.1,
+      "state_alone_hz": 0.0,
+      "joint_hz": 51.5,
+      "gain_mod_pct": 19.5
+    },
+    {
+      "state": "auto_rec_PS061",
+      "module": "M20_mech_JO-CL_to_DNp33",
+      "base_hz": 28.6,
+      "state_alone_hz": 25.1,
+      "joint_hz": 58.9,
+      "gain_mod_pct": 106.2
+    },
+    {
+      "state": "pC1_female_state",
+      "module": "M07_visu_LLPC2_to_DNpe019",
+      "base_hz": 56.3,
+      "state_alone_hz": 11.5,
+      "joint_hz": 128.9,
+      "gain_mod_pct": 129.1
+    }
+  ],
+  "semantic_law": "y_m = f_m(x_m) * (1 + sum_s gamma_{s->m} * s); ds/dt = (-s + W_rec_s @ s + u_s) / tau_persist"
+}

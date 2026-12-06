@@ -1,0 +1,113 @@
+{
+  "n_modules": 25,
+  "n_channels": 50,
+  "n_central_hubs": 24,
+  "hub_names": [
+    "PP:CB",
+    "PP:AVLP",
+    "HL:LB0_anterior",
+    "PP:PVLP",
+    "PP:AOTU",
+    "PP:PS",
+    "PP:WED",
+    "PP:VES",
+    "HL:AOTUv1_ventral",
+    "HL:VLPl2_medial",
+    "PP:CRE",
+    "HL:VLPl1_or_VLPl5",
+    "HL:VLPl&p1_lateral",
+    "HL:CREa2_ventral",
+    "PP:IB",
+    "HL:LB19",
+    "PP:LAL",
+    "PP:CL",
+    "HL:DL2_dorsal",
+    "PP:LHAD",
+    "HL:LALv1_ventral",
+    "HL:AOTUv3_dorsal",
+    "PP:ALAS",
+    "HL:SMPpv2_ventral"
+  ],
+  "speedup": 115.8,
+  "comparison_vs_1stage": {
+    "v1_1stage_r": 0.8384,
+    "v1_1stage_l2": 0.5244,
+    "v2_2stage_r": 0.8436,
+    "v2_2stage_l2": 0.4968,
+    "v2_mean_module_r": 0.8729,
+    "zero_shot_24_central_hubs_r": 0.8599,
+    "zero_shot_24_central_hubs_l2": 0.4913
+  },
+  "per_test": {
+    "unseen_olf_vs_loom_ambush": {
+      "r": 0.9483,
+      "rel_l2": 0.2594,
+      "hub_24_r": 0.9823,
+      "v1_r": 0.847,
+      "v1_l2": 0.438
+    },
+    "unseen_feed_vs_pursuit_vs_groom": {
+      "r": 0.7347,
+      "rel_l2": 0.6933,
+      "hub_24_r": 0.7817,
+      "v1_r": 0.7906,
+      "v1_l2": 0.6185
+    },
+    "unseen_vnc_walking_vs_visual_loom": {
+      "r": 0.9226,
+      "rel_l2": 0.3121,
+      "hub_24_r": 0.5087,
+      "v1_r": 0.8713,
+      "v1_l2": 0.4693
+    },
+    "unseen_vnc_gng_avlp_vs_feeding": {
+      "r": 0.6526,
+      "rel_l2": 1.0422,
+      "hub_24_r": 0.84,
+      "v1_r": 0.6842,
+      "v1_l2": 0.9939
+    },
+    "unseen_bilateral_visual_LR_switch": {
+      "r": 0.9407,
+      "rel_l2": 0.2981,
+      "hub_24_r": 0.9795,
+      "v1_r": 0.9357,
+      "v1_l2": 0.3327
+    },
+    "unseen_deep_visual_cascade": {
+      "r": 0.8139,
+      "rel_l2": 0.605,
+      "hub_24_r": 0.5133,
+      "v1_r": 0.8145,
+      "v1_l2": 0.5741
+    },
+    "unseen_random_50ch_chaos_1": {
+      "r": 0.8561,
+      "rel_l2": 0.4504,
+      "hub_24_r": 0.3432,
+      "v1_r": 0.8355,
+      "v1_l2": 0.479
+    },
+    "unseen_random_50ch_chaos_2": {
+      "r": 0.8576,
+      "rel_l2": 0.5762,
+      "hub_24_r": 0.6422,
+      "v1_r": 0.8526,
+      "v1_l2": 0.654
+    },
+    "unseen_random_50ch_chaos_3": {
+      "r": 0.8821,
+      "rel_l2": 0.4883,
+      "hub_24_r": 0.84,
+      "v1_r": 0.882,
+      "v1_l2": 0.4968
+    },
+    "unseen_random_50ch_chaos_4": {
+      "r": 0.9593,
+      "rel_l2": 0.2543,
+      "hub_24_r": 0.9092,
+      "v1_r": 0.9528,
+      "v1_l2": 0.2748
+    }
+  }
+}

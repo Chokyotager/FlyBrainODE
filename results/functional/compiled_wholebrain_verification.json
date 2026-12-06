@@ -1,0 +1,135 @@
+{
+  "n_modules": 20,
+  "n_bilateral_channels": 40,
+  "compiled_python_path": "functional/compiled_functional_fly_brain.py",
+  "speedup_vs_139k_cpp_ode": 134.1,
+  "zero_shot_global": {
+    "r": 0.8509,
+    "rel_l2": 0.4672,
+    "mean_per_module_r": 0.8555
+  },
+  "zero_shot_per_test": {
+    "unseen_olf_vs_loom_ambush": {
+      "r": 0.905,
+      "rel_l2": 0.412
+    },
+    "unseen_feed_vs_pursuit_vs_groom": {
+      "r": 0.8455,
+      "rel_l2": 0.4678
+    },
+    "unseen_bilateral_visual_LR_switch": {
+      "r": 0.9271,
+      "rel_l2": 0.3595
+    },
+    "unseen_flight_landing_ocellar_wind": {
+      "r": 0.915,
+      "rel_l2": 0.3354
+    },
+    "unseen_deep_visual_M16_M18_M19_cascade": {
+      "r": 0.9599,
+      "rel_l2": 0.2766
+    },
+    "unseen_random_wholebrain_chaos_1": {
+      "r": 0.7157,
+      "rel_l2": 0.6114
+    },
+    "unseen_random_wholebrain_chaos_2": {
+      "r": 0.8168,
+      "rel_l2": 0.5418
+    },
+    "unseen_random_wholebrain_chaos_3": {
+      "r": 0.7688,
+      "rel_l2": 0.5812
+    },
+    "unseen_random_wholebrain_chaos_4": {
+      "r": 0.8192,
+      "rel_l2": 0.4822
+    },
+    "unseen_random_wholebrain_chaos_5": {
+      "r": 0.9518,
+      "rel_l2": 0.346
+    }
+  },
+  "zero_shot_per_module": {
+    "M01_olfa_ORN_D_to_DNge037": {
+      "r": 0.6883,
+      "rel_l2": 0.5359
+    },
+    "M02_visu_LC12_to_DNp70": {
+      "r": 0.8896,
+      "rel_l2": 0.4302
+    },
+    "M03_visu_LC10a_to_DNg100": {
+      "r": 0.8922,
+      "rel_l2": 0.3745
+    },
+    "M04_gust_accessory_pharyngeal_nerve_sensory_group1_to_CB0700": {
+      "r": 0.7758,
+      "rel_l2": 0.6026
+    },
+    "M05_mech_JO-FDA_to_DNg84": {
+      "r": 0.8907,
+      "rel_l2": 0.4372
+    },
+    "M06_visu_descending_to_DNp07": {
+      "r": 0.8427,
+      "rel_l2": 0.4615
+    },
+    "M07_visu_LLPC2_to_DNpe019": {
+      "r": 0.8742,
+      "rel_l2": 0.4164
+    },
+    "M08_visu_LC10d_to_DNa02": {
+      "r": 0.8518,
+      "rel_l2": 0.4078
+    },
+    "M09_mech_JO-EDP_to_DNpe017": {
+      "r": 0.9215,
+      "rel_l2": 0.3427
+    },
+    "M10_visu_JO-EVL_to_DNbe001": {
+      "r": 0.8876,
+      "rel_l2": 0.44
+    },
+    "M11_mech_aPhM5_to_DNp04": {
+      "r": 0.9822,
+      "rel_l2": 0.235
+    },
+    "M12_mech_JO-A_to_DNg29": {
+      "r": 0.9547,
+      "rel_l2": 0.2754
+    },
+    "M13_visu_LC19_to_DNa15": {
+      "r": 0.8707,
+      "rel_l2": 0.3825
+    },
+    "M14_visu_JO-EDC_to_DNge107": {
+      "r": 0.9038,
+      "rel_l2": 0.3949
+    },
+    "M15_mech_aPhM1_to_CB0700": {
+      "r": 0.6777,
+      "rel_l2": 0.7051
+    },
+    "M16_visu_LTe58_to_DNp32": {
+      "r": 0.9286,
+      "rel_l2": 0.344
+    },
+    "M17_gust_pharyngeal_nerve_sensory_group2_to_DNpe049": {
+      "r": 0.9103,
+      "rel_l2": 0.4062
+    },
+    "M18_visu_MTe03_to_DNp42": {
+      "r": 0.8005,
+      "rel_l2": 0.444
+    },
+    "M19_visu_LC40_to_DNb05": {
+      "r": 0.7692,
+      "rel_l2": 0.4645
+    },
+    "M20_mech_JO-CL_to_DNp33": {
+      "r": 0.7977,
+      "rel_l2": 0.5075
+    }
+  }
+}

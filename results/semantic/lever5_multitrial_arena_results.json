@@ -1,0 +1,49 @@
+{
+  "all_3_trials_passed": true,
+  "trial1": {
+    "trial": "Trial1_Naive_HitsPoisonA_Learns",
+    "valence_A": "+0.00 -> -0.90",
+    "valence_B": "+0.00 -> -0.02",
+    "min_dist_poison_A_mm": 5.68,
+    "min_dist_safe_B_mm": 5.8,
+    "hit_bitter_and_learned": true,
+    "fed_on_safe_B_ticks": 366,
+    "escaped_predator_ticks": 0,
+    "cx_homing_start_dist_mm": null,
+    "cx_homing_end_dist_mm": null,
+    "cx_path_integration_err_mm": 0.0,
+    "end_pose": [
+      10.85,
+      -7.84,
+      -67.5
+    ]
+  },
+  "trial2": {
+    "trial": "Trial2_Conditioned_AvoidsA_FeedsB_Escapes_CXHomes",
+    "valence_A": "-0.90 -> -0.90",
+    "valence_B": "-0.02 -> -0.02",
+    "min_dist_poison_A_mm": 7.23,
+    "min_dist_safe_B_mm": 5.13,
+    "hit_bitter_and_learned": false,
+    "fed_on_safe_B_ticks": 207,
+    "escaped_predator_ticks": 42,
+    "cx_homing_start_dist_mm": 29.14,
+    "cx_homing_end_dist_mm": 1.42,
+    "cx_path_integration_err_mm": 0.0,
+    "end_pose": [
+      1.36,
+      -0.41,
+      163.2
+    ]
+  },
+  "trial3": {
+    "trial": "Trial3_pC1_StateSwitch_Attractor_Optomotor",
+    "M07_visual_tracking_gain_ratio": 2.29,
+    "M18_suppression_ratio": 0.37,
+    "CB0216_stayed_latched_250ms": true,
+    "optomotor_HS_vs_H2_hz": [
+      354.1,
+      0.0
+    ]
+  }
+}

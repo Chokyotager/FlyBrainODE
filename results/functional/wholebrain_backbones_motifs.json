@@ -1,0 +1,1970 @@
+{
+  "summary": {
+    "n_modules_analyzed": 20,
+    "total_unique_backbone_types": 174,
+    "total_unique_backbone_neurons": 643,
+    "motif_distribution": {
+      "distributed_bilateral_integrator": 2,
+      "deep_labelled_line_bottleneck": 4,
+      "disinhibited_push_pull_gate": 4,
+      "monosynaptic_lateral_reflex": 6,
+      "contralateral_crossover_steerer": 2,
+      "monosynaptic_convergent_reflex": 2
+    },
+    "mean_sufficiency_rec_pct": 98.4,
+    "median_direct_pct": 21.7
+  },
+  "modules": [
+    {
+      "module_id": "M01_olfa_ORN_D_to_DNge037",
+      "dominant_modality": "olfactory",
+      "n_input_neurons": 2205,
+      "n_target_neurons": 8,
+      "baseline_hz": {
+        "100Hz": 242.72,
+        "200Hz": 252.77,
+        "300Hz": 255.65
+      },
+      "dynamics": {
+        "latency_ms": 6,
+        "tau_ms": 13,
+        "hill_ratio_100_200": 0.96
+      },
+      "direct_monosynaptic_pct": 19.1,
+      "backbone_n_types": 10,
+      "backbone_n_neurons": 37,
+      "backbone_necessity_drop_pct": 42.7,
+      "backbone_sufficiency_rec_pct": 61.6,
+      "backbone_sufficiency_corr": 0.6281,
+      "max_single_exc_ko_pct": -35.5,
+      "max_single_inh_disinhib_pct": 2.2,
+      "internal_spectral_radius": 2.11,
+      "laterality_index": 0.02,
+      "classified_motif": "distributed_bilateral_integrator",
+      "compiler_template": "convergent_gate",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "AL-AST1",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -89.61,
+          "delta_pct": -35.45
+        },
+        {
+          "cell_type": "il3LN6",
+          "n_neurons": 2,
+          "nt": "UNK",
+          "delta_hz": -15.6,
+          "delta_pct": -6.17
+        },
+        {
+          "cell_type": "VA6_adPN",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -7.33,
+          "delta_pct": -2.9
+        },
+        {
+          "cell_type": "lLN2F_b",
+          "n_neurons": 4,
+          "nt": "GABA(-)",
+          "delta_hz": 5.66,
+          "delta_pct": 2.24
+        },
+        {
+          "cell_type": "lLN2T_d",
+          "n_neurons": 4,
+          "nt": "GABA(-)",
+          "delta_hz": -5.32,
+          "delta_pct": -2.11
+        },
+        {
+          "cell_type": "lLN2X04",
+          "n_neurons": 4,
+          "nt": "UNK",
+          "delta_hz": 4.89,
+          "delta_pct": 1.94
+        },
+        {
+          "cell_type": "lLN2X05",
+          "n_neurons": 4,
+          "nt": "SER",
+          "delta_hz": 4.1,
+          "delta_pct": 1.62
+        },
+        {
+          "cell_type": "lLN2P_c",
+          "n_neurons": 9,
+          "nt": "GABA(-)",
+          "delta_hz": 3.61,
+          "delta_pct": 1.43
+        },
+        {
+          "cell_type": "lLN2T_c",
+          "n_neurons": 4,
+          "nt": "SER",
+          "delta_hz": 2.78,
+          "delta_pct": 1.1
+        },
+        {
+          "cell_type": "VL2a_adPN",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -2.17,
+          "delta_pct": -0.86
+        }
+      ]
+    },
+    {
+      "module_id": "M02_visu_LC12_to_DNp70",
+      "dominant_modality": "visual_projection",
+      "n_input_neurons": 1639,
+      "n_target_neurons": 6,
+      "baseline_hz": {
+        "100Hz": 186.23,
+        "200Hz": 257.3,
+        "300Hz": 230.55
+      },
+      "dynamics": {
+        "latency_ms": 6,
+        "tau_ms": 4,
+        "hill_ratio_100_200": 0.724
+      },
+      "direct_monosynaptic_pct": 2.2,
+      "backbone_n_types": 10,
+      "backbone_n_neurons": 22,
+      "backbone_necessity_drop_pct": 71.9,
+      "backbone_sufficiency_rec_pct": 111.4,
+      "backbone_sufficiency_corr": 0.9924,
+      "max_single_exc_ko_pct": -18.1,
+      "max_single_inh_disinhib_pct": 12.5,
+      "internal_spectral_radius": 1.059,
+      "laterality_index": -0.031,
+      "classified_motif": "deep_labelled_line_bottleneck",
+      "compiler_template": "convergent_gate",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "PVLP137",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -46.44,
+          "delta_pct": -18.05
+        },
+        {
+          "cell_type": "AVLP498",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -46.38,
+          "delta_pct": -18.02
+        },
+        {
+          "cell_type": "AVLP396",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -41.14,
+          "delta_pct": -15.99
+        },
+        {
+          "cell_type": "PVLP011",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": -40.28,
+          "delta_pct": -15.65
+        },
+        {
+          "cell_type": "AVLP080",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": -37.59,
+          "delta_pct": -14.61
+        },
+        {
+          "cell_type": "AVLP442",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -33.94,
+          "delta_pct": -13.19
+        },
+        {
+          "cell_type": "PVLP069",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -33.89,
+          "delta_pct": -13.17
+        },
+        {
+          "cell_type": "AVLP016",
+          "n_neurons": 2,
+          "nt": "Glut(-)",
+          "delta_hz": -33.76,
+          "delta_pct": -13.12
+        },
+        {
+          "cell_type": "AVLP479",
+          "n_neurons": 4,
+          "nt": "GABA(-)",
+          "delta_hz": -32.46,
+          "delta_pct": -12.62
+        },
+        {
+          "cell_type": "PVLP093",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 32.26,
+          "delta_pct": 12.54
+        }
+      ]
+    },
+    {
+      "module_id": "M03_visu_LC10a_to_DNg100",
+      "dominant_modality": "visual_projection",
+      "n_input_neurons": 1506,
+      "n_target_neurons": 8,
+      "baseline_hz": {
+        "100Hz": 172.74,
+        "200Hz": 194.95,
+        "300Hz": 183.11
+      },
+      "dynamics": {
+        "latency_ms": 6,
+        "tau_ms": 13,
+        "hill_ratio_100_200": 0.886
+      },
+      "direct_monosynaptic_pct": 0.0,
+      "backbone_n_types": 10,
+      "backbone_n_neurons": 22,
+      "backbone_necessity_drop_pct": 83.1,
+      "backbone_sufficiency_rec_pct": 74.9,
+      "backbone_sufficiency_corr": 0.0599,
+      "max_single_exc_ko_pct": -33.8,
+      "max_single_inh_disinhib_pct": 23.2,
+      "internal_spectral_radius": 0.342,
+      "laterality_index": 0.68,
+      "classified_motif": "disinhibited_push_pull_gate",
+      "compiler_template": "lateral_reflex",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "AOTU025",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -65.83,
+          "delta_pct": -33.77
+        },
+        {
+          "cell_type": "AOTU019",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 45.25,
+          "delta_pct": 23.21
+        },
+        {
+          "cell_type": "VES041",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": -33.91,
+          "delta_pct": -17.4
+        },
+        {
+          "cell_type": "PS013",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -29.78,
+          "delta_pct": -15.28
+        },
+        {
+          "cell_type": "AVLP151",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -28.54,
+          "delta_pct": -14.64
+        },
+        {
+          "cell_type": "LAL018",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -15.22,
+          "delta_pct": -7.81
+        },
+        {
+          "cell_type": "Nod1",
+          "n_neurons": 4,
+          "nt": "ACh(+)",
+          "delta_hz": -12.36,
+          "delta_pct": -6.34
+        },
+        {
+          "cell_type": "CB0359",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -7.11,
+          "delta_pct": -3.64
+        },
+        {
+          "cell_type": "WED075",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": -6.55,
+          "delta_pct": -3.36
+        },
+        {
+          "cell_type": "TuTuAa",
+          "n_neurons": 2,
+          "nt": "UNK",
+          "delta_hz": -6.03,
+          "delta_pct": -3.1
+        }
+      ]
+    },
+    {
+      "module_id": "M04_gust_accessory_pharyngeal_nerve_sensory_group1_to_CB0700",
+      "dominant_modality": "gustatory",
+      "n_input_neurons": 330,
+      "n_target_neurons": 6,
+      "baseline_hz": {
+        "100Hz": 231.96,
+        "200Hz": 207.94,
+        "300Hz": 228.02
+      },
+      "dynamics": {
+        "latency_ms": 11,
+        "tau_ms": 11,
+        "hill_ratio_100_200": 1.116
+      },
+      "direct_monosynaptic_pct": 3.4,
+      "backbone_n_types": 10,
+      "backbone_n_neurons": 19,
+      "backbone_necessity_drop_pct": -8.0,
+      "backbone_sufficiency_rec_pct": 52.6,
+      "backbone_sufficiency_corr": 0.9128,
+      "max_single_exc_ko_pct": -55.4,
+      "max_single_inh_disinhib_pct": 57.4,
+      "internal_spectral_radius": 0.837,
+      "laterality_index": 0.015,
+      "classified_motif": "distributed_bilateral_integrator",
+      "compiler_template": "convergent_gate",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "CB4058",
+          "n_neurons": 1,
+          "nt": "GABA(-)",
+          "delta_hz": 119.28,
+          "delta_pct": 57.37
+        },
+        {
+          "cell_type": "CB0553",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -115.09,
+          "delta_pct": -55.35
+        },
+        {
+          "cell_type": "CB0020",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 36.8,
+          "delta_pct": 17.7
+        },
+        {
+          "cell_type": "CB0480",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 30.28,
+          "delta_pct": 14.56
+        },
+        {
+          "cell_type": "CB0419",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 28.6,
+          "delta_pct": 13.75
+        },
+        {
+          "cell_type": "DNge080",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -27.62,
+          "delta_pct": -13.28
+        },
+        {
+          "cell_type": "CB0824",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -24.45,
+          "delta_pct": -11.76
+        },
+        {
+          "cell_type": "CB0499",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": 15.67,
+          "delta_pct": 7.54
+        },
+        {
+          "cell_type": "CB0177",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -11.78,
+          "delta_pct": -5.67
+        },
+        {
+          "cell_type": "CB0393",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": 9.98,
+          "delta_pct": 4.8
+        }
+      ]
+    },
+    {
+      "module_id": "M05_mech_JO-FDA_to_DNg84",
+      "dominant_modality": "mechanosensory",
+      "n_input_neurons": 1497,
+      "n_target_neurons": 8,
+      "baseline_hz": {
+        "100Hz": 209.76,
+        "200Hz": 330.84,
+        "300Hz": 367.61
+      },
+      "dynamics": {
+        "latency_ms": 3,
+        "tau_ms": 2,
+        "hill_ratio_100_200": 0.634
+      },
+      "direct_monosynaptic_pct": 118.0,
+      "backbone_n_types": 10,
+      "backbone_n_neurons": 20,
+      "backbone_necessity_drop_pct": -16.8,
+      "backbone_sufficiency_rec_pct": 103.6,
+      "backbone_sufficiency_corr": 0.9608,
+      "max_single_exc_ko_pct": -0.6,
+      "max_single_inh_disinhib_pct": 6.6,
+      "internal_spectral_radius": 0.058,
+      "laterality_index": 0.815,
+      "classified_motif": "monosynaptic_lateral_reflex",
+      "compiler_template": "lateral_reflex",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "CB0496",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 21.87,
+          "delta_pct": 6.61
+        },
+        {
+          "cell_type": "CB0443",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 20.38,
+          "delta_pct": 6.16
+        },
+        {
+          "cell_type": "CB0109",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 11.62,
+          "delta_pct": 3.51
+        },
+        {
+          "cell_type": "AN_GNG_66",
+          "n_neurons": 2,
+          "nt": "Glut(-)",
+          "delta_hz": 8.57,
+          "delta_pct": 2.59
+        },
+        {
+          "cell_type": "CB2513",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 6.94,
+          "delta_pct": 2.1
+        },
+        {
+          "cell_type": "DNge122",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 5.48,
+          "delta_pct": 1.66
+        },
+        {
+          "cell_type": "CB0182",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 3.47,
+          "delta_pct": 1.05
+        },
+        {
+          "cell_type": "DNge036",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": 3.19,
+          "delta_pct": 0.96
+        },
+        {
+          "cell_type": "CB0516",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 2.51,
+          "delta_pct": 0.76
+        },
+        {
+          "cell_type": "CB0065",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -1.88,
+          "delta_pct": -0.57
+        }
+      ]
+    },
+    {
+      "module_id": "M06_visu_descending_to_DNp07",
+      "dominant_modality": "visual_projection",
+      "n_input_neurons": 174,
+      "n_target_neurons": 6,
+      "baseline_hz": {
+        "100Hz": 311.15,
+        "200Hz": 368.47,
+        "300Hz": 384.35
+      },
+      "dynamics": {
+        "latency_ms": 3,
+        "tau_ms": 3,
+        "hill_ratio_100_200": 0.844
+      },
+      "direct_monosynaptic_pct": 93.9,
+      "backbone_n_types": 10,
+      "backbone_n_neurons": 29,
+      "backbone_necessity_drop_pct": 11.1,
+      "backbone_sufficiency_rec_pct": 102.7,
+      "backbone_sufficiency_corr": 0.9603,
+      "max_single_exc_ko_pct": -2.9,
+      "max_single_inh_disinhib_pct": 1.2,
+      "internal_spectral_radius": 0.165,
+      "laterality_index": 0.799,
+      "classified_motif": "monosynaptic_lateral_reflex",
+      "compiler_template": "lateral_reflex",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "PLP229",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -10.55,
+          "delta_pct": -2.86
+        },
+        {
+          "cell_type": "PLP092",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -8.15,
+          "delta_pct": -2.21
+        },
+        {
+          "cell_type": "LPT52",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -7.39,
+          "delta_pct": -2.01
+        },
+        {
+          "cell_type": "PLP242",
+          "n_neurons": 4,
+          "nt": "ACh(+)",
+          "delta_hz": -6.36,
+          "delta_pct": -1.73
+        },
+        {
+          "cell_type": "PS058",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -5.24,
+          "delta_pct": -1.42
+        },
+        {
+          "cell_type": "CL158",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -5.03,
+          "delta_pct": -1.36
+        },
+        {
+          "cell_type": "CL128a",
+          "n_neurons": 5,
+          "nt": "GABA(-)",
+          "delta_hz": 4.5,
+          "delta_pct": 1.22
+        },
+        {
+          "cell_type": "CB0734",
+          "n_neurons": 4,
+          "nt": "ACh(+)",
+          "delta_hz": -4.44,
+          "delta_pct": -1.21
+        },
+        {
+          "cell_type": "IB038",
+          "n_neurons": 4,
+          "nt": "Glut(-)",
+          "delta_hz": 3.54,
+          "delta_pct": 0.96
+        },
+        {
+          "cell_type": "SAD094",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": 3.25,
+          "delta_pct": 0.88
+        }
+      ]
+    },
+    {
+      "module_id": "M07_visu_LLPC2_to_DNpe019",
+      "dominant_modality": "visual_projection",
+      "n_input_neurons": 554,
+      "n_target_neurons": 8,
+      "baseline_hz": {
+        "100Hz": 55.75,
+        "200Hz": 56.27,
+        "300Hz": 73.59
+      },
+      "dynamics": {
+        "latency_ms": 5,
+        "tau_ms": 2,
+        "hill_ratio_100_200": 0.991
+      },
+      "direct_monosynaptic_pct": 18.5,
+      "backbone_n_types": 10,
+      "backbone_n_neurons": 24,
+      "backbone_necessity_drop_pct": -4.3,
+      "backbone_sufficiency_rec_pct": 111.5,
+      "backbone_sufficiency_corr": 0.6345,
+      "max_single_exc_ko_pct": -100.0,
+      "max_single_inh_disinhib_pct": 202.1,
+      "internal_spectral_radius": 0.274,
+      "laterality_index": -0.475,
+      "classified_motif": "contralateral_crossover_steerer",
+      "compiler_template": "contra_steerer",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "WED075",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 113.71,
+          "delta_pct": 202.06
+        },
+        {
+          "cell_type": "PLP012",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": 72.62,
+          "delta_pct": 129.04
+        },
+        {
+          "cell_type": "PLP078",
+          "n_neurons": 2,
+          "nt": "Glut(-)",
+          "delta_hz": 64.62,
+          "delta_pct": 114.83
+        },
+        {
+          "cell_type": "LAL074",
+          "n_neurons": 4,
+          "nt": "Glut(-)",
+          "delta_hz": 56.42,
+          "delta_pct": 100.26
+        },
+        {
+          "cell_type": "PLP230",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -56.27,
+          "delta_pct": -99.99
+        },
+        {
+          "cell_type": "LPT22",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 40.52,
+          "delta_pct": 72.01
+        },
+        {
+          "cell_type": "PLP163",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": 36.12,
+          "delta_pct": 64.19
+        },
+        {
+          "cell_type": "AVLP151",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": 29.35,
+          "delta_pct": 52.15
+        },
+        {
+          "cell_type": "PLP018",
+          "n_neurons": 4,
+          "nt": "GABA(-)",
+          "delta_hz": 19.26,
+          "delta_pct": 34.23
+        },
+        {
+          "cell_type": "LPT48_vCal3",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": 17.76,
+          "delta_pct": 31.56
+        }
+      ]
+    },
+    {
+      "module_id": "M08_visu_LC10d_to_DNa02",
+      "dominant_modality": "visual_projection",
+      "n_input_neurons": 404,
+      "n_target_neurons": 8,
+      "baseline_hz": {
+        "100Hz": 140.26,
+        "200Hz": 209.39,
+        "300Hz": 244.1
+      },
+      "dynamics": {
+        "latency_ms": 8,
+        "tau_ms": 6,
+        "hill_ratio_100_200": 0.67
+      },
+      "direct_monosynaptic_pct": 0.0,
+      "backbone_n_types": 10,
+      "backbone_n_neurons": 53,
+      "backbone_necessity_drop_pct": 61.8,
+      "backbone_sufficiency_rec_pct": 82.0,
+      "backbone_sufficiency_corr": 0.652,
+      "max_single_exc_ko_pct": -40.2,
+      "max_single_inh_disinhib_pct": 15.2,
+      "internal_spectral_radius": 0.148,
+      "laterality_index": 0.987,
+      "classified_motif": "deep_labelled_line_bottleneck",
+      "compiler_template": "lateral_reflex",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "LT86",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -84.29,
+          "delta_pct": -40.25
+        },
+        {
+          "cell_type": "CB0316",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -50.23,
+          "delta_pct": -23.99
+        },
+        {
+          "cell_type": "LTe42c",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -45.13,
+          "delta_pct": -21.55
+        },
+        {
+          "cell_type": "LT52",
+          "n_neurons": 31,
+          "nt": "Glut(-)",
+          "delta_hz": -32.23,
+          "delta_pct": -15.39
+        },
+        {
+          "cell_type": "AOTU015a",
+          "n_neurons": 4,
+          "nt": "ACh(+)",
+          "delta_hz": -32.19,
+          "delta_pct": -15.37
+        },
+        {
+          "cell_type": "AOTU041",
+          "n_neurons": 4,
+          "nt": "GABA(-)",
+          "delta_hz": 31.72,
+          "delta_pct": 15.15
+        },
+        {
+          "cell_type": "PS013",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -28.75,
+          "delta_pct": -13.73
+        },
+        {
+          "cell_type": "DNbe007",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -26.66,
+          "delta_pct": -12.73
+        },
+        {
+          "cell_type": "AOTU063a",
+          "n_neurons": 2,
+          "nt": "Glut(-)",
+          "delta_hz": -20.66,
+          "delta_pct": -9.87
+        },
+        {
+          "cell_type": "AOTU019",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 14.07,
+          "delta_pct": 6.72
+        }
+      ]
+    },
+    {
+      "module_id": "M09_mech_JO-EDP_to_DNpe017",
+      "dominant_modality": "mechanosensory",
+      "n_input_neurons": 626,
+      "n_target_neurons": 10,
+      "baseline_hz": {
+        "100Hz": 138.86,
+        "200Hz": 174.28,
+        "300Hz": 186.2
+      },
+      "dynamics": {
+        "latency_ms": 8,
+        "tau_ms": 5,
+        "hill_ratio_100_200": 0.797
+      },
+      "direct_monosynaptic_pct": 28.3,
+      "backbone_n_types": 10,
+      "backbone_n_neurons": 87,
+      "backbone_necessity_drop_pct": 62.5,
+      "backbone_sufficiency_rec_pct": 91.5,
+      "backbone_sufficiency_corr": 0.9165,
+      "max_single_exc_ko_pct": -35.2,
+      "max_single_inh_disinhib_pct": 23.9,
+      "internal_spectral_radius": 0.692,
+      "laterality_index": 0.545,
+      "classified_motif": "disinhibited_push_pull_gate",
+      "compiler_template": "lateral_reflex",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "MTe01b",
+          "n_neurons": 52,
+          "nt": "ACh(+)",
+          "delta_hz": -61.29,
+          "delta_pct": -35.17
+        },
+        {
+          "cell_type": "MeMe_e02",
+          "n_neurons": 17,
+          "nt": "Glut(-)",
+          "delta_hz": 41.6,
+          "delta_pct": 23.87
+        },
+        {
+          "cell_type": "CB0478",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -23.05,
+          "delta_pct": -13.22
+        },
+        {
+          "cell_type": "PS061",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -19.98,
+          "delta_pct": -11.46
+        },
+        {
+          "cell_type": "Sm41",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": -14.02,
+          "delta_pct": -8.04
+        },
+        {
+          "cell_type": "PS046",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 13.1,
+          "delta_pct": 7.52
+        },
+        {
+          "cell_type": "PS220",
+          "n_neurons": 4,
+          "nt": "ACh(+)",
+          "delta_hz": 10.85,
+          "delta_pct": 6.22
+        },
+        {
+          "cell_type": "CB0214",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 10.65,
+          "delta_pct": 6.11
+        },
+        {
+          "cell_type": "OCG01e",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -8.57,
+          "delta_pct": -4.92
+        },
+        {
+          "cell_type": "cL22a",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 6.37,
+          "delta_pct": 3.65
+        }
+      ]
+    },
+    {
+      "module_id": "M10_visu_JO-EVL_to_DNbe001",
+      "dominant_modality": "visual_projection",
+      "n_input_neurons": 366,
+      "n_target_neurons": 8,
+      "baseline_hz": {
+        "100Hz": 191.73,
+        "200Hz": 246.65,
+        "300Hz": 272.14
+      },
+      "dynamics": {
+        "latency_ms": 5,
+        "tau_ms": 5,
+        "hill_ratio_100_200": 0.777
+      },
+      "direct_monosynaptic_pct": 82.5,
+      "backbone_n_types": 10,
+      "backbone_n_neurons": 37,
+      "backbone_necessity_drop_pct": 54.3,
+      "backbone_sufficiency_rec_pct": 95.0,
+      "backbone_sufficiency_corr": 0.8528,
+      "max_single_exc_ko_pct": -29.7,
+      "max_single_inh_disinhib_pct": 7.1,
+      "internal_spectral_radius": 0.679,
+      "laterality_index": 0.837,
+      "classified_motif": "monosynaptic_lateral_reflex",
+      "compiler_template": "lateral_reflex",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "cL22b",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": -73.19,
+          "delta_pct": -29.67
+        },
+        {
+          "cell_type": "LC19",
+          "n_neurons": 15,
+          "nt": "ACh(+)",
+          "delta_hz": -60.57,
+          "delta_pct": -24.56
+        },
+        {
+          "cell_type": "PLP208",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -45.84,
+          "delta_pct": -18.58
+        },
+        {
+          "cell_type": "PLP209",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -45.44,
+          "delta_pct": -18.42
+        },
+        {
+          "cell_type": "CL053",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -23.06,
+          "delta_pct": -9.35
+        },
+        {
+          "cell_type": "PS112",
+          "n_neurons": 2,
+          "nt": "Glut(-)",
+          "delta_hz": 17.41,
+          "delta_pct": 7.06
+        },
+        {
+          "cell_type": "PS057",
+          "n_neurons": 2,
+          "nt": "Glut(-)",
+          "delta_hz": 13.91,
+          "delta_pct": 5.64
+        },
+        {
+          "cell_type": "CB0344",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 9.1,
+          "delta_pct": 3.69
+        },
+        {
+          "cell_type": "PS020",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -7.51,
+          "delta_pct": -3.04
+        },
+        {
+          "cell_type": "LT82",
+          "n_neurons": 6,
+          "nt": "ACh(+)",
+          "delta_hz": -7.49,
+          "delta_pct": -3.03
+        }
+      ]
+    },
+    {
+      "module_id": "M11_mech_aPhM5_to_DNp04",
+      "dominant_modality": "mechanosensory",
+      "n_input_neurons": 126,
+      "n_target_neurons": 6,
+      "baseline_hz": {
+        "100Hz": 170.0,
+        "200Hz": 250.92,
+        "300Hz": 283.89
+      },
+      "dynamics": {
+        "latency_ms": 4,
+        "tau_ms": 3,
+        "hill_ratio_100_200": 0.677
+      },
+      "direct_monosynaptic_pct": 115.2,
+      "backbone_n_types": 7,
+      "backbone_n_neurons": 22,
+      "backbone_necessity_drop_pct": -12.7,
+      "backbone_sufficiency_rec_pct": 103.0,
+      "backbone_sufficiency_corr": 0.9983,
+      "max_single_exc_ko_pct": -4.4,
+      "max_single_inh_disinhib_pct": 5.7,
+      "internal_spectral_radius": 0.341,
+      "laterality_index": 1.0,
+      "classified_motif": "monosynaptic_lateral_reflex",
+      "compiler_template": "lateral_reflex",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "PVLP010",
+          "n_neurons": 2,
+          "nt": "Glut(-)",
+          "delta_hz": 14.23,
+          "delta_pct": 5.67
+        },
+        {
+          "cell_type": "PVLP130",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": -10.98,
+          "delta_pct": -4.38
+        },
+        {
+          "cell_type": "PVLP024",
+          "n_neurons": 4,
+          "nt": "GABA(-)",
+          "delta_hz": 7.42,
+          "delta_pct": 2.96
+        },
+        {
+          "cell_type": "PVLP022",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 3.42,
+          "delta_pct": 1.36
+        },
+        {
+          "cell_type": "PVLP122b",
+          "n_neurons": 4,
+          "nt": "ACh(+)",
+          "delta_hz": -3.39,
+          "delta_pct": -1.35
+        },
+        {
+          "cell_type": "LT82",
+          "n_neurons": 6,
+          "nt": "ACh(+)",
+          "delta_hz": -3.27,
+          "delta_pct": -1.3
+        },
+        {
+          "cell_type": "AVLP016",
+          "n_neurons": 2,
+          "nt": "Glut(-)",
+          "delta_hz": -2.82,
+          "delta_pct": -1.12
+        }
+      ]
+    },
+    {
+      "module_id": "M12_mech_JO-A_to_DNg29",
+      "dominant_modality": "mechanosensory",
+      "n_input_neurons": 793,
+      "n_target_neurons": 8,
+      "baseline_hz": {
+        "100Hz": 67.73,
+        "200Hz": 92.51,
+        "300Hz": 108.75
+      },
+      "dynamics": {
+        "latency_ms": 4,
+        "tau_ms": 2,
+        "hill_ratio_100_200": 0.732
+      },
+      "direct_monosynaptic_pct": 119.2,
+      "backbone_n_types": 10,
+      "backbone_n_neurons": 55,
+      "backbone_necessity_drop_pct": -8.2,
+      "backbone_sufficiency_rec_pct": 104.6,
+      "backbone_sufficiency_corr": 0.9881,
+      "max_single_exc_ko_pct": -41.8,
+      "max_single_inh_disinhib_pct": 31.1,
+      "internal_spectral_radius": 0.528,
+      "laterality_index": 0.995,
+      "classified_motif": "monosynaptic_lateral_reflex",
+      "compiler_template": "lateral_reflex",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "CB0478",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -38.67,
+          "delta_pct": -41.81
+        },
+        {
+          "cell_type": "CB1231",
+          "n_neurons": 19,
+          "nt": "GABA(-)",
+          "delta_hz": 28.82,
+          "delta_pct": 31.15
+        },
+        {
+          "cell_type": "CB3275",
+          "n_neurons": 6,
+          "nt": "GABA(-)",
+          "delta_hz": 11.07,
+          "delta_pct": 11.96
+        },
+        {
+          "cell_type": "WED119",
+          "n_neurons": 2,
+          "nt": "Glut(-)",
+          "delta_hz": 11.01,
+          "delta_pct": 11.9
+        },
+        {
+          "cell_type": "CB0591",
+          "n_neurons": 3,
+          "nt": "ACh(+)",
+          "delta_hz": 10.2,
+          "delta_pct": 11.03
+        },
+        {
+          "cell_type": "PS052",
+          "n_neurons": 4,
+          "nt": "UNK",
+          "delta_hz": 7.89,
+          "delta_pct": 8.53
+        },
+        {
+          "cell_type": "CB3320",
+          "n_neurons": 6,
+          "nt": "GABA(-)",
+          "delta_hz": 6.99,
+          "delta_pct": 7.56
+        },
+        {
+          "cell_type": "SAD034",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": 5.23,
+          "delta_pct": 5.65
+        },
+        {
+          "cell_type": "SAD013",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 3.92,
+          "delta_pct": 4.23
+        },
+        {
+          "cell_type": "CB1038",
+          "n_neurons": 9,
+          "nt": "GABA(-)",
+          "delta_hz": -3.5,
+          "delta_pct": -3.78
+        }
+      ]
+    },
+    {
+      "module_id": "M13_visu_LC19_to_DNa15",
+      "dominant_modality": "visual_projection",
+      "n_input_neurons": 305,
+      "n_target_neurons": 6,
+      "baseline_hz": {
+        "100Hz": 52.8,
+        "200Hz": 90.84,
+        "300Hz": 100.85
+      },
+      "dynamics": {
+        "latency_ms": 12,
+        "tau_ms": 13,
+        "hill_ratio_100_200": 0.581
+      },
+      "direct_monosynaptic_pct": 13.8,
+      "backbone_n_types": 10,
+      "backbone_n_neurons": 22,
+      "backbone_necessity_drop_pct": 83.2,
+      "backbone_sufficiency_rec_pct": 182.8,
+      "backbone_sufficiency_corr": 0.5836,
+      "max_single_exc_ko_pct": -70.1,
+      "max_single_inh_disinhib_pct": 18.5,
+      "internal_spectral_radius": 0.226,
+      "laterality_index": -0.767,
+      "classified_motif": "contralateral_crossover_steerer",
+      "compiler_template": "contra_steerer",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "cL22b",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": -63.7,
+          "delta_pct": -70.13
+        },
+        {
+          "cell_type": "PS010",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -39.61,
+          "delta_pct": -43.61
+        },
+        {
+          "cell_type": "cL12",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": -34.93,
+          "delta_pct": -38.46
+        },
+        {
+          "cell_type": "PLP228",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -27.87,
+          "delta_pct": -30.68
+        },
+        {
+          "cell_type": "AOTUv3B_P02",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -22.86,
+          "delta_pct": -25.17
+        },
+        {
+          "cell_type": "LAL009",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": 16.8,
+          "delta_pct": 18.49
+        },
+        {
+          "cell_type": "LAL018",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -15.6,
+          "delta_pct": -17.17
+        },
+        {
+          "cell_type": "PS018a",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -12.85,
+          "delta_pct": -14.14
+        },
+        {
+          "cell_type": "LAL141",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": 12.66,
+          "delta_pct": 13.94
+        },
+        {
+          "cell_type": "PS059",
+          "n_neurons": 4,
+          "nt": "UNK",
+          "delta_hz": 11.18,
+          "delta_pct": 12.3
+        }
+      ]
+    },
+    {
+      "module_id": "M14_visu_JO-EDC_to_DNge107",
+      "dominant_modality": "visual_projection",
+      "n_input_neurons": 869,
+      "n_target_neurons": 10,
+      "baseline_hz": {
+        "100Hz": 16.21,
+        "200Hz": 35.98,
+        "300Hz": 48.78
+      },
+      "dynamics": {
+        "latency_ms": 14,
+        "tau_ms": 6,
+        "hill_ratio_100_200": 0.451
+      },
+      "direct_monosynaptic_pct": 24.3,
+      "backbone_n_types": 10,
+      "backbone_n_neurons": 50,
+      "backbone_necessity_drop_pct": 58.2,
+      "backbone_sufficiency_rec_pct": 106.9,
+      "backbone_sufficiency_corr": 0.9912,
+      "max_single_exc_ko_pct": -63.1,
+      "max_single_inh_disinhib_pct": 23.0,
+      "internal_spectral_radius": 0.203,
+      "laterality_index": -0.175,
+      "classified_motif": "disinhibited_push_pull_gate",
+      "compiler_template": "convergent_gate",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "SAD034",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -22.72,
+          "delta_pct": -63.14
+        },
+        {
+          "cell_type": "CL063",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 8.27,
+          "delta_pct": 22.99
+        },
+        {
+          "cell_type": "aMe9",
+          "n_neurons": 4,
+          "nt": "ACh(+)",
+          "delta_hz": 6.47,
+          "delta_pct": 17.99
+        },
+        {
+          "cell_type": "CB0153",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -3.88,
+          "delta_pct": -10.79
+        },
+        {
+          "cell_type": "cM01c",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -3.73,
+          "delta_pct": -10.36
+        },
+        {
+          "cell_type": "CB2067",
+          "n_neurons": 6,
+          "nt": "GABA(-)",
+          "delta_hz": 1.63,
+          "delta_pct": 4.54
+        },
+        {
+          "cell_type": "CB0217",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 1.13,
+          "delta_pct": 3.14
+        },
+        {
+          "cell_type": "CB1231",
+          "n_neurons": 19,
+          "nt": "GABA(-)",
+          "delta_hz": 0.71,
+          "delta_pct": 1.97
+        },
+        {
+          "cell_type": "CB1038",
+          "n_neurons": 9,
+          "nt": "GABA(-)",
+          "delta_hz": -0.64,
+          "delta_pct": -1.79
+        },
+        {
+          "cell_type": "CB0091",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": -0.38,
+          "delta_pct": -1.06
+        }
+      ]
+    },
+    {
+      "module_id": "M15_mech_aPhM1_to_CB0700",
+      "dominant_modality": "mechanosensory",
+      "n_input_neurons": 43,
+      "n_target_neurons": 7,
+      "baseline_hz": {
+        "100Hz": 5.5,
+        "200Hz": 9.46,
+        "300Hz": 18.48
+      },
+      "dynamics": {
+        "latency_ms": 7,
+        "tau_ms": 3,
+        "hill_ratio_100_200": 0.581
+      },
+      "direct_monosynaptic_pct": 564.8,
+      "backbone_n_types": 10,
+      "backbone_n_neurons": 44,
+      "backbone_necessity_drop_pct": -194.2,
+      "backbone_sufficiency_rec_pct": 99.1,
+      "backbone_sufficiency_corr": 0.763,
+      "max_single_exc_ko_pct": -41.9,
+      "max_single_inh_disinhib_pct": 2026.8,
+      "internal_spectral_radius": 0.742,
+      "laterality_index": 0.327,
+      "classified_motif": "monosynaptic_convergent_reflex",
+      "compiler_template": "convergent_gate",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "CB0208",
+          "n_neurons": 2,
+          "nt": "Glut(-)",
+          "delta_hz": 191.73,
+          "delta_pct": 2026.84
+        },
+        {
+          "cell_type": "CB1303",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 168.65,
+          "delta_pct": 1782.79
+        },
+        {
+          "cell_type": "CB0727",
+          "n_neurons": 8,
+          "nt": "GABA(-)",
+          "delta_hz": 16.03,
+          "delta_pct": 169.43
+        },
+        {
+          "cell_type": "CB0417",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": -3.97,
+          "delta_pct": -41.92
+        },
+        {
+          "cell_type": "CB2385",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": 3.02,
+          "delta_pct": 31.89
+        },
+        {
+          "cell_type": "UNK:putative_primary",
+          "n_neurons": 12,
+          "nt": "Glut(-)",
+          "delta_hz": 2.86,
+          "delta_pct": 30.26
+        },
+        {
+          "cell_type": "CB2962a",
+          "n_neurons": 1,
+          "nt": "GABA(-)",
+          "delta_hz": 2.71,
+          "delta_pct": 28.68
+        },
+        {
+          "cell_type": "CB4055",
+          "n_neurons": 3,
+          "nt": "ACh(+)",
+          "delta_hz": -2.53,
+          "delta_pct": -26.76
+        },
+        {
+          "cell_type": "MNx01",
+          "n_neurons": 3,
+          "nt": "Glut(-)",
+          "delta_hz": 1.74,
+          "delta_pct": 18.42
+        },
+        {
+          "cell_type": "CB2962",
+          "n_neurons": 9,
+          "nt": "GABA(-)",
+          "delta_hz": 1.67,
+          "delta_pct": 17.68
+        }
+      ]
+    },
+    {
+      "module_id": "M16_visu_LTe58_to_DNp32",
+      "dominant_modality": "visual_projection",
+      "n_input_neurons": 166,
+      "n_target_neurons": 6,
+      "baseline_hz": {
+        "100Hz": 26.17,
+        "200Hz": 43.07,
+        "300Hz": 53.6
+      },
+      "dynamics": {
+        "latency_ms": 13,
+        "tau_ms": 4,
+        "hill_ratio_100_200": 0.608
+      },
+      "direct_monosynaptic_pct": 0.0,
+      "backbone_n_types": 10,
+      "backbone_n_neurons": 28,
+      "backbone_necessity_drop_pct": 73.5,
+      "backbone_sufficiency_rec_pct": 107.8,
+      "backbone_sufficiency_corr": 0.9798,
+      "max_single_exc_ko_pct": -42.2,
+      "max_single_inh_disinhib_pct": 23.5,
+      "internal_spectral_radius": 0.413,
+      "laterality_index": 0.921,
+      "classified_motif": "disinhibited_push_pull_gate",
+      "compiler_template": "lateral_reflex",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "PLP251",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -18.2,
+          "delta_pct": -42.25
+        },
+        {
+          "cell_type": "aMe20",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -12.67,
+          "delta_pct": -29.43
+        },
+        {
+          "cell_type": "PLP130",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -11.86,
+          "delta_pct": -27.54
+        },
+        {
+          "cell_type": "CL001",
+          "n_neurons": 2,
+          "nt": "Glut(-)",
+          "delta_hz": 10.11,
+          "delta_pct": 23.47
+        },
+        {
+          "cell_type": "LTe23",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": 7.08,
+          "delta_pct": 16.43
+        },
+        {
+          "cell_type": "CB2342",
+          "n_neurons": 10,
+          "nt": "Glut(-)",
+          "delta_hz": 6.52,
+          "delta_pct": 15.15
+        },
+        {
+          "cell_type": "mALD1",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 6.05,
+          "delta_pct": 14.04
+        },
+        {
+          "cell_type": "PLP004",
+          "n_neurons": 2,
+          "nt": "Glut(-)",
+          "delta_hz": 5.04,
+          "delta_pct": 11.71
+        },
+        {
+          "cell_type": "CL092",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -3.95,
+          "delta_pct": -9.16
+        },
+        {
+          "cell_type": "SLP003",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 3.35,
+          "delta_pct": 7.78
+        }
+      ]
+    },
+    {
+      "module_id": "M17_gust_pharyngeal_nerve_sensory_group2_to_DNpe049",
+      "dominant_modality": "gustatory",
+      "n_input_neurons": 11,
+      "n_target_neurons": 6,
+      "baseline_hz": {
+        "100Hz": 37.6,
+        "200Hz": 74.89,
+        "300Hz": 97.45
+      },
+      "dynamics": {
+        "latency_ms": 8,
+        "tau_ms": 6,
+        "hill_ratio_100_200": 0.502
+      },
+      "direct_monosynaptic_pct": 96.2,
+      "backbone_n_types": 10,
+      "backbone_n_neurons": 42,
+      "backbone_necessity_drop_pct": 6.0,
+      "backbone_sufficiency_rec_pct": 101.3,
+      "backbone_sufficiency_corr": 0.9925,
+      "max_single_exc_ko_pct": -13.1,
+      "max_single_inh_disinhib_pct": 48.8,
+      "internal_spectral_radius": 0.807,
+      "laterality_index": 0.056,
+      "classified_motif": "monosynaptic_convergent_reflex",
+      "compiler_template": "convergent_gate",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "CB1366",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 36.53,
+          "delta_pct": 48.77
+        },
+        {
+          "cell_type": "CB2071",
+          "n_neurons": 11,
+          "nt": "ACh(+)",
+          "delta_hz": 33.72,
+          "delta_pct": 45.03
+        },
+        {
+          "cell_type": "CB2054",
+          "n_neurons": 11,
+          "nt": "GABA(-)",
+          "delta_hz": 11.87,
+          "delta_pct": 15.85
+        },
+        {
+          "cell_type": "CB4058",
+          "n_neurons": 1,
+          "nt": "GABA(-)",
+          "delta_hz": -9.79,
+          "delta_pct": -13.07
+        },
+        {
+          "cell_type": "CB0771",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -9.74,
+          "delta_pct": -13.01
+        },
+        {
+          "cell_type": "CB1563",
+          "n_neurons": 7,
+          "nt": "ACh(+)",
+          "delta_hz": -3.76,
+          "delta_pct": -5.03
+        },
+        {
+          "cell_type": "CB3812",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -3.71,
+          "delta_pct": -4.95
+        },
+        {
+          "cell_type": "CB0159",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 3.13,
+          "delta_pct": 4.17
+        },
+        {
+          "cell_type": "CB0627",
+          "n_neurons": 2,
+          "nt": "UNK",
+          "delta_hz": 2.63,
+          "delta_pct": 3.51
+        },
+        {
+          "cell_type": "CB0219",
+          "n_neurons": 2,
+          "nt": "Glut(-)",
+          "delta_hz": -2.32,
+          "delta_pct": -3.1
+        }
+      ]
+    },
+    {
+      "module_id": "M18_visu_MTe03_to_DNp42",
+      "dominant_modality": "visual_projection",
+      "n_input_neurons": 101,
+      "n_target_neurons": 6,
+      "baseline_hz": {
+        "100Hz": 11.59,
+        "200Hz": 31.4,
+        "300Hz": 41.14
+      },
+      "dynamics": {
+        "latency_ms": 19,
+        "tau_ms": 7,
+        "hill_ratio_100_200": 0.369
+      },
+      "direct_monosynaptic_pct": 0.0,
+      "backbone_n_types": 10,
+      "backbone_n_neurons": 33,
+      "backbone_necessity_drop_pct": 100.0,
+      "backbone_sufficiency_rec_pct": 104.3,
+      "backbone_sufficiency_corr": 0.9918,
+      "max_single_exc_ko_pct": -36.9,
+      "max_single_inh_disinhib_pct": 14.7,
+      "internal_spectral_radius": 0.378,
+      "laterality_index": 1.0,
+      "classified_motif": "deep_labelled_line_bottleneck",
+      "compiler_template": "lateral_reflex",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "aMe20",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -11.57,
+          "delta_pct": -36.85
+        },
+        {
+          "cell_type": "PLP130",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -10.18,
+          "delta_pct": -32.43
+        },
+        {
+          "cell_type": "LTe56",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -9.39,
+          "delta_pct": -29.9
+        },
+        {
+          "cell_type": "PLP064_a",
+          "n_neurons": 7,
+          "nt": "ACh(+)",
+          "delta_hz": -5.73,
+          "delta_pct": -18.26
+        },
+        {
+          "cell_type": "PLP004",
+          "n_neurons": 2,
+          "nt": "Glut(-)",
+          "delta_hz": 4.62,
+          "delta_pct": 14.7
+        },
+        {
+          "cell_type": "cM08c",
+          "n_neurons": 6,
+          "nt": "Glut(-)",
+          "delta_hz": 4.12,
+          "delta_pct": 13.12
+        },
+        {
+          "cell_type": "LHPV2i1a",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -2.44,
+          "delta_pct": -7.78
+        },
+        {
+          "cell_type": "PLP064_b",
+          "n_neurons": 6,
+          "nt": "ACh(+)",
+          "delta_hz": -2.41,
+          "delta_pct": -7.68
+        },
+        {
+          "cell_type": "SLP003",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 2.14,
+          "delta_pct": 6.82
+        },
+        {
+          "cell_type": "Sm41",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 1.89,
+          "delta_pct": 6.02
+        }
+      ]
+    },
+    {
+      "module_id": "M19_visu_LC40_to_DNb05",
+      "dominant_modality": "visual_projection",
+      "n_input_neurons": 49,
+      "n_target_neurons": 8,
+      "baseline_hz": {
+        "100Hz": 11.13,
+        "200Hz": 33.94,
+        "300Hz": 48.82
+      },
+      "dynamics": {
+        "latency_ms": 15,
+        "tau_ms": 13,
+        "hill_ratio_100_200": 0.328
+      },
+      "direct_monosynaptic_pct": 0.0,
+      "backbone_n_types": 10,
+      "backbone_n_neurons": 50,
+      "backbone_necessity_drop_pct": 99.9,
+      "backbone_sufficiency_rec_pct": 70.6,
+      "backbone_sufficiency_corr": 0.9351,
+      "max_single_exc_ko_pct": -76.2,
+      "max_single_inh_disinhib_pct": 6.3,
+      "internal_spectral_radius": 0.682,
+      "laterality_index": 0.999,
+      "classified_motif": "deep_labelled_line_bottleneck",
+      "compiler_template": "lateral_reflex",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "LTe42a",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -25.87,
+          "delta_pct": -76.22
+        },
+        {
+          "cell_type": "PLP095",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -4.27,
+          "delta_pct": -12.6
+        },
+        {
+          "cell_type": "VES014",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -3.92,
+          "delta_pct": -11.54
+        },
+        {
+          "cell_type": "AVLP043",
+          "n_neurons": 4,
+          "nt": "ACh(+)",
+          "delta_hz": -3.27,
+          "delta_pct": -9.64
+        },
+        {
+          "cell_type": "CB0204",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": 2.13,
+          "delta_pct": 6.26
+        },
+        {
+          "cell_type": "CB1891",
+          "n_neurons": 10,
+          "nt": "Glut(-)",
+          "delta_hz": 1.88,
+          "delta_pct": 5.53
+        },
+        {
+          "cell_type": "Li32",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": -1.5,
+          "delta_pct": -4.42
+        },
+        {
+          "cell_type": "VES004",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -1.45,
+          "delta_pct": -4.27
+        },
+        {
+          "cell_type": "LT51",
+          "n_neurons": 22,
+          "nt": "Glut(-)",
+          "delta_hz": 1.24,
+          "delta_pct": 3.66
+        },
+        {
+          "cell_type": "Li33",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": -1.06,
+          "delta_pct": -3.13
+        }
+      ]
+    },
+    {
+      "module_id": "M20_mech_JO-CL_to_DNp33",
+      "dominant_modality": "mechanosensory",
+      "n_input_neurons": 17,
+      "n_target_neurons": 4,
+      "baseline_hz": {
+        "100Hz": 10.19,
+        "200Hz": 28.57,
+        "300Hz": 39.45
+      },
+      "dynamics": {
+        "latency_ms": 10,
+        "tau_ms": 6,
+        "hill_ratio_100_200": 0.357
+      },
+      "direct_monosynaptic_pct": 99.9,
+      "backbone_n_types": 6,
+      "backbone_n_neurons": 12,
+      "backbone_necessity_drop_pct": 0.1,
+      "backbone_sufficiency_rec_pct": 100.0,
+      "backbone_sufficiency_corr": 1.0,
+      "max_single_exc_ko_pct": -0.1,
+      "max_single_inh_disinhib_pct": 0.0,
+      "internal_spectral_radius": 0.0,
+      "laterality_index": 0.998,
+      "classified_motif": "monosynaptic_lateral_reflex",
+      "compiler_template": "lateral_reflex",
+      "top_causal_cell_types": [
+        {
+          "cell_type": "CB0344",
+          "n_neurons": 2,
+          "nt": "GABA(-)",
+          "delta_hz": -0.02,
+          "delta_pct": -0.08
+        },
+        {
+          "cell_type": "CB0404",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -0.02,
+          "delta_pct": -0.08
+        },
+        {
+          "cell_type": "DNp73",
+          "n_neurons": 2,
+          "nt": "UNK",
+          "delta_hz": -0.0,
+          "delta_pct": -0.0
+        },
+        {
+          "cell_type": "DNg29",
+          "n_neurons": 2,
+          "nt": "ACh(+)",
+          "delta_hz": -0.0,
+          "delta_pct": -0.0
+        },
+        {
+          "cell_type": "DNp18",
+          "n_neurons": 2,
+          "nt": "UNK",
+          "delta_hz": -0.0,
+          "delta_pct": -0.0
+        },
+        {
+          "cell_type": "DNp10",
+          "n_neurons": 2,
+          "nt": "UNK",
+          "delta_hz": -0.0,
+          "delta_pct": -0.0
+        }
+      ]
+    }
+  ]
+}

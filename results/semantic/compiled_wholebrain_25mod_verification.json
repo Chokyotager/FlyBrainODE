@@ -1,0 +1,52 @@
+{
+  "n_modules": 25,
+  "n_bilateral_channels": 50,
+  "speedup": 107.1,
+  "zero_shot_global": {
+    "r": 0.8384,
+    "rel_l2": 0.5244,
+    "mean_per_module_r": 0.8373
+  },
+  "zero_shot_per_test": {
+    "unseen_olf_vs_loom_ambush": {
+      "r": 0.847,
+      "rel_l2": 0.438
+    },
+    "unseen_feed_vs_pursuit_vs_groom": {
+      "r": 0.7906,
+      "rel_l2": 0.6185
+    },
+    "unseen_vnc_walking_vs_visual_loom": {
+      "r": 0.8713,
+      "rel_l2": 0.4693
+    },
+    "unseen_vnc_gng_avlp_vs_feeding": {
+      "r": 0.6842,
+      "rel_l2": 0.9939
+    },
+    "unseen_bilateral_visual_LR_switch": {
+      "r": 0.9357,
+      "rel_l2": 0.3327
+    },
+    "unseen_deep_visual_cascade": {
+      "r": 0.8145,
+      "rel_l2": 0.5741
+    },
+    "unseen_random_50ch_chaos_1": {
+      "r": 0.8355,
+      "rel_l2": 0.479
+    },
+    "unseen_random_50ch_chaos_2": {
+      "r": 0.8526,
+      "rel_l2": 0.654
+    },
+    "unseen_random_50ch_chaos_3": {
+      "r": 0.882,
+      "rel_l2": 0.4968
+    },
+    "unseen_random_50ch_chaos_4": {
+      "r": 0.9528,
+      "rel_l2": 0.2748
+    }
+  }
+}

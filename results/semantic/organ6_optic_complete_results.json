@@ -1,0 +1,3933 @@
+{
+  "n_optic_types_classified": 197,
+  "n_optic_neurons_classified": 77370,
+  "n_visual_centrifugal_classified": 522,
+  "filter_type_counts": {
+    "SURROUND_DIVISIVE_NORMALIZER": 94,
+    "FEATURE_PRECURSOR_RELAY": 27,
+    "LOCAL_ON_RELAY": 14,
+    "LOCAL_OFF_RELAY": 28,
+    "MOTION_DIRECTION_DETECTOR": 8,
+    "LOCAL_CONTRAST_INHIBITOR": 2,
+    "CHROMATIC_COLOR_FILTER": 4,
+    "MOTION_OPPONENT_INHIBITOR": 20,
+    "CENTRIFUGAL_EFFERENCE_FEEDBACK": 102
+  },
+  "filter_neuron_counts": {
+    "SURROUND_DIVISIVE_NORMALIZER": 21546,
+    "FEATURE_PRECURSOR_RELAY": 11837,
+    "LOCAL_ON_RELAY": 8404,
+    "LOCAL_OFF_RELAY": 19444,
+    "MOTION_DIRECTION_DETECTOR": 12245,
+    "LOCAL_CONTRAST_INHIBITOR": 1050,
+    "CHROMATIC_COLOR_FILTER": 1026,
+    "MOTION_OPPONENT_INHIBITOR": 1818,
+    "CENTRIFUGAL_EFFERENCE_FEEDBACK": 522
+  },
+  "causal_filter_knockouts": {
+    "motion_opponent_ko": {
+      "n_ko": 1818,
+      "HS_base": 67.24,
+      "HS_ko": 70.24,
+      "HS_delta_pct": 4.5,
+      "H2_base": 357.13,
+      "H2_ko": 358.57,
+      "H2_delta_pct": 0.4
+    },
+    "surround_normalizer_ko": {
+      "n_ko": 21546,
+      "T5_base": 17.44,
+      "T5_ko": 19.15,
+      "T5_delta_pct": 9.8,
+      "LC4_base": 16.41,
+      "LC4_ko": 103.6,
+      "LC4_delta_pct": 531.3
+    },
+    "feature_precursor_ko": {
+      "n_ko": 11837,
+      "LC4_base": 16.41,
+      "LC4_ko": 14.24,
+      "LC4_delta_pct": -13.2,
+      "LC12_base": 2.68,
+      "LC12_ko": 6.14,
+      "LC12_delta_pct": 129.1
+    }
+  },
+  "optic_type_cards": [
+    {
+      "cell_type": "L1",
+      "n_neurons": 1775,
+      "nt": "Glut(-)",
+      "rf_radius": 0.172,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe01b"
+      ],
+      "affinities": {
+        "ON": 4.9,
+        "OFF": 0.0,
+        "COLOR": 0.1,
+        "MOTION": 0.0,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "T2a",
+      "n_neurons": 1774,
+      "nt": "ACh(+)",
+      "rf_radius": 0.254,
+      "rf_scale": "medium_surround",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LC17",
+        "LT1a",
+        "LT1b"
+      ],
+      "affinities": {
+        "ON": 10.2,
+        "OFF": 10.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 27.2
+      }
+    },
+    {
+      "cell_type": "Tm3",
+      "n_neurons": 1756,
+      "nt": "ACh(+)",
+      "rf_radius": 0.225,
+      "rf_scale": "medium_surround",
+      "filter_law": "LOCAL_ON_RELAY",
+      "top_vp_targets": [
+        "LC12",
+        "LPLC1",
+        "MTe52"
+      ],
+      "affinities": {
+        "ON": 22.3,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 7.6,
+        "VP_OUT": 4.1
+      }
+    },
+    {
+      "cell_type": "L2",
+      "n_neurons": 1728,
+      "nt": "ACh(+)",
+      "rf_radius": 0.212,
+      "rf_scale": "medium_surround",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "MTe43"
+      ],
+      "affinities": {
+        "ON": 0.2,
+        "OFF": 1.3,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "T4c",
+      "n_neurons": 1710,
+      "nt": "ACh(+)",
+      "rf_radius": 0.174,
+      "rf_scale": "medium_surround",
+      "filter_law": "MOTION_DIRECTION_DETECTOR",
+      "top_vp_targets": [
+        "LPC2",
+        "LLPC2",
+        "LPLC2"
+      ],
+      "affinities": {
+        "ON": 11.7,
+        "OFF": 0.6,
+        "COLOR": 0.0,
+        "MOTION": 0.7,
+        "VP_OUT": 3.9
+      }
+    },
+    {
+      "cell_type": "T3",
+      "n_neurons": 1676,
+      "nt": "ACh(+)",
+      "rf_radius": 0.271,
+      "rf_scale": "medium_surround",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LT1d",
+        "LC11",
+        "LC17"
+      ],
+      "affinities": {
+        "ON": 17.1,
+        "OFF": 14.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 17.7
+      }
+    },
+    {
+      "cell_type": "Mi1",
+      "n_neurons": 1581,
+      "nt": "ACh(+)",
+      "rf_radius": 0.236,
+      "rf_scale": "medium_surround",
+      "filter_law": "LOCAL_ON_RELAY",
+      "top_vp_targets": [
+        "MeMe_e08",
+        "MTe52",
+        "MTe53"
+      ],
+      "affinities": {
+        "ON": 22.7,
+        "OFF": 3.5,
+        "COLOR": 0.5,
+        "MOTION": 37.0,
+        "VP_OUT": 0.8
+      }
+    },
+    {
+      "cell_type": "L5",
+      "n_neurons": 1581,
+      "nt": "ACh(+)",
+      "rf_radius": 0.242,
+      "rf_scale": "medium_surround",
+      "filter_law": "LOCAL_ON_RELAY",
+      "top_vp_targets": [
+        "MTe01b",
+        "MeMe_e07",
+        "MTe07"
+      ],
+      "affinities": {
+        "ON": 20.6,
+        "OFF": 17.9,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.2
+      }
+    },
+    {
+      "cell_type": "T4d",
+      "n_neurons": 1569,
+      "nt": "ACh(+)",
+      "rf_radius": 0.194,
+      "rf_scale": "medium_surround",
+      "filter_law": "MOTION_DIRECTION_DETECTOR",
+      "top_vp_targets": [
+        "LLPC3",
+        "VS2",
+        "VS3"
+      ],
+      "affinities": {
+        "ON": 10.9,
+        "OFF": 0.6,
+        "COLOR": 0.0,
+        "MOTION": 0.5,
+        "VP_OUT": 4.9
+      }
+    },
+    {
+      "cell_type": "Tm1",
+      "n_neurons": 1554,
+      "nt": "ACh(+)",
+      "rf_radius": 0.232,
+      "rf_scale": "medium_surround",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "MeMe_e08",
+        "LLPC1",
+        "MTe08"
+      ],
+      "affinities": {
+        "ON": 1.3,
+        "OFF": 31.3,
+        "COLOR": 0.0,
+        "MOTION": 13.1,
+        "VP_OUT": 0.4
+      }
+    },
+    {
+      "cell_type": "Mi9",
+      "n_neurons": 1551,
+      "nt": "Glut(-)",
+      "rf_radius": 0.197,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MeLp1",
+        "MeMe_e07",
+        "MeMe_e08"
+      ],
+      "affinities": {
+        "ON": 1.9,
+        "OFF": 15.7,
+        "COLOR": 0.1,
+        "MOTION": 7.3,
+        "VP_OUT": 0.4
+      }
+    },
+    {
+      "cell_type": "Tm2",
+      "n_neurons": 1549,
+      "nt": "ACh(+)",
+      "rf_radius": 0.275,
+      "rf_scale": "medium_surround",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "LC4",
+        "LC12",
+        "LPLC4"
+      ],
+      "affinities": {
+        "ON": 0.2,
+        "OFF": 26.5,
+        "COLOR": 0.0,
+        "MOTION": 18.5,
+        "VP_OUT": 1.7
+      }
+    },
+    {
+      "cell_type": "T5c",
+      "n_neurons": 1536,
+      "nt": "ACh(+)",
+      "rf_radius": 0.134,
+      "rf_scale": "medium_surround",
+      "filter_law": "MOTION_DIRECTION_DETECTOR",
+      "top_vp_targets": [
+        "LPC2",
+        "LLPC2",
+        "LPT50"
+      ],
+      "affinities": {
+        "ON": 1.0,
+        "OFF": 16.4,
+        "COLOR": 0.0,
+        "MOTION": 0.5,
+        "VP_OUT": 4.6
+      }
+    },
+    {
+      "cell_type": "C3",
+      "n_neurons": 1535,
+      "nt": "GABA(-)",
+      "rf_radius": 0.225,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe43",
+        "MTe18",
+        "LPLC4"
+      ],
+      "affinities": {
+        "ON": 12.2,
+        "OFF": 1.5,
+        "COLOR": 0.0,
+        "MOTION": 0.9,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "Mi4",
+      "n_neurons": 1532,
+      "nt": "GABA(-)",
+      "rf_radius": 0.175,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MeMe_e07",
+        "MeMe_e08",
+        "MeLp1"
+      ],
+      "affinities": {
+        "ON": 3.1,
+        "OFF": 0.7,
+        "COLOR": 0.4,
+        "MOTION": 3.1,
+        "VP_OUT": 0.8
+      }
+    },
+    {
+      "cell_type": "Tm9",
+      "n_neurons": 1522,
+      "nt": "ACh(+)",
+      "rf_radius": 0.257,
+      "rf_scale": "medium_surround",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "LLPC1",
+        "LC4",
+        "LPLC1"
+      ],
+      "affinities": {
+        "ON": 0.8,
+        "OFF": 6.2,
+        "COLOR": 0.0,
+        "MOTION": 19.2,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "T5b",
+      "n_neurons": 1514,
+      "nt": "ACh(+)",
+      "rf_radius": 0.201,
+      "rf_scale": "medium_surround",
+      "filter_law": "MOTION_DIRECTION_DETECTOR",
+      "top_vp_targets": [
+        "H2",
+        "LPC1",
+        "LPT23"
+      ],
+      "affinities": {
+        "ON": 1.2,
+        "OFF": 14.5,
+        "COLOR": 0.0,
+        "MOTION": 2.9,
+        "VP_OUT": 7.2
+      }
+    },
+    {
+      "cell_type": "T4b",
+      "n_neurons": 1507,
+      "nt": "ACh(+)",
+      "rf_radius": 0.326,
+      "rf_scale": "wide_field_global",
+      "filter_law": "MOTION_DIRECTION_DETECTOR",
+      "top_vp_targets": [
+        "H2",
+        "LPC1",
+        "LPT23"
+      ],
+      "affinities": {
+        "ON": 11.6,
+        "OFF": 0.7,
+        "COLOR": 0.0,
+        "MOTION": 3.4,
+        "VP_OUT": 6.6
+      }
+    },
+    {
+      "cell_type": "Tm20",
+      "n_neurons": 1494,
+      "nt": "ACh(+)",
+      "rf_radius": 0.345,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "LC16",
+        "LC10c",
+        "LPLC1"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 8.4,
+        "COLOR": 0.6,
+        "MOTION": 0.0,
+        "VP_OUT": 5.2
+      }
+    },
+    {
+      "cell_type": "Tm4",
+      "n_neurons": 1490,
+      "nt": "ACh(+)",
+      "rf_radius": 0.236,
+      "rf_scale": "medium_surround",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "LC4",
+        "LC12",
+        "LPLC1"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 17.6,
+        "COLOR": 0.0,
+        "MOTION": 5.1,
+        "VP_OUT": 4.9
+      }
+    },
+    {
+      "cell_type": "T5a",
+      "n_neurons": 1483,
+      "nt": "ACh(+)",
+      "rf_radius": 0.224,
+      "rf_scale": "medium_surround",
+      "filter_law": "MOTION_DIRECTION_DETECTOR",
+      "top_vp_targets": [
+        "LLPC1",
+        "HSE",
+        "HSN"
+      ],
+      "affinities": {
+        "ON": 1.2,
+        "OFF": 16.9,
+        "COLOR": 0.0,
+        "MOTION": 3.9,
+        "VP_OUT": 5.9
+      }
+    },
+    {
+      "cell_type": "L3",
+      "n_neurons": 1477,
+      "nt": "ACh(+)",
+      "rf_radius": 0.147,
+      "rf_scale": "medium_surround",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "MTe50",
+        "MTe07",
+        ""
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.1,
+        "MOTION": 0.0,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "T5d",
+      "n_neurons": 1469,
+      "nt": "ACh(+)",
+      "rf_radius": 0.168,
+      "rf_scale": "medium_surround",
+      "filter_law": "MOTION_DIRECTION_DETECTOR",
+      "top_vp_targets": [
+        "LLPC3",
+        "VS2",
+        "VS3"
+      ],
+      "affinities": {
+        "ON": 0.9,
+        "OFF": 15.4,
+        "COLOR": 0.0,
+        "MOTION": 0.4,
+        "VP_OUT": 5.9
+      }
+    },
+    {
+      "cell_type": "T2",
+      "n_neurons": 1466,
+      "nt": "ACh(+)",
+      "rf_radius": 0.258,
+      "rf_scale": "medium_surround",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LC18",
+        "LC4",
+        "LC11"
+      ],
+      "affinities": {
+        "ON": 6.1,
+        "OFF": 9.3,
+        "COLOR": 0.0,
+        "MOTION": 0.1,
+        "VP_OUT": 10.7
+      }
+    },
+    {
+      "cell_type": "T4a",
+      "n_neurons": 1457,
+      "nt": "ACh(+)",
+      "rf_radius": 0.219,
+      "rf_scale": "medium_surround",
+      "filter_law": "MOTION_DIRECTION_DETECTOR",
+      "top_vp_targets": [
+        "LLPC1",
+        "HSE",
+        "HSN"
+      ],
+      "affinities": {
+        "ON": 14.4,
+        "OFF": 0.8,
+        "COLOR": 0.0,
+        "MOTION": 3.8,
+        "VP_OUT": 5.3
+      }
+    },
+    {
+      "cell_type": "C2",
+      "n_neurons": 1433,
+      "nt": "GABA(-)",
+      "rf_radius": 0.278,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC10c",
+        "LC26",
+        "LPLC4"
+      ],
+      "affinities": {
+        "ON": 9.4,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "T1",
+      "n_neurons": 1400,
+      "nt": "UNK",
+      "rf_radius": 0.241,
+      "rf_scale": "medium_surround",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 17.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "L4",
+      "n_neurons": 1391,
+      "nt": "ACh(+)",
+      "rf_radius": 0.418,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "MTe41",
+        "MeMe_e07",
+        "MTe44"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.1
+      }
+    },
+    {
+      "cell_type": "Tm21",
+      "n_neurons": 1297,
+      "nt": "ACh(+)",
+      "rf_radius": 0.246,
+      "rf_scale": "medium_surround",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "LT1c",
+        "LC21",
+        "LC11"
+      ],
+      "affinities": {
+        "ON": 1.0,
+        "OFF": 9.4,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 5.5
+      }
+    },
+    {
+      "cell_type": "Dm2",
+      "n_neurons": 1221,
+      "nt": "ACh(+)",
+      "rf_radius": 0.144,
+      "rf_scale": "medium_surround",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "MeTu1",
+        "MTe01b",
+        "MTe29"
+      ],
+      "affinities": {
+        "ON": 1.8,
+        "OFF": 0.4,
+        "COLOR": 0.4,
+        "MOTION": 0.0,
+        "VP_OUT": 11.8
+      }
+    },
+    {
+      "cell_type": "TmY5a",
+      "n_neurons": 1180,
+      "nt": "Glut(-)",
+      "rf_radius": 0.261,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC20b",
+        "LC20a",
+        "MTe54"
+      ],
+      "affinities": {
+        "ON": 7.5,
+        "OFF": 9.2,
+        "COLOR": 0.0,
+        "MOTION": 0.4,
+        "VP_OUT": 5.9
+      }
+    },
+    {
+      "cell_type": "Tm27",
+      "n_neurons": 1137,
+      "nt": "ACh(+)",
+      "rf_radius": 0.132,
+      "rf_scale": "medium_surround",
+      "filter_law": "LOCAL_ON_RELAY",
+      "top_vp_targets": [
+        "LT61a",
+        "LC21",
+        "LCe07"
+      ],
+      "affinities": {
+        "ON": 11.2,
+        "OFF": 0.4,
+        "COLOR": 0.0,
+        "MOTION": 0.1,
+        "VP_OUT": 3.8
+      }
+    },
+    {
+      "cell_type": "Dm3p",
+      "n_neurons": 1006,
+      "nt": "Glut(-)",
+      "rf_radius": 0.091,
+      "rf_scale": "local_columnar",
+      "filter_law": "LOCAL_CONTRAST_INHIBITOR",
+      "top_vp_targets": [],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 6.3,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "Mi15",
+      "n_neurons": 972,
+      "nt": "ACh(+)",
+      "rf_radius": 0.359,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_ON_RELAY",
+      "top_vp_targets": [
+        "MeTu3c",
+        "MeTu3b",
+        "aMe19b"
+      ],
+      "affinities": {
+        "ON": 0.9,
+        "OFF": 0.0,
+        "COLOR": 0.5,
+        "MOTION": 0.0,
+        "VP_OUT": 7.4
+      }
+    },
+    {
+      "cell_type": "Dm3q",
+      "n_neurons": 902,
+      "nt": "Glut(-)",
+      "rf_radius": 0.13,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 7.4,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "Mi2",
+      "n_neurons": 851,
+      "nt": "Glut(-)",
+      "rf_radius": 0.337,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LPLC4",
+        "LPLC1",
+        "LC28a"
+      ],
+      "affinities": {
+        "ON": 3.6,
+        "OFF": 2.6,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "Tm5f",
+      "n_neurons": 802,
+      "nt": "ACh(+)",
+      "rf_radius": 0.508,
+      "rf_scale": "wide_field_global",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LT79",
+        "LC17",
+        "LPLC1"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.4,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 21.6
+      }
+    },
+    {
+      "cell_type": "TmY3",
+      "n_neurons": 735,
+      "nt": "ACh(+)",
+      "rf_radius": 0.218,
+      "rf_scale": "medium_surround",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LC4",
+        "LC12",
+        "LPLC4"
+      ],
+      "affinities": {
+        "ON": 12.1,
+        "OFF": 8.8,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 11.1
+      }
+    },
+    {
+      "cell_type": "Tm25",
+      "n_neurons": 724,
+      "nt": "ACh(+)",
+      "rf_radius": 0.304,
+      "rf_scale": "wide_field_global",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LT11",
+        "LTe26",
+        "LC25"
+      ],
+      "affinities": {
+        "ON": 5.9,
+        "OFF": 3.7,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 18.9
+      }
+    },
+    {
+      "cell_type": "Mi13",
+      "n_neurons": 715,
+      "nt": "GABA(-)",
+      "rf_radius": 0.46,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [],
+      "affinities": {
+        "ON": 0.6,
+        "OFF": 1.0,
+        "COLOR": 0.0,
+        "MOTION": 0.1,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "Dm3v",
+      "n_neurons": 641,
+      "nt": "Glut(-)",
+      "rf_radius": 0.132,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 9.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "Tm5c",
+      "n_neurons": 622,
+      "nt": "Glut(-)",
+      "rf_radius": 0.289,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC10d",
+        "LTe64",
+        "MTe01b"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 5.2,
+        "COLOR": 0.1,
+        "MOTION": 0.0,
+        "VP_OUT": 1.9
+      }
+    },
+    {
+      "cell_type": "Y3",
+      "n_neurons": 603,
+      "nt": "ACh(+)",
+      "rf_radius": 0.409,
+      "rf_scale": "wide_field_global",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LC17",
+        "LPLC2",
+        "LC21"
+      ],
+      "affinities": {
+        "ON": 18.8,
+        "OFF": 17.8,
+        "COLOR": 0.1,
+        "MOTION": 0.4,
+        "VP_OUT": 19.6
+      }
+    },
+    {
+      "cell_type": "Tm5e",
+      "n_neurons": 506,
+      "nt": "Glut(-)",
+      "rf_radius": 0.136,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC16",
+        "LPLC2",
+        "LPLC1"
+      ],
+      "affinities": {
+        "ON": 0.9,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 7.7
+      }
+    },
+    {
+      "cell_type": "Dm10",
+      "n_neurons": 501,
+      "nt": "GABA(-)",
+      "rf_radius": 0.195,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe42",
+        "LC26",
+        "LC15"
+      ],
+      "affinities": {
+        "ON": 4.7,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "Tm7",
+      "n_neurons": 486,
+      "nt": "ACh(+)",
+      "rf_radius": 0.457,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_ON_RELAY",
+      "top_vp_targets": [
+        "LC10d",
+        "LC10c",
+        "LPLC2"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 5.4
+      }
+    },
+    {
+      "cell_type": "Tm5b",
+      "n_neurons": 458,
+      "nt": "ACh(+)",
+      "rf_radius": 0.197,
+      "rf_scale": "medium_surround",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LC6",
+        "MTe35",
+        "LC17"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.9,
+        "MOTION": 0.0,
+        "VP_OUT": 8.4
+      }
+    },
+    {
+      "cell_type": "Tm5a",
+      "n_neurons": 452,
+      "nt": "ACh(+)",
+      "rf_radius": 0.428,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "LC10c",
+        "LC26",
+        "LC13"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.4,
+        "COLOR": 0.8,
+        "MOTION": 0.0,
+        "VP_OUT": 6.8
+      }
+    },
+    {
+      "cell_type": "TmY10",
+      "n_neurons": 448,
+      "nt": "ACh(+)",
+      "rf_radius": 0.439,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "LC10b",
+        "LPLC4",
+        "LC10c"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 1.8,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 4.5
+      }
+    },
+    {
+      "cell_type": "TmY4",
+      "n_neurons": 432,
+      "nt": "ACh(+)",
+      "rf_radius": 0.474,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "LC15",
+        "LC10d",
+        "LPLC4"
+      ],
+      "affinities": {
+        "ON": 0.2,
+        "OFF": 3.8,
+        "COLOR": 0.0,
+        "MOTION": 0.8,
+        "VP_OUT": 6.5
+      }
+    },
+    {
+      "cell_type": "Dm8b",
+      "n_neurons": 407,
+      "nt": "Glut(-)",
+      "rf_radius": 0.289,
+      "rf_scale": "wide_field_global",
+      "filter_law": "CHROMATIC_COLOR_FILTER",
+      "top_vp_targets": [
+        "MTe01b",
+        "MTe02",
+        "MTe19"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.0,
+        "COLOR": 3.0,
+        "MOTION": 0.0,
+        "VP_OUT": 1.3
+      }
+    },
+    {
+      "cell_type": "Mi10",
+      "n_neurons": 406,
+      "nt": "ACh(+)",
+      "rf_radius": 0.17,
+      "rf_scale": "medium_surround",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "MeMe_e05",
+        "MTe01b",
+        "MTe04"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 0.1,
+        "VP_OUT": 2.1
+      }
+    },
+    {
+      "cell_type": "Dm15",
+      "n_neurons": 402,
+      "nt": "Glut(-)",
+      "rf_radius": 0.191,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 21.6,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "Sm02",
+      "n_neurons": 389,
+      "nt": "ACh(+)",
+      "rf_radius": 0.119,
+      "rf_scale": "local_columnar",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "MTe33",
+        "MTe01a",
+        "MTe02"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.1,
+        "COLOR": 0.1,
+        "MOTION": 0.0,
+        "VP_OUT": 3.6
+      }
+    },
+    {
+      "cell_type": "TmY11",
+      "n_neurons": 377,
+      "nt": "ACh(+)",
+      "rf_radius": 0.197,
+      "rf_scale": "medium_surround",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LC12",
+        "LPLC4",
+        "LC21"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.3,
+        "COLOR": 0.0,
+        "MOTION": 0.1,
+        "VP_OUT": 9.3
+      }
+    },
+    {
+      "cell_type": "TmY9q__perp",
+      "n_neurons": 377,
+      "nt": "ACh(+)",
+      "rf_radius": 0.314,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "LC15",
+        "LTe08",
+        "LPLC4"
+      ],
+      "affinities": {
+        "ON": 0.4,
+        "OFF": 5.1,
+        "COLOR": 0.0,
+        "MOTION": 0.5,
+        "VP_OUT": 7.4
+      }
+    },
+    {
+      "cell_type": "TmY14",
+      "n_neurons": 371,
+      "nt": "Glut(-)",
+      "rf_radius": 0.414,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LPLC4",
+        "LLPC2",
+        "LPC2"
+      ],
+      "affinities": {
+        "ON": 18.6,
+        "OFF": 24.1,
+        "COLOR": 0.0,
+        "MOTION": 4.7,
+        "VP_OUT": 0.1
+      }
+    },
+    {
+      "cell_type": "Dm8a",
+      "n_neurons": 367,
+      "nt": "Glut(-)",
+      "rf_radius": 0.204,
+      "rf_scale": "medium_surround",
+      "filter_law": "CHROMATIC_COLOR_FILTER",
+      "top_vp_targets": [
+        "MTe02",
+        "MeTu1",
+        "MTe01b"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 3.0,
+        "MOTION": 0.0,
+        "VP_OUT": 1.9
+      }
+    },
+    {
+      "cell_type": "TmY9q",
+      "n_neurons": 358,
+      "nt": "ACh(+)",
+      "rf_radius": 0.267,
+      "rf_scale": "medium_surround",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "LC15",
+        "LTe08",
+        "LC10b"
+      ],
+      "affinities": {
+        "ON": 0.3,
+        "OFF": 6.0,
+        "COLOR": 0.0,
+        "MOTION": 0.3,
+        "VP_OUT": 6.0
+      }
+    },
+    {
+      "cell_type": "Lawf2",
+      "n_neurons": 346,
+      "nt": "ACh(+)",
+      "rf_radius": 0.457,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "MTe13"
+      ],
+      "affinities": {
+        "ON": 1.0,
+        "OFF": 2.1,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "Tm16",
+      "n_neurons": 344,
+      "nt": "ACh(+)",
+      "rf_radius": 0.238,
+      "rf_scale": "medium_surround",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "LC10b",
+        "LT51",
+        "MeMe_e08"
+      ],
+      "affinities": {
+        "ON": 0.2,
+        "OFF": 0.2,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 7.5
+      }
+    },
+    {
+      "cell_type": "Tm5d",
+      "n_neurons": 339,
+      "nt": "Glut(-)",
+      "rf_radius": 0.303,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LTe26",
+        "LC10c",
+        "MTe35"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.1,
+        "MOTION": 0.0,
+        "VP_OUT": 8.4
+      }
+    },
+    {
+      "cell_type": "Lai",
+      "n_neurons": 334,
+      "nt": "UNK",
+      "rf_radius": 0.228,
+      "rf_scale": "medium_surround",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "Sm07",
+      "n_neurons": 319,
+      "nt": "GABA(-)",
+      "rf_radius": 0.388,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MeTu1",
+        "MTe01b",
+        "MTe01a"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.1,
+        "MOTION": 0.0,
+        "VP_OUT": 8.5
+      }
+    },
+    {
+      "cell_type": "TmY31",
+      "n_neurons": 317,
+      "nt": "ACh(+)",
+      "rf_radius": 0.521,
+      "rf_scale": "wide_field_global",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LC10b",
+        "LC13",
+        "LPLC4"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 32.5
+      }
+    },
+    {
+      "cell_type": "Lawf1",
+      "n_neurons": 291,
+      "nt": "ACh(+)",
+      "rf_radius": 0.588,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_ON_RELAY",
+      "top_vp_targets": [],
+      "affinities": {
+        "ON": 0.7,
+        "OFF": 0.3,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "TmY20",
+      "n_neurons": 283,
+      "nt": "ACh(+)",
+      "rf_radius": 0.423,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_ON_RELAY",
+      "top_vp_targets": [
+        "LPLC4",
+        "LC20b",
+        "LC37"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 15.9,
+        "VP_OUT": 5.1
+      }
+    },
+    {
+      "cell_type": "Sm01",
+      "n_neurons": 282,
+      "nt": "ACh(+)",
+      "rf_radius": 0.141,
+      "rf_scale": "medium_surround",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "MTe33",
+        "MTe23",
+        "MTe03"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.2,
+        "COLOR": 0.2,
+        "MOTION": 0.0,
+        "VP_OUT": 2.1
+      }
+    },
+    {
+      "cell_type": "Tm36",
+      "n_neurons": 282,
+      "nt": "ACh(+)",
+      "rf_radius": 0.333,
+      "rf_scale": "wide_field_global",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LPLC2",
+        "LT62",
+        "LC16"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 10.2
+      }
+    },
+    {
+      "cell_type": "TmY15",
+      "n_neurons": 257,
+      "nt": "GABA(-)",
+      "rf_radius": 0.37,
+      "rf_scale": "wide_field_global",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "LC11",
+        "LLPC1",
+        "LPLC4"
+      ],
+      "affinities": {
+        "ON": 26.0,
+        "OFF": 27.4,
+        "COLOR": 0.0,
+        "MOTION": 27.6,
+        "VP_OUT": 12.0
+      }
+    },
+    {
+      "cell_type": "Mi14",
+      "n_neurons": 252,
+      "nt": "Glut(-)",
+      "rf_radius": 0.203,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe46"
+      ],
+      "affinities": {
+        "ON": 6.9,
+        "OFF": 8.8,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "Pm01",
+      "n_neurons": 241,
+      "nt": "GABA(-)",
+      "rf_radius": 0.204,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC17",
+        "LPLC2",
+        "LT79"
+      ],
+      "affinities": {
+        "ON": 216.1,
+        "OFF": 1.2,
+        "COLOR": 0.5,
+        "MOTION": 0.0,
+        "VP_OUT": 0.1
+      }
+    },
+    {
+      "cell_type": "Tm37",
+      "n_neurons": 238,
+      "nt": "ACh(+)",
+      "rf_radius": 0.206,
+      "rf_scale": "medium_surround",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LC16",
+        "LC6",
+        "LPLC2"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 11.9
+      }
+    },
+    {
+      "cell_type": "Tm8a",
+      "n_neurons": 234,
+      "nt": "ACh(+)",
+      "rf_radius": 0.425,
+      "rf_scale": "wide_field_global",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LT52",
+        "LT51",
+        "LC40"
+      ],
+      "affinities": {
+        "ON": 0.2,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 31.2
+      }
+    },
+    {
+      "cell_type": "Dm12",
+      "n_neurons": 216,
+      "nt": "GABA(-)",
+      "rf_radius": 0.264,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe44",
+        "MeLp1"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 40.2,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.4
+      }
+    },
+    {
+      "cell_type": "Y12",
+      "n_neurons": 205,
+      "nt": "Glut(-)",
+      "rf_radius": 0.346,
+      "rf_scale": "wide_field_global",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "LPLC1",
+        "LC17",
+        "LC4"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 18.9,
+        "VP_OUT": 5.5
+      }
+    },
+    {
+      "cell_type": "Dm9",
+      "n_neurons": 205,
+      "nt": "ACh(+)",
+      "rf_radius": 0.191,
+      "rf_scale": "medium_surround",
+      "filter_law": "CHROMATIC_COLOR_FILTER",
+      "top_vp_targets": [
+        "aMe12",
+        "aMe6a",
+        "MTe50"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 23.3,
+        "COLOR": 12.8,
+        "MOTION": 0.0,
+        "VP_OUT": 0.5
+      }
+    },
+    {
+      "cell_type": "Li06",
+      "n_neurons": 196,
+      "nt": "ACh(+)",
+      "rf_radius": 0.498,
+      "rf_scale": "wide_field_global",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LT87",
+        "LC17",
+        "LC31b"
+      ],
+      "affinities": {
+        "ON": 1.2,
+        "OFF": 0.3,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 23.1
+      }
+    },
+    {
+      "cell_type": "Pm03",
+      "n_neurons": 190,
+      "nt": "GABA(-)",
+      "rf_radius": 0.389,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MeMe_e08",
+        "MeMe_e07",
+        "MTe52"
+      ],
+      "affinities": {
+        "ON": 190.0,
+        "OFF": 212.9,
+        "COLOR": 0.5,
+        "MOTION": 0.0,
+        "VP_OUT": 0.7
+      }
+    },
+    {
+      "cell_type": "Li10",
+      "n_neurons": 186,
+      "nt": "Glut(-)",
+      "rf_radius": 0.406,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC21",
+        "LC20a",
+        "LPLC4"
+      ],
+      "affinities": {
+        "ON": 2.4,
+        "OFF": 4.5,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 22.2
+      }
+    },
+    {
+      "cell_type": "Pm02",
+      "n_neurons": 181,
+      "nt": "GABA(-)",
+      "rf_radius": 0.241,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe52"
+      ],
+      "affinities": {
+        "ON": 2.3,
+        "OFF": 209.6,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "Sm03",
+      "n_neurons": 174,
+      "nt": "Glut(-)",
+      "rf_radius": 0.134,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MeTu3b",
+        "MeTu4a",
+        "MTe05"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.9
+      }
+    },
+    {
+      "cell_type": "Tm32",
+      "n_neurons": 168,
+      "nt": "Glut(-)",
+      "rf_radius": 0.42,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC10b",
+        "MTe01a",
+        "LTe42c"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 7.7
+      }
+    },
+    {
+      "cell_type": "Li01",
+      "n_neurons": 167,
+      "nt": "Glut(-)",
+      "rf_radius": 0.472,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC10d",
+        "LC10c",
+        "LC10a"
+      ],
+      "affinities": {
+        "ON": 1.4,
+        "OFF": 0.7,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 10.5
+      }
+    },
+    {
+      "cell_type": "Li05",
+      "n_neurons": 167,
+      "nt": "ACh(+)",
+      "rf_radius": 0.518,
+      "rf_scale": "wide_field_global",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LPLC4",
+        "LC10d",
+        "LT52"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 25.9
+      }
+    },
+    {
+      "cell_type": "Y1",
+      "n_neurons": 166,
+      "nt": "Glut(-)",
+      "rf_radius": 0.352,
+      "rf_scale": "wide_field_global",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "LPLC1",
+        "LPLC4",
+        "LC17"
+      ],
+      "affinities": {
+        "ON": 0.2,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 55.0,
+        "VP_OUT": 6.0
+      }
+    },
+    {
+      "cell_type": "Sm08",
+      "n_neurons": 166,
+      "nt": "GABA(-)",
+      "rf_radius": 0.213,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe01a",
+        "MTe02",
+        "MeTu4a"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.1,
+        "MOTION": 0.0,
+        "VP_OUT": 4.0
+      }
+    },
+    {
+      "cell_type": "Y4",
+      "n_neurons": 164,
+      "nt": "Glut(-)",
+      "rf_radius": 0.466,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC11",
+        "LPLC1",
+        "LC18"
+      ],
+      "affinities": {
+        "ON": 0.2,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 8.4
+      }
+    },
+    {
+      "cell_type": "Sm09",
+      "n_neurons": 162,
+      "nt": "Glut(-)",
+      "rf_radius": 0.242,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe01a",
+        "MTe02",
+        "MTe50"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 2.7
+      }
+    },
+    {
+      "cell_type": "Sm06",
+      "n_neurons": 158,
+      "nt": "GABA(-)",
+      "rf_radius": 0.282,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MeTu4c",
+        "MTe01a",
+        "MTe28"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 6.8
+      }
+    },
+    {
+      "cell_type": "Sm04",
+      "n_neurons": 152,
+      "nt": "GABA(-)",
+      "rf_radius": 0.416,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe16",
+        "MeTu4a",
+        "MC65"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 8.2
+      }
+    },
+    {
+      "cell_type": "TmY16",
+      "n_neurons": 150,
+      "nt": "GABA(-)",
+      "rf_radius": 0.37,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LPLC4",
+        "LC20b",
+        "LC22"
+      ],
+      "affinities": {
+        "ON": 6.2,
+        "OFF": 24.3,
+        "COLOR": 0.0,
+        "MOTION": 14.0,
+        "VP_OUT": 0.3
+      }
+    },
+    {
+      "cell_type": "Sm12",
+      "n_neurons": 148,
+      "nt": "GABA(-)",
+      "rf_radius": 0.31,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MeTu4a",
+        "MC65",
+        "MTe01a"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 9.5
+      }
+    },
+    {
+      "cell_type": "Pm05",
+      "n_neurons": 148,
+      "nt": "GABA(-)",
+      "rf_radius": 0.301,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe54",
+        "MeMe_e08",
+        "MTe47"
+      ],
+      "affinities": {
+        "ON": 194.6,
+        "OFF": 156.9,
+        "COLOR": 0.4,
+        "MOTION": 0.0,
+        "VP_OUT": 9.3
+      }
+    },
+    {
+      "cell_type": "Sm05",
+      "n_neurons": 145,
+      "nt": "GABA(-)",
+      "rf_radius": 0.141,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MeLp1",
+        "MTe01b",
+        "MeMe_e05"
+      ],
+      "affinities": {
+        "ON": 3.9,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.8
+      }
+    },
+    {
+      "cell_type": "Tlp1",
+      "n_neurons": 139,
+      "nt": "Glut(-)",
+      "rf_radius": 0.358,
+      "rf_scale": "wide_field_global",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "LPLC1",
+        "LC17",
+        "LPC1"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 27.9,
+        "VP_OUT": 16.0
+      }
+    },
+    {
+      "cell_type": "Dm11",
+      "n_neurons": 131,
+      "nt": "Glut(-)",
+      "rf_radius": 0.214,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe01b",
+        "MTe07",
+        "MTe04"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.9,
+        "MOTION": 0.0,
+        "VP_OUT": 9.2
+      }
+    },
+    {
+      "cell_type": "Y11",
+      "n_neurons": 131,
+      "nt": "Glut(-)",
+      "rf_radius": 0.377,
+      "rf_scale": "wide_field_global",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "LPLC1",
+        "LC17",
+        "LPLC4"
+      ],
+      "affinities": {
+        "ON": 0.3,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 48.2,
+        "VP_OUT": 12.2
+      }
+    },
+    {
+      "cell_type": "Tm8b",
+      "n_neurons": 126,
+      "nt": "ACh(+)",
+      "rf_radius": 0.343,
+      "rf_scale": "wide_field_global",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LPLC2",
+        "LC6",
+        "LC22"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 19.9
+      }
+    },
+    {
+      "cell_type": "Tm33",
+      "n_neurons": 119,
+      "nt": "Glut(-)",
+      "rf_radius": 0.285,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LCe01b",
+        "LC6",
+        "LCe01a"
+      ],
+      "affinities": {
+        "ON": 0.4,
+        "OFF": 0.1,
+        "COLOR": 0.2,
+        "MOTION": 0.0,
+        "VP_OUT": 2.5
+      }
+    },
+    {
+      "cell_type": "Tm35",
+      "n_neurons": 119,
+      "nt": "Glut(-)",
+      "rf_radius": 0.422,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC13",
+        "LC40",
+        "LTe76"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 26.4
+      }
+    },
+    {
+      "cell_type": "Pm08",
+      "n_neurons": 117,
+      "nt": "GABA(-)",
+      "rf_radius": 0.374,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe52",
+        "MTe08",
+        "MTe44"
+      ],
+      "affinities": {
+        "ON": 281.3,
+        "OFF": 219.2,
+        "COLOR": 0.8,
+        "MOTION": 0.0,
+        "VP_OUT": 0.5
+      }
+    },
+    {
+      "cell_type": "Sm15",
+      "n_neurons": 116,
+      "nt": "Glut(-)",
+      "rf_radius": 0.188,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MeTu1",
+        "MTe01b",
+        "MeTu3b"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 30.4
+      }
+    },
+    {
+      "cell_type": "LPi09",
+      "n_neurons": 114,
+      "nt": "GABA(-)",
+      "rf_radius": 0.178,
+      "rf_scale": "medium_surround",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "LLPC3",
+        "VS2",
+        "VSm"
+      ],
+      "affinities": {
+        "ON": 0.4,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 164.8,
+        "VP_OUT": 48.9
+      }
+    },
+    {
+      "cell_type": "MLt3",
+      "n_neurons": 108,
+      "nt": "ACh(+)",
+      "rf_radius": 0.438,
+      "rf_scale": "wide_field_global",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LPLC2",
+        "LT61b",
+        "LPLC1"
+      ],
+      "affinities": {
+        "ON": 0.4,
+        "OFF": 3.9,
+        "COLOR": 0.1,
+        "MOTION": 0.0,
+        "VP_OUT": 15.2
+      }
+    },
+    {
+      "cell_type": "Tm31",
+      "n_neurons": 107,
+      "nt": "GABA(-)",
+      "rf_radius": 0.375,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC10d",
+        "LC10c",
+        "LT87"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 12.7
+      }
+    },
+    {
+      "cell_type": "MLt2",
+      "n_neurons": 103,
+      "nt": "ACh(+)",
+      "rf_radius": 0.359,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "LCe03",
+        "LT57",
+        "LC21"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.3,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 3.8
+      }
+    },
+    {
+      "cell_type": "Li02",
+      "n_neurons": 102,
+      "nt": "ACh(+)",
+      "rf_radius": 0.525,
+      "rf_scale": "wide_field_global",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LT77",
+        "LC10b",
+        "LC10e"
+      ],
+      "affinities": {
+        "ON": 0.3,
+        "OFF": 1.4,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 19.9
+      }
+    },
+    {
+      "cell_type": "Tlp4",
+      "n_neurons": 95,
+      "nt": "Glut(-)",
+      "rf_radius": 0.321,
+      "rf_scale": "wide_field_global",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "LPLC1",
+        "LPC1",
+        "LLPC1"
+      ],
+      "affinities": {
+        "ON": 0.2,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 62.1,
+        "VP_OUT": 24.3
+      }
+    },
+    {
+      "cell_type": "Dm20",
+      "n_neurons": 95,
+      "nt": "GABA(-)",
+      "rf_radius": 0.3,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe40",
+        "MTe23",
+        "MTe02"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 20.9,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.1
+      }
+    },
+    {
+      "cell_type": "LPi07",
+      "n_neurons": 95,
+      "nt": "GABA(-)",
+      "rf_radius": 0.33,
+      "rf_scale": "wide_field_global",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "LLPC2",
+        "LLPC3",
+        "LPT30"
+      ],
+      "affinities": {
+        "ON": 0.3,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 91.2,
+        "VP_OUT": 2.5
+      }
+    },
+    {
+      "cell_type": "Dm16",
+      "n_neurons": 93,
+      "nt": "GABA(-)",
+      "rf_radius": 0.208,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe43",
+        "LC4",
+        "LPLC1"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 7.7,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.5
+      }
+    },
+    {
+      "cell_type": "MLt1",
+      "n_neurons": 92,
+      "nt": "ACh(+)",
+      "rf_radius": 0.427,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "aMe20",
+        "MeMe_e08",
+        "MeLp1"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 2.3,
+        "COLOR": 1.5,
+        "MOTION": 0.0,
+        "VP_OUT": 7.4
+      }
+    },
+    {
+      "cell_type": "Li17",
+      "n_neurons": 89,
+      "nt": "GABA(-)",
+      "rf_radius": 0.38,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC17",
+        "LC18",
+        "LC12"
+      ],
+      "affinities": {
+        "ON": 1.5,
+        "OFF": 0.5,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 89.7
+      }
+    },
+    {
+      "cell_type": "MLt4",
+      "n_neurons": 89,
+      "nt": "ACh(+)",
+      "rf_radius": 0.497,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_ON_RELAY",
+      "top_vp_targets": [
+        "MeMe_e07",
+        "MeMe_e08",
+        "MTe44"
+      ],
+      "affinities": {
+        "ON": 3.5,
+        "OFF": 0.4,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 6.2
+      }
+    },
+    {
+      "cell_type": "LPi02",
+      "n_neurons": 89,
+      "nt": "Glut(-)",
+      "rf_radius": 0.271,
+      "rf_scale": "medium_surround",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "LPT23",
+        "LPC1",
+        "LPT21"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 2.3,
+        "VP_OUT": 20.8
+      }
+    },
+    {
+      "cell_type": "LPi04",
+      "n_neurons": 87,
+      "nt": "Glut(-)",
+      "rf_radius": 0.188,
+      "rf_scale": "medium_surround",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "LLPC3",
+        "LPC2",
+        "LPLC4"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 28.3,
+        "VP_OUT": 6.0
+      }
+    },
+    {
+      "cell_type": "Li03",
+      "n_neurons": 83,
+      "nt": "GABA(-)",
+      "rf_radius": 0.48,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC20b",
+        "LC16",
+        "LT51"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 14.7
+      }
+    },
+    {
+      "cell_type": "Pm04",
+      "n_neurons": 82,
+      "nt": "GABA(-)",
+      "rf_radius": 0.406,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MeMe_e08",
+        "MTe52",
+        "MTe08"
+      ],
+      "affinities": {
+        "ON": 102.3,
+        "OFF": 131.9,
+        "COLOR": 0.0,
+        "MOTION": 3.7,
+        "VP_OUT": 4.3
+      }
+    },
+    {
+      "cell_type": "Sm10",
+      "n_neurons": 80,
+      "nt": "GABA(-)",
+      "rf_radius": 0.354,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MeMe_e02",
+        "MTe12",
+        "aMe3"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 1.1
+      }
+    },
+    {
+      "cell_type": "LPi05",
+      "n_neurons": 78,
+      "nt": "Glut(-)",
+      "rf_radius": 0.356,
+      "rf_scale": "wide_field_global",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "LPLC4",
+        "LPT23",
+        "LLPC1"
+      ],
+      "affinities": {
+        "ON": 0.2,
+        "OFF": 0.2,
+        "COLOR": 0.0,
+        "MOTION": 55.7,
+        "VP_OUT": 17.8
+      }
+    },
+    {
+      "cell_type": "LMa5",
+      "n_neurons": 78,
+      "nt": "Glut(-)",
+      "rf_radius": 0.324,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LT1d",
+        "LT1b",
+        "LT1a"
+      ],
+      "affinities": {
+        "ON": 164.3,
+        "OFF": 123.9,
+        "COLOR": 0.5,
+        "MOTION": 0.2,
+        "VP_OUT": 2.7
+      }
+    },
+    {
+      "cell_type": "Dm4",
+      "n_neurons": 77,
+      "nt": "Glut(-)",
+      "rf_radius": 0.245,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MeTu1",
+        "MTe07",
+        "MeMe_e05"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 35.7,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.1
+      }
+    },
+    {
+      "cell_type": "Dm1",
+      "n_neurons": 73,
+      "nt": "GABA(-)",
+      "rf_radius": 0.251,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [],
+      "affinities": {
+        "ON": 1.4,
+        "OFF": 23.8,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "Pm09",
+      "n_neurons": 73,
+      "nt": "GABA(-)",
+      "rf_radius": 0.356,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MeMe_e08",
+        "MTe31",
+        "MTe03"
+      ],
+      "affinities": {
+        "ON": 29.4,
+        "OFF": 92.6,
+        "COLOR": 0.2,
+        "MOTION": 0.1,
+        "VP_OUT": 0.9
+      }
+    },
+    {
+      "cell_type": "Tm34",
+      "n_neurons": 71,
+      "nt": "Glut(-)",
+      "rf_radius": 0.4,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LPLC1",
+        "LC16",
+        "LC17"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 23.2
+      }
+    },
+    {
+      "cell_type": "Sm16",
+      "n_neurons": 68,
+      "nt": "GABA(-)",
+      "rf_radius": 0.171,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MeTu1",
+        "MTe01a",
+        "MeTu3c"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 54.0
+      }
+    },
+    {
+      "cell_type": "LLPt",
+      "n_neurons": 68,
+      "nt": "GABA(-)",
+      "rf_radius": 0.369,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LPLC4",
+        "LC20a",
+        "LPT23"
+      ],
+      "affinities": {
+        "ON": 1.2,
+        "OFF": 0.9,
+        "COLOR": 0.0,
+        "MOTION": 0.7,
+        "VP_OUT": 55.7
+      }
+    },
+    {
+      "cell_type": "LMa4",
+      "n_neurons": 67,
+      "nt": "GABA(-)",
+      "rf_radius": 0.468,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC11",
+        "LC17",
+        "LPLC4"
+      ],
+      "affinities": {
+        "ON": 17.6,
+        "OFF": 27.6,
+        "COLOR": 0.0,
+        "MOTION": 11.5,
+        "VP_OUT": 39.9
+      }
+    },
+    {
+      "cell_type": "Li13",
+      "n_neurons": 67,
+      "nt": "GABA(-)",
+      "rf_radius": 0.547,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC40",
+        "LTe08",
+        "LC15"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 22.0
+      }
+    },
+    {
+      "cell_type": "MLt5",
+      "n_neurons": 67,
+      "nt": "ACh(+)",
+      "rf_radius": 0.512,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "MeMe_e07",
+        "MTe03",
+        "MTe01b"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.2,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 4.6
+      }
+    },
+    {
+      "cell_type": "Dm6",
+      "n_neurons": 65,
+      "nt": "GABA(-)",
+      "rf_radius": 0.292,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe43"
+      ],
+      "affinities": {
+        "ON": 9.6,
+        "OFF": 302.7,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.6
+      }
+    },
+    {
+      "cell_type": "Li11",
+      "n_neurons": 62,
+      "nt": "GABA(-)",
+      "rf_radius": 0.366,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC21",
+        "LC6",
+        "LCe01b"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 20.3
+      }
+    },
+    {
+      "cell_type": "Sm32",
+      "n_neurons": 60,
+      "nt": "GABA(-)",
+      "rf_radius": 0.267,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe43",
+        "MeTu1",
+        "MTe29"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.6
+      }
+    },
+    {
+      "cell_type": "MLt6",
+      "n_neurons": 59,
+      "nt": "ACh(+)",
+      "rf_radius": 0.268,
+      "rf_scale": "medium_surround",
+      "filter_law": "LOCAL_ON_RELAY",
+      "top_vp_targets": [
+        "MTe38",
+        "LT57",
+        "aMe5"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 7.4
+      }
+    },
+    {
+      "cell_type": "Sm20",
+      "n_neurons": 59,
+      "nt": "ACh(+)",
+      "rf_radius": 1.392,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "MTe07"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.2,
+        "COLOR": 0.3,
+        "MOTION": 0.0,
+        "VP_OUT": 0.1
+      }
+    },
+    {
+      "cell_type": "LMt2",
+      "n_neurons": 56,
+      "nt": "Glut(-)",
+      "rf_radius": 0.273,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC11",
+        "LT83",
+        "LPLC1"
+      ],
+      "affinities": {
+        "ON": 0.9,
+        "OFF": 0.2,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 47.7
+      }
+    },
+    {
+      "cell_type": "LMa1",
+      "n_neurons": 56,
+      "nt": "Glut(-)",
+      "rf_radius": 0.402,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC31b",
+        "LC31c",
+        "LT60"
+      ],
+      "affinities": {
+        "ON": 2.0,
+        "OFF": 4.8,
+        "COLOR": 0.0,
+        "MOTION": 0.1,
+        "VP_OUT": 12.8
+      }
+    },
+    {
+      "cell_type": "Tlp5",
+      "n_neurons": 55,
+      "nt": "Glut(-)",
+      "rf_radius": 0.493,
+      "rf_scale": "wide_field_global",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "LPC1",
+        "LPLC1",
+        "LPLC2"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 11.8,
+        "VP_OUT": 18.3
+      }
+    },
+    {
+      "cell_type": "Tlp14",
+      "n_neurons": 55,
+      "nt": "Glut(-)",
+      "rf_radius": 0.3,
+      "rf_scale": "wide_field_global",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "LPLC4",
+        "LPLC1",
+        "LPC2"
+      ],
+      "affinities": {
+        "ON": 0.4,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 176.6,
+        "VP_OUT": 20.2
+      }
+    },
+    {
+      "cell_type": "Sm19",
+      "n_neurons": 55,
+      "nt": "UNK",
+      "rf_radius": 1.266,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_ON_RELAY",
+      "top_vp_targets": [
+        "MTe35",
+        "MTe33",
+        "MTe02"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.2,
+        "MOTION": 0.0,
+        "VP_OUT": 1.2
+      }
+    },
+    {
+      "cell_type": "LPi11",
+      "n_neurons": 55,
+      "nt": "GABA(-)",
+      "rf_radius": 0.229,
+      "rf_scale": "medium_surround",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "LLPC2",
+        "LPC2",
+        "LPLC2"
+      ],
+      "affinities": {
+        "ON": 0.5,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 180.9,
+        "VP_OUT": 95.4
+      }
+    },
+    {
+      "cell_type": "Li09",
+      "n_neurons": 52,
+      "nt": "GABA(-)",
+      "rf_radius": 0.378,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC22",
+        "LTe12",
+        "LC31a"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.2,
+        "MOTION": 0.0,
+        "VP_OUT": 26.6
+      }
+    },
+    {
+      "cell_type": "Pm06",
+      "n_neurons": 51,
+      "nt": "GABA(-)",
+      "rf_radius": 0.337,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe08"
+      ],
+      "affinities": {
+        "ON": 20.4,
+        "OFF": 141.2,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 1.6
+      }
+    },
+    {
+      "cell_type": "Dm18",
+      "n_neurons": 49,
+      "nt": "GABA(-)",
+      "rf_radius": 0.238,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe44"
+      ],
+      "affinities": {
+        "ON": 2.4,
+        "OFF": 0.8,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.1
+      }
+    },
+    {
+      "cell_type": "LMt1",
+      "n_neurons": 49,
+      "nt": "Glut(-)",
+      "rf_radius": 0.331,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC11",
+        "LC21",
+        "LT82"
+      ],
+      "affinities": {
+        "ON": 5.8,
+        "OFF": 1.5,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 70.2
+      }
+    },
+    {
+      "cell_type": "Dm13",
+      "n_neurons": 49,
+      "nt": "GABA(-)",
+      "rf_radius": 0.25,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe44",
+        "MTe07",
+        "MeMe_e07"
+      ],
+      "affinities": {
+        "ON": 1.4,
+        "OFF": 123.9,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 2.0
+      }
+    },
+    {
+      "cell_type": "Sm22",
+      "n_neurons": 48,
+      "nt": "UNK",
+      "rf_radius": 0.332,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_ON_RELAY",
+      "top_vp_targets": [
+        "",
+        "MeTu4b",
+        "MTe01a"
+      ],
+      "affinities": {
+        "ON": 0.3,
+        "OFF": 0.0,
+        "COLOR": 0.1,
+        "MOTION": 0.0,
+        "VP_OUT": 0.2
+      }
+    },
+    {
+      "cell_type": "MLt7",
+      "n_neurons": 48,
+      "nt": "ACh(+)",
+      "rf_radius": 0.388,
+      "rf_scale": "wide_field_global",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "MeTu4a",
+        "MTe47",
+        "MTe28"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 12.1
+      }
+    },
+    {
+      "cell_type": "DmDRA1",
+      "n_neurons": 47,
+      "nt": "Glut(-)",
+      "rf_radius": 0.348,
+      "rf_scale": "wide_field_global",
+      "filter_law": "CHROMATIC_COLOR_FILTER",
+      "top_vp_targets": [
+        "MeTu2a",
+        "MeTu2b",
+        "MeTu3a"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 4.7,
+        "MOTION": 0.0,
+        "VP_OUT": 18.4
+      }
+    },
+    {
+      "cell_type": "Pm10",
+      "n_neurons": 46,
+      "nt": "GABA(-)",
+      "rf_radius": 0.329,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe08",
+        "MTe13",
+        "MTe42"
+      ],
+      "affinities": {
+        "ON": 56.1,
+        "OFF": 75.2,
+        "COLOR": 0.1,
+        "MOTION": 0.0,
+        "VP_OUT": 39.3
+      }
+    },
+    {
+      "cell_type": "Li08",
+      "n_neurons": 44,
+      "nt": "GABA(-)",
+      "rf_radius": 0.05,
+      "rf_scale": "local_columnar",
+      "filter_law": "LOCAL_CONTRAST_INHIBITOR",
+      "top_vp_targets": [
+        "LC28a",
+        "LC20b",
+        "LTe17"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 12.7
+      }
+    },
+    {
+      "cell_type": "LPi08",
+      "n_neurons": 44,
+      "nt": "Glut(-)",
+      "rf_radius": 0.279,
+      "rf_scale": "medium_surround",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "VSm",
+        "LPLC4",
+        "VS1"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 3.0,
+        "VP_OUT": 4.9
+      }
+    },
+    {
+      "cell_type": "LPi10",
+      "n_neurons": 42,
+      "nt": "Glut(-)",
+      "rf_radius": 0.348,
+      "rf_scale": "wide_field_global",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "LPLC1",
+        "H2",
+        "LPLC4"
+      ],
+      "affinities": {
+        "ON": 0.2,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 74.7,
+        "VP_OUT": 35.7
+      }
+    },
+    {
+      "cell_type": "Li12",
+      "n_neurons": 42,
+      "nt": "Glut(-)",
+      "rf_radius": 0.443,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC22",
+        "LPLC1",
+        "LC19"
+      ],
+      "affinities": {
+        "ON": 0.7,
+        "OFF": 0.2,
+        "COLOR": 0.9,
+        "MOTION": 0.0,
+        "VP_OUT": 76.4
+      }
+    },
+    {
+      "cell_type": "Sm23",
+      "n_neurons": 41,
+      "nt": "GABA(-)",
+      "rf_radius": 0.195,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MeTu3a",
+        "MeTu3c",
+        "MeTu1"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.3,
+        "MOTION": 0.0,
+        "VP_OUT": 34.3
+      }
+    },
+    {
+      "cell_type": "Pm07",
+      "n_neurons": 41,
+      "nt": "GABA(-)",
+      "rf_radius": 0.358,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe18",
+        "LPT54",
+        "MTe13"
+      ],
+      "affinities": {
+        "ON": 3.1,
+        "OFF": 1.3,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 4.3
+      }
+    },
+    {
+      "cell_type": "Sm21",
+      "n_neurons": 41,
+      "nt": "ACh(+)",
+      "rf_radius": 0.473,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_ON_RELAY",
+      "top_vp_targets": [
+        "MTe07",
+        "MeMe_e05",
+        "LCe03"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 2.0
+      }
+    },
+    {
+      "cell_type": "Sm13",
+      "n_neurons": 39,
+      "nt": "GABA(-)",
+      "rf_radius": 0.415,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe33",
+        "MTe01a",
+        "MTe35"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 1.7
+      }
+    },
+    {
+      "cell_type": "Sm18",
+      "n_neurons": 39,
+      "nt": "GABA(-)",
+      "rf_radius": 0.34,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MeTu2b",
+        "MeTu3c",
+        "MeTu2a"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.4,
+        "MOTION": 0.0,
+        "VP_OUT": 21.1
+      }
+    },
+    {
+      "cell_type": "LMt4",
+      "n_neurons": 39,
+      "nt": "Glut(-)",
+      "rf_radius": 0.265,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LT80",
+        "LC31a",
+        "LC31b"
+      ],
+      "affinities": {
+        "ON": 1.8,
+        "OFF": 1.9,
+        "COLOR": 0.0,
+        "MOTION": 0.3,
+        "VP_OUT": 8.2
+      }
+    },
+    {
+      "cell_type": "LC14b",
+      "n_neurons": 38,
+      "nt": "ACh(+)",
+      "rf_radius": 0.313,
+      "rf_scale": "wide_field_global",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LC17",
+        "MTe54",
+        "LC12"
+      ],
+      "affinities": {
+        "ON": 0.5,
+        "OFF": 1.6,
+        "COLOR": 0.0,
+        "MOTION": 0.4,
+        "VP_OUT": 36.1
+      }
+    },
+    {
+      "cell_type": "LPi01",
+      "n_neurons": 38,
+      "nt": "Glut(-)",
+      "rf_radius": 0.476,
+      "rf_scale": "wide_field_global",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "VST2",
+        "VS8",
+        "VS7"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 8.4,
+        "VP_OUT": 6.7
+      }
+    },
+    {
+      "cell_type": "LMa2",
+      "n_neurons": 37,
+      "nt": "GABA(-)",
+      "rf_radius": 0.429,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LPLC1",
+        "LC11",
+        "LT62"
+      ],
+      "affinities": {
+        "ON": 12.4,
+        "OFF": 9.1,
+        "COLOR": 0.0,
+        "MOTION": 0.1,
+        "VP_OUT": 230.3
+      }
+    },
+    {
+      "cell_type": "Sm14",
+      "n_neurons": 36,
+      "nt": "Glut(-)",
+      "rf_radius": 0.48,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe01a",
+        "MeTu4b",
+        "MTe15"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 16.7
+      }
+    },
+    {
+      "cell_type": "Li16",
+      "n_neurons": 36,
+      "nt": "GABA(-)",
+      "rf_radius": 0.344,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LPLC1",
+        "LC11",
+        "LC18"
+      ],
+      "affinities": {
+        "ON": 2.5,
+        "OFF": 0.2,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 90.1
+      }
+    },
+    {
+      "cell_type": "LMa3",
+      "n_neurons": 35,
+      "nt": "UNK",
+      "rf_radius": 0.42,
+      "rf_scale": "wide_field_global",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LC11",
+        "LPLC1",
+        "LC17"
+      ],
+      "affinities": {
+        "ON": 32.3,
+        "OFF": 33.9,
+        "COLOR": 0.0,
+        "MOTION": 0.2,
+        "VP_OUT": 60.5
+      }
+    },
+    {
+      "cell_type": "LMt3",
+      "n_neurons": 35,
+      "nt": "Glut(-)",
+      "rf_radius": 0.471,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC35",
+        "MTe41",
+        "LC22"
+      ],
+      "affinities": {
+        "ON": 5.3,
+        "OFF": 1.6,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 32.7
+      }
+    },
+    {
+      "cell_type": "LPi06",
+      "n_neurons": 34,
+      "nt": "Glut(-)",
+      "rf_radius": 0.201,
+      "rf_scale": "medium_surround",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "LPLC4",
+        "LPT23",
+        "LPT54"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 4.7,
+        "VP_OUT": 5.6
+      }
+    },
+    {
+      "cell_type": "Pm11",
+      "n_neurons": 33,
+      "nt": "GABA(-)",
+      "rf_radius": 0.351,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe44",
+        "MTe39",
+        "MeMe_e07"
+      ],
+      "affinities": {
+        "ON": 139.1,
+        "OFF": 157.6,
+        "COLOR": 0.0,
+        "MOTION": 0.2,
+        "VP_OUT": 1.3
+      }
+    },
+    {
+      "cell_type": "Li15",
+      "n_neurons": 32,
+      "nt": "GABA(-)",
+      "rf_radius": 0.342,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC11",
+        "LT82",
+        "LPLC1"
+      ],
+      "affinities": {
+        "ON": 6.8,
+        "OFF": 0.7,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 105.1
+      }
+    },
+    {
+      "cell_type": "Li18",
+      "n_neurons": 32,
+      "nt": "GABA(-)",
+      "rf_radius": 0.499,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LTe26",
+        "LC16",
+        "LC13"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 7.8
+      }
+    },
+    {
+      "cell_type": "LC14a1",
+      "n_neurons": 30,
+      "nt": "ACh(+)",
+      "rf_radius": 0.44,
+      "rf_scale": "wide_field_global",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LC17",
+        "LC11",
+        "LPLC1"
+      ],
+      "affinities": {
+        "ON": 0.2,
+        "OFF": 0.7,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 112.3
+      }
+    },
+    {
+      "cell_type": "Dm14",
+      "n_neurons": 28,
+      "nt": "Glut(-)",
+      "rf_radius": 0.338,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [],
+      "affinities": {
+        "ON": 0.4,
+        "OFF": 2.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "Li14",
+      "n_neurons": 26,
+      "nt": "GABA(-)",
+      "rf_radius": 0.511,
+      "rf_scale": "wide_field_global",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "LPLC1",
+        "LT11",
+        "LC17"
+      ],
+      "affinities": {
+        "ON": 30.7,
+        "OFF": 0.9,
+        "COLOR": 0.0,
+        "MOTION": 84.9,
+        "VP_OUT": 0.7
+      }
+    },
+    {
+      "cell_type": "Sm30",
+      "n_neurons": 26,
+      "nt": "GABA(-)",
+      "rf_radius": 0.297,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe01b",
+        "MeTu3c",
+        "MeTu3b"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.9,
+        "MOTION": 0.0,
+        "VP_OUT": 14.4
+      }
+    },
+    {
+      "cell_type": "Li04",
+      "n_neurons": 26,
+      "nt": "GABA(-)",
+      "rf_radius": 0.362,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC34",
+        "aMe20",
+        "LTe14"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 10.2
+      }
+    },
+    {
+      "cell_type": "Tm40",
+      "n_neurons": 25,
+      "nt": "ACh(+)",
+      "rf_radius": 0.419,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_ON_RELAY",
+      "top_vp_targets": [
+        "LTe16",
+        "LTe40",
+        "LC24"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.1,
+        "MOTION": 0.0,
+        "VP_OUT": 4.0
+      }
+    },
+    {
+      "cell_type": "Dm19",
+      "n_neurons": 25,
+      "nt": "UNK",
+      "rf_radius": 0.381,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "MTe43"
+      ],
+      "affinities": {
+        "ON": 1.8,
+        "OFF": 453.8,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 1.8
+      }
+    },
+    {
+      "cell_type": "DmDRA2",
+      "n_neurons": 24,
+      "nt": "Glut(-)",
+      "rf_radius": 0.404,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe01b",
+        "MTe07",
+        "MeTu1"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 1.2,
+        "MOTION": 0.0,
+        "VP_OUT": 6.2
+      }
+    },
+    {
+      "cell_type": "MLt8",
+      "n_neurons": 24,
+      "nt": "ACh(+)",
+      "rf_radius": 0.488,
+      "rf_scale": "wide_field_global",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LTe02",
+        "LTe35",
+        "MTe04"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 10.1
+      }
+    },
+    {
+      "cell_type": "Sm31",
+      "n_neurons": 23,
+      "nt": "GABA(-)",
+      "rf_radius": 0.433,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe35",
+        "MTe51",
+        "MTe49"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.0,
+        "COLOR": 0.2,
+        "MOTION": 0.0,
+        "VP_OUT": 5.1
+      }
+    },
+    {
+      "cell_type": "LC14a2",
+      "n_neurons": 23,
+      "nt": "ACh(+)",
+      "rf_radius": 0.395,
+      "rf_scale": "wide_field_global",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "LPLC4",
+        "LC10b",
+        "LT57"
+      ],
+      "affinities": {
+        "ON": 0.1,
+        "OFF": 0.1,
+        "COLOR": 0.0,
+        "MOTION": 0.6,
+        "VP_OUT": 56.2
+      }
+    },
+    {
+      "cell_type": "Li07",
+      "n_neurons": 22,
+      "nt": "GABA(-)",
+      "rf_radius": 0.207,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LT52",
+        "LTe12",
+        "LTe64"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 18.8
+      }
+    },
+    {
+      "cell_type": "Sm26",
+      "n_neurons": 20,
+      "nt": "ACh(+)",
+      "rf_radius": 2.014,
+      "rf_scale": "wide_field_global",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "MTe07",
+        "MTe01b",
+        "aMe12"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.6,
+        "COLOR": 0.1,
+        "MOTION": 0.0,
+        "VP_OUT": 8.9
+      }
+    },
+    {
+      "cell_type": "Li21",
+      "n_neurons": 18,
+      "nt": "GABA(-)",
+      "rf_radius": 0.414,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC17",
+        "LPLC1",
+        "LC22"
+      ],
+      "affinities": {
+        "ON": 332.8,
+        "OFF": 264.5,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 169.5
+      }
+    },
+    {
+      "cell_type": "Li22",
+      "n_neurons": 17,
+      "nt": "GABA(-)",
+      "rf_radius": 0.453,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LC4",
+        "LT11",
+        "LCe07"
+      ],
+      "affinities": {
+        "ON": 99.3,
+        "OFF": 159.4,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 114.8
+      }
+    },
+    {
+      "cell_type": "Sm25",
+      "n_neurons": 17,
+      "nt": "UNK",
+      "rf_radius": 0.05,
+      "rf_scale": "local_columnar",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [
+        "MeTu4a",
+        "MeTu2a",
+        "MeMe_e03"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 3.0
+      }
+    },
+    {
+      "cell_type": "Sm27",
+      "n_neurons": 14,
+      "nt": "GABA(-)",
+      "rf_radius": 0.406,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe51",
+        "MTe47",
+        "MTe39"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.1,
+        "MOTION": 0.0,
+        "VP_OUT": 10.9
+      }
+    },
+    {
+      "cell_type": "MeMe_e01",
+      "n_neurons": 13,
+      "nt": "UNK",
+      "rf_radius": 0.646,
+      "rf_scale": "wide_field_global",
+      "filter_law": "FEATURE_PRECURSOR_RELAY",
+      "top_vp_targets": [
+        "MeTu3c",
+        "MeTu3b",
+        "MeMe_e04"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 27.9
+      }
+    },
+    {
+      "cell_type": "LPi03",
+      "n_neurons": 13,
+      "nt": "UNK",
+      "rf_radius": 0.388,
+      "rf_scale": "wide_field_global",
+      "filter_law": "MOTION_OPPONENT_INHIBITOR",
+      "top_vp_targets": [
+        "LPT30",
+        "vCal1",
+        "LPT21"
+      ],
+      "affinities": {
+        "ON": 0.2,
+        "OFF": 0.2,
+        "COLOR": 0.0,
+        "MOTION": 0.9,
+        "VP_OUT": 21.8
+      }
+    },
+    {
+      "cell_type": "Sm17",
+      "n_neurons": 13,
+      "nt": "GABA(-)",
+      "rf_radius": 0.301,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MeTu2a",
+        "MeTu2b",
+        "MeMe_e05"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 1.0,
+        "MOTION": 0.0,
+        "VP_OUT": 20.0
+      }
+    },
+    {
+      "cell_type": "Sm43",
+      "n_neurons": 11,
+      "nt": "Glut(-)",
+      "rf_radius": 0.219,
+      "rf_scale": "medium_surround",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe06",
+        "MeTu3b",
+        "aMe19b"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.4,
+        "MOTION": 0.0,
+        "VP_OUT": 3.2
+      }
+    },
+    {
+      "cell_type": "Sm34",
+      "n_neurons": 11,
+      "nt": "Glut(-)",
+      "rf_radius": 1.545,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MeTu1",
+        "MTe06",
+        "aMe19b"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 2.3
+      }
+    },
+    {
+      "cell_type": "PDt",
+      "n_neurons": 11,
+      "nt": "DA",
+      "rf_radius": 0.524,
+      "rf_scale": "wide_field_global",
+      "filter_law": "LOCAL_OFF_RELAY",
+      "top_vp_targets": [],
+      "affinities": {
+        "ON": 0.3,
+        "OFF": 1.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 0.0
+      }
+    },
+    {
+      "cell_type": "Li24",
+      "n_neurons": 10,
+      "nt": "GABA(-)",
+      "rf_radius": 0.494,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "LPLC1",
+        "LC11",
+        "LT62"
+      ],
+      "affinities": {
+        "ON": 1.7,
+        "OFF": 2.1,
+        "COLOR": 0.0,
+        "MOTION": 0.2,
+        "VP_OUT": 452.7
+      }
+    },
+    {
+      "cell_type": "Sm29",
+      "n_neurons": 10,
+      "nt": "Glut(-)",
+      "rf_radius": 0.297,
+      "rf_scale": "wide_field_global",
+      "filter_law": "SURROUND_DIVISIVE_NORMALIZER",
+      "top_vp_targets": [
+        "MTe37",
+        "MTe01a",
+        "aMe9"
+      ],
+      "affinities": {
+        "ON": 0.0,
+        "OFF": 0.0,
+        "COLOR": 0.0,
+        "MOTION": 0.0,
+        "VP_OUT": 12.9
+      }
+    }
+  ]
+}

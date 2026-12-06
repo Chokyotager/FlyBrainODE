@@ -1,0 +1,2450 @@
+{
+  "silent_dn_tomography": {
+    "n_stage1_unreached_dns_tested": 496,
+    "n_woken_by_conjunction": 357,
+    "n_true_coincidence_and_gates": 295,
+    "n_woken_by_disinhibition": 2,
+    "n_structurally_zero_exc_input": 14,
+    "gate_type_counts": {
+      "HIGH_THRESHOLD_CONVERGENT": 20,
+      "COINCIDENCE_AND_GATE": 82,
+      "TONIC_DISINHIBITION_GATE": 1
+    },
+    "discoveries": [
+      {
+        "dn_type": "DNpe008",
+        "n_neurons": 18,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 6.0,
+        "conjunction_hz": 22.4,
+        "conj_plus_disinh_hz": 22.9,
+        "top_exc_drivers": [
+          "PS061",
+          "LPT28",
+          "CB1996"
+        ],
+        "top_inh_gates": [
+          "DNg46",
+          "AN_IPS_GNG_5"
+        ]
+      },
+      {
+        "dn_type": "DNg12_b",
+        "n_neurons": 18,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 6.2,
+        "conjunction_hz": 26.8,
+        "conj_plus_disinh_hz": 29.2,
+        "top_exc_drivers": [
+          "DNge022",
+          "DNge022",
+          "CB1582"
+        ],
+        "top_inh_gates": [
+          "CB0605",
+          "CB0605"
+        ]
+      },
+      {
+        "dn_type": "DNg08_a",
+        "n_neurons": 14,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 1.7,
+        "conjunction_hz": 20.1,
+        "conj_plus_disinh_hz": 25.1,
+        "top_exc_drivers": [
+          "CB0122",
+          "LHPV6q1",
+          "AN_GNG_IPS_3"
+        ],
+        "top_inh_gates": [
+          "AN_SAD_GNG_1",
+          "AN_SAD_GNG_1"
+        ]
+      },
+      {
+        "dn_type": "DNg106",
+        "n_neurons": 14,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 4.2,
+        "conjunction_hz": 22.2,
+        "conj_plus_disinh_hz": 23.6,
+        "top_exc_drivers": [
+          "AN_multi_110",
+          "AN_multi_17",
+          "AN_multi_17"
+        ],
+        "top_inh_gates": [
+          "CB3912",
+          "CB3912"
+        ]
+      },
+      {
+        "dn_type": "DNp17",
+        "n_neurons": 12,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 5.7,
+        "conjunction_hz": 95.9,
+        "conj_plus_disinh_hz": 107.8,
+        "top_exc_drivers": [
+          "PS265",
+          "CB0500",
+          "CB0500"
+        ],
+        "top_inh_gates": [
+          "PS213",
+          "PS213"
+        ]
+      },
+      {
+        "dn_type": "DNg06",
+        "n_neurons": 11,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.0,
+        "conjunction_hz": 11.2,
+        "conj_plus_disinh_hz": 17.0,
+        "top_exc_drivers": [
+          "CB0238",
+          "CB0230",
+          "CB1270"
+        ],
+        "top_inh_gates": [
+          "AN_multi_28",
+          "AN_multi_28"
+        ]
+      },
+      {
+        "dn_type": "DNpe015",
+        "n_neurons": 10,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 17.6,
+        "conjunction_hz": 80.7,
+        "conj_plus_disinh_hz": 83.1,
+        "top_exc_drivers": [
+          "CB0657",
+          "CB0657",
+          "PS051"
+        ],
+        "top_inh_gates": [
+          "PS051",
+          "PS279"
+        ]
+      },
+      {
+        "dn_type": "DNpe054",
+        "n_neurons": 8,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.6,
+        "conjunction_hz": 45.2,
+        "conj_plus_disinh_hz": 42.0,
+        "top_exc_drivers": [
+          "CB0657",
+          "CB0657",
+          "PS051"
+        ],
+        "top_inh_gates": [
+          "PS213",
+          "PS213"
+        ]
+      },
+      {
+        "dn_type": "DNpe009",
+        "n_neurons": 8,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 1.9,
+        "conjunction_hz": 20.4,
+        "conj_plus_disinh_hz": 75.1,
+        "top_exc_drivers": [
+          "PS265",
+          "PS265",
+          "PS265"
+        ],
+        "top_inh_gates": [
+          "PS279",
+          "PS300"
+        ]
+      },
+      {
+        "dn_type": "DNpe012",
+        "n_neurons": 8,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.0,
+        "conjunction_hz": 12.5,
+        "conj_plus_disinh_hz": 26.1,
+        "top_exc_drivers": [
+          "AN_multi_14",
+          "AN_multi_14",
+          "cM14"
+        ],
+        "top_inh_gates": [
+          "MeMe_e04",
+          "PS084"
+        ]
+      },
+      {
+        "dn_type": "DNg08_b",
+        "n_neurons": 8,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 1.0,
+        "conjunction_hz": 18.1,
+        "conj_plus_disinh_hz": 21.4,
+        "top_exc_drivers": [
+          "LHPV6q1",
+          "CB0122",
+          "CB0141"
+        ],
+        "top_inh_gates": [
+          "AN_SAD_GNG_1",
+          "CB3715"
+        ]
+      },
+      {
+        "dn_type": "DNg09",
+        "n_neurons": 8,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.6,
+        "conjunction_hz": 24.0,
+        "conj_plus_disinh_hz": 31.4,
+        "top_exc_drivers": [
+          "CB2556",
+          "CB2556",
+          "CB2664"
+        ],
+        "top_inh_gates": [
+          "AN_multi_8",
+          "CB3655"
+        ]
+      },
+      {
+        "dn_type": "DNg02_b",
+        "n_neurons": 7,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.6,
+        "conjunction_hz": 21.2,
+        "conj_plus_disinh_hz": 22.3,
+        "top_exc_drivers": [
+          "PS041",
+          "PS249",
+          "LAL197"
+        ],
+        "top_inh_gates": [
+          "PS008",
+          "MTe11"
+        ]
+      },
+      {
+        "dn_type": "DNge015",
+        "n_neurons": 6,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 8.5,
+        "conjunction_hz": 25.4,
+        "conj_plus_disinh_hz": 28.4,
+        "top_exc_drivers": [
+          "CB0523",
+          "CB0238",
+          "CB0957"
+        ],
+        "top_inh_gates": [
+          "DNb01",
+          "AN_multi_28"
+        ]
+      },
+      {
+        "dn_type": "DNg18_b",
+        "n_neurons": 6,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.0,
+        "conjunction_hz": 11.0,
+        "conj_plus_disinh_hz": 11.0,
+        "top_exc_drivers": [
+          "DNp41",
+          "AN_SPS_IPS_5",
+          "DNp41"
+        ],
+        "top_inh_gates": [
+          "CB0229",
+          "CB0229"
+        ]
+      },
+      {
+        "dn_type": "DNg02_a",
+        "n_neurons": 6,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.0,
+        "conjunction_hz": 10.0,
+        "conj_plus_disinh_hz": 16.6,
+        "top_exc_drivers": [
+          "CB0238",
+          "CB0630",
+          "IB025"
+        ],
+        "top_inh_gates": [
+          "IB008",
+          "PS117b"
+        ]
+      },
+      {
+        "dn_type": "DNg12_c",
+        "n_neurons": 6,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 11.8,
+        "conjunction_hz": 66.0,
+        "conj_plus_disinh_hz": 68.3,
+        "top_exc_drivers": [
+          "AN_GNG_6",
+          "DNge027",
+          "CB0988"
+        ],
+        "top_inh_gates": [
+          "CB2177",
+          "CB0605"
+        ]
+      },
+      {
+        "dn_type": "DNg05_b",
+        "n_neurons": 6,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.0,
+        "conjunction_hz": 16.9,
+        "conj_plus_disinh_hz": 22.0,
+        "top_exc_drivers": [
+          "DNg05_a",
+          "LAL156a",
+          "CB0957"
+        ],
+        "top_inh_gates": [
+          "DNb01",
+          "AN_multi_28"
+        ]
+      },
+      {
+        "dn_type": "DNg36_b",
+        "n_neurons": 5,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 2.3,
+        "conjunction_hz": 33.8,
+        "conj_plus_disinh_hz": 36.2,
+        "top_exc_drivers": [
+          "PS051",
+          "PS061",
+          "PS061"
+        ],
+        "top_inh_gates": [
+          "PS156",
+          "PS156"
+        ]
+      },
+      {
+        "dn_type": "DNg26",
+        "n_neurons": 4,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 42.0,
+        "conjunction_hz": 200.7,
+        "conj_plus_disinh_hz": 200.7,
+        "top_exc_drivers": [
+          "CB0317",
+          "CB0317",
+          "AN_FLA_PRW_2"
+        ],
+        "top_inh_gates": [
+          "SA_MDA_2",
+          "SA_MDA_2"
+        ]
+      },
+      {
+        "dn_type": "DNge087",
+        "n_neurons": 4,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.3,
+        "conjunction_hz": 9.5,
+        "conj_plus_disinh_hz": 9.4,
+        "top_exc_drivers": [
+          "DNge018",
+          "AN_GNG_175",
+          "SA_DMT_DMetaN_3"
+        ],
+        "top_inh_gates": [
+          "DNge084",
+          "CB0180"
+        ]
+      },
+      {
+        "dn_type": "DNg36_a",
+        "n_neurons": 4,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 18.8,
+        "conjunction_hz": 125.6,
+        "conj_plus_disinh_hz": 127.7,
+        "top_exc_drivers": [
+          "CB0657",
+          "CB0657",
+          "ExR8"
+        ],
+        "top_inh_gates": [
+          "CB0268",
+          "CB3183"
+        ]
+      },
+      {
+        "dn_type": "DNbe002",
+        "n_neurons": 4,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 39.4,
+        "conjunction_hz": 110.1,
+        "conj_plus_disinh_hz": 156.6,
+        "top_exc_drivers": [
+          "AN_multi_24",
+          "AN_multi_24",
+          "CB0655"
+        ],
+        "top_inh_gates": [
+          "IB092",
+          "IB092"
+        ]
+      },
+      {
+        "dn_type": "DNge093",
+        "n_neurons": 4,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 2.1,
+        "conjunction_hz": 9.9,
+        "conj_plus_disinh_hz": 9.9,
+        "top_exc_drivers": [
+          "DNp72",
+          "DNg99",
+          "JO-EDP"
+        ],
+        "top_inh_gates": [
+          "DNge084",
+          "DNge097"
+        ]
+      },
+      {
+        "dn_type": "CB2748",
+        "n_neurons": 4,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 5.2,
+        "conjunction_hz": 34.3,
+        "conj_plus_disinh_hz": 34.3,
+        "top_exc_drivers": [
+          "AN_multi_74",
+          "AN_multi_74",
+          "DNp68"
+        ],
+        "top_inh_gates": [
+          "AN_FLA_GNG_1"
+        ]
+      },
+      {
+        "dn_type": "DNg102",
+        "n_neurons": 4,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 28.8,
+        "conjunction_hz": 174.5,
+        "conj_plus_disinh_hz": 180.7,
+        "top_exc_drivers": [
+          "AN_multi_90",
+          "AN_multi_90",
+          "AN_VES_GNG_5"
+        ],
+        "top_inh_gates": [
+          "CB0258",
+          "CB0258"
+        ]
+      },
+      {
+        "dn_type": "DNae004",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 12.7,
+        "conjunction_hz": 189.3,
+        "conj_plus_disinh_hz": 189.4,
+        "top_exc_drivers": [
+          "PS208b",
+          "PS208b",
+          "PS208b"
+        ],
+        "top_inh_gates": [
+          "AN_multi_28",
+          "AN_multi_28"
+        ]
+      },
+      {
+        "dn_type": "DNge117",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.0,
+        "conjunction_hz": 18.0,
+        "conj_plus_disinh_hz": 19.1,
+        "top_exc_drivers": [
+          "CB0266",
+          "DNp41",
+          "cM01b"
+        ],
+        "top_inh_gates": [
+          "CB0231",
+          "CB2252"
+        ]
+      },
+      {
+        "dn_type": "oviDNb",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 2.7,
+        "conjunction_hz": 13.1,
+        "conj_plus_disinh_hz": 22.3,
+        "top_exc_drivers": [
+          "SMP550",
+          "SMP550",
+          "FLA101f_b"
+        ],
+        "top_inh_gates": [
+          "CB0959",
+          "CB0699"
+        ]
+      },
+      {
+        "dn_type": "DNg63",
+        "n_neurons": 2,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 34.4,
+        "conjunction_hz": 65.4,
+        "conj_plus_disinh_hz": 187.2,
+        "top_exc_drivers": [
+          "SMP603",
+          "CB0078",
+          "CB0078"
+        ],
+        "top_inh_gates": [
+          "SMP604",
+          "CB0526"
+        ]
+      },
+      {
+        "dn_type": "DNpe041",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.0,
+        "conjunction_hz": 54.2,
+        "conj_plus_disinh_hz": 54.2,
+        "top_exc_drivers": [
+          "CB1379",
+          "CB2520",
+          "CB2520"
+        ],
+        "top_inh_gates": [
+          "CB0094",
+          "s-CPDN3C"
+        ]
+      },
+      {
+        "dn_type": "DNpe035",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.0,
+        "conjunction_hz": 13.7,
+        "conj_plus_disinh_hz": 13.7,
+        "top_exc_drivers": [
+          "CB0991",
+          "SMP523",
+          "SMP517"
+        ],
+        "top_inh_gates": [
+          "AN_multi_3",
+          "AN_multi_3"
+        ]
+      },
+      {
+        "dn_type": "DNg14",
+        "n_neurons": 2,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 106.5,
+        "conjunction_hz": 256.6,
+        "conj_plus_disinh_hz": 256.7,
+        "top_exc_drivers": [
+          "CB0647",
+          "CB0647",
+          "CL310"
+        ],
+        "top_inh_gates": [
+          "DNg74_b",
+          "DNg74_b"
+        ]
+      },
+      {
+        "dn_type": "DNpe028",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 19.5,
+        "conjunction_hz": 202.5,
+        "conj_plus_disinh_hz": 202.5,
+        "top_exc_drivers": [
+          "ATL006",
+          "ATL037",
+          "SMP016_b"
+        ],
+        "top_inh_gates": [
+          "IB092",
+          "IB092"
+        ]
+      },
+      {
+        "dn_type": "DNg65",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 21.3,
+        "conjunction_hz": 200.9,
+        "conj_plus_disinh_hz": 213.2,
+        "top_exc_drivers": [
+          "DNp44",
+          "AN_GNG_SAD_29",
+          "AN_GNG_SAD_19"
+        ],
+        "top_inh_gates": [
+          "CB0363",
+          "CB0363"
+        ]
+      },
+      {
+        "dn_type": "DNp25",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 12.3,
+        "conjunction_hz": 80.6,
+        "conj_plus_disinh_hz": 80.6,
+        "top_exc_drivers": [
+          "VP5+Z_adPN",
+          "SLP270",
+          "VP5+Z_adPN"
+        ],
+        "top_inh_gates": [
+          "VP4+_vPN",
+          "VP4+_vPN"
+        ]
+      },
+      {
+        "dn_type": "DNg21",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 25.9,
+        "conjunction_hz": 110.9,
+        "conj_plus_disinh_hz": 110.9,
+        "top_exc_drivers": [
+          "DNp14",
+          "DNge027",
+          "DNp14"
+        ],
+        "top_inh_gates": [
+          "DNg98",
+          "DNg98"
+        ]
+      },
+      {
+        "dn_type": "DNge017",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 5.1,
+        "conjunction_hz": 90.9,
+        "conj_plus_disinh_hz": 97.8,
+        "top_exc_drivers": [
+          "CB1014",
+          "CL336",
+          "CL336"
+        ],
+        "top_inh_gates": [
+          "CB0527",
+          "CB0784"
+        ]
+      },
+      {
+        "dn_type": "DNb07",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 29.2,
+        "conjunction_hz": 198.6,
+        "conj_plus_disinh_hz": 199.9,
+        "top_exc_drivers": [
+          "PS249",
+          "PS249",
+          "LAL197"
+        ],
+        "top_inh_gates": [
+          "DNp54",
+          "DNp54"
+        ]
+      },
+      {
+        "dn_type": "DNp37",
+        "n_neurons": 2,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 117.6,
+        "conjunction_hz": 264.6,
+        "conj_plus_disinh_hz": 268.3,
+        "top_exc_drivers": [
+          "pC1a",
+          "pC1a",
+          "vpoEN"
+        ],
+        "top_inh_gates": [
+          "AVLP008",
+          "AVLP008"
+        ]
+      },
+      {
+        "dn_type": "DNg17",
+        "n_neurons": 2,
+        "gate_type": "TONIC_DISINHIBITION_GATE",
+        "single_driver_hz": 0.0,
+        "conjunction_hz": 1.9,
+        "conj_plus_disinh_hz": 8.5,
+        "top_exc_drivers": [
+          "DNg62",
+          "AN_GNG_89",
+          "AN_GNG_89"
+        ],
+        "top_inh_gates": [
+          "DNg98",
+          "DNg98"
+        ]
+      },
+      {
+        "dn_type": "DNge081",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 7.1,
+        "conjunction_hz": 125.5,
+        "conj_plus_disinh_hz": 141.2,
+        "top_exc_drivers": [
+          "AN_GNG_VES_5",
+          "AN_GNG_VES_8",
+          "AN_GNG_VES_8"
+        ],
+        "top_inh_gates": [
+          "AN_GNG_41",
+          "AN_GNG_41"
+        ]
+      },
+      {
+        "dn_type": "CB0715",
+        "n_neurons": 2,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 86.1,
+        "conjunction_hz": 209.9,
+        "conj_plus_disinh_hz": 210.9,
+        "top_exc_drivers": [
+          "CB0186",
+          "CB0186",
+          "CB0106"
+        ],
+        "top_inh_gates": [
+          "CB0503",
+          "CB0503"
+        ]
+      },
+      {
+        "dn_type": "DNge077",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 23.3,
+        "conjunction_hz": 143.9,
+        "conj_plus_disinh_hz": 219.6,
+        "top_exc_drivers": [
+          "CB0525",
+          "CB0525",
+          "CB0560"
+        ],
+        "top_inh_gates": [
+          "CB0526",
+          "CB0526"
+        ]
+      },
+      {
+        "dn_type": "DNge118",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.7,
+        "conjunction_hz": 14.0,
+        "conj_plus_disinh_hz": 14.0,
+        "top_exc_drivers": [
+          "CB1583",
+          "DNp72",
+          "DNge018"
+        ],
+        "top_inh_gates": [
+          "DNge087",
+          "DNge097"
+        ]
+      },
+      {
+        "dn_type": "DNpe034",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.0,
+        "conjunction_hz": 31.1,
+        "conj_plus_disinh_hz": 32.6,
+        "top_exc_drivers": [
+          "CB2610",
+          "AN_SMP_3",
+          "SLP388"
+        ],
+        "top_inh_gates": [
+          "CB1253",
+          "SMP286"
+        ]
+      },
+      {
+        "dn_type": "DNge021",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.1,
+        "conjunction_hz": 97.4,
+        "conj_plus_disinh_hz": 108.7,
+        "top_exc_drivers": [
+          "CB0917",
+          "CB3615",
+          "CB0014"
+        ],
+        "top_inh_gates": [
+          "CB0572",
+          "CB0572"
+        ]
+      },
+      {
+        "dn_type": "DNge140",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 32.3,
+        "conjunction_hz": 224.9,
+        "conj_plus_disinh_hz": 224.9,
+        "top_exc_drivers": [
+          "AN_multi_99",
+          "AN_multi_17",
+          "CB1433"
+        ],
+        "top_inh_gates": [
+          "PS156",
+          "PS156"
+        ]
+      },
+      {
+        "dn_type": "DNc01",
+        "n_neurons": 2,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 61.8,
+        "conjunction_hz": 194.0,
+        "conj_plus_disinh_hz": 194.1,
+        "top_exc_drivers": [
+          "AN_multi_80",
+          "AN_multi_80",
+          "CB0168"
+        ],
+        "top_inh_gates": [
+          "s-CPDN3A",
+          "AVLP533"
+        ]
+      },
+      {
+        "dn_type": "DNp60",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 5.9,
+        "conjunction_hz": 152.7,
+        "conj_plus_disinh_hz": 155.3,
+        "top_exc_drivers": [
+          "pC1a",
+          "AVLP194",
+          "pC1a"
+        ],
+        "top_inh_gates": [
+          "DNp36",
+          "CB3348"
+        ]
+      },
+      {
+        "dn_type": "DNpe026",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.3,
+        "conjunction_hz": 44.8,
+        "conj_plus_disinh_hz": 134.0,
+        "top_exc_drivers": [
+          "CL065",
+          "IB064",
+          "IB064"
+        ],
+        "top_inh_gates": [
+          "CL066",
+          "PS001"
+        ]
+      },
+      {
+        "dn_type": "DNge063",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 7.5,
+        "conjunction_hz": 158.4,
+        "conj_plus_disinh_hz": 162.8,
+        "top_exc_drivers": [
+          "DNp42",
+          "DNg68",
+          "DNp42"
+        ],
+        "top_inh_gates": [
+          "DNg98",
+          "DNg98"
+        ]
+      },
+      {
+        "dn_type": "DNp52",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 2.3,
+        "conjunction_hz": 85.2,
+        "conj_plus_disinh_hz": 106.4,
+        "top_exc_drivers": [
+          "CB0409",
+          "CB0409",
+          "CRE049"
+        ],
+        "top_inh_gates": [
+          "SMP092",
+          "SMP092"
+        ]
+      },
+      {
+        "dn_type": "DNpe010",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 34.6,
+        "conjunction_hz": 186.8,
+        "conj_plus_disinh_hz": 194.6,
+        "top_exc_drivers": [
+          "CL336",
+          "CL336",
+          "CL204"
+        ],
+        "top_inh_gates": [
+          "AN_multi_6",
+          "CB0249"
+        ]
+      },
+      {
+        "dn_type": "DNpe048",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 26.7,
+        "conjunction_hz": 179.8,
+        "conj_plus_disinh_hz": 186.4,
+        "top_exc_drivers": [
+          "SMP291",
+          "LPN",
+          "SMP291"
+        ],
+        "top_inh_gates": [
+          "CB4204",
+          "AstA1"
+        ]
+      },
+      {
+        "dn_type": "DNp62",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 6.6,
+        "conjunction_hz": 153.9,
+        "conj_plus_disinh_hz": 156.5,
+        "top_exc_drivers": [
+          "CB0525",
+          "SMP157",
+          "pC1c"
+        ],
+        "top_inh_gates": [
+          "SLP067",
+          "SLP067"
+        ]
+      },
+      {
+        "dn_type": "DNg02_g",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 20.0,
+        "conjunction_hz": 95.5,
+        "conj_plus_disinh_hz": 97.0,
+        "top_exc_drivers": [
+          "CL216",
+          "CL336",
+          "IB025"
+        ],
+        "top_inh_gates": [
+          "AN_multi_28",
+          "IB008"
+        ]
+      },
+      {
+        "dn_type": "DNc02",
+        "n_neurons": 2,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 57.6,
+        "conjunction_hz": 177.8,
+        "conj_plus_disinh_hz": 177.8,
+        "top_exc_drivers": [
+          "AN_multi_80",
+          "CB0168",
+          "AN_multi_80"
+        ],
+        "top_inh_gates": [
+          "CB0138",
+          "CT1"
+        ]
+      },
+      {
+        "dn_type": "DNge025",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 7.8,
+        "conjunction_hz": 52.6,
+        "conj_plus_disinh_hz": 109.3,
+        "top_exc_drivers": [
+          "DNge022",
+          "CB2039",
+          "DNge022"
+        ],
+        "top_inh_gates": [
+          "DNg98",
+          "DNg98"
+        ]
+      },
+      {
+        "dn_type": "DNge032",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 17.0,
+        "conjunction_hz": 159.4,
+        "conj_plus_disinh_hz": 165.3,
+        "top_exc_drivers": [
+          "AN_multi_93",
+          "AN_multi_93",
+          "AN_multi_65"
+        ],
+        "top_inh_gates": [
+          "DNde001",
+          "CB0539"
+        ]
+      },
+      {
+        "dn_type": "DNpe033",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 10.8,
+        "conjunction_hz": 132.2,
+        "conj_plus_disinh_hz": 132.2,
+        "top_exc_drivers": [
+          "SLP389",
+          "CB1022",
+          "SLP389"
+        ],
+        "top_inh_gates": [
+          "s-CPDN3D",
+          "s-CPDN3B"
+        ]
+      },
+      {
+        "dn_type": "DNg50",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.1,
+        "conjunction_hz": 26.2,
+        "conj_plus_disinh_hz": 26.2,
+        "top_exc_drivers": [
+          "DNp48",
+          "AN_multi_105",
+          "CB4242"
+        ],
+        "top_inh_gates": [
+          "AN_multi_1",
+          "PS088"
+        ]
+      },
+      {
+        "dn_type": "DNg27",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 5.7,
+        "conjunction_hz": 42.0,
+        "conj_plus_disinh_hz": 145.0,
+        "top_exc_drivers": [
+          "AN_multi_84",
+          "CB3696",
+          "ISN"
+        ],
+        "top_inh_gates": [
+          "CB0761",
+          "CB0761"
+        ]
+      },
+      {
+        "dn_type": "DNd04",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 5.2,
+        "conjunction_hz": 119.0,
+        "conj_plus_disinh_hz": 124.1,
+        "top_exc_drivers": [
+          "AN_GNG_SAD_10",
+          "AN_GNG_SAD_10",
+          "AN_GNG_112"
+        ],
+        "top_inh_gates": [
+          "CB3703",
+          "AN_GNG_SAD_6"
+        ]
+      },
+      {
+        "dn_type": "DNp30",
+        "n_neurons": 2,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 44.6,
+        "conjunction_hz": 128.0,
+        "conj_plus_disinh_hz": 141.1,
+        "top_exc_drivers": [
+          "AVLP053",
+          "AVLP053",
+          "AN_AVLP_PVLP_6"
+        ],
+        "top_inh_gates": [
+          "AVLP580",
+          "CB1481"
+        ]
+      },
+      {
+        "dn_type": "DNp14",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 27.5,
+        "conjunction_hz": 125.5,
+        "conj_plus_disinh_hz": 168.3,
+        "top_exc_drivers": [
+          "SMP600",
+          "SMP168",
+          "AN_multi_4"
+        ],
+        "top_inh_gates": [
+          "CB0626",
+          "CB0626"
+        ]
+      },
+      {
+        "dn_type": "DNp46",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.0,
+        "conjunction_hz": 54.0,
+        "conj_plus_disinh_hz": 54.1,
+        "top_exc_drivers": [
+          "pC1e",
+          "PVLP149",
+          "AVLP280"
+        ],
+        "top_inh_gates": [
+          "PVLP015",
+          "CB1957"
+        ]
+      },
+      {
+        "dn_type": "DNp67",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 25.2,
+        "conjunction_hz": 219.6,
+        "conj_plus_disinh_hz": 222.4,
+        "top_exc_drivers": [
+          "central",
+          "CL062_a",
+          "AVLP193"
+        ],
+        "top_inh_gates": [
+          "CL176",
+          "CRE021"
+        ]
+      },
+      {
+        "dn_type": "DNpe038",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 7.1,
+        "conjunction_hz": 71.7,
+        "conj_plus_disinh_hz": 100.7,
+        "top_exc_drivers": [
+          "AVLP028",
+          "AVLP024b",
+          "AVLP028"
+        ],
+        "top_inh_gates": [
+          "CB0550",
+          "CB0550"
+        ]
+      },
+      {
+        "dn_type": "DNa14",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 3.1,
+        "conjunction_hz": 102.2,
+        "conj_plus_disinh_hz": 133.0,
+        "top_exc_drivers": [
+          "IB115",
+          "IB115",
+          "IB115"
+        ],
+        "top_inh_gates": [
+          "CB0626",
+          "CB0626"
+        ]
+      },
+      {
+        "dn_type": "DNge052",
+        "n_neurons": 2,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 60.4,
+        "conjunction_hz": 90.0,
+        "conj_plus_disinh_hz": 177.9,
+        "top_exc_drivers": [
+          "PS124",
+          "DNa06",
+          "PS124"
+        ],
+        "top_inh_gates": [
+          "CB3887",
+          "DNg55"
+        ]
+      },
+      {
+        "dn_type": "DNp65",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 8.6,
+        "conjunction_hz": 114.3,
+        "conj_plus_disinh_hz": 114.3,
+        "top_exc_drivers": [
+          "CB2017",
+          "CB2017",
+          "CB3600"
+        ],
+        "top_inh_gates": [
+          "AN_multi_3",
+          "AN_multi_3"
+        ]
+      },
+      {
+        "dn_type": "DNg18_a",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.0,
+        "conjunction_hz": 32.7,
+        "conj_plus_disinh_hz": 32.8,
+        "top_exc_drivers": [
+          "AN_SPS_IPS_5",
+          "CB0415",
+          "DNp41"
+        ],
+        "top_inh_gates": [
+          "MTe19",
+          "AN_GNG_IPS_9"
+        ]
+      },
+      {
+        "dn_type": "DNpe044",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.0,
+        "conjunction_hz": 19.0,
+        "conj_plus_disinh_hz": 19.0,
+        "top_exc_drivers": [
+          "AN_SMP_3",
+          "AN_SMP_3",
+          "aSP-f1A"
+        ],
+        "top_inh_gates": [
+          "mAL_f2",
+          "mAL_f2"
+        ]
+      },
+      {
+        "dn_type": "oviDNa_b",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.0,
+        "conjunction_hz": 29.8,
+        "conj_plus_disinh_hz": 79.4,
+        "top_exc_drivers": [
+          "SMP550",
+          "SMP550",
+          "SLP212a"
+        ],
+        "top_inh_gates": [
+          "SMP029",
+          "oviIN"
+        ]
+      },
+      {
+        "dn_type": "DNge127",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 40.7,
+        "conjunction_hz": 195.7,
+        "conj_plus_disinh_hz": 202.3,
+        "top_exc_drivers": [
+          "AN_multi_10",
+          "AN_IPS_GNG_7",
+          "AN_multi_44"
+        ],
+        "top_inh_gates": [
+          "CB0036",
+          "CB0036"
+        ]
+      },
+      {
+        "dn_type": "DNp28",
+        "n_neurons": 2,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 76.9,
+        "conjunction_hz": 195.7,
+        "conj_plus_disinh_hz": 195.7,
+        "top_exc_drivers": [
+          "OCC01a",
+          "OCC01a",
+          "OCC01b"
+        ],
+        "top_inh_gates": [
+          "ocellar_retinula_cell",
+          "ocellar_retinula_cell"
+        ]
+      },
+      {
+        "dn_type": "DNg02_c",
+        "n_neurons": 2,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 38.1,
+        "conjunction_hz": 141.8,
+        "conj_plus_disinh_hz": 142.1,
+        "top_exc_drivers": [
+          "LAL197",
+          "LAL197",
+          "PS041"
+        ],
+        "top_inh_gates": [
+          "PS080",
+          "PS080"
+        ]
+      },
+      {
+        "dn_type": "CB0723",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 36.5,
+        "conjunction_hz": 206.7,
+        "conj_plus_disinh_hz": 208.7,
+        "top_exc_drivers": [
+          "CB0957",
+          "CB0957",
+          "DNge072"
+        ],
+        "top_inh_gates": [
+          "CB0224",
+          "AN_multi_28"
+        ]
+      },
+      {
+        "dn_type": "DNge148",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 15.6,
+        "conjunction_hz": 140.4,
+        "conj_plus_disinh_hz": 140.8,
+        "top_exc_drivers": [
+          "DNpe028",
+          "DNpe028",
+          "DNp42"
+        ],
+        "top_inh_gates": [
+          "DNp08",
+          "AN_GNG_46"
+        ]
+      },
+      {
+        "dn_type": "DNge135",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 19.3,
+        "conjunction_hz": 125.1,
+        "conj_plus_disinh_hz": 213.4,
+        "top_exc_drivers": [
+          "AN_multi_58",
+          "AN_multi_58",
+          "AN_IPS_GNG_7"
+        ],
+        "top_inh_gates": [
+          "CB0423",
+          "CB0504"
+        ]
+      },
+      {
+        "dn_type": "DNde007",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 4.9,
+        "conjunction_hz": 108.1,
+        "conj_plus_disinh_hz": 127.2,
+        "top_exc_drivers": [
+          "AN_GNG_47",
+          "AN_GNG_47",
+          "AN_GNG_162"
+        ],
+        "top_inh_gates": [
+          "CB0337",
+          "CB0337"
+        ]
+      },
+      {
+        "dn_type": "DNp24",
+        "n_neurons": 2,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 18.6,
+        "conjunction_hz": 50.0,
+        "conj_plus_disinh_hz": 50.5,
+        "top_exc_drivers": [
+          "SLP131",
+          "SLP152",
+          "SLP131"
+        ],
+        "top_inh_gates": [
+          "CL003",
+          "CL009"
+        ]
+      },
+      {
+        "dn_type": "DNge172",
+        "n_neurons": 2,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 83.9,
+        "conjunction_hz": 157.4,
+        "conj_plus_disinh_hz": 168.7,
+        "top_exc_drivers": [
+          "CB4210",
+          "CB4210",
+          "CB0216"
+        ],
+        "top_inh_gates": [
+          "AN_multi_1",
+          "AN_multi_1"
+        ]
+      },
+      {
+        "dn_type": "DNg02_e",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 31.9,
+        "conjunction_hz": 195.4,
+        "conj_plus_disinh_hz": 202.6,
+        "top_exc_drivers": [
+          "LAL197",
+          "PS041",
+          "CB0630"
+        ],
+        "top_inh_gates": [
+          "PS080",
+          "AN_multi_6"
+        ]
+      },
+      {
+        "dn_type": "DNg77",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 14.9,
+        "conjunction_hz": 108.7,
+        "conj_plus_disinh_hz": 115.3,
+        "top_exc_drivers": [
+          "AN_GNG_14",
+          "AN_GNG_14",
+          "DNpe053"
+        ],
+        "top_inh_gates": [
+          "CB3884",
+          "CB0009"
+        ]
+      },
+      {
+        "dn_type": "DNg95",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 38.3,
+        "conjunction_hz": 160.9,
+        "conj_plus_disinh_hz": 163.5,
+        "top_exc_drivers": [
+          "CL216",
+          "CL216",
+          "CL169"
+        ],
+        "top_inh_gates": [
+          "CB0802",
+          "CB0802"
+        ]
+      },
+      {
+        "dn_type": "DNge144",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 16.9,
+        "conjunction_hz": 90.8,
+        "conj_plus_disinh_hz": 91.9,
+        "top_exc_drivers": [
+          "DNp60",
+          "DNp67",
+          "CB0174"
+        ],
+        "top_inh_gates": [
+          "CB0534",
+          "DNge046"
+        ]
+      },
+      {
+        "dn_type": "DNge064",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 20.7,
+        "conjunction_hz": 104.9,
+        "conj_plus_disinh_hz": 123.6,
+        "top_exc_drivers": [
+          "DNp101",
+          "DNp101",
+          "DNpe020"
+        ],
+        "top_inh_gates": [
+          "CB0265",
+          "CB0265"
+        ]
+      },
+      {
+        "dn_type": "DNg12_d",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 2.1,
+        "conjunction_hz": 85.5,
+        "conj_plus_disinh_hz": 90.2,
+        "top_exc_drivers": [
+          "DNge027",
+          "DNge027",
+          "DNge039"
+        ],
+        "top_inh_gates": [
+          "DNge040",
+          "AN_GNG_34"
+        ]
+      },
+      {
+        "dn_type": "oviDNa_a",
+        "n_neurons": 2,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 58.0,
+        "conjunction_hz": 105.3,
+        "conj_plus_disinh_hz": 162.5,
+        "top_exc_drivers": [
+          "SMP550",
+          "SMP550",
+          "LAL007"
+        ],
+        "top_inh_gates": [
+          "CB0584",
+          "CB0584"
+        ]
+      },
+      {
+        "dn_type": "DNg69",
+        "n_neurons": 2,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 94.3,
+        "conjunction_hz": 254.7,
+        "conj_plus_disinh_hz": 255.4,
+        "top_exc_drivers": [
+          "DNg77",
+          "DNg77",
+          "CB0170"
+        ],
+        "top_inh_gates": [
+          "CB3883",
+          "CB0527"
+        ]
+      },
+      {
+        "dn_type": "DNge014",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 2.6,
+        "conjunction_hz": 66.5,
+        "conj_plus_disinh_hz": 69.9,
+        "top_exc_drivers": [
+          "CB1014",
+          "CB0144",
+          "CB1014"
+        ],
+        "top_inh_gates": [
+          "CB3715",
+          "AMMC028"
+        ]
+      },
+      {
+        "dn_type": "DNge079",
+        "n_neurons": 2,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 89.5,
+        "conjunction_hz": 289.4,
+        "conj_plus_disinh_hz": 291.4,
+        "top_exc_drivers": [
+          "CL259",
+          "CB0108",
+          "AVLP491"
+        ],
+        "top_inh_gates": [
+          "CB3901",
+          "CB3892a"
+        ]
+      },
+      {
+        "dn_type": "DNg107",
+        "n_neurons": 2,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 34.7,
+        "conjunction_hz": 125.9,
+        "conj_plus_disinh_hz": 125.9,
+        "top_exc_drivers": [
+          "DNde005",
+          "DNde005",
+          "AN_GNG_24"
+        ],
+        "top_inh_gates": [
+          "CB0487",
+          "CB0487"
+        ]
+      },
+      {
+        "dn_type": "DNge010",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.0,
+        "conjunction_hz": 18.7,
+        "conj_plus_disinh_hz": 18.7,
+        "top_exc_drivers": [
+          "DNp34",
+          "DNpe056",
+          "AN_GNG_SAD_24"
+        ],
+        "top_inh_gates": [
+          "SAD070",
+          "DNg20"
+        ]
+      },
+      {
+        "dn_type": "DNp38",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 9.0,
+        "conjunction_hz": 182.2,
+        "conj_plus_disinh_hz": 184.9,
+        "top_exc_drivers": [
+          "LHPV6q1",
+          "LHPV6q1",
+          "AN_multi_16"
+        ],
+        "top_inh_gates": [
+          "CB0539",
+          "CB0539"
+        ]
+      },
+      {
+        "dn_type": "DNpe006",
+        "n_neurons": 2,
+        "gate_type": "HIGH_THRESHOLD_CONVERGENT",
+        "single_driver_hz": 67.6,
+        "conjunction_hz": 136.3,
+        "conj_plus_disinh_hz": 166.3,
+        "top_exc_drivers": [
+          "AN_multi_79",
+          "AN_multi_79",
+          "VES063a"
+        ],
+        "top_inh_gates": [
+          "IB094",
+          "CL127"
+        ]
+      },
+      {
+        "dn_type": "DNg80",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 18.0,
+        "conjunction_hz": 134.6,
+        "conj_plus_disinh_hz": 165.6,
+        "top_exc_drivers": [
+          "AN_multi_97",
+          "AN_multi_97",
+          "AN_multi_92"
+        ],
+        "top_inh_gates": [
+          "CB0071",
+          "LHPV10c1"
+        ]
+      },
+      {
+        "dn_type": "DNa07",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 9.4,
+        "conjunction_hz": 86.6,
+        "conj_plus_disinh_hz": 97.1,
+        "top_exc_drivers": [
+          "AN_multi_67",
+          "AN_multi_67",
+          "LPC1"
+        ],
+        "top_inh_gates": [
+          "AOTU036",
+          "AOTU036"
+        ]
+      },
+      {
+        "dn_type": "DNge005",
+        "n_neurons": 2,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 11.2,
+        "conjunction_hz": 134.2,
+        "conj_plus_disinh_hz": 130.9,
+        "top_exc_drivers": [
+          "CB0489",
+          "CB0489",
+          "AN_GNG_105"
+        ],
+        "top_inh_gates": [
+          "AN_multi_1",
+          "AN_multi_1"
+        ]
+      },
+      {
+        "dn_type": "DNge151",
+        "n_neurons": 1,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 0.0,
+        "conjunction_hz": 28.7,
+        "conj_plus_disinh_hz": 34.7,
+        "top_exc_drivers": [
+          "MBON33",
+          "MBON33",
+          "DNpe053"
+        ],
+        "top_inh_gates": [
+          "DNge135",
+          "CRE100"
+        ]
+      },
+      {
+        "dn_type": "DNge152",
+        "n_neurons": 1,
+        "gate_type": "COINCIDENCE_AND_GATE",
+        "single_driver_hz": 2.4,
+        "conjunction_hz": 153.1,
+        "conj_plus_disinh_hz": 153.2,
+        "top_exc_drivers": [
+          "IB025",
+          "DNp68",
+          "CL339"
+        ],
+        "top_inh_gates": [
+          "CB0802",
+          "DNg27"
+        ]
+      }
+    ]
+  },
+  "tier_d_central_illumination": {
+    "n_units_tested": 67,
+    "n_neurons_illuminated": 3250,
+    "n_neurons_true_residual_dark_matter": 220,
+    "pct_whole_brain_residual_dark": 0.158,
+    "role_neuron_counts": {
+      "LOCAL_CENTRAL_INHIBITORY_GATE": 2712,
+      "LOCAL_CENTRAL_EXCITATORY_RELAY": 172,
+      "TRUE_RESIDUAL_DARK_MATTER": 220,
+      "CONJUNCTION_GATED_INTERNEURON": 366
+    },
+    "units": [
+      {
+        "unit_id": "HL:LB3",
+        "n_neurons": 350,
+        "dominant_nt": "Glut(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 4.8,
+        "self_disinh_hz": 4.8,
+        "local_inh_suppression_pct": 98.0,
+        "local_exc_drive_hz": 0.1
+      },
+      {
+        "unit_id": "HL:SLPpl1",
+        "n_neurons": 253,
+        "dominant_nt": "Glut(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 3.4,
+        "self_disinh_hz": 3.5,
+        "local_inh_suppression_pct": 24.3,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:SLPad1_posterior",
+        "n_neurons": 199,
+        "dominant_nt": "Glut(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 19.0,
+        "self_disinh_hz": 24.5,
+        "local_inh_suppression_pct": 100.0,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:SLPav2",
+        "n_neurons": 196,
+        "dominant_nt": "Glut(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 14.9,
+        "self_disinh_hz": 14.9,
+        "local_inh_suppression_pct": 69.3,
+        "local_exc_drive_hz": 24.3
+      },
+      {
+        "unit_id": "HL:SLPal1",
+        "n_neurons": 185,
+        "dominant_nt": "Glut(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 8.9,
+        "self_disinh_hz": 9.2,
+        "local_inh_suppression_pct": 41.7,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:SMPad1",
+        "n_neurons": 160,
+        "dominant_nt": "Glut(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 13.2,
+        "self_disinh_hz": 15.2,
+        "local_inh_suppression_pct": 84.1,
+        "local_exc_drive_hz": 4.7
+      },
+      {
+        "unit_id": "HL:SLPpm1",
+        "n_neurons": 157,
+        "dominant_nt": "Glut(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 11.1,
+        "self_disinh_hz": 11.6,
+        "local_inh_suppression_pct": 16.9,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:DM2_or_DM3_posterior",
+        "n_neurons": 153,
+        "dominant_nt": "Glut(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 13.3,
+        "self_disinh_hz": 14.8,
+        "local_inh_suppression_pct": 85.3,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:PSa1",
+        "n_neurons": 143,
+        "dominant_nt": "GABA(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 18.0,
+        "self_disinh_hz": 18.4,
+        "local_inh_suppression_pct": 59.9,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:LHa1",
+        "n_neurons": 138,
+        "dominant_nt": "ACh(+)",
+        "new_role": "LOCAL_CENTRAL_EXCITATORY_RELAY",
+        "self_conj_hz": 9.9,
+        "self_disinh_hz": 20.7,
+        "local_inh_suppression_pct": -21.7,
+        "local_exc_drive_hz": 160.1
+      },
+      {
+        "unit_id": "HL:SMPad3",
+        "n_neurons": 131,
+        "dominant_nt": "Glut(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 24.9,
+        "self_disinh_hz": 27.1,
+        "local_inh_suppression_pct": 81.0,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:LHl1",
+        "n_neurons": 114,
+        "dominant_nt": "GABA(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 28.4,
+        "self_disinh_hz": 32.5,
+        "local_inh_suppression_pct": 19.6,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:SLPpl3",
+        "n_neurons": 112,
+        "dominant_nt": "Glut(-)",
+        "new_role": "TRUE_RESIDUAL_DARK_MATTER",
+        "self_conj_hz": 7.2,
+        "self_disinh_hz": 7.9,
+        "local_inh_suppression_pct": 10.9,
+        "local_exc_drive_hz": 1.7
+      },
+      {
+        "unit_id": "HL:SLPp&v1_posterior",
+        "n_neurons": 112,
+        "dominant_nt": "Glut(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 16.8,
+        "self_disinh_hz": 21.1,
+        "local_inh_suppression_pct": 20.0,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:LHd2",
+        "n_neurons": 104,
+        "dominant_nt": "Glut(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 9.0,
+        "self_disinh_hz": 17.8,
+        "local_inh_suppression_pct": 20.1,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:VLPl4_dorsal",
+        "n_neurons": 94,
+        "dominant_nt": "GABA(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 33.8,
+        "self_disinh_hz": 34.8,
+        "local_inh_suppression_pct": 24.2,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:SLPav3",
+        "n_neurons": 92,
+        "dominant_nt": "GABA(-)",
+        "new_role": "TRUE_RESIDUAL_DARK_MATTER",
+        "self_conj_hz": 6.2,
+        "self_disinh_hz": 6.6,
+        "local_inh_suppression_pct": 14.3,
+        "local_exc_drive_hz": 0.3
+      },
+      {
+        "unit_id": "HL:SLPpm2",
+        "n_neurons": 88,
+        "dominant_nt": "Glut(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 3.2,
+        "self_disinh_hz": 3.2,
+        "local_inh_suppression_pct": 23.8,
+        "local_exc_drive_hz": 0.1
+      },
+      {
+        "unit_id": "HL:CLp2",
+        "n_neurons": 85,
+        "dominant_nt": "Glut(-)",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 14.8,
+        "self_disinh_hz": 17.3,
+        "local_inh_suppression_pct": 13.3,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:WEDd2",
+        "n_neurons": 70,
+        "dominant_nt": "GABA(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 44.0,
+        "self_disinh_hz": 46.1,
+        "local_inh_suppression_pct": 53.5,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:VPNp&v1_ventral",
+        "n_neurons": 64,
+        "dominant_nt": "Glut(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 44.3,
+        "self_disinh_hz": 46.3,
+        "local_inh_suppression_pct": 25.1,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:AOTUv2",
+        "n_neurons": 60,
+        "dominant_nt": "Glut(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 23.7,
+        "self_disinh_hz": 34.2,
+        "local_inh_suppression_pct": 29.3,
+        "local_exc_drive_hz": 9.9
+      },
+      {
+        "unit_id": "HL:LHp1",
+        "n_neurons": 60,
+        "dominant_nt": "Glut(-)",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 9.5,
+        "self_disinh_hz": 10.3,
+        "local_inh_suppression_pct": 4.1,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:LHl4_dorsal",
+        "n_neurons": 51,
+        "dominant_nt": "GABA(-)",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 14.2,
+        "self_disinh_hz": 14.6,
+        "local_inh_suppression_pct": 2.8,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:SMPp&v1_ventral",
+        "n_neurons": 36,
+        "dominant_nt": "UNK",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 29.7,
+        "self_disinh_hz": 32.1,
+        "local_inh_suppression_pct": 11.5,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:TRdl_a",
+        "n_neurons": 34,
+        "dominant_nt": "UNK",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 23.6,
+        "self_disinh_hz": 24.6,
+        "local_inh_suppression_pct": 7.8,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:LB6",
+        "n_neurons": 31,
+        "dominant_nt": "UNK",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 44.0,
+        "self_disinh_hz": 51.1,
+        "local_inh_suppression_pct": 21.5,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:SMPpd2",
+        "n_neurons": 28,
+        "dominant_nt": "Glut(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 57.1,
+        "self_disinh_hz": 62.6,
+        "local_inh_suppression_pct": 18.6,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:LHl3",
+        "n_neurons": 20,
+        "dominant_nt": "GABA(-)",
+        "new_role": "LOCAL_CENTRAL_EXCITATORY_RELAY",
+        "self_conj_hz": 66.2,
+        "self_disinh_hz": 80.2,
+        "local_inh_suppression_pct": 8.7,
+        "local_exc_drive_hz": 16.8
+      },
+      {
+        "unit_id": "PP:ALON",
+        "n_neurons": 8,
+        "dominant_nt": "ACh(+)",
+        "new_role": "LOCAL_CENTRAL_EXCITATORY_RELAY",
+        "self_conj_hz": 71.5,
+        "self_disinh_hz": 89.5,
+        "local_inh_suppression_pct": -0.2,
+        "local_exc_drive_hz": 84.1
+      },
+      {
+        "unit_id": "PP:DNpA",
+        "n_neurons": 8,
+        "dominant_nt": "UNK",
+        "new_role": "TRUE_RESIDUAL_DARK_MATTER",
+        "self_conj_hz": 8.4,
+        "self_disinh_hz": 8.5,
+        "local_inh_suppression_pct": -2.2,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:SIPp1",
+        "n_neurons": 8,
+        "dominant_nt": "Glut(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 180.3,
+        "self_disinh_hz": 182.7,
+        "local_inh_suppression_pct": 35.0,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:MD0__prim",
+        "n_neurons": 7,
+        "dominant_nt": "OCT",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 175.6,
+        "self_disinh_hz": 182.6,
+        "local_inh_suppression_pct": 4.0,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:LB5__prim",
+        "n_neurons": 6,
+        "dominant_nt": "GABA(-)",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 112.9,
+        "self_disinh_hz": 120.4,
+        "local_inh_suppression_pct": 12.8,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:ALv1",
+        "n_neurons": 6,
+        "dominant_nt": "GABA(-)",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 132.2,
+        "self_disinh_hz": 158.4,
+        "local_inh_suppression_pct": 8.3,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "PP:PAL",
+        "n_neurons": 6,
+        "dominant_nt": "DA",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 175.5,
+        "self_disinh_hz": 198.2,
+        "local_inh_suppression_pct": -11.9,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "PP:aMe",
+        "n_neurons": 6,
+        "dominant_nt": "Glut(-)",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 161.3,
+        "self_disinh_hz": 161.4,
+        "local_inh_suppression_pct": 3.4,
+        "local_exc_drive_hz": 0.3
+      },
+      {
+        "unit_id": "HL:AOTUv4_ventral",
+        "n_neurons": 6,
+        "dominant_nt": "Glut(-)",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 44.3,
+        "self_disinh_hz": 45.0,
+        "local_inh_suppression_pct": -3.2,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "PP:LHCE",
+        "n_neurons": 6,
+        "dominant_nt": "GABA(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 110.8,
+        "self_disinh_hz": 137.0,
+        "local_inh_suppression_pct": 24.7,
+        "local_exc_drive_hz": 0.1
+      },
+      {
+        "unit_id": "PP:HTP",
+        "n_neurons": 6,
+        "dominant_nt": "Glut(-)",
+        "new_role": "LOCAL_CENTRAL_INHIBITORY_GATE",
+        "self_conj_hz": 170.2,
+        "self_disinh_hz": 170.0,
+        "local_inh_suppression_pct": 97.0,
+        "local_exc_drive_hz": 8.2
+      },
+      {
+        "unit_id": "PP:AMMC",
+        "n_neurons": 5,
+        "dominant_nt": "UNK",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 186.8,
+        "self_disinh_hz": 202.6,
+        "local_inh_suppression_pct": -8.9,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "PP:DSKM",
+        "n_neurons": 4,
+        "dominant_nt": "DA",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 190.7,
+        "self_disinh_hz": 196.9,
+        "local_inh_suppression_pct": 0.0,
+        "local_exc_drive_hz": 0.1
+      },
+      {
+        "unit_id": "PP:DNpC",
+        "n_neurons": 4,
+        "dominant_nt": "Glut(-)",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 204.8,
+        "self_disinh_hz": 204.9,
+        "local_inh_suppression_pct": 1.8,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "PP:OAAS",
+        "n_neurons": 4,
+        "dominant_nt": "DA",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 266.1,
+        "self_disinh_hz": 290.1,
+        "local_inh_suppression_pct": -8.4,
+        "local_exc_drive_hz": 2.5
+      },
+      {
+        "unit_id": "PP:mALC",
+        "n_neurons": 4,
+        "dominant_nt": "GABA(-)",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 197.4,
+        "self_disinh_hz": 197.4,
+        "local_inh_suppression_pct": 1.7,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "PP:ACne",
+        "n_neurons": 4,
+        "dominant_nt": "ACh(+)",
+        "new_role": "LOCAL_CENTRAL_EXCITATORY_RELAY",
+        "self_conj_hz": 0.0,
+        "self_disinh_hz": 0.0,
+        "local_inh_suppression_pct": 0.0,
+        "local_exc_drive_hz": 39.8
+      },
+      {
+        "unit_id": "PP:DNa",
+        "n_neurons": 4,
+        "dominant_nt": "Glut(-)",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 163.6,
+        "self_disinh_hz": 168.5,
+        "local_inh_suppression_pct": 4.6,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "PP:CRZ",
+        "n_neurons": 4,
+        "dominant_nt": "SER",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 25.3,
+        "self_disinh_hz": 28.4,
+        "local_inh_suppression_pct": -9.1,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:SLPpm4",
+        "n_neurons": 4,
+        "dominant_nt": "DA",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 171.2,
+        "self_disinh_hz": 171.5,
+        "local_inh_suppression_pct": -7.8,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:LALv1_dorsal",
+        "n_neurons": 4,
+        "dominant_nt": "UNK",
+        "new_role": "TRUE_RESIDUAL_DARK_MATTER",
+        "self_conj_hz": 0.0,
+        "self_disinh_hz": 0.0,
+        "local_inh_suppression_pct": 0.0,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "PP:DNpB",
+        "n_neurons": 4,
+        "dominant_nt": "Glut(-)",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 138.3,
+        "self_disinh_hz": 138.3,
+        "local_inh_suppression_pct": 4.6,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "PP:OAVP",
+        "n_neurons": 4,
+        "dominant_nt": "OCT",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 241.7,
+        "self_disinh_hz": 259.4,
+        "local_inh_suppression_pct": -8.0,
+        "local_exc_drive_hz": 3.8
+      },
+      {
+        "unit_id": "HL:CREa1_dorsal",
+        "n_neurons": 3,
+        "dominant_nt": "Glut(-)",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 146.3,
+        "self_disinh_hz": 169.2,
+        "local_inh_suppression_pct": 1.5,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "PP:DN",
+        "n_neurons": 3,
+        "dominant_nt": "SER",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 32.4,
+        "self_disinh_hz": 33.3,
+        "local_inh_suppression_pct": 0.0,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:ALv2",
+        "n_neurons": 2,
+        "dominant_nt": "Glut(-)",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 100.4,
+        "self_disinh_hz": 201.5,
+        "local_inh_suppression_pct": 3.8,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "PP:LHMB",
+        "n_neurons": 2,
+        "dominant_nt": "Glut(-)",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 104.1,
+        "self_disinh_hz": 284.8,
+        "local_inh_suppression_pct": 1.2,
+        "local_exc_drive_hz": 0.1
+      },
+      {
+        "unit_id": "PP:DGI",
+        "n_neurons": 2,
+        "dominant_nt": "UNK",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 220.2,
+        "self_disinh_hz": 221.2,
+        "local_inh_suppression_pct": -9.0,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "PP:PPM",
+        "n_neurons": 2,
+        "dominant_nt": "DA",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 200.8,
+        "self_disinh_hz": 209.0,
+        "local_inh_suppression_pct": 0.0,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "PP:DPM",
+        "n_neurons": 2,
+        "dominant_nt": "DA",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 0.0,
+        "self_disinh_hz": 275.9,
+        "local_inh_suppression_pct": -9.5,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "PP:lCPD",
+        "n_neurons": 2,
+        "dominant_nt": "ACh(+)",
+        "new_role": "LOCAL_CENTRAL_EXCITATORY_RELAY",
+        "self_conj_hz": 131.2,
+        "self_disinh_hz": 214.7,
+        "local_inh_suppression_pct": 0.0,
+        "local_exc_drive_hz": 53.1
+      },
+      {
+        "unit_id": "PP:NPFL",
+        "n_neurons": 2,
+        "dominant_nt": "SER",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 152.9,
+        "self_disinh_hz": 161.9,
+        "local_inh_suppression_pct": -9.1,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "PP:CSD",
+        "n_neurons": 2,
+        "dominant_nt": "SER",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 161.1,
+        "self_disinh_hz": 179.4,
+        "local_inh_suppression_pct": -13.6,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "PP:GNG",
+        "n_neurons": 2,
+        "dominant_nt": "SER",
+        "new_role": "TRUE_RESIDUAL_DARK_MATTER",
+        "self_conj_hz": 0.0,
+        "self_disinh_hz": 0.0,
+        "local_inh_suppression_pct": -8.5,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:CREa2_medial",
+        "n_neurons": 1,
+        "dominant_nt": "UNK",
+        "new_role": "TRUE_RESIDUAL_DARK_MATTER",
+        "self_conj_hz": 0.0,
+        "self_disinh_hz": 0.0,
+        "local_inh_suppression_pct": 0.0,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:MBp1",
+        "n_neurons": 1,
+        "dominant_nt": "ACh(+)",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 53.3,
+        "self_disinh_hz": 101.2,
+        "local_inh_suppression_pct": 0.0,
+        "local_exc_drive_hz": 2.9
+      },
+      {
+        "unit_id": "HL:DM4_CX_p",
+        "n_neurons": 1,
+        "dominant_nt": "UNK",
+        "new_role": "TRUE_RESIDUAL_DARK_MATTER",
+        "self_conj_hz": 0.0,
+        "self_disinh_hz": 0.0,
+        "local_inh_suppression_pct": 0.0,
+        "local_exc_drive_hz": 0.0
+      },
+      {
+        "unit_id": "HL:DM4_CX_v",
+        "n_neurons": 1,
+        "dominant_nt": "UNK",
+        "new_role": "CONJUNCTION_GATED_INTERNEURON",
+        "self_conj_hz": 19.8,
+        "self_disinh_hz": 19.8,
+        "local_inh_suppression_pct": 0.0,
+        "local_exc_drive_hz": 0.0
+      }
+    ]
+  }
+}

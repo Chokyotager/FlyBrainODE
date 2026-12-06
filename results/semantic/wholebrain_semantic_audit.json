@@ -1,0 +1,87 @@
+{
+  "audit_139255_neurons": {
+    "total_neurons": 139255,
+    "tier_A_causally_verified_swapin_or_knockout": {
+      "count": 33637,
+      "pct_whole_brain": 24.15,
+      "by_super_class": {
+        "central": 18972,
+        "visual_projection": 6061,
+        "sensory": 5306,
+        "ascending": 1724,
+        "descending": 888,
+        "sensory_ascending": 564,
+        "motor": 102,
+        "visual_centrifugal": 14,
+        "optic": 6
+      }
+    },
+    "tier_B_organ_algorithmic_law_extracted": {
+      "count": 100695,
+      "pct_whole_brain": 72.31,
+      "by_super_class": {
+        "optic": 77370,
+        "sensory": 11151,
+        "central": 9963,
+        "visual_projection": 1623,
+        "visual_centrifugal": 508,
+        "endocrine": 80
+      }
+    },
+    "tier_A_plus_B_functionally_or_semantically_decoded": {
+      "count": 134332,
+      "pct_whole_brain": 96.46
+    },
+    "tier_C_structurally_mapped_optic_and_peripheral_support": {
+      "count": 1477,
+      "pct_whole_brain": 1.06,
+      "by_super_class": {
+        "optic": 497,
+        "sensory": 481,
+        "descending": 417,
+        "sensory_ascending": 48,
+        "ascending": 26,
+        "motor": 8
+      }
+    },
+    "tier_D_unprobed_central_brain_dark_matter": {
+      "count": 3446,
+      "pct_whole_brain": 2.47,
+      "by_super_class": {
+        "central": 3446
+      }
+    }
+  },
+  "cognitive_verification": {
+    "all_5_cognitive_tests_passed": true,
+    "test1_optic_flow_dsi": {
+      "passed": true,
+      "FB_HS_Hz": 354.1,
+      "BF_H2_Hz": 417.0
+    },
+    "test2_mb_associative_learning": {
+      "passed": true,
+      "paired_A_valence": "+0.00 -> -0.85",
+      "control_B_valence": "+0.00 -> +0.00",
+      "kc_active_pct": 1.7
+    },
+    "test3_cx_closed_loop_goal_convergence": {
+      "passed": true,
+      "final_heading_error_deg": 0.36
+    },
+    "test4_bistable_attractor_and_pC1_gating": {
+      "passed": true,
+      "CB0216_latched": 1.0,
+      "PS061_latched": 1.0,
+      "pC1_gain_on_M07": 2.29,
+      "pC1_gain_on_M18": 0.37
+    },
+    "test5_apex_loom_veto_on_feeding": {
+      "passed": true,
+      "feed_alone_hz": 280.9,
+      "feed_under_loom_hz": 16.9,
+      "veto_suppression_pct": 94.0
+    }
+  },
+  "emitted_code": "semantic/semantic_fly_brain.py"
+}

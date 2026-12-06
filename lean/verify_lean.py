@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run Lean 4.34.1 kernel verification on FlyBrainVerified.lean and save JSON certificate."""
+"""Run Lean 4.34.1 kernel verification on FlyBrainVerified.lean (31) and SemanticFlyBrainProofs.lean (10)."""
 
 import glob
 import json
@@ -10,7 +10,10 @@ import subprocess
 import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-LEAN_FILE = os.path.join(ROOT, "FlyBrainVerified.lean")
+LEAN_FILES = [
+    ("FlyBrainVerified", os.path.join(ROOT, "FlyBrainVerified.lean")),
+    ("SemanticFlyBrainProofs", os.path.join(ROOT, "SemanticFlyBrainProofs.lean")),
+]
 OUT_JSON = os.path.join(ROOT, "lean_verification_report.json")
 
 
@@ -225,61 +228,149 @@ THEOREM_META = [
     ),
 ]
 
+SEMANTIC_THEOREM_META = [
+    (
+        "zero_rest_semantic_non_hallucination",
+        "Whole-Brain Zero-Rest Semantic Non-Hallucination",
+        "Under zero input across all 5 cognitive organs, every organ output is identically zero.",
+        "semantic/semantic_fly_brain.py",
+    ),
+    (
+        "optic_flow_opposite_polarity_exclusivity",
+        "Optic Lobe HS/H2 Opposite-Polarity Mutual Exclusivity",
+        "For EVERY horizontal optic-flow velocity vx, HS and H2 can never co-activate: opticHS(vx) * opticH2(vx) = 0.",
+        "semantic/organ1_optic_lobe.py / semantic/lever1_shunting_vision.py",
+    ),
+    (
+        "optic_flow_directional_separation",
+        "Optic Lobe Strict Directional Separation",
+        "Strict front-to-back motion (vx > 0) drives H2 > 0 with HS = 0; back-to-front (vx < 0) drives HS > 0 with H2 = 0.",
+        "semantic/organ1_optic_lobe.py / semantic/lever1_shunting_vision.py",
+    ),
+    (
+        "mb_associative_learning_strict_locality",
+        "Mushroom Body Sparse-KC Associative Learning Strict Locality",
+        "When an odour does not activate a KC (kc = 0), DAN-gated LTD leaves that KC->MBON synapse identically unchanged.",
+        "semantic/organ2_mushroom_body.py / semantic/semantic_fly_brain.py",
+    ),
+    (
+        "mb_aversive_ltd_monotone_and_bounded",
+        "Mushroom Body Aversive LTD Monotonicity & Non-Negative Weight Floor",
+        "DAN-gated aversive LTD strictly decreases weights for active KC + DAN > 0 while clamping w_new in [0, w].",
+        "semantic/organ2_mushroom_body.py / semantic/semantic_fly_brain.py",
+    ),
+    (
+        "cx_lyapunov_steering_descent",
+        "Central Complex PFL3 Vector-Steering Lyapunov Descent",
+        "Under d(theta)/dt = -kappa * sin(theta - theta_g) with kappa > 0, V = 1 - cos(err) satisfies dV/dt = -kappa * sin^2(err) <= 0 (strictly < 0 whenever sin(err) != 0).",
+        "semantic/organ3_cx_algebra.py / functional/cx_and_arbitration.py",
+    ),
+    (
+        "cx_pen_antisymmetric_integration",
+        "Central Complex PEN_a/b Antisymmetric Angular-Velocity Integration",
+        "Swapping left and right PEN drives negates angular velocity omega = penL - penR, and symmetric drive yields zero heading drift.",
+        "semantic/organ3_cx_algebra.py",
+    ),
+    (
+        "bistable_attractor_hysteresis_persistence",
+        "Bistable 2-Neuron Persistent Attractor Hysteresis",
+        "Once kicked above threshold, the 2-neuron recurrent latch (CB0216/PS061/CB0910) persists at full activity for ALL t : Nat under zero external drive.",
+        "semantic/organ4_state_switchboard.py",
+    ),
+    (
+        "pc1_state_gain_inversion_and_positivity",
+        "pC1 Female Internal-State Gain Inversion & Non-Negativity",
+        "Activating pC1 simultaneously amplifies M07 > 2x (2.29x), suppresses M18 < 0.5x (0.37x), and preserves non-negativity.",
+        "semantic/organ4_state_switchboard.py / semantic/semantic_fly_brain.py",
+    ),
+    (
+        "apex_predator_looming_veto_bound",
+        "Apex Predator Looming Shunting Veto Bound",
+        "Under the looming shunting veto (0 <= g_veto <= 0.06), feeding output is bounded in [0, 0.06 * exc_feed] for all non-negative sugar drives.",
+        "semantic/semantic_fly_brain.py / functional/cx_and_arbitration.py",
+    ),
+]
+
 
 def main():
     ver = subprocess.check_output([LEAN_BIN, "--version"], text=True).strip()
-    t0 = time.time()
-    proc = subprocess.run([LEAN_BIN, LEAN_FILE], capture_output=True, text=True)
-    elapsed_s = time.time() - t0
-
-    axioms_map = {}
-    for m in re.finditer(r"'FlyBrainVerified\.([^']+)' depends on axioms: \[([^\]]*)\]", proc.stdout, re.S):
-        ax = [a.strip() for a in m.group(2).split(",") if a.strip()]
-        axioms_map[m.group(1)] = ax
-
     allowed = {"propext", "Classical.choice", "Quot.sound"}
+    file_metas = [
+        ("FlyBrainVerified", os.path.join(ROOT, "FlyBrainVerified.lean"), THEOREM_META),
+        ("SemanticFlyBrainProofs", os.path.join(ROOT, "SemanticFlyBrainProofs.lean"), SEMANTIC_THEOREM_META),
+    ]
+
     theorems = []
     sorry_count = 0
     forbidden_axioms = []
-    for name, title, statement, target in THEOREM_META:
-        ax = axioms_map.get(name, [])
-        has_sorry = "sorryAx" in ax
-        bad = [a for a in ax if a not in allowed]
-        if has_sorry:
-            sorry_count += 1
-        forbidden_axioms.extend(bad)
-        theorems.append({
-            "id": name,
-            "title": title,
-            "statement": statement,
-            "target_module": target,
-            "axioms": ax,
-            "verified": (proc.returncode == 0 and name in axioms_map and not bad),
+    file_reports = []
+    total_elapsed = 0.0
+    all_exit_zero = True
+
+    for ns, path, meta_list in file_metas:
+        t0 = time.time()
+        proc = subprocess.run([LEAN_BIN, path], capture_output=True, text=True)
+        elapsed_s = time.time() - t0
+        total_elapsed += elapsed_s
+        if proc.returncode != 0:
+            all_exit_zero = False
+
+        axioms_map = {}
+        for m in re.finditer(rf"'{ns}\.([^']+)' depends on axioms: \[([^\]]*)\]", proc.stdout, re.S):
+            ax = [a.strip() for a in m.group(2).split(",") if a.strip()]
+            axioms_map[m.group(1)] = ax
+        for m in re.finditer(rf"'{ns}\.([^']+)' does not depend on any axioms", proc.stdout):
+            axioms_map[m.group(1)] = []
+
+        f_verified = 0
+        for name, title, statement, target in meta_list:
+            ax = axioms_map.get(name, [])
+            has_sorry = "sorryAx" in ax
+            bad = [a for a in ax if a not in allowed]
+            if has_sorry:
+                sorry_count += 1
+            forbidden_axioms.extend(bad)
+            ok = proc.returncode == 0 and name in axioms_map and not bad
+            if ok:
+                f_verified += 1
+            theorems.append({
+                "namespace": ns,
+                "id": name,
+                "title": title,
+                "statement": statement,
+                "target_module": target,
+                "axioms": ax,
+                "verified": ok,
+            })
+        file_reports.append({
+            "file": f"lean/{os.path.basename(path)}",
+            "exit_code": proc.returncode,
+            "elapsed_s": round(elapsed_s, 3),
+            "total_theorems": len(meta_list),
+            "verified_theorems": f_verified,
+            "stderr": proc.stderr.strip(),
         })
 
     report = {
         "lean_version": ver,
-        "file": "lean/FlyBrainVerified.lean",
-        "exit_code": proc.returncode,
-        "elapsed_s": round(elapsed_s, 3),
+        "files": file_reports,
+        "elapsed_s": round(total_elapsed, 3),
         "total_theorems": len(theorems),
         "verified_theorems": sum(1 for t in theorems if t["verified"]),
         "sorry_count": sorry_count,
         "forbidden_axioms": sorted(set(forbidden_axioms)),
         "all_passed": (
-            proc.returncode == 0
+            all_exit_zero
             and sorry_count == 0
             and len(forbidden_axioms) == 0
             and len(theorems) == sum(1 for t in theorems if t["verified"])
         ),
-        "stdout": proc.stdout.strip(),
-        "stderr": proc.stderr.strip(),
         "theorems": theorems,
     }
     with open(OUT_JSON, "w") as f:
         json.dump(report, f, indent=2)
-    print(json.dumps({k: v for k, v in report.items() if k not in ("stdout", "theorems")}, indent=2))
-    assert report["all_passed"], f"Lean verification failed: {report['stderr']}"
+    print(json.dumps({k: v for k, v in report.items() if k != "theorems"}, indent=2))
+    assert report["all_passed"], f"Lean verification failed: {file_reports}"
 
 
 if __name__ == "__main__":

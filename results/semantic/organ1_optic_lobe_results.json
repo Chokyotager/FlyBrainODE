@@ -1,0 +1,605 @@
+{
+  "n_optic_lobe_neurons_total": 77873,
+  "left_eye_input_counts": {
+    "ON": 3229,
+    "OFF": 3084
+  },
+  "connectome_synaptic_motion_vectors": {
+    "T4a": {
+      "n_cells": 720,
+      "n_valid_pairs": 216,
+      "synapse_pair": "Mi9->Mi4",
+      "du": -0.1269,
+      "dv": -0.0131,
+      "angle_deg": -174.1,
+      "rayleigh_coherence": 0.728
+    },
+    "T4b": {
+      "n_cells": 759,
+      "n_valid_pairs": 230,
+      "synapse_pair": "Mi9->Mi4",
+      "du": 0.1179,
+      "dv": 0.0329,
+      "angle_deg": 15.6,
+      "rayleigh_coherence": 0.714
+    },
+    "T4c": {
+      "n_cells": 868,
+      "n_valid_pairs": 173,
+      "synapse_pair": "Mi9->Mi4",
+      "du": 0.0545,
+      "dv": -0.1059,
+      "angle_deg": -62.8,
+      "rayleigh_coherence": 0.727
+    },
+    "T4d": {
+      "n_cells": 792,
+      "n_valid_pairs": 112,
+      "synapse_pair": "Mi9->Mi4",
+      "du": -0.0373,
+      "dv": 0.113,
+      "angle_deg": 108.3,
+      "rayleigh_coherence": 0.71
+    },
+    "T5a": {
+      "n_cells": 740,
+      "n_valid_pairs": 608,
+      "synapse_pair": "Tm9->Tm1",
+      "du": -0.0392,
+      "dv": -0.0061,
+      "angle_deg": -171.2,
+      "rayleigh_coherence": 0.385
+    },
+    "T5b": {
+      "n_cells": 754,
+      "n_valid_pairs": 598,
+      "synapse_pair": "Tm9->Tm1",
+      "du": 0.043,
+      "dv": 0.0122,
+      "angle_deg": 15.8,
+      "rayleigh_coherence": 0.375
+    },
+    "T5c": {
+      "n_cells": 770,
+      "n_valid_pairs": 653,
+      "synapse_pair": "Tm9->Tm1",
+      "du": 0.0214,
+      "dv": -0.0266,
+      "angle_deg": -51.2,
+      "rayleigh_coherence": 0.37
+    },
+    "T5d": {
+      "n_cells": 742,
+      "n_valid_pairs": 634,
+      "synapse_pair": "Tm9->Tm1",
+      "du": 0.0203,
+      "dv": 0.0345,
+      "angle_deg": 59.5,
+      "rayleigh_coherence": 0.427
+    }
+  },
+  "uniform_tau_movies": {
+    "T4a": {
+      "rates_hz": {
+        "+u": 1.109,
+        "-u": 1.146,
+        "+v": 1.029,
+        "-v": 1.022,
+        "loom": 0.114,
+        "shrink": 0.122,
+        "spot": 0.063,
+        "flash": 0.109
+      },
+      "DSI": 0.009,
+      "pref_angle_deg": 169.3,
+      "LSI": -0.034,
+      "STI": -0.267,
+      "semantic_law": "broad_spatiotemporal_visual (DSI=0.01, LSI=-0.03)"
+    },
+    "T4b": {
+      "rates_hz": {
+        "+u": 1.032,
+        "-u": 1.061,
+        "+v": 0.998,
+        "-v": 0.988,
+        "loom": 0.108,
+        "shrink": 0.115,
+        "spot": 0.058,
+        "flash": 0.097
+      },
+      "DSI": 0.008,
+      "pref_angle_deg": 161.0,
+      "LSI": -0.031,
+      "STI": -0.252,
+      "semantic_law": "broad_spatiotemporal_visual (DSI=0.01, LSI=-0.03)"
+    },
+    "T4c": {
+      "rates_hz": {
+        "+u": 0.953,
+        "-u": 0.965,
+        "+v": 1.133,
+        "-v": 1.167,
+        "loom": 0.008,
+        "shrink": 0.009,
+        "spot": 0.002,
+        "flash": 0.016
+      },
+      "DSI": 0.009,
+      "pref_angle_deg": -109.4,
+      "LSI": -0.059,
+      "STI": -0.778,
+      "semantic_law": "broad_spatiotemporal_visual (DSI=0.01, LSI=-0.06)"
+    },
+    "T4d": {
+      "rates_hz": {
+        "+u": 0.764,
+        "-u": 0.77,
+        "+v": 0.868,
+        "-v": 0.878,
+        "loom": 0.055,
+        "shrink": 0.056,
+        "spot": 0.04,
+        "flash": 0.051
+      },
+      "DSI": 0.004,
+      "pref_angle_deg": -121.0,
+      "LSI": -0.009,
+      "STI": -0.121,
+      "semantic_law": "subthreshold_at_medulla_drive"
+    },
+    "T5a": {
+      "rates_hz": {
+        "+u": 10.316,
+        "-u": 10.457,
+        "+v": 10.519,
+        "-v": 10.498,
+        "loom": 11.88,
+        "shrink": 11.589,
+        "spot": 5.179,
+        "flash": 21.067
+      },
+      "DSI": 0.003,
+      "pref_angle_deg": 171.5,
+      "LSI": 0.012,
+      "STI": -0.605,
+      "semantic_law": "wide_field_luminance_off_detector"
+    },
+    "T5b": {
+      "rates_hz": {
+        "+u": 7.539,
+        "-u": 7.619,
+        "+v": 7.742,
+        "-v": 7.685,
+        "loom": 8.194,
+        "shrink": 8.02,
+        "spot": 3.811,
+        "flash": 14.452
+      },
+      "DSI": 0.003,
+      "pref_angle_deg": 144.5,
+      "LSI": 0.011,
+      "STI": -0.583,
+      "semantic_law": "wide_field_luminance_off_detector"
+    },
+    "T5c": {
+      "rates_hz": {
+        "+u": 8.048,
+        "-u": 8.074,
+        "+v": 8.53,
+        "-v": 8.489,
+        "loom": 10.492,
+        "shrink": 10.199,
+        "spot": 3.112,
+        "flash": 23.158
+      },
+      "DSI": 0.001,
+      "pref_angle_deg": 122.4,
+      "LSI": 0.014,
+      "STI": -0.763,
+      "semantic_law": "wide_field_luminance_off_detector"
+    },
+    "T5d": {
+      "rates_hz": {
+        "+u": 8.445,
+        "-u": 8.494,
+        "+v": 8.77,
+        "-v": 8.741,
+        "loom": 10.478,
+        "shrink": 10.213,
+        "spot": 3.462,
+        "flash": 22.069
+      },
+      "DSI": 0.002,
+      "pref_angle_deg": 149.4,
+      "LSI": 0.013,
+      "STI": -0.729,
+      "semantic_law": "wide_field_luminance_off_detector"
+    },
+    "HS_L": {
+      "rates_hz": {
+        "+u": 58.004,
+        "-u": 61.111,
+        "+v": 60.258,
+        "-v": 61.241,
+        "loom": 61.848,
+        "shrink": 66.518,
+        "spot": 22.165,
+        "flash": 98.723
+      },
+      "DSI": 0.014,
+      "pref_angle_deg": -162.4,
+      "LSI": -0.036,
+      "STI": -0.633,
+      "semantic_law": "wide_field_luminance_off_detector"
+    },
+    "VS_L": {
+      "rates_hz": {
+        "+u": 0.641,
+        "-u": 0.781,
+        "+v": 0.567,
+        "-v": 0.519,
+        "loom": 1.404,
+        "shrink": 1.238,
+        "spot": 0.127,
+        "flash": 4.072
+      },
+      "DSI": 0.059,
+      "pref_angle_deg": 161.1,
+      "LSI": 0.063,
+      "STI": -0.94,
+      "semantic_law": "wide_field_luminance_off_detector"
+    },
+    "H2_L": {
+      "rates_hz": {
+        "+u": 0.0,
+        "-u": 0.0,
+        "+v": 0.0,
+        "-v": 0.0,
+        "loom": 0.0,
+        "shrink": 0.0,
+        "spot": 0.632,
+        "flash": 0.335
+      },
+      "DSI": 0.0,
+      "pref_angle_deg": 0.0,
+      "LSI": 0.0,
+      "STI": 0.307,
+      "semantic_law": "subthreshold_at_medulla_drive"
+    },
+    "LC4_L": {
+      "rates_hz": {
+        "+u": 1.091,
+        "-u": 1.308,
+        "+v": 0.852,
+        "-v": 0.769,
+        "loom": 11.603,
+        "shrink": 8.851,
+        "spot": 1.577,
+        "flash": 21.105
+      },
+      "DSI": 0.058,
+      "pref_angle_deg": 159.1,
+      "LSI": 0.135,
+      "STI": -0.861,
+      "semantic_law": "wide_field_luminance_off_detector"
+    },
+    "LPLC2_L": {
+      "rates_hz": {
+        "+u": 0.0,
+        "-u": 0.0,
+        "+v": 0.0,
+        "-v": 0.0,
+        "loom": 0.0,
+        "shrink": 0.0,
+        "spot": 0.0,
+        "flash": 0.0
+      },
+      "DSI": 0.0,
+      "pref_angle_deg": 0.0,
+      "LSI": 0.0,
+      "STI": 0.0,
+      "semantic_law": "subthreshold_at_medulla_drive"
+    },
+    "LC10a_L": {
+      "rates_hz": {
+        "+u": 0.0,
+        "-u": 0.0,
+        "+v": 0.0,
+        "-v": 0.0,
+        "loom": 0.0,
+        "shrink": 0.0,
+        "spot": 0.0,
+        "flash": 0.0
+      },
+      "DSI": 0.0,
+      "pref_angle_deg": 0.0,
+      "LSI": 0.0,
+      "STI": 0.0,
+      "semantic_law": "subthreshold_at_medulla_drive"
+    },
+    "LC11_L": {
+      "rates_hz": {
+        "+u": 0.289,
+        "-u": 0.265,
+        "+v": 0.341,
+        "-v": 0.336,
+        "loom": 0.144,
+        "shrink": 0.14,
+        "spot": 0.0,
+        "flash": 0.056
+      },
+      "DSI": 0.02,
+      "pref_angle_deg": 11.8,
+      "LSI": 0.014,
+      "STI": -1.0,
+      "semantic_law": "subthreshold_at_medulla_drive"
+    },
+    "LC12_L": {
+      "rates_hz": {
+        "+u": 4.886,
+        "-u": 4.876,
+        "+v": 4.965,
+        "-v": 4.904,
+        "loom": 1.594,
+        "shrink": 1.403,
+        "spot": 0.084,
+        "flash": 4.347
+      },
+      "DSI": 0.003,
+      "pref_angle_deg": 80.7,
+      "LSI": 0.064,
+      "STI": -0.962,
+      "semantic_law": "wide_field_luminance_off_detector"
+    },
+    "LC16_L": {
+      "rates_hz": {
+        "+u": 0.0,
+        "-u": 0.0,
+        "+v": 0.0,
+        "-v": 0.0,
+        "loom": 0.0,
+        "shrink": 0.0,
+        "spot": 0.0,
+        "flash": 0.0
+      },
+      "DSI": 0.0,
+      "pref_angle_deg": 0.0,
+      "LSI": 0.0,
+      "STI": 0.0,
+      "semantic_law": "subthreshold_at_medulla_drive"
+    },
+    "DN_GF_L": {
+      "rates_hz": {
+        "+u": 10.487,
+        "-u": 9.305,
+        "+v": 9.228,
+        "-v": 9.007,
+        "loom": 2.521,
+        "shrink": 2.18,
+        "spot": 0.0,
+        "flash": 0.001
+      },
+      "DSI": 0.032,
+      "pref_angle_deg": 10.6,
+      "LSI": 0.073,
+      "STI": -1.0,
+      "semantic_law": "broad_spatiotemporal_visual (DSI=0.03, LSI=+0.07)"
+    },
+    "DN_esc_L": {
+      "rates_hz": {
+        "+u": 0.0,
+        "-u": 0.0,
+        "+v": 0.001,
+        "-v": 0.0,
+        "loom": 7.631,
+        "shrink": 3.49,
+        "spot": 0.055,
+        "flash": 27.139
+      },
+      "DSI": 1.0,
+      "pref_angle_deg": 0.0,
+      "LSI": 0.372,
+      "STI": -0.996,
+      "semantic_law": "wide_field_luminance_off_detector"
+    },
+    "DNa02_L": {
+      "rates_hz": {
+        "+u": 3.799,
+        "-u": 9.507,
+        "+v": 6.871,
+        "-v": 6.82,
+        "loom": 5.63,
+        "shrink": 9.849,
+        "spot": 0.995,
+        "flash": 15.174
+      },
+      "DSI": 0.211,
+      "pref_angle_deg": 179.5,
+      "LSI": -0.273,
+      "STI": -0.877,
+      "semantic_law": "direction_selective_motion (horizontal, pref=+179deg)"
+    }
+  },
+  "biophysical_slow_arm_motion": {
+    "T4a": {
+      "+u": 1.56,
+      "-u": 1.532,
+      "+v": 1.417,
+      "-v": 1.427,
+      "DSI": 0.005,
+      "pref_deg": -19.7
+    },
+    "T4b": {
+      "+u": 1.349,
+      "-u": 1.417,
+      "+v": 1.372,
+      "-v": 1.417,
+      "DSI": 0.015,
+      "pref_deg": -146.5
+    },
+    "T4c": {
+      "+u": 1.278,
+      "-u": 1.376,
+      "+v": 1.754,
+      "-v": 1.679,
+      "DSI": 0.02,
+      "pref_deg": 142.6
+    },
+    "T4d": {
+      "+u": 1.035,
+      "-u": 1.085,
+      "+v": 1.195,
+      "-v": 1.234,
+      "DSI": 0.014,
+      "pref_deg": -142.0
+    },
+    "T5a": {
+      "+u": 10.747,
+      "-u": 10.726,
+      "+v": 10.602,
+      "-v": 10.73,
+      "DSI": 0.003,
+      "pref_deg": -80.7
+    },
+    "T5b": {
+      "+u": 7.902,
+      "-u": 7.813,
+      "+v": 7.761,
+      "-v": 7.805,
+      "DSI": 0.003,
+      "pref_deg": -26.3
+    },
+    "T5c": {
+      "+u": 8.238,
+      "-u": 8.133,
+      "+v": 8.274,
+      "-v": 8.6,
+      "DSI": 0.01,
+      "pref_deg": -72.1
+    },
+    "T5d": {
+      "+u": 8.777,
+      "-u": 8.756,
+      "+v": 8.872,
+      "-v": 8.669,
+      "DSI": 0.006,
+      "pref_deg": 84.1
+    },
+    "HS_L": {
+      "+u": 64.646,
+      "-u": 66.198,
+      "+v": 66.422,
+      "-v": 65.845,
+      "DSI": 0.006,
+      "pref_deg": 159.6
+    },
+    "VS_L": {
+      "+u": 0.774,
+      "-u": 0.772,
+      "+v": 0.614,
+      "-v": 0.535,
+      "DSI": 0.029,
+      "pref_deg": 88.5
+    },
+    "DNa02_L": {
+      "+u": 46.651,
+      "-u": 35.071,
+      "+v": 42.146,
+      "-v": 41.819,
+      "DSI": 0.07,
+      "pref_deg": 1.6
+    }
+  },
+  "lobula_plate_optic_flow_and_radial_looming": {
+    "HS_L": {
+      "T45a": 356.402,
+      "T45b": 0.0,
+      "T45c": 29.551,
+      "T45d": 17.085,
+      "radial_out": 0.0,
+      "radial_in": 0.0,
+      "radial_LSI": 0.0,
+      "law": "HORIZONTAL_OPTIC_FLOW_INTEGRATOR (pref=T45a (F->B))"
+    },
+    "VS_L": {
+      "T45a": 24.421,
+      "T45b": 18.63,
+      "T45c": 0.0,
+      "T45d": 116.429,
+      "radial_out": 18.577,
+      "radial_in": 0.0,
+      "radial_LSI": 1.0,
+      "law": "RADIAL_LOOMING_EXPANSION_DETECTOR (Out=18.6 vs In=0.0 Hz, LSI=+1.00)"
+    },
+    "H2_L": {
+      "T45a": 0.0,
+      "T45b": 432.771,
+      "T45c": 0.725,
+      "T45d": 0.0,
+      "radial_out": 0.0,
+      "radial_in": 65.212,
+      "radial_LSI": -1.0,
+      "law": "HORIZONTAL_OPTIC_FLOW_INTEGRATOR (pref=T45b (B->F))"
+    },
+    "LPLC2_L": {
+      "T45a": 0.017,
+      "T45b": 0.001,
+      "T45c": 1.489,
+      "T45d": 0.0,
+      "radial_out": 0.421,
+      "radial_in": 0.779,
+      "radial_LSI": -0.298,
+      "law": "VERTICAL_OPTIC_FLOW_INTEGRATOR (pref=T45c (Down))"
+    },
+    "LC4_L": {
+      "T45a": 0.0,
+      "T45b": 0.0,
+      "T45c": 0.055,
+      "T45d": 0.0,
+      "radial_out": 0.0,
+      "radial_in": 0.0,
+      "radial_LSI": 0.0,
+      "law": "inactive"
+    },
+    "LC12_L": {
+      "T45a": 0.0,
+      "T45b": 0.0,
+      "T45c": 0.0,
+      "T45d": 0.0,
+      "radial_out": 0.0,
+      "radial_in": 0.0,
+      "radial_LSI": 0.0,
+      "law": "inactive"
+    },
+    "DN_GF_L": {
+      "T45a": 0.006,
+      "T45b": 0.005,
+      "T45c": 0.01,
+      "T45d": 0.0,
+      "radial_out": 0.0,
+      "radial_in": 0.01,
+      "radial_LSI": -1.0,
+      "law": "inactive"
+    },
+    "DN_esc_L": {
+      "T45a": 0.0,
+      "T45b": 0.0,
+      "T45c": 0.0,
+      "T45d": 0.0,
+      "radial_out": 0.0,
+      "radial_in": 0.0,
+      "radial_LSI": 0.0,
+      "law": "inactive"
+    },
+    "DNa02_L": {
+      "T45a": 232.612,
+      "T45b": 6.106,
+      "T45c": 6.12,
+      "T45d": 9.357,
+      "radial_out": 24.173,
+      "radial_in": 7.784,
+      "radial_LSI": 0.513,
+      "law": "RADIAL_LOOMING_EXPANSION_DETECTOR (Out=24.2 vs In=7.8 Hz, LSI=+0.51)"
+    }
+  }
+}

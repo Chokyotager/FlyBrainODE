@@ -1,0 +1,63 @@
+{
+  "n_cx_neurons_total": 2878,
+  "op1_angular_integrator": {
+    "synaptic_shifts": {
+      "PEN_a_L": {
+        "n_neurons": 10,
+        "n_valid_loops": 10,
+        "synaptic_phase_shift_deg": 5.9,
+        "rayleigh_coherence": 0.998
+      },
+      "PEN_a_R": {
+        "n_neurons": 10,
+        "n_valid_loops": 10,
+        "synaptic_phase_shift_deg": -3.6,
+        "rayleigh_coherence": 0.996
+      },
+      "PEN_b_L": {
+        "n_neurons": 11,
+        "n_valid_loops": 11,
+        "synaptic_phase_shift_deg": 6.3,
+        "rayleigh_coherence": 0.999
+      },
+      "PEN_b_R": {
+        "n_neurons": 11,
+        "n_valid_loops": 11,
+        "synaptic_phase_shift_deg": -6.2,
+        "rayleigh_coherence": 0.997
+      }
+    },
+    "live_ode_bump_shift_deg": {
+      "base": 0.6,
+      "delta_PEN_a_L": -30.5,
+      "delta_PEN_a_R": -27.4
+    },
+    "semantic_law": "d(theta)/dt = k_PEN * (PEN_a_L - PEN_a_R)"
+  },
+  "op2_allocentric_vector_transform": {
+    "pfn_basis_angles": {
+      "PFNd": {
+        "n_L": 20,
+        "n_R": 20,
+        "n_shared_fb_targets": 18,
+        "L_vs_R_basis_angle_deg": -113.1,
+        "rayleigh_coherence": 0.011
+      },
+      "PFNv": {
+        "n_L": 10,
+        "n_R": 11,
+        "n_shared_fb_targets": 18,
+        "L_vs_R_basis_angle_deg": -80.4,
+        "rayleigh_coherence": 0.791
+      }
+    },
+    "hDeltaB_fb_shift_deg": 114.2,
+    "hDeltaB_rayleigh_R": 0.629,
+    "semantic_law": "v_world = PFNd_L * e^{i(theta+phi)} + PFNd_R * e^{i(theta-phi)} - hDeltaB_180(PFNv)"
+  },
+  "op3_goal_vector_comparator": {
+    "PFL3_L_shift_deg": -113.7,
+    "PFL3_R_shift_deg": 105.1,
+    "semantic_law": "DNa_L - DNa_R = A * sin(theta - theta_goal); PFL2_brake = B0 + B1 * cos(theta - theta_goal)"
+  }
+}

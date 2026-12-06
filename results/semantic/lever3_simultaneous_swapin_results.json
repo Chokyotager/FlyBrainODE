@@ -1,0 +1,116 @@
+{
+  "n_excised_simultaneously": 7664,
+  "n_organs_replaced": 10,
+  "organs": {
+    "SEZ_feeding_veto": 20,
+    "PVLP_looming": 10,
+    "Grooming_CB": 33,
+    "Odour_steering_5hop": 48,
+    "Auto_M18_visu_MTe03_to_": 33,
+    "Auto_M19_visu_LC40_to_D": 50,
+    "Auto_M13_visu_LC19_to_D": 22,
+    "Auto_M03_visu_LC10a_to_": 14,
+    "CX_Interior_2200n": 2257,
+    "MB_KenyonCells_5177n": 5177
+  },
+  "overall": {
+    "intact_ceiling": {
+      "r": 0.9687,
+      "rel_l2": 0.2266
+    },
+    "lesion": {
+      "r": 0.76,
+      "rel_l2": 0.6229
+    },
+    "simultaneous_swap_in": {
+      "r": 0.8788,
+      "rel_l2": 0.4381
+    }
+  },
+  "per_test": {
+    "1_SEZ_sugar_bitter_pulse": {
+      "intact_ceiling": {
+        "r": 0.959,
+        "rel_l2": 0.268
+      },
+      "lesion_7600n": {
+        "r": 0.2483,
+        "rel_l2": 0.975
+      },
+      "simultaneous_10organ_swapin": {
+        "r": 0.6411,
+        "rel_l2": 1.0488
+      }
+    },
+    "2_CONFLICT_loomL_vs_odourL": {
+      "intact_ceiling": {
+        "r": 0.9772,
+        "rel_l2": 0.1963
+      },
+      "lesion_7600n": {
+        "r": 0.8334,
+        "rel_l2": 0.5129
+      },
+      "simultaneous_10organ_swapin": {
+        "r": 0.9075,
+        "rel_l2": 0.3818
+      }
+    },
+    "3_CONFLICT_LC10a_pursuit_plus_groom": {
+      "intact_ceiling": {
+        "r": 0.9704,
+        "rel_l2": 0.2105
+      },
+      "lesion_7600n": {
+        "r": 0.8905,
+        "rel_l2": 0.4904
+      },
+      "simultaneous_10organ_swapin": {
+        "r": 0.9169,
+        "rel_l2": 0.3559
+      }
+    },
+    "4_DEEP_visual_M18_plus_M19": {
+      "intact_ceiling": {
+        "r": 0.9392,
+        "rel_l2": 0.3149
+      },
+      "lesion_7600n": {
+        "r": 0.0,
+        "rel_l2": 1.0
+      },
+      "simultaneous_10organ_swapin": {
+        "r": 0.8805,
+        "rel_l2": 0.8363
+      }
+    },
+    "5_CX_compass_goal_steering": {
+      "intact_ceiling": {
+        "r": 0.6236,
+        "rel_l2": 0.7923
+      },
+      "lesion_7600n": {
+        "r": 0.0372,
+        "rel_l2": 0.9988
+      },
+      "simultaneous_10organ_swapin": {
+        "r": 0.3087,
+        "rel_l2": 1.0151
+      }
+    },
+    "6_ALL_ORGANS_5modal_storm": {
+      "intact_ceiling": {
+        "r": 0.9734,
+        "rel_l2": 0.1919
+      },
+      "lesion_7600n": {
+        "r": 0.6899,
+        "rel_l2": 0.6515
+      },
+      "simultaneous_10organ_swapin": {
+        "r": 0.9425,
+        "rel_l2": 0.3065
+      }
+    }
+  }
+}

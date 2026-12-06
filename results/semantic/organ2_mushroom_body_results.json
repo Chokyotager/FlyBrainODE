@@ -1,0 +1,94 @@
+{
+  "counts": {
+    "ALPN": 685,
+    "KC": 5177,
+    "APL": 2,
+    "MBON": 96,
+    "DAN": 331,
+    "LHLN": 517
+  },
+  "sparse_expansion": {
+    "n_odours_tested": 16,
+    "expansion_factor_kc_per_alpn": 7.56,
+    "mean_kc_active_pct_ge5hz": 4.11,
+    "alpn_pairwise_cosine": 0.5102,
+    "kc_pairwise_cosine": 0.4369,
+    "decorrelation_pct": 14.4,
+    "ko_apl_kc_rate_change_pct": 459.5,
+    "ko_apl_kc_active_pct": 16.78,
+    "ko_apl_kc_cosine_after": 0.6534
+  },
+  "architecture": {
+    "kc_to_mbon_nnz": 21438,
+    "mbon_to_dan_nnz": 378,
+    "dan_to_mbon_nnz": 35,
+    "mbon_nt_counts": {
+      "ACh(+)": 51,
+      "GABA(-)": 17,
+      "Glut(-)": 23,
+      "UNK": 5
+    }
+  },
+  "associative_conditioning": {
+    "paired_odour": "ORN_DL1",
+    "control_odour": "ORN_DM1",
+    "paired_engram_size": 250,
+    "control_engram_size": 257,
+    "engram_overlap_kcs": 85,
+    "paired_mbon_drop_pct": 12.1,
+    "control_mbon_drop_pct": 13.5,
+    "top_mbons": [
+      "MBON28(ACh)",
+      "MBON10(Glu)",
+      "MBON10(GAB)",
+      "MBON10(GAB)",
+      "MBON10(GAB)",
+      "MBON10(UNK)"
+    ],
+    "odour_specific_dn_shifts": [
+      {
+        "dn": "DNp10_L",
+        "paired_pre_hz": 13.0,
+        "paired_post_hz": 7.8,
+        "paired_delta_hz": -5.2,
+        "control_delta_hz": -0.2
+      },
+      {
+        "dn": "DNb05_L",
+        "paired_pre_hz": 176.6,
+        "paired_post_hz": 172.8,
+        "paired_delta_hz": -3.7,
+        "control_delta_hz": -0.8
+      },
+      {
+        "dn": "DNp32_L",
+        "paired_pre_hz": 21.9,
+        "paired_post_hz": 18.5,
+        "paired_delta_hz": -3.4,
+        "control_delta_hz": -0.0
+      },
+      {
+        "dn": "DNge041_R",
+        "paired_pre_hz": 92.8,
+        "paired_post_hz": 95.9,
+        "paired_delta_hz": 3.1,
+        "control_delta_hz": 2.2
+      },
+      {
+        "dn": "DNb05_R",
+        "paired_pre_hz": 214.8,
+        "paired_post_hz": 217.7,
+        "paired_delta_hz": 3.0,
+        "control_delta_hz": 2.2
+      },
+      {
+        "dn": "DNp56_R",
+        "paired_pre_hz": 111.6,
+        "paired_post_hz": 113.9,
+        "paired_delta_hz": 2.2,
+        "control_delta_hz": 1.8
+      }
+    ]
+  },
+  "semantic_law": "sparse_k = ReLU(W_ALPN->KC @ r_ALPN - g_APL * sum(k)); MBON = W_KC->MBON(t) @ sparse_k; dW_KC->MBON = -eta * sparse_k * DAN_reinforcement"
+}

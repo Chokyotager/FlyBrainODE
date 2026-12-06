@@ -1,0 +1,1986 @@
+{
+  "total_ports_enumerated": 200,
+  "active_ports_count": 152,
+  "total_dn_mn_neurons": 1415,
+  "total_dn_mn_bilateral_types": 1024,
+  "reachable_dn_mn_types_ge8hz": 691,
+  "reachable_dn_mn_neurons_ge8hz": 794,
+  "reachable_dn_mn_neurons_ge2hz": 873,
+  "n_discovered_modules": 20,
+  "atlas_rank1_r": 0.8904,
+  "atlas_rank1_r2": 0.7281,
+  "k_selection_scores": {
+    "12": {
+      "silhouette": 0.3674,
+      "r2": 0.6803,
+      "max_cluster_size": 56,
+      "n_multi_port_clusters": 12
+    },
+    "13": {
+      "silhouette": 0.3573,
+      "r2": 0.6894,
+      "max_cluster_size": 56,
+      "n_multi_port_clusters": 13
+    },
+    "14": {
+      "silhouette": 0.364,
+      "r2": 0.6916,
+      "max_cluster_size": 56,
+      "n_multi_port_clusters": 14
+    },
+    "15": {
+      "silhouette": 0.3702,
+      "r2": 0.6921,
+      "max_cluster_size": 56,
+      "n_multi_port_clusters": 15
+    },
+    "16": {
+      "silhouette": 0.3743,
+      "r2": 0.7023,
+      "max_cluster_size": 56,
+      "n_multi_port_clusters": 16
+    },
+    "17": {
+      "silhouette": 0.3752,
+      "r2": 0.7171,
+      "max_cluster_size": 56,
+      "n_multi_port_clusters": 17
+    },
+    "18": {
+      "silhouette": 0.3828,
+      "r2": 0.7173,
+      "max_cluster_size": 56,
+      "n_multi_port_clusters": 18
+    },
+    "19": {
+      "silhouette": 0.3878,
+      "r2": 0.728,
+      "max_cluster_size": 56,
+      "n_multi_port_clusters": 19
+    },
+    "20": {
+      "silhouette": 0.3914,
+      "r2": 0.7281,
+      "max_cluster_size": 56,
+      "n_multi_port_clusters": 20
+    }
+  },
+  "modules": [
+    {
+      "module_id": "M01_olfa_ORN_D_to_DNge037",
+      "rank": 1,
+      "dominant_modality": "olfactory",
+      "modality_breakdown": {
+        "olfactory": 48,
+        "sensory_ascending": 1,
+        "thermosensory": 3,
+        "hygrosensory": 4
+      },
+      "n_ports": 56,
+      "ports": [
+        "olf:ORN_D",
+        "olf:ORN_DA1",
+        "olf:ORN_DA2",
+        "olf:ORN_DA4l",
+        "olf:ORN_DA4m",
+        "olf:ORN_DC1",
+        "olf:ORN_DC2",
+        "olf:ORN_DC3",
+        "olf:ORN_DC4",
+        "olf:ORN_DL1",
+        "olf:ORN_DL2d",
+        "olf:ORN_DL2v",
+        "olf:ORN_DL5",
+        "olf:ORN_DM1",
+        "olf:ORN_DM2",
+        "olf:ORN_DM3",
+        "olf:ORN_DM4",
+        "olf:ORN_DM5",
+        "olf:ORN_DM6",
+        "olf:ORN_DP1l",
+        "olf:ORN_DP1m",
+        "olf:ORN_V",
+        "olf:ORN_VA1d",
+        "olf:ORN_VA1v",
+        "olf:ORN_VA2",
+        "olf:ORN_VA3",
+        "olf:ORN_VA4",
+        "olf:ORN_VA5",
+        "olf:ORN_VA6",
+        "olf:ORN_VA7l",
+        "olf:ORN_VC1",
+        "olf:ORN_VC2",
+        "olf:ORN_VC3",
+        "olf:ORN_VC4",
+        "olf:ORN_VC5",
+        "olf:ORN_VL2a",
+        "olf:ORN_VL2p",
+        "olf:ORN_VM1",
+        "olf:ORN_VM2",
+        "olf:ORN_VM3",
+        "olf:ORN_VM4",
+        "olf:ORN_VM5d",
+        "olf:ORN_VM5v",
+        "olf:ORN_VM6l",
+        "olf:ORN_VM6m",
+        "olf:ORN_VM6v",
+        "olf:ORN_VM7d",
+        "olf:ORN_VM7v",
+        "sasc:SA_VTV_pro_meso_meta",
+        "thyg:cold",
+        "thyg:cooling",
+        "thyg:dry",
+        "thyg:evaporative_cooling",
+        "thyg:heating",
+        "thyg:humid",
+        "thyg:moist"
+      ],
+      "n_input_neurons": 2205,
+      "n_input_L": 1082,
+      "n_input_R": 1094,
+      "coherence_cosine": 0.8711,
+      "primary_command_types": [
+        "DNge037",
+        "DNbe007",
+        "DNg35",
+        "DNb05"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "DNge037_R",
+          "mean_hz": 189.97,
+          "other_hz": 15.65,
+          "specificity": 11.41
+        },
+        {
+          "command": "DNge037_L",
+          "mean_hz": 181.54,
+          "other_hz": 16.48,
+          "specificity": 10.38
+        },
+        {
+          "command": "DNbe007_L",
+          "mean_hz": 180.7,
+          "other_hz": 18.69,
+          "specificity": 9.18
+        },
+        {
+          "command": "DNg35_R",
+          "mean_hz": 161.94,
+          "other_hz": 18.51,
+          "specificity": 8.3
+        },
+        {
+          "command": "DNb05_R",
+          "mean_hz": 191.45,
+          "other_hz": 32.93,
+          "specificity": 5.64
+        },
+        {
+          "command": "DNbe007_R",
+          "mean_hz": 152.1,
+          "other_hz": 19.7,
+          "specificity": 7.35
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "DNb05_R",
+          "mean_hz": 191.45
+        },
+        {
+          "command": "DNge037_R",
+          "mean_hz": 189.97
+        },
+        {
+          "command": "DNge037_L",
+          "mean_hz": 181.54
+        },
+        {
+          "command": "DNbe007_L",
+          "mean_hz": 180.7
+        },
+        {
+          "command": "DNg35_R",
+          "mean_hz": 161.94
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "bilateral_convergent",
+        "laterality_index": 0.02,
+        "R_LL": 266.13,
+        "R_LR": 261.78,
+        "R_RL": 216.62,
+        "R_RR": 231.78,
+        "R_both_L": 257.77,
+        "R_both_R": 247.76
+      }
+    },
+    {
+      "module_id": "M02_visu_LC12_to_DNp70",
+      "rank": 2,
+      "dominant_modality": "visual_projection",
+      "modality_breakdown": {
+        "visual_projection": 9
+      },
+      "n_ports": 9,
+      "ports": [
+        "vp:LC12",
+        "vp:LC15",
+        "vp:LC17",
+        "vp:LC18",
+        "vp:LC31a",
+        "vp:LC6",
+        "vp:LC9",
+        "vp:LPLC1",
+        "vp:LPLC2"
+      ],
+      "n_input_neurons": 1639,
+      "n_input_L": 825,
+      "n_input_R": 814,
+      "coherence_cosine": 0.5589,
+      "primary_command_types": [
+        "DNp70",
+        "DNp01",
+        "DNg100"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "DNp70_R",
+          "mean_hz": 143.19,
+          "other_hz": 0.84,
+          "specificity": 77.66
+        },
+        {
+          "command": "DNp70_L",
+          "mean_hz": 120.71,
+          "other_hz": 1.0,
+          "specificity": 60.42
+        },
+        {
+          "command": "DNp01_R",
+          "mean_hz": 119.92,
+          "other_hz": 0.93,
+          "specificity": 62.29
+        },
+        {
+          "command": "DNg100_R",
+          "mean_hz": 185.31,
+          "other_hz": 17.3,
+          "specificity": 10.12
+        },
+        {
+          "command": "DNg100_L",
+          "mean_hz": 174.1,
+          "other_hz": 15.22,
+          "specificity": 10.73
+        },
+        {
+          "command": "DNpe042_R",
+          "mean_hz": 94.47,
+          "other_hz": 0.69,
+          "specificity": 55.97
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "DNg100_R",
+          "mean_hz": 185.31
+        },
+        {
+          "command": "DNg100_L",
+          "mean_hz": 174.1
+        },
+        {
+          "command": "DNp70_R",
+          "mean_hz": 143.19
+        },
+        {
+          "command": "DNg13_L",
+          "mean_hz": 135.41
+        },
+        {
+          "command": "DNg13_R",
+          "mean_hz": 122.94
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "bilateral_convergent",
+        "laterality_index": -0.031,
+        "R_LL": 231.53,
+        "R_LR": 283.7,
+        "R_RL": 263.95,
+        "R_RR": 283.41,
+        "R_both_L": 232.31,
+        "R_both_R": 282.28
+      }
+    },
+    {
+      "module_id": "M03_visu_LC10a_to_DNg100",
+      "rank": 3,
+      "dominant_modality": "visual_projection",
+      "modality_breakdown": {
+        "visual_projection": 10
+      },
+      "n_ports": 10,
+      "ports": [
+        "vp:LC10a",
+        "vp:LC10c",
+        "vp:LC11",
+        "vp:LC13",
+        "vp:LC16",
+        "vp:LC21",
+        "vp:LCe04",
+        "vp:LLPC1",
+        "vp:LLPC3",
+        "vp:MTe01b"
+      ],
+      "n_input_neurons": 1506,
+      "n_input_L": 756,
+      "n_input_R": 750,
+      "coherence_cosine": 0.5406,
+      "primary_command_types": [
+        "DNg100",
+        "DNa06",
+        "DNge033",
+        "DNa02"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "DNg100_R",
+          "mean_hz": 144.18,
+          "other_hz": 19.02,
+          "specificity": 7.2
+        },
+        {
+          "command": "DNa06_L",
+          "mean_hz": 102.65,
+          "other_hz": 6.23,
+          "specificity": 14.19
+        },
+        {
+          "command": "DNge033_L",
+          "mean_hz": 94.24,
+          "other_hz": 5.36,
+          "specificity": 14.83
+        },
+        {
+          "command": "DNg100_L",
+          "mean_hz": 126.23,
+          "other_hz": 17.48,
+          "specificity": 6.83
+        },
+        {
+          "command": "DNge043_R",
+          "mean_hz": 105.46,
+          "other_hz": 9.82,
+          "specificity": 9.75
+        },
+        {
+          "command": "DNg49_L",
+          "mean_hz": 84.97,
+          "other_hz": 7.54,
+          "specificity": 9.95
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "DNg100_R",
+          "mean_hz": 144.18
+        },
+        {
+          "command": "DNg100_L",
+          "mean_hz": 126.23
+        },
+        {
+          "command": "DNa02_L",
+          "mean_hz": 114.78
+        },
+        {
+          "command": "DNge043_R",
+          "mean_hz": 105.46
+        },
+        {
+          "command": "DNa06_L",
+          "mean_hz": 102.65
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "strictly_ipsilateral",
+        "laterality_index": 0.68,
+        "R_LL": 271.6,
+        "R_LR": 44.97,
+        "R_RL": 61.08,
+        "R_RR": 285.49,
+        "R_both_L": 264.62,
+        "R_both_R": 125.28
+      }
+    },
+    {
+      "module_id": "M04_gust_accessory_pharyngeal_nerve_sensory_group1_to_CB0700",
+      "rank": 4,
+      "dominant_modality": "gustatory",
+      "modality_breakdown": {
+        "gustatory": 4,
+        "mechanosensory": 1
+      },
+      "n_ports": 5,
+      "ports": [
+        "gust:accessory_pharyngeal_nerve_sensory_group1",
+        "gust:low-salt",
+        "gust:sugar/water",
+        "gust:taste_peg",
+        "mech:taste_peg"
+      ],
+      "n_input_neurons": 330,
+      "n_input_L": 168,
+      "n_input_R": 162,
+      "coherence_cosine": 0.7067,
+      "primary_command_types": [
+        "CB0700",
+        "DNge031",
+        "DNge059"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "CB0700_L",
+          "mean_hz": 217.17,
+          "other_hz": 1.84,
+          "specificity": 76.39
+        },
+        {
+          "command": "CB0700_R",
+          "mean_hz": 214.26,
+          "other_hz": 1.79,
+          "specificity": 76.78
+        },
+        {
+          "command": "DNge031_L",
+          "mean_hz": 195.45,
+          "other_hz": 3.54,
+          "specificity": 43.01
+        },
+        {
+          "command": "DNge059_R",
+          "mean_hz": 169.04,
+          "other_hz": 2.7,
+          "specificity": 45.62
+        },
+        {
+          "command": "DNge059_L",
+          "mean_hz": 163.49,
+          "other_hz": 2.59,
+          "specificity": 45.55
+        },
+        {
+          "command": "CB0708_R",
+          "mean_hz": 142.76,
+          "other_hz": 0.64,
+          "specificity": 86.92
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "CB0700_L",
+          "mean_hz": 217.17
+        },
+        {
+          "command": "CB0700_R",
+          "mean_hz": 214.26
+        },
+        {
+          "command": "DNge031_L",
+          "mean_hz": 195.45
+        },
+        {
+          "command": "CB0701_R",
+          "mean_hz": 169.66
+        },
+        {
+          "command": "DNge059_R",
+          "mean_hz": 169.04
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "bilateral_convergent",
+        "laterality_index": 0.015,
+        "R_LL": 270.99,
+        "R_LR": 235.25,
+        "R_RL": 290.01,
+        "R_RR": 270.68,
+        "R_both_L": 222.51,
+        "R_both_R": 193.36
+      }
+    },
+    {
+      "module_id": "M05_mech_JO-FDA_to_DNg84",
+      "rank": 5,
+      "dominant_modality": "mechanosensory",
+      "modality_breakdown": {
+        "mechanosensory": 4
+      },
+      "n_ports": 4,
+      "ports": [
+        "mech:JO-FDA",
+        "mech:JO-FVA",
+        "mech:eye_bristle",
+        "mech:head_bristle"
+      ],
+      "n_input_neurons": 1497,
+      "n_input_L": 785,
+      "n_input_R": 712,
+      "coherence_cosine": 0.3049,
+      "primary_command_types": [
+        "DNg84",
+        "DNge132",
+        "DNg85",
+        "DNg35"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "DNg84_L",
+          "mean_hz": 171.53,
+          "other_hz": 0.93,
+          "specificity": 88.77
+        },
+        {
+          "command": "DNge132_L",
+          "mean_hz": 105.62,
+          "other_hz": 0.0,
+          "specificity": 105.55
+        },
+        {
+          "command": "DNg85_L",
+          "mean_hz": 85.58,
+          "other_hz": 0.0,
+          "specificity": 85.22
+        },
+        {
+          "command": "DNg35_L",
+          "mean_hz": 189.12,
+          "other_hz": 31.53,
+          "specificity": 5.81
+        },
+        {
+          "command": "DNg48_R",
+          "mean_hz": 81.3,
+          "other_hz": 1.02,
+          "specificity": 40.34
+        },
+        {
+          "command": "DNg15_R",
+          "mean_hz": 103.1,
+          "other_hz": 6.65,
+          "specificity": 13.48
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "DNg35_L",
+          "mean_hz": 189.12
+        },
+        {
+          "command": "DNg84_L",
+          "mean_hz": 171.53
+        },
+        {
+          "command": "DNg35_R",
+          "mean_hz": 134.35
+        },
+        {
+          "command": "DNg84_R",
+          "mean_hz": 123.65
+        },
+        {
+          "command": "DNge132_L",
+          "mean_hz": 105.62
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "strictly_ipsilateral",
+        "laterality_index": 0.815,
+        "R_LL": 351.42,
+        "R_LR": 37.96,
+        "R_RL": 29.23,
+        "R_RR": 308.4,
+        "R_both_L": 352.82,
+        "R_both_R": 308.86
+      }
+    },
+    {
+      "module_id": "M06_visu_descending_to_DNp07",
+      "rank": 6,
+      "dominant_modality": "visual_projection",
+      "modality_breakdown": {
+        "unknown_sensory": 1,
+        "visual_projection": 3
+      },
+      "n_ports": 4,
+      "ports": [
+        "sens:descending",
+        "vp:LPLC4",
+        "vp:LTe64",
+        "vp:MTe52"
+      ],
+      "n_input_neurons": 174,
+      "n_input_L": 85,
+      "n_input_R": 89,
+      "coherence_cosine": 0.3385,
+      "primary_command_types": [
+        "DNp07",
+        "DNbe001",
+        "DNb05"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "DNp07_L",
+          "mean_hz": 164.75,
+          "other_hz": 3.06,
+          "specificity": 40.54
+        },
+        {
+          "command": "DNp07_R",
+          "mean_hz": 147.19,
+          "other_hz": 4.43,
+          "specificity": 27.13
+        },
+        {
+          "command": "DNbe001_R",
+          "mean_hz": 116.51,
+          "other_hz": 11.17,
+          "specificity": 9.58
+        },
+        {
+          "command": "DNbe001_L",
+          "mean_hz": 99.99,
+          "other_hz": 7.24,
+          "specificity": 12.13
+        },
+        {
+          "command": "DNp03_L",
+          "mean_hz": 74.09,
+          "other_hz": 2.18,
+          "specificity": 23.27
+        },
+        {
+          "command": "DNp26_L",
+          "mean_hz": 83.04,
+          "other_hz": 6.18,
+          "specificity": 11.57
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "DNp07_L",
+          "mean_hz": 164.75
+        },
+        {
+          "command": "DNp07_R",
+          "mean_hz": 147.19
+        },
+        {
+          "command": "DNb05_L",
+          "mean_hz": 146.32
+        },
+        {
+          "command": "DNb05_R",
+          "mean_hz": 140.54
+        },
+        {
+          "command": "DNbe001_R",
+          "mean_hz": 116.51
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "strictly_ipsilateral",
+        "laterality_index": 0.799,
+        "R_LL": 368.99,
+        "R_LR": 76.18,
+        "R_RL": 6.85,
+        "R_RR": 375.43,
+        "R_both_L": 363.58,
+        "R_both_R": 373.36
+      }
+    },
+    {
+      "module_id": "M07_visu_LLPC2_to_DNpe019",
+      "rank": 7,
+      "dominant_modality": "visual_projection",
+      "modality_breakdown": {
+        "visual_projection": 4
+      },
+      "n_ports": 4,
+      "ports": [
+        "vp:LLPC2",
+        "vp:LPC1",
+        "vp:LPC2",
+        "vp:LPTe01"
+      ],
+      "n_input_neurons": 554,
+      "n_input_L": 275,
+      "n_input_R": 279,
+      "coherence_cosine": 0.4849,
+      "primary_command_types": [
+        "DNpe019",
+        "DNae002",
+        "DNae003",
+        "DNb01"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "DNpe019_L",
+          "mean_hz": 82.84,
+          "other_hz": 2.03,
+          "specificity": 27.34
+        },
+        {
+          "command": "DNae002_L",
+          "mean_hz": 144.64,
+          "other_hz": 27.27,
+          "specificity": 5.12
+        },
+        {
+          "command": "DNae003_L",
+          "mean_hz": 70.1,
+          "other_hz": 0.89,
+          "specificity": 37.01
+        },
+        {
+          "command": "DNb01_R",
+          "mean_hz": 78.21,
+          "other_hz": 4.18,
+          "specificity": 15.09
+        },
+        {
+          "command": "DNp31_R",
+          "mean_hz": 161.13,
+          "other_hz": 45.33,
+          "specificity": 3.48
+        },
+        {
+          "command": "DNp31_L",
+          "mean_hz": 125.17,
+          "other_hz": 24.91,
+          "specificity": 4.83
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "DNp31_R",
+          "mean_hz": 161.13
+        },
+        {
+          "command": "DNae002_L",
+          "mean_hz": 144.64
+        },
+        {
+          "command": "DNp31_L",
+          "mean_hz": 125.17
+        },
+        {
+          "command": "DNg100_R",
+          "mean_hz": 103.47
+        },
+        {
+          "command": "DNae002_R",
+          "mean_hz": 94.81
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "contra_biased_bilateral",
+        "laterality_index": -0.475,
+        "R_LL": 31.87,
+        "R_LR": 91.48,
+        "R_RL": 127.38,
+        "R_RR": 45.98,
+        "R_both_L": 45.18,
+        "R_both_R": 67.37
+      }
+    },
+    {
+      "module_id": "M08_visu_LC10d_to_DNa02",
+      "rank": 8,
+      "dominant_modality": "visual_projection",
+      "modality_breakdown": {
+        "visual_projection": 5
+      },
+      "n_ports": 5,
+      "ports": [
+        "vp:LC10d",
+        "vp:LC10e",
+        "vp:LC24",
+        "vp:LT57",
+        "vp:MTe07"
+      ],
+      "n_input_neurons": 404,
+      "n_input_L": 206,
+      "n_input_R": 198,
+      "coherence_cosine": 0.5526,
+      "primary_command_types": [
+        "DNa02",
+        "DNa04",
+        "DNae005",
+        "DNb05"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "DNa02_L",
+          "mean_hz": 92.36,
+          "other_hz": 43.79,
+          "specificity": 2.06
+        },
+        {
+          "command": "DNa04_L",
+          "mean_hz": 45.3,
+          "other_hz": 6.58,
+          "specificity": 5.98
+        },
+        {
+          "command": "DNae005_L",
+          "mean_hz": 45.77,
+          "other_hz": 10.92,
+          "specificity": 3.84
+        },
+        {
+          "command": "DNb05_R",
+          "mean_hz": 102.66,
+          "other_hz": 90.95,
+          "specificity": 1.12
+        },
+        {
+          "command": "DNae005_R",
+          "mean_hz": 39.77,
+          "other_hz": 7.2,
+          "specificity": 4.85
+        },
+        {
+          "command": "DNae002_L",
+          "mean_hz": 61.79,
+          "other_hz": 29.29,
+          "specificity": 2.04
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "DNb05_R",
+          "mean_hz": 102.66
+        },
+        {
+          "command": "DNa02_L",
+          "mean_hz": 92.36
+        },
+        {
+          "command": "DNb05_L",
+          "mean_hz": 89.72
+        },
+        {
+          "command": "DNbe007_R",
+          "mean_hz": 81.84
+        },
+        {
+          "command": "DNp31_R",
+          "mean_hz": 71.49
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "strictly_ipsilateral",
+        "laterality_index": 0.987,
+        "R_LL": 260.5,
+        "R_LR": 3.16,
+        "R_RL": 0.0,
+        "R_RR": 216.16,
+        "R_both_L": 247.89,
+        "R_both_R": 170.88
+      }
+    },
+    {
+      "module_id": "M09_mech_JO-EDP_to_DNpe017",
+      "rank": 9,
+      "dominant_modality": "mechanosensory",
+      "modality_breakdown": {
+        "mechanosensory": 3,
+        "visual": 1,
+        "visual_projection": 2
+      },
+      "n_ports": 6,
+      "ports": [
+        "mech:JO-EDP",
+        "mech:JO-EVM",
+        "mech:JO-EVP",
+        "vis:ocellar",
+        "vp:LC36",
+        "vp:MeTu1"
+      ],
+      "n_input_neurons": 626,
+      "n_input_L": 312,
+      "n_input_R": 238,
+      "coherence_cosine": 0.3799,
+      "primary_command_types": [
+        "DNpe017",
+        "DNb06",
+        "DNpe014",
+        "DNpe055"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "DNpe017_L",
+          "mean_hz": 75.28,
+          "other_hz": 4.0,
+          "specificity": 15.06
+        },
+        {
+          "command": "DNb06_L",
+          "mean_hz": 63.89,
+          "other_hz": 2.33,
+          "specificity": 19.17
+        },
+        {
+          "command": "DNpe014_L",
+          "mean_hz": 52.98,
+          "other_hz": 5.13,
+          "specificity": 8.65
+        },
+        {
+          "command": "DNpe055_L",
+          "mean_hz": 37.66,
+          "other_hz": 0.07,
+          "specificity": 35.07
+        },
+        {
+          "command": "DNp40_R",
+          "mean_hz": 37.35,
+          "other_hz": 2.23,
+          "specificity": 11.57
+        },
+        {
+          "command": "DNpe014_R",
+          "mean_hz": 38.57,
+          "other_hz": 3.17,
+          "specificity": 9.26
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "DNpe017_L",
+          "mean_hz": 75.28
+        },
+        {
+          "command": "DNb06_L",
+          "mean_hz": 63.89
+        },
+        {
+          "command": "DNpe014_L",
+          "mean_hz": 52.98
+        },
+        {
+          "command": "DNp18_L",
+          "mean_hz": 43.85
+        },
+        {
+          "command": "DNp31_R",
+          "mean_hz": 41.98
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "ipsi_biased_bilateral",
+        "laterality_index": 0.545,
+        "R_LL": 192.27,
+        "R_LR": 21.79,
+        "R_RL": 84.29,
+        "R_RR": 168.06,
+        "R_both_L": 208.72,
+        "R_both_R": 139.85
+      }
+    },
+    {
+      "module_id": "M10_visu_JO-EVL_to_DNbe001",
+      "rank": 10,
+      "dominant_modality": "visual_projection",
+      "modality_breakdown": {
+        "mechanosensory": 1,
+        "visual_projection": 6
+      },
+      "n_ports": 7,
+      "ports": [
+        "mech:JO-EVL",
+        "vp:LC10b",
+        "vp:LC22",
+        "vp:LC28a",
+        "vp:LC29",
+        "vp:LC43",
+        "vp:LCe07"
+      ],
+      "n_input_neurons": 366,
+      "n_input_L": 186,
+      "n_input_R": 180,
+      "coherence_cosine": 0.3839,
+      "primary_command_types": [
+        "DNbe001",
+        "DNp26",
+        "DNpe037",
+        "DNp73"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "DNbe001_R",
+          "mean_hz": 95.45,
+          "other_hz": 10.0,
+          "specificity": 8.68
+        },
+        {
+          "command": "DNp26_L",
+          "mean_hz": 60.01,
+          "other_hz": 5.7,
+          "specificity": 8.95
+        },
+        {
+          "command": "DNpe037_R",
+          "mean_hz": 45.38,
+          "other_hz": 3.09,
+          "specificity": 11.1
+        },
+        {
+          "command": "DNp73_L",
+          "mean_hz": 59.14,
+          "other_hz": 13.05,
+          "specificity": 4.21
+        },
+        {
+          "command": "DNp26_R",
+          "mean_hz": 42.15,
+          "other_hz": 4.38,
+          "specificity": 7.84
+        },
+        {
+          "command": "DNp35_L",
+          "mean_hz": 35.69,
+          "other_hz": 1.06,
+          "specificity": 17.32
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "DNbe001_R",
+          "mean_hz": 95.45
+        },
+        {
+          "command": "DNp26_L",
+          "mean_hz": 60.01
+        },
+        {
+          "command": "DNp73_L",
+          "mean_hz": 59.14
+        },
+        {
+          "command": "DNpe037_R",
+          "mean_hz": 45.38
+        },
+        {
+          "command": "DNp26_R",
+          "mean_hz": 42.15
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "strictly_ipsilateral",
+        "laterality_index": 0.837,
+        "R_LL": 247.41,
+        "R_LR": 22.58,
+        "R_RL": 18.74,
+        "R_RR": 218.12,
+        "R_both_L": 251.78,
+        "R_both_R": 241.52
+      }
+    },
+    {
+      "module_id": "M11_mech_aPhM5_to_DNp04",
+      "rank": 11,
+      "dominant_modality": "mechanosensory",
+      "modality_breakdown": {
+        "mechanosensory": 2,
+        "unknown_sensory": 1,
+        "visual_projection": 1
+      },
+      "n_ports": 4,
+      "ports": [
+        "mech:aPhM5",
+        "mech:other",
+        "sens:ENS1",
+        "vp:LC4"
+      ],
+      "n_input_neurons": 126,
+      "n_input_L": 65,
+      "n_input_R": 61,
+      "coherence_cosine": 0.2531,
+      "primary_command_types": [
+        "DNp04",
+        "DNp02",
+        "DNp11"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "DNp04_L",
+          "mean_hz": 84.92,
+          "other_hz": 1.19,
+          "specificity": 38.84
+        },
+        {
+          "command": "DNp04_R",
+          "mean_hz": 74.84,
+          "other_hz": 1.12,
+          "specificity": 35.35
+        },
+        {
+          "command": "DNp02_L",
+          "mean_hz": 59.75,
+          "other_hz": 0.05,
+          "specificity": 57.03
+        },
+        {
+          "command": "DNp11_L",
+          "mean_hz": 66.09,
+          "other_hz": 2.1,
+          "specificity": 21.3
+        },
+        {
+          "command": "DNp02_R",
+          "mean_hz": 52.16,
+          "other_hz": 0.22,
+          "specificity": 42.59
+        },
+        {
+          "command": "DNp05_L",
+          "mean_hz": 52.88,
+          "other_hz": 2.57,
+          "specificity": 14.81
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "DNp04_L",
+          "mean_hz": 84.92
+        },
+        {
+          "command": "DNp04_R",
+          "mean_hz": 74.84
+        },
+        {
+          "command": "DNp11_L",
+          "mean_hz": 66.09
+        },
+        {
+          "command": "DNp02_L",
+          "mean_hz": 59.75
+        },
+        {
+          "command": "DNp05_L",
+          "mean_hz": 52.88
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "strictly_ipsilateral",
+        "laterality_index": 1.0,
+        "R_LL": 289.4,
+        "R_LR": 0.0,
+        "R_RL": 0.0,
+        "R_RR": 248.08,
+        "R_both_L": 281.0,
+        "R_both_R": 220.84
+      }
+    },
+    {
+      "module_id": "M12_mech_JO-A_to_DNg29",
+      "rank": 12,
+      "dominant_modality": "mechanosensory",
+      "modality_breakdown": {
+        "mechanosensory": 8
+      },
+      "n_ports": 8,
+      "ports": [
+        "mech:JO-A",
+        "mech:JO-B",
+        "mech:JO-C",
+        "mech:JO-E",
+        "mech:JO-EV",
+        "mech:JO-F",
+        "mech:JO-FDP",
+        "mech:JO-mz"
+      ],
+      "n_input_neurons": 793,
+      "n_input_L": 293,
+      "n_input_R": 500,
+      "coherence_cosine": 0.1609,
+      "primary_command_types": [
+        "DNg29",
+        "DNb06",
+        "DNp33",
+        "DNp40"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "DNg29_R",
+          "mean_hz": 58.94,
+          "other_hz": 0.0,
+          "specificity": 58.94
+        },
+        {
+          "command": "DNb06_R",
+          "mean_hz": 30.14,
+          "other_hz": 5.84,
+          "specificity": 4.41
+        },
+        {
+          "command": "DNp33_R",
+          "mean_hz": 20.24,
+          "other_hz": 1.46,
+          "specificity": 8.24
+        },
+        {
+          "command": "DNp40_R",
+          "mean_hz": 15.2,
+          "other_hz": 2.97,
+          "specificity": 3.83
+        },
+        {
+          "command": "DNpe017_R",
+          "mean_hz": 15.42,
+          "other_hz": 5.71,
+          "specificity": 2.3
+        },
+        {
+          "command": "DNg29_L",
+          "mean_hz": 11.74,
+          "other_hz": 0.44,
+          "specificity": 8.17
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "DNg29_R",
+          "mean_hz": 58.94
+        },
+        {
+          "command": "DNb06_R",
+          "mean_hz": 30.14
+        },
+        {
+          "command": "DNp33_R",
+          "mean_hz": 20.24
+        },
+        {
+          "command": "DNb05_L",
+          "mean_hz": 18.65
+        },
+        {
+          "command": "DNp73_R",
+          "mean_hz": 17.75
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "strictly_ipsilateral",
+        "laterality_index": 0.995,
+        "R_LL": 9.38,
+        "R_LR": 0.45,
+        "R_RL": 0.01,
+        "R_RR": 162.17,
+        "R_both_L": 21.08,
+        "R_both_R": 163.93
+      }
+    },
+    {
+      "module_id": "M13_visu_LC19_to_DNa15",
+      "rank": 13,
+      "dominant_modality": "visual_projection",
+      "modality_breakdown": {
+        "visual_projection": 6
+      },
+      "n_ports": 6,
+      "ports": [
+        "vp:LC19",
+        "vp:LC20a",
+        "vp:LC34",
+        "vp:LC46",
+        "vp:MeTu4a",
+        "vp:MeTu4c"
+      ],
+      "n_input_neurons": 305,
+      "n_input_L": 147,
+      "n_input_R": 158,
+      "coherence_cosine": 0.443,
+      "primary_command_types": [
+        "DNa15",
+        "DNa02",
+        "DNp18"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "DNa15_R",
+          "mean_hz": 24.63,
+          "other_hz": 4.25,
+          "specificity": 4.69
+        },
+        {
+          "command": "DNa15_L",
+          "mean_hz": 21.79,
+          "other_hz": 3.78,
+          "specificity": 4.56
+        },
+        {
+          "command": "DNa02_R",
+          "mean_hz": 39.0,
+          "other_hz": 44.14,
+          "specificity": 0.86
+        },
+        {
+          "command": "DNp18_R",
+          "mean_hz": 18.88,
+          "other_hz": 11.65,
+          "specificity": 1.49
+        },
+        {
+          "command": "DNb01_R",
+          "mean_hz": 15.69,
+          "other_hz": 5.74,
+          "specificity": 2.33
+        },
+        {
+          "command": "DNa06_R",
+          "mean_hz": 13.71,
+          "other_hz": 6.87,
+          "specificity": 1.74
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "DNa02_R",
+          "mean_hz": 39.0
+        },
+        {
+          "command": "DNa15_R",
+          "mean_hz": 24.63
+        },
+        {
+          "command": "DNa02_L",
+          "mean_hz": 23.5
+        },
+        {
+          "command": "DNa15_L",
+          "mean_hz": 21.79
+        },
+        {
+          "command": "DNp18_R",
+          "mean_hz": 18.88
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "strictly_contralateral",
+        "laterality_index": -0.767,
+        "R_LL": 13.17,
+        "R_LR": 43.89,
+        "R_RL": 62.39,
+        "R_RR": 0.86,
+        "R_both_L": 55.72,
+        "R_both_R": 125.96
+      }
+    },
+    {
+      "module_id": "M14_visu_JO-EDC_to_DNge107",
+      "rank": 14,
+      "dominant_modality": "visual_projection",
+      "modality_breakdown": {
+        "mechanosensory": 2,
+        "sensory_ascending": 2,
+        "unknown_sensory": 2,
+        "visual_projection": 4
+      },
+      "n_ports": 10,
+      "ports": [
+        "mech:JO-EDC",
+        "mech:JO-EDM",
+        "sasc:SA_DMT_ADMN",
+        "sasc:SA_DMT_DMetaN",
+        "sens:ENS3",
+        "sens:ENS4",
+        "vp:LC26",
+        "vp:MTe02",
+        "vp:MTe05",
+        "vp:MeTu3c"
+      ],
+      "n_input_neurons": 869,
+      "n_input_L": 420,
+      "n_input_R": 449,
+      "coherence_cosine": 0.0153,
+      "primary_command_types": [
+        "DNge107",
+        "DNpe036",
+        "DNp27",
+        "DNp41"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "DNge107_R",
+          "mean_hz": 12.57,
+          "other_hz": 2.98,
+          "specificity": 3.16
+        },
+        {
+          "command": "DNpe036_R",
+          "mean_hz": 8.52,
+          "other_hz": 0.01,
+          "specificity": 8.48
+        },
+        {
+          "command": "DNp27_L",
+          "mean_hz": 7.29,
+          "other_hz": 4.05,
+          "specificity": 1.44
+        },
+        {
+          "command": "DNp41_R",
+          "mean_hz": 5.7,
+          "other_hz": 0.0,
+          "specificity": 5.7
+        },
+        {
+          "command": "DNg11_R",
+          "mean_hz": 5.29,
+          "other_hz": 0.06,
+          "specificity": 5.0
+        },
+        {
+          "command": "DNge084_R",
+          "mean_hz": 5.0,
+          "other_hz": 0.0,
+          "specificity": 4.98
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "DNge107_R",
+          "mean_hz": 12.57
+        },
+        {
+          "command": "DNpe036_R",
+          "mean_hz": 8.52
+        },
+        {
+          "command": "DNp27_L",
+          "mean_hz": 7.29
+        },
+        {
+          "command": "DNbe001_L",
+          "mean_hz": 6.25
+        },
+        {
+          "command": "DNp41_R",
+          "mean_hz": 5.7
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "bilateral_convergent",
+        "laterality_index": -0.175,
+        "R_LL": 11.51,
+        "R_LR": 41.12,
+        "R_RL": 0.0,
+        "R_RR": 17.35,
+        "R_both_L": 9.17,
+        "R_both_R": 62.79
+      }
+    },
+    {
+      "module_id": "M15_mech_aPhM1_to_CB0700",
+      "rank": 15,
+      "dominant_modality": "mechanosensory",
+      "modality_breakdown": {
+        "mechanosensory": 2,
+        "unknown_sensory": 1
+      },
+      "n_ports": 3,
+      "ports": [
+        "mech:aPhM1",
+        "mech:aPhM3",
+        "sens:ENS2"
+      ],
+      "n_input_neurons": 43,
+      "n_input_L": 25,
+      "n_input_R": 18,
+      "coherence_cosine": 0.6862,
+      "primary_command_types": [
+        "CB0700",
+        "CB0708",
+        "MN10"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "CB0700_L",
+          "mean_hz": 87.4,
+          "other_hz": 7.35,
+          "specificity": 10.47
+        },
+        {
+          "command": "CB0700_R",
+          "mean_hz": 84.18,
+          "other_hz": 7.26,
+          "specificity": 10.19
+        },
+        {
+          "command": "CB0708_R",
+          "mean_hz": 31.12,
+          "other_hz": 4.8,
+          "specificity": 5.37
+        },
+        {
+          "command": "MN10_R",
+          "mean_hz": 25.56,
+          "other_hz": 3.78,
+          "specificity": 5.35
+        },
+        {
+          "command": "CB0708_L",
+          "mean_hz": 21.17,
+          "other_hz": 1.81,
+          "specificity": 7.54
+        },
+        {
+          "command": "MNx01_R",
+          "mean_hz": 21.46,
+          "other_hz": 3.31,
+          "specificity": 4.98
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "CB0700_L",
+          "mean_hz": 87.4
+        },
+        {
+          "command": "CB0700_R",
+          "mean_hz": 84.18
+        },
+        {
+          "command": "CB0708_R",
+          "mean_hz": 31.12
+        },
+        {
+          "command": "MN10_R",
+          "mean_hz": 25.56
+        },
+        {
+          "command": "MNx01_R",
+          "mean_hz": 21.46
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "ipsi_biased_bilateral",
+        "laterality_index": 0.327,
+        "R_LL": 4.56,
+        "R_LR": 1.1,
+        "R_RL": 5.68,
+        "R_RR": 8.8,
+        "R_both_L": 9.45,
+        "R_both_R": 9.47
+      }
+    },
+    {
+      "module_id": "M16_visu_LTe58_to_DNp32",
+      "rank": 16,
+      "dominant_modality": "visual_projection",
+      "modality_breakdown": {
+        "visual_projection": 3
+      },
+      "n_ports": 3,
+      "ports": [
+        "vp:LTe58",
+        "vp:MTe51",
+        "vp:aMe5"
+      ],
+      "n_input_neurons": 166,
+      "n_input_L": 82,
+      "n_input_R": 84,
+      "coherence_cosine": 0.3519,
+      "primary_command_types": [
+        "DNp32",
+        "DNpe053",
+        "DNpe045"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "DNp32_R",
+          "mean_hz": 39.12,
+          "other_hz": 1.97,
+          "specificity": 13.17
+        },
+        {
+          "command": "DNp32_L",
+          "mean_hz": 38.68,
+          "other_hz": 1.8,
+          "specificity": 13.79
+        },
+        {
+          "command": "DNpe053_L",
+          "mean_hz": 17.26,
+          "other_hz": 5.1,
+          "specificity": 2.83
+        },
+        {
+          "command": "DNpe045_R",
+          "mean_hz": 11.15,
+          "other_hz": 4.66,
+          "specificity": 1.97
+        },
+        {
+          "command": "DNp10_L",
+          "mean_hz": 12.8,
+          "other_hz": 8.71,
+          "specificity": 1.32
+        },
+        {
+          "command": "DNpe045_L",
+          "mean_hz": 10.43,
+          "other_hz": 3.25,
+          "specificity": 2.45
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "DNp32_R",
+          "mean_hz": 39.12
+        },
+        {
+          "command": "DNp32_L",
+          "mean_hz": 38.68
+        },
+        {
+          "command": "DNpe053_L",
+          "mean_hz": 17.26
+        },
+        {
+          "command": "DNp10_L",
+          "mean_hz": 12.8
+        },
+        {
+          "command": "DNpe045_R",
+          "mean_hz": 11.15
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "strictly_ipsilateral",
+        "laterality_index": 0.921,
+        "R_LL": 54.89,
+        "R_LR": 4.1,
+        "R_RL": 0.0,
+        "R_RR": 44.23,
+        "R_both_L": 42.2,
+        "R_both_R": 43.94
+      }
+    },
+    {
+      "module_id": "M17_gust_pharyngeal_nerve_sensory_group2_to_DNpe049",
+      "rank": 17,
+      "dominant_modality": "gustatory",
+      "modality_breakdown": {
+        "gustatory": 2
+      },
+      "n_ports": 2,
+      "ports": [
+        "gust:pharyngeal_nerve_sensory_group2",
+        "gust:pharyngeal_nerve_sensory_group3"
+      ],
+      "n_input_neurons": 11,
+      "n_input_L": 6,
+      "n_input_R": 5,
+      "coherence_cosine": 0.9809,
+      "primary_command_types": [
+        "DNpe049",
+        "DNg68",
+        "CB0904"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "DNpe049_L",
+          "mean_hz": 62.02,
+          "other_hz": 0.08,
+          "specificity": 57.55
+        },
+        {
+          "command": "DNpe049_R",
+          "mean_hz": 59.67,
+          "other_hz": 0.07,
+          "specificity": 55.79
+        },
+        {
+          "command": "DNg68_L",
+          "mean_hz": 35.82,
+          "other_hz": 0.01,
+          "specificity": 35.58
+        },
+        {
+          "command": "CB0904_L",
+          "mean_hz": 21.7,
+          "other_hz": 0.62,
+          "specificity": 13.4
+        },
+        {
+          "command": "CB0904_R",
+          "mean_hz": 18.38,
+          "other_hz": 0.79,
+          "specificity": 10.28
+        },
+        {
+          "command": "MN10_R",
+          "mean_hz": 15.81,
+          "other_hz": 4.05,
+          "specificity": 3.13
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "DNpe049_L",
+          "mean_hz": 62.02
+        },
+        {
+          "command": "DNpe049_R",
+          "mean_hz": 59.67
+        },
+        {
+          "command": "DNg68_L",
+          "mean_hz": 35.82
+        },
+        {
+          "command": "CB0904_L",
+          "mean_hz": 21.7
+        },
+        {
+          "command": "CB0904_R",
+          "mean_hz": 18.38
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "bilateral_convergent",
+        "laterality_index": 0.056,
+        "R_LL": 44.07,
+        "R_LR": 29.93,
+        "R_RL": 35.63,
+        "R_RR": 29.26,
+        "R_both_L": 82.3,
+        "R_both_R": 67.47
+      }
+    },
+    {
+      "module_id": "M18_visu_MTe03_to_DNp42",
+      "rank": 18,
+      "dominant_modality": "visual_projection",
+      "modality_breakdown": {
+        "visual_projection": 2
+      },
+      "n_ports": 2,
+      "ports": [
+        "vp:MTe03",
+        "vp:MTe50"
+      ],
+      "n_input_neurons": 101,
+      "n_input_L": 48,
+      "n_input_R": 53,
+      "coherence_cosine": 0.5993,
+      "primary_command_types": [
+        "DNp42",
+        "DNp32",
+        "DNb05"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "DNp42_R",
+          "mean_hz": 44.82,
+          "other_hz": 1.82,
+          "specificity": 15.89
+        },
+        {
+          "command": "DNp32_L",
+          "mean_hz": 23.1,
+          "other_hz": 2.26,
+          "specificity": 7.09
+        },
+        {
+          "command": "DNp32_R",
+          "mean_hz": 18.08,
+          "other_hz": 2.5,
+          "specificity": 5.17
+        },
+        {
+          "command": "DNb05_R",
+          "mean_hz": 9.88,
+          "other_hz": 92.42,
+          "specificity": 0.11
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "DNp42_R",
+          "mean_hz": 44.82
+        },
+        {
+          "command": "DNp32_L",
+          "mean_hz": 23.1
+        },
+        {
+          "command": "DNp32_R",
+          "mean_hz": 18.08
+        },
+        {
+          "command": "DNb05_R",
+          "mean_hz": 9.88
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "strictly_ipsilateral",
+        "laterality_index": 1.0,
+        "R_LL": 15.67,
+        "R_LR": 0.0,
+        "R_RL": 0.0,
+        "R_RR": 47.03,
+        "R_both_L": 15.65,
+        "R_both_R": 47.16
+      }
+    },
+    {
+      "module_id": "M19_visu_LC40_to_DNb05",
+      "rank": 19,
+      "dominant_modality": "visual_projection",
+      "modality_breakdown": {
+        "visual_projection": 2
+      },
+      "n_ports": 2,
+      "ports": [
+        "vp:LC40",
+        "vp:LC41"
+      ],
+      "n_input_neurons": 49,
+      "n_input_L": 25,
+      "n_input_R": 24,
+      "coherence_cosine": 0.5413,
+      "primary_command_types": [
+        "DNb05",
+        "DNp56",
+        "DNb08"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "DNb05_L",
+          "mean_hz": 43.32,
+          "other_hz": 79.41,
+          "specificity": 0.54
+        },
+        {
+          "command": "DNp56_L",
+          "mean_hz": 19.85,
+          "other_hz": 40.88,
+          "specificity": 0.47
+        },
+        {
+          "command": "DNb08_L",
+          "mean_hz": 6.25,
+          "other_hz": 13.18,
+          "specificity": 0.44
+        },
+        {
+          "command": "DNb05_R",
+          "mean_hz": 12.2,
+          "other_hz": 92.39,
+          "specificity": 0.13
+        },
+        {
+          "command": "DNg13_L",
+          "mean_hz": 8.25,
+          "other_hz": 51.91,
+          "specificity": 0.16
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "DNb05_L",
+          "mean_hz": 43.32
+        },
+        {
+          "command": "DNp56_L",
+          "mean_hz": 19.85
+        },
+        {
+          "command": "DNb05_R",
+          "mean_hz": 12.2
+        },
+        {
+          "command": "DNg13_L",
+          "mean_hz": 8.25
+        },
+        {
+          "command": "DNb08_L",
+          "mean_hz": 6.25
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "strictly_ipsilateral",
+        "laterality_index": 0.999,
+        "R_LL": 51.45,
+        "R_LR": 0.04,
+        "R_RL": 0.0,
+        "R_RR": 10.23,
+        "R_both_L": 49.51,
+        "R_both_R": 18.37
+      }
+    },
+    {
+      "module_id": "M20_mech_JO-CL_to_DNp33",
+      "rank": 20,
+      "dominant_modality": "mechanosensory",
+      "modality_breakdown": {
+        "mechanosensory": 2
+      },
+      "n_ports": 2,
+      "ports": [
+        "mech:JO-CL",
+        "mech:JO-CM"
+      ],
+      "n_input_neurons": 17,
+      "n_input_L": 17,
+      "n_input_R": 0,
+      "coherence_cosine": 0.9369,
+      "primary_command_types": [
+        "DNp33",
+        "DNg99"
+      ],
+      "top_specific_commands": [
+        {
+          "command": "DNp33_L",
+          "mean_hz": 32.85,
+          "other_hz": 0.14,
+          "specificity": 28.93
+        },
+        {
+          "command": "DNg99_L",
+          "mean_hz": 7.95,
+          "other_hz": 7.92,
+          "specificity": 0.89
+        }
+      ],
+      "top_peak_commands": [
+        {
+          "command": "DNp33_L",
+          "mean_hz": 32.85
+        },
+        {
+          "command": "DNg99_L",
+          "mean_hz": 7.95
+        }
+      ],
+      "bilateral_symmetry": {
+        "class": "strictly_ipsilateral",
+        "laterality_index": 0.998,
+        "R_LL": 57.1,
+        "R_LR": 0.04,
+        "R_RL": 0.0,
+        "R_RR": 0.0,
+        "R_both_L": 57.1,
+        "R_both_R": 0.04
+      }
+    }
+  ]
+}
