@@ -336,23 +336,80 @@ def main():
         }
         print(f"    ACT {pt:18s} ({len(tidx):3d}n) -> {int(down_mask.sum()):4d} downstream active | r={r_down:.4f} (L2={l2_down*100:.1f}%, LOO={loo_down_r:.4f})", flush=True)
 
-    for k_i, (pt, tidx) in enumerate(ko_targets):
-        spk_cnts = np.zeros((n_seeds, N), dtype=np.float32)
+    # Compute paired intact baseline on `multimodal_conflict` using EXACT SAME seeds per KO so we can
+    # evaluate causal knockout deltas: Delta_r = r_knockout - r_intact (eliminating unaffected-neuron inflation!)
+    ode_intact_cnt = run_ode_full_binned(ode, bg_waves, 250, np.array([0], dtype=np.int32))[2]
+
+    # Add 4 high-impact causal central hubs (most active central types during multimodal_conflict) alongside the 4 random KOs!
+    bg_cnt_ref = part12["multimodal_conflict"]["active_ge1_counts"]
+    # Find top 4 active central cell types under multimodal_conflict for strong causal delta tests
+    hi_cands = []
+    for pt, tidx in central_types:
+        act_sum = float(ode_intact_cnt[tidx].sum())
+        if act_sum > 20.0:
+            hi_cands.append((act_sum, pt, tidx))
+    hi_cands.sort(reverse=True)
+    high_impact_ko = [(pt, tidx) for _, pt, tidx in hi_cands[:4]]
+
+    all_ko_specs = [(f"random:{pt}", pt, tidx) for pt, tidx in ko_targets] + [(f"high_impact:{pt}", pt, tidx) for pt, tidx in high_impact_ko]
+
+    for k_i, (label, pt, tidx) in enumerate(all_ko_specs):
+        spk_ko = np.zeros((n_seeds, N), dtype=np.float32)
+        spk_base = np.zeros((n_seeds, N), dtype=np.float32)
         for s in range(n_seeds):
-            spk_cnts[s] = spk.run_binned(500, 500, all_idx, bg_pidx, bg_phz, seed=9700 + k_i * 50 + s * 13, silenced_idx=tidx)[0]
-        gt_cnt = spk_cnts.mean(axis=0)
-        _, _, ode_cnt = run_ode_full_binned(ode, bg_waves, 250, tidx, silenced_idx=tidx)
-        m_act = gt_cnt >= 1.0
-        r_act, l2_act = corr_and_rel(gt_cnt[m_act], ode_cnt[m_act])
-        loo_r, _ = loo_corr_and_rel(spk_cnts[:, m_act])
-        part3_ko[pt] = {
+            sd = 9700 + k_i * 50 + s * 13
+            # Paired common-random-numbers intact vs KO runs!
+            spk_base[s] = spk.run_binned(500, 500, all_idx, bg_pidx, bg_phz, seed=sd)[0]
+            spk_ko[s] = spk.run_binned(500, 500, all_idx, bg_pidx, bg_phz, seed=sd, silenced_idx=tidx)[0]
+        gt_ko = spk_ko.mean(axis=0)
+        gt_base = spk_base.mean(axis=0)
+        gt_delta = gt_ko - gt_base
+        spk_delta = spk_ko - spk_base
+
+        ode_ko = run_ode_full_binned(ode, bg_waves, 250, tidx, silenced_idx=tidx)[2]
+        ode_delta = ode_ko - ode_intact_cnt
+
+        # Exclude the directly silenced neurons themselves when scoring downstream causal Delta_r!
+        down_mask = np.ones(N, dtype=bool)
+        down_mask[tidx] = False
+        # Affected downstream neurons: |Delta_r_gt| >= 0.5 spikes OR |Delta_r_ode| >= 0.5 spikes
+        aff_mask = down_mask & ((np.abs(gt_delta) >= 0.5) | (np.abs(ode_delta) >= 0.5))
+        r_abs, l2_abs = corr_and_rel(gt_ko[gt_ko >= 1.0], ode_ko[gt_ko >= 1.0])
+        if int(aff_mask.sum()) >= 5:
+            r_dr, l2_dr = corr_and_rel(gt_delta[aff_mask], ode_delta[aff_mask])
+            loo_dr_r, loo_dr_l2 = loo_corr_and_rel(spk_delta[:, aff_mask])
+        else:
+            r_dr, l2_dr, loo_dr_r, loo_dr_l2 = 0.0, 0.0, 0.0, 0.0
+        # Also report Delta_r across ALL downstream active neurons (gt_base >= 1 or gt_ko >= 1)
+        act_down = down_mask & ((gt_base >= 1.0) | (gt_ko >= 1.0))
+        r_dr_all, l2_dr_all = corr_and_rel(gt_delta[act_down], ode_delta[act_down])
+        loo_dr_all_r, _ = loo_corr_and_rel(spk_delta[:, act_down])
+
+        part3_ko[label] = {
+            "cell_type": pt,
             "n_silenced": int(len(tidx)),
-            "n_active_ge1": int(m_act.sum()),
-            "active_ge1_r": round(r_act, 4),
-            "active_ge1_l2_pct": round(l2_act * 100, 2),
-            "loo_spiking_r": round(loo_r, 4),
+            "n_downstream_affected_ge05": int(aff_mask.sum()),
+            "delta_r_affected": {
+                "r": round(r_dr, 4),
+                "l2_pct": round(l2_dr * 100, 2),
+                "loo_spiking_r": round(loo_dr_r, 4),
+                "loo_spiking_l2_pct": round(loo_dr_l2 * 100, 2),
+            },
+            "delta_r_all_downstream_active": {
+                "n_neurons": int(act_down.sum()),
+                "r": round(r_dr_all, 4),
+                "l2_pct": round(l2_dr_all * 100, 2),
+                "loo_spiking_r": round(loo_dr_all_r, 4),
+            },
+            "absolute_post_ko_active_r": round(r_abs, 4),
+            "max_abs_delta_gt": round(float(np.max(np.abs(gt_delta[down_mask]))), 2),
+            "max_abs_delta_ode": round(float(np.max(np.abs(ode_delta[down_mask]))), 2),
         }
-        print(f"    KO  {pt:18s} ({len(tidx):3d}n) -> {int(m_act.sum()):5d} active neurons   | r={r_act:.4f} (L2={l2_act*100:.1f}%, LOO={loo_r:.4f})", flush=True)
+        print(
+            f"    KO  {label:24s} ({len(tidx):3d}n) | affected={int(aff_mask.sum()):4d}n (max|d|={np.max(np.abs(gt_delta[down_mask])):5.1f} spk) "
+            f"| Delta_r={r_dr:.4f} (L2={l2_dr*100:5.1f}%, LOO={loo_dr_r:.4f}) | all-down Delta_r={r_dr_all:.4f} (LOO={loo_dr_all_r:.4f})",
+            flush=True,
+        )
 
     # =========================================================================
     # PART 4: Long-Horizon 1,000 ms Rollout (Early 20-250 ms vs Late 750-1000 ms)

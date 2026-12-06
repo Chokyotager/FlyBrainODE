@@ -97,6 +97,7 @@ def main() -> None:
         if do_r4:
             run_step("Rung 4: Cognitive organs 1-6 & levers 1-5", [PY, "semantic/run_rung4_semantic.py"], steps_log)
             run_step("Rung 4: Lever 6 symbolic arbiter & regenerate decoded_fly_brain.py", [PY, "semantic/lever6_symbolic_arbiter_decompiler.py"], steps_log)
+            run_step("Rung 4: Blind bottom-up symbolic equation discoverer prototype", [PY, "semantic/blind_symbolic_discoverer.py"], steps_log)
             run_step("Rung 4: Self-test regenerated decoded_fly_brain.py", [PY, "decoded_fly_brain.py"], steps_log)
 
         if do_lean:

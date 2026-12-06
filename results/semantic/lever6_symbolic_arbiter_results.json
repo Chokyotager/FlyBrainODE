@@ -265,7 +265,7 @@
     "global_r": 0.8929,
     "global_l2_pct": 37.67,
     "mean_mod_r": 0.8087,
-    "hub_zeroshot_r": 0.81,
+    "hub_zeroshot_r": 0.8101,
     "per_test": {
       "blind_01_3mod_pulses": {
         "r": 0.6547,
@@ -299,7 +299,7 @@
       },
       "blind_07_vnc_plus_visual_ramps": {
         "r": 0.9335,
-        "l2_pct": 36.33,
+        "l2_pct": 36.34,
         "hub_r": 0.9366
       },
       "blind_08_sparse_2mod_step": {
@@ -337,7 +337,7 @@
       },
       "unseen_visual_pursuit_LR_swap": {
         "r": 0.9345,
-        "l2_pct": 27.99,
+        "l2_pct": 28.0,
         "hub_r": 0.7132
       },
       "unseen_vnc_ips_broadcast_storm": {
@@ -362,7 +362,7 @@
       },
       "unseen_oscillating_conflict": {
         "r": 0.8238,
-        "l2_pct": 47.45,
+        "l2_pct": 47.46,
         "hub_r": 0.7986
       },
       "unseen_vnc_multi_plus_auditory": {
@@ -371,7 +371,7 @@
         "hub_r": 0.2096
       },
       "unseen_wholebrain_8mod_storm": {
-        "r": 0.9236,
+        "r": 0.9237,
         "l2_pct": 29.33,
         "hub_r": 0.9625
       }
@@ -381,7 +381,7 @@
     "global_r": 0.8929,
     "global_l2_pct": 37.67,
     "mean_mod_r": 0.8087,
-    "hub_zeroshot_r": 0.81,
+    "hub_zeroshot_r": 0.8101,
     "per_test": {
       "blind_01_3mod_pulses": {
         "r": 0.6547,
@@ -415,7 +415,7 @@
       },
       "blind_07_vnc_plus_visual_ramps": {
         "r": 0.9335,
-        "l2_pct": 36.33,
+        "l2_pct": 36.34,
         "hub_r": 0.9366
       },
       "blind_08_sparse_2mod_step": {
@@ -4025,5 +4025,126 @@
       ]
     }
   },
-  "elapsed_s": 34.93
+  "elapsed_s": 37.9,
+  "exported_executable_verification": {
+    "file": "decoded_fly_brain.py",
+    "original_10": {
+      "global_r": 0.8471,
+      "global_l2_pct": 46.94,
+      "mean_mod_r": 0.8193,
+      "hub_zeroshot_r": 0.8834,
+      "per_test": {
+        "unseen_olf_vs_loom_pulse": {
+          "r": 0.8974,
+          "l2_pct": 37.91,
+          "hub_r": 0.9736
+        },
+        "unseen_feed_vs_groom_vs_loom": {
+          "r": 0.6455,
+          "l2_pct": 86.67,
+          "hub_r": 0.7419
+        },
+        "unseen_visual_pursuit_LR_swap": {
+          "r": 0.9345,
+          "l2_pct": 28.0,
+          "hub_r": 0.7132
+        },
+        "unseen_vnc_ips_broadcast_storm": {
+          "r": 0.8324,
+          "l2_pct": 47.09,
+          "hub_r": 0.6298
+        },
+        "unseen_vnc_gng_avlp_vs_feeding": {
+          "r": 0.7229,
+          "l2_pct": 77.78,
+          "hub_r": 0.6564
+        },
+        "unseen_deep_vis_M18_M19_M13": {
+          "r": 0.7217,
+          "l2_pct": 67.93,
+          "hub_r": 0.0
+        },
+        "unseen_random_6mod_head_and_vnc": {
+          "r": 0.9303,
+          "l2_pct": 30.68,
+          "hub_r": 0.9221
+        },
+        "unseen_oscillating_conflict": {
+          "r": 0.8238,
+          "l2_pct": 47.46,
+          "hub_r": 0.7986
+        },
+        "unseen_vnc_multi_plus_auditory": {
+          "r": 0.6947,
+          "l2_pct": 78.62,
+          "hub_r": 0.2096
+        },
+        "unseen_wholebrain_8mod_storm": {
+          "r": 0.9237,
+          "l2_pct": 29.33,
+          "hub_r": 0.9625
+        }
+      }
+    },
+    "untouched_blind_10": {
+      "global_r": 0.8929,
+      "global_l2_pct": 37.67,
+      "mean_mod_r": 0.8087,
+      "hub_zeroshot_r": 0.8101,
+      "per_test": {
+        "blind_01_3mod_pulses": {
+          "r": 0.6547,
+          "l2_pct": 75.85,
+          "hub_r": 0.0
+        },
+        "blind_02_5mod_pulses": {
+          "r": 0.9315,
+          "l2_pct": 28.86,
+          "hub_r": 0.9577
+        },
+        "blind_03_4mod_ramps": {
+          "r": 0.8597,
+          "l2_pct": 50.53,
+          "hub_r": 0.5857
+        },
+        "blind_04_4mod_oscillations": {
+          "r": 0.9069,
+          "l2_pct": 38.67,
+          "hub_r": 0.512
+        },
+        "blind_05_6mod_mixed_storm": {
+          "r": 0.9383,
+          "l2_pct": 31.11,
+          "hub_r": 0.5448
+        },
+        "blind_06_bilateral_antiphase": {
+          "r": 0.9213,
+          "l2_pct": 30.12,
+          "hub_r": 0.6779
+        },
+        "blind_07_vnc_plus_visual_ramps": {
+          "r": 0.9335,
+          "l2_pct": 36.34,
+          "hub_r": 0.9366
+        },
+        "blind_08_sparse_2mod_step": {
+          "r": 0.5982,
+          "l2_pct": 76.88,
+          "hub_r": 0.1694
+        },
+        "blind_09_dense_7mod_waves": {
+          "r": 0.8695,
+          "l2_pct": 37.56,
+          "hub_r": 0.7818
+        },
+        "blind_10_long_1000ms_rollout": {
+          "r": 0.8657,
+          "l2_pct": 38.96,
+          "hub_r": 0.7492
+        }
+      }
+    },
+    "parity_vs_in_memory_max_dy_hz": 0.171799,
+    "parity_vs_in_memory_max_dh_hz": 0.006864
+  }
 }

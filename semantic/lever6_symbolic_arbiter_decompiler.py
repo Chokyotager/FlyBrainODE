@@ -587,9 +587,64 @@ def main():
     out_path = OUT_DIR / "lever6_symbolic_arbiter_results.json"
     out_path.write_text(json.dumps(out_payload, indent=2))
     print(f"\n  Selected symbolic model: {winner_name} ({win_params['counts']['total_rules']} named rules = {8600/win_params['counts']['total_rules']:.1f}x sparser!)")
-    print(f"  Saved {out_path} in {time.time() - t0:.2f}s")
+
     if "--no-emit" not in sys.argv:
-        emit_decoded_fly_brain(out_payload)
+        emitted_py = emit_decoded_fly_brain(out_payload)
+        # DIRECTLY BENCHMARK THE ACTUAL EXPORTED `decoded_fly_brain.py` EXECUTABLE (not just in-memory arrays!)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("decoded_fly_brain_exported", emitted_py)
+        mod_exp = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod_exp)
+        arb_exp = mod_exp.WholeBrainSymbolicArbiter()
+        exp_params = {
+            "W_in_hub": arb_exp.W_in_hub,
+            "sat_hub": arb_exp.sat_hub,
+            "W_feat": arb_exp.W_feat,
+            "V_shunt": arb_exp.V_shunt,
+            "sat_cmd": arb_exp.sat_cmd,
+        }
+        exp_orig = eval_2stage_params(exp_params, arb_exp.k_half, arb_exp.n_hill, arb_exp.tau_ms, unseen_gt)
+        exp_blind = eval_2stage_params(exp_params, arb_exp.k_half, arb_exp.n_hill, arb_exp.tau_ms, blind_gt)
+
+        # Measure exact numerical parity between in-memory fitted matrices and exported rounded rules!
+        max_dy_blind, max_dh_blind = 0.0, 0.0
+        for _, stim, _, _ in blind_gt:
+            arb_exp.reset()
+            s = np.zeros(D, np.float32); h = np.zeros(H, np.float32); r = np.zeros(D, np.float32)
+            for tb in range(stim.shape[0]):
+                ye, he = arb_exp.step(stim[tb], dt_ms=10.0)
+                x = np.maximum(0.0, stim[tb])
+                s += (1.0 - np.exp(-10.0 / 8.0)) * (x - s)
+                d_v = np.power(np.maximum(s, 0.0), n_hill) / (np.power(k_half, n_hill) + np.power(np.maximum(s, 0.0), n_hill) + 1e-9)
+                ht = win_params["sat_hub"] * np.tanh(np.maximum(0.0, win_params["W_in_hub"] @ d_v) / np.maximum(win_params["sat_hub"], 1.0))
+                h += (1.0 - np.exp(-10.0 / 10.0)) * (ht - h)
+                ft = np.concatenate([d_v, h / np.maximum(win_params["sat_hub"], 1.0)])
+                ln = np.maximum(0.0, win_params["W_feat"] @ ft)
+                gt_sh = np.exp(-np.maximum(0.0, win_params["V_shunt"] @ ft))
+                tg = win_params["sat_cmd"] * np.tanh((ln * gt_sh) / np.maximum(win_params["sat_cmd"], 10.0))
+                r += (1.0 - np.exp(-10.0 / np.maximum(tau_ms, 2.0))) * (tg - r)
+                max_dy_blind = max(max_dy_blind, float(np.max(np.abs(ye - r))))
+                max_dh_blind = max(max_dh_blind, float(np.max(np.abs(he - h))))
+
+        out_payload["exported_executable_verification"] = {
+            "file": "decoded_fly_brain.py",
+            "original_10": exp_orig,
+            "untouched_blind_10": exp_blind,
+            "parity_vs_in_memory_max_dy_hz": round(max_dy_blind, 6),
+            "parity_vs_in_memory_max_dh_hz": round(max_dh_blind, 6),
+        }
+        # Set headline selected metrics to the ACTUAL exported executable metrics!
+        out_payload["selected_metrics"] = exp_blind
+        out_payload["selected_metrics_original_10"] = exp_orig
+        out_payload["selected_metrics_untouched_blind_10"] = exp_blind
+        out_path.write_text(json.dumps(out_payload, indent=2))
+        print(
+            f"  [EXPORTED `decoded_fly_brain.py` DIRECT AUDIT] "
+            f"Untouched Blind-10 r={exp_blind['global_r']:.4f} (L2={exp_blind['global_l2_pct']:.2f}%, Hub r={exp_blind['hub_zeroshot_r']:.4f}) | "
+            f"Original-10 r={exp_orig['global_r']:.4f} (L2={exp_orig['global_l2_pct']:.2f}%) | "
+            f"Export rounding parity: max|dy|={max_dy_blind:.4f} Hz, max|dh|={max_dh_blind:.4f} Hz"
+        )
+    print(f"  Saved {out_path} in {time.time() - t0:.2f}s")
     print("=" * 96)
 
 
