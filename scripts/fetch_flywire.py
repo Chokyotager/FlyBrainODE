@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch and verify pinned FlyWire FAFB v783 connectome CSVs and build `data/flywire_783.npz`.
+"""Fetch and verify pinned FlyWire FAFB v783 connectome CSVs and build `data/flywire_783.npz` & `data/flywire_783_xyz.npz`.
 
 Data source: FlyWire Connectome Codex (FAFB v783, CC-BY-4.0; Dorkenwald et al., Nature 2024;
 Schlegel et al., Nature 2024).
@@ -34,6 +34,10 @@ FILES = {
     "consolidated_cell_types.csv.gz": {
         "url": "https://storage.googleapis.com/flywire-data/codex/data/fafb/783/consolidated_cell_types.csv.gz?generation=1771945190208855",
         "sha256": "8aba246d71dc40361677493629972ce3883048c3d02010adc42bda22962a1a2d",
+    },
+    "coordinates.csv.gz": {
+        "url": "https://storage.googleapis.com/flywire-data/codex/data/fafb/783/coordinates.csv.gz?generation=1733428431583877",
+        "sha256": "14337121f451f98c2576cee72c24409ada5aaf7948b7c7ca8de9040296840e05",
     },
 }
 
@@ -151,6 +155,41 @@ def build_npz() -> Path:
     return out_npz
 
 
+def build_xyz_npz() -> Path:
+    out_xyz = DATA_DIR / "flywire_783_xyz.npz"
+    if out_xyz.exists():
+        print(f"{out_xyz} already exists; skipping rebuild.", flush=True)
+        return out_xyz
+
+    fw = np.load(DATA_DIR / "flywire_783.npz", allow_pickle=False)
+    roots = fw["roots"]
+    n = len(roots)
+    rid_to_idx = {int(r): i for i, r in enumerate(roots)}
+
+    xyz = np.full((n, 3), np.nan, dtype=np.float32)
+    found = 0
+    print("Parsing coordinates.csv.gz ...", flush=True)
+    with gzip.open(RAW_DIR / "coordinates.csv.gz", "rt", newline="") as f:
+        for row in csv.DictReader(f):
+            idx = rid_to_idx.get(int(row["root_id"]))
+            if idx is None:
+                continue
+            pos = row.get("position", "")
+            if pos:
+                parts = pos.strip().strip("[]").replace(",", " ").split()
+                if len(parts) == 3:
+                    xyz[idx] = [float(parts[0]), float(parts[1]), float(parts[2])]
+                    found += 1
+            elif row.get("x") and row.get("y") and row.get("z"):
+                xyz[idx] = [float(row["x"]), float(row["y"]), float(row["z"])]
+                found += 1
+
+    np.savez_compressed(out_xyz, xyz=xyz, valid=np.isfinite(xyz[:, 0]))
+    print(f"Saved {out_xyz} ({found:,} / {n:,} neuron 3D coordinates mapped)", flush=True)
+    return out_xyz
+
+
 if __name__ == "__main__":
     download_all()
     build_npz()
+    build_xyz_npz()

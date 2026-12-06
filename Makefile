@@ -22,6 +22,7 @@ verify:
 	$(PYTHON) fly_brain.py --verify
 
 semantic:
+	$(PYTHON) decoded_fly_brain.py
 	$(PYTHON) semantic/lever5_multitrial_arena.py
 
 benchmark: build

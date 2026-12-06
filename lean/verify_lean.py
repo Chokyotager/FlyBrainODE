@@ -216,8 +216,8 @@ THEOREM_META = [
     ),
     (
         "exact_first_moment_spiking_equivalence",
-        "Exact First-Moment Equivalence Between Spiking Simulator and FlyBrainODE",
-        "Proves for EVERY finite weighted connectome W and EVERY joint spike distribution (arbitrary correlations), E[sum W(j,i)*S_j] = sum W(j,i)*E[S_j] identically between shiu_sim.cpp and flybrain_ode.cpp.",
+        "Exact First-Moment Synaptic-Arrival Identity (Linearity of Expectation)",
+        "Proves linearity of expected synaptic arrival E[sum W(j,i)*S_j] = sum W(j,i)*E[S_j] for any weighted graph and joint spike distribution (first-moment arrival identity, not nonlinear threshold-crossing equivalence; see Theorem 31).",
         "cpp/shiu_sim.cpp <-> cpp/flybrain_ode.cpp",
     ),
     (

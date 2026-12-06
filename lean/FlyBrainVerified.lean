@@ -1151,12 +1151,12 @@ private theorem expectQ_scale {ω : Type} (dist : List (Q × ω)) (c : Q) (X : �
     have h2 := Q.eqv_symm (Q.mul_add_left_eqv c (Q.mul po.1 (X po.2)) (expectQ rest X))
     exact Q.eqv_trans h1 h2
 
-/-- **THEOREM 30 (Exact First-Moment Equivalence Between Spiking Simulator and FlyBrainODE for ALL Connectomes):**
+/-- **THEOREM 30 (Exact First-Moment Synaptic-Arrival Identity / Linearity of Expectation):**
     For EVERY finite weighted connectome `W : α → α → Q`, EVERY postsynaptic neuron `post`, EVERY
     presynaptic list `ps`, and EVERY joint spike distribution `dist` (arbitrary correlations, arbitrary
-    non-Poisson statistics), the exact expected synaptic arrival of the spiking simulator `shiu_sim.cpp`
-    `E[ ∑_{j ∈ ps} W(j, post) * S_j ]` is IDENTICALLY EQUAL (`Q.eqv`) to the `FlyBrainODE`
-    synaptic arrival `∑_{j ∈ ps} W(j, post) * E[S_j]`. -/
+    non-Poisson statistics), the expected linear synaptic arrival `E[ ∑_{j ∈ ps} W(j, post) * S_j ]`
+    equals `∑_{j ∈ ps} W(j, post) * E[S_j]`. Note: this is a first-moment synaptic-arrival identity
+    only, not equivalence of the nonlinear threshold-crossing dynamics (see Theorem 31 below). -/
 theorem exact_first_moment_spiking_equivalence
     {α ω : Type} (W : α → α → Q) (S : ω → α → Q)
     (dist : List (Q × ω)) (post : α) (ps : List α) :
