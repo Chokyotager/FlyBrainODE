@@ -2,14 +2,7 @@
 
 **From the 139,255-neuron *Drosophila* LIF connectome (Shiu et al., 2024 / FlyWire v783) to a deterministic ODE, self-scaling functional modules, and a single-file Rung-4 decoded brain, backed by 41 Lean 4 theorems.**
 
-```mermaid
-flowchart LR
-    R1["Rung 1: Structural\nFlyWire v783\n139,255n / 54.5M syn"]
-    R2["Rung 2: Dynamical\nFlyBrainODE (4 const)\nFresh-8 r = 0.992"]
-    R3["Rung 3: Functional\nSelf-Scaling Decompiler\n8/8 Live Swap-In"]
-    R4["Rung 4: Semantic\ndecoded_fly_brain.py\n5 Organs / 98.78% Mapped"]
-    R1 --> R2 --> R3 --> R4
-```
+![The Connectome Decompilation Funnel](assets/decompilation_ladder.png)
 
 > **Scope note:** This repository approximates and decompiles the **Shiu et al. (2024) LIF connectome simulator** (extended in one explicit vision test with local dendritic shunting on `T4/T5`), not a wet-lab biological fly brain (no gap junctions, neuropeptides, compartmental dendritic ion channels, or ventral nerve cord / male circuits).
 
