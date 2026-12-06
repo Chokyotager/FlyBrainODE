@@ -1,0 +1,2076 @@
+{
+  "recurrent_topology": [
+    {
+      "id": "REC_00",
+      "n_nodes": 2,
+      "rho_signed": 124.57,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        247.33,
+        295.86,
+        318.22,
+        334.03,
+        349.1
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        313.33,
+        316.71,
+        317.86,
+        318.03,
+        319.52
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 319.52,
+      "switch_threshold_hz": 25.0,
+      "tau_decay_ms": 999.0,
+      "dynamical_class": "persistent_bistable_attractor"
+    },
+    {
+      "id": "REC_01",
+      "n_nodes": 3,
+      "rho_signed": 123.92,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        16.82,
+        43.43,
+        76.5,
+        111.46,
+        144.09
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        11.85,
+        11.9,
+        11.93,
+        11.92,
+        11.8
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 11.93,
+      "switch_threshold_hz": null,
+      "tau_decay_ms": 30.0,
+      "dynamical_class": "transient_recurrent_integrator"
+    },
+    {
+      "id": "REC_02",
+      "n_nodes": 9,
+      "rho_signed": 122.88,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        176.61,
+        238.9,
+        266.73,
+        291.58,
+        318.12
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        364.69,
+        364.86,
+        364.94,
+        365.06,
+        365.95
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 365.95,
+      "switch_threshold_hz": 25.0,
+      "tau_decay_ms": 999.0,
+      "dynamical_class": "persistent_bistable_attractor"
+    },
+    {
+      "id": "REC_03",
+      "n_nodes": 6,
+      "rho_signed": 109.45,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        19.35,
+        48.01,
+        108.83,
+        236.83,
+        269.3
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        0.02,
+        0.26,
+        0.09,
+        0.55,
+        0.41
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 0.55,
+      "switch_threshold_hz": null,
+      "tau_decay_ms": 60.0,
+      "dynamical_class": "transient_recurrent_integrator"
+    },
+    {
+      "id": "REC_04",
+      "n_nodes": 5,
+      "rho_signed": 94.21,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        174.58,
+        224.31,
+        253.49,
+        278.33,
+        302.88
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        254.1,
+        255.29,
+        256.83,
+        257.98,
+        257.11
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 257.98,
+      "switch_threshold_hz": 25.0,
+      "tau_decay_ms": 999.0,
+      "dynamical_class": "persistent_bistable_attractor"
+    },
+    {
+      "id": "REC_05",
+      "n_nodes": 3,
+      "rho_signed": 91.41,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        22.32,
+        39.61,
+        61.34,
+        84.45,
+        111.02
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        1.42,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 1.42,
+      "switch_threshold_hz": null,
+      "tau_decay_ms": 10.0,
+      "dynamical_class": "transient_recurrent_integrator"
+    },
+    {
+      "id": "REC_06",
+      "n_nodes": 3,
+      "rho_signed": 84.91,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        37.92,
+        109.32,
+        202.34,
+        234.92,
+        264.75
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 0.0,
+      "switch_threshold_hz": null,
+      "tau_decay_ms": 20.0,
+      "dynamical_class": "transient_recurrent_integrator"
+    },
+    {
+      "id": "REC_07",
+      "n_nodes": 14,
+      "rho_signed": 79.8,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        109.11,
+        178.24,
+        218.21,
+        250.49,
+        280.76
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        65.65,
+        69.1,
+        72.33,
+        82.36,
+        86.56
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 86.56,
+      "switch_threshold_hz": 25.0,
+      "tau_decay_ms": 999.0,
+      "dynamical_class": "persistent_bistable_attractor"
+    },
+    {
+      "id": "REC_08",
+      "n_nodes": 22,
+      "rho_signed": 78.07,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        15.9,
+        32.09,
+        54.49,
+        89.1,
+        135.13
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        0.0,
+        0.08,
+        0.25,
+        0.14,
+        0.12
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 0.25,
+      "switch_threshold_hz": null,
+      "tau_decay_ms": 10.0,
+      "dynamical_class": "transient_recurrent_integrator"
+    },
+    {
+      "id": "REC_09",
+      "n_nodes": 6,
+      "rho_signed": 73.51,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        82.1,
+        157.22,
+        203.0,
+        241.42,
+        278.38
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        289.39,
+        289.57,
+        289.6,
+        289.02,
+        290.9
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 290.9,
+      "switch_threshold_hz": 25.0,
+      "tau_decay_ms": 999.0,
+      "dynamical_class": "persistent_bistable_attractor"
+    },
+    {
+      "id": "REC_10",
+      "n_nodes": 4,
+      "rho_signed": 67.85,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        77.17,
+        126.98,
+        166.24,
+        204.31,
+        244.08
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 0.0,
+      "switch_threshold_hz": null,
+      "tau_decay_ms": 20.0,
+      "dynamical_class": "transient_recurrent_integrator"
+    },
+    {
+      "id": "REC_11",
+      "n_nodes": 4,
+      "rho_signed": 66.08,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        41.28,
+        92.34,
+        137.67,
+        184.21,
+        232.55
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 0.0,
+      "switch_threshold_hz": null,
+      "tau_decay_ms": 20.0,
+      "dynamical_class": "transient_recurrent_integrator"
+    },
+    {
+      "id": "REC_12",
+      "n_nodes": 2,
+      "rho_signed": 61.87,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        95.85,
+        153.59,
+        191.63,
+        210.1,
+        247.57
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 0.0,
+      "switch_threshold_hz": null,
+      "tau_decay_ms": 20.0,
+      "dynamical_class": "transient_recurrent_integrator"
+    },
+    {
+      "id": "REC_13",
+      "n_nodes": 3,
+      "rho_signed": 60.74,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        73.58,
+        153.9,
+        204.46,
+        243.23,
+        277.82
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        219.99,
+        238.21,
+        244.48,
+        245.24,
+        247.31
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 247.31,
+      "switch_threshold_hz": 25.0,
+      "tau_decay_ms": 999.0,
+      "dynamical_class": "persistent_bistable_attractor"
+    },
+    {
+      "id": "REC_14",
+      "n_nodes": 3,
+      "rho_signed": 60.55,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        13.08,
+        36.34,
+        68.07,
+        100.56,
+        150.94
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 0.0,
+      "switch_threshold_hz": null,
+      "tau_decay_ms": 20.0,
+      "dynamical_class": "transient_recurrent_integrator"
+    },
+    {
+      "id": "REC_15",
+      "n_nodes": 2,
+      "rho_signed": 54.11,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        54.97,
+        102.89,
+        143.74,
+        186.69,
+        232.72
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 0.0,
+      "switch_threshold_hz": null,
+      "tau_decay_ms": 20.0,
+      "dynamical_class": "transient_recurrent_integrator"
+    },
+    {
+      "id": "REC_16",
+      "n_nodes": 4,
+      "rho_signed": 49.04,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        42.17,
+        97.76,
+        146.17,
+        194.02,
+        241.72
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.01
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 0.01,
+      "switch_threshold_hz": null,
+      "tau_decay_ms": 30.0,
+      "dynamical_class": "transient_recurrent_integrator"
+    },
+    {
+      "id": "REC_17",
+      "n_nodes": 3,
+      "rho_signed": 48.44,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        51.61,
+        118.96,
+        171.89,
+        216.88,
+        258.44
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        0.0,
+        2.05,
+        1.12,
+        0.7,
+        0.94
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 2.05,
+      "switch_threshold_hz": null,
+      "tau_decay_ms": 40.0,
+      "dynamical_class": "transient_recurrent_integrator"
+    },
+    {
+      "id": "REC_18",
+      "n_nodes": 2,
+      "rho_signed": 46.72,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        44.43,
+        94.91,
+        143.73,
+        190.97,
+        237.62
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 0.0,
+      "switch_threshold_hz": null,
+      "tau_decay_ms": 20.0,
+      "dynamical_class": "transient_recurrent_integrator"
+    },
+    {
+      "id": "REC_19",
+      "n_nodes": 2,
+      "rho_signed": 46.24,
+      "amps_hz": [
+        0.0,
+        25.0,
+        60.0,
+        100.0,
+        150.0,
+        220.0
+      ],
+      "peak_hz": [
+        0.0,
+        78.62,
+        153.6,
+        203.09,
+        242.51,
+        277.57
+      ],
+      "persist_150ms_hz": [
+        0.0,
+        88.93,
+        148.8,
+        149.36,
+        151.16,
+        155.07
+      ],
+      "base_hz": 0.0,
+      "hysteresis_gap_hz": 155.07,
+      "switch_threshold_hz": 25.0,
+      "tau_decay_ms": 999.0,
+      "dynamical_class": "persistent_bistable_attractor"
+    }
+  ],
+  "inhibitory_topology": [
+    {
+      "id": "INH_00",
+      "n_inh": 5,
+      "n_partners": 2718,
+      "n_upstream": 80,
+      "expansion_ratio": 33.98,
+      "intact_partner_mean_hz": 3.06,
+      "ko_partner_mean_hz": 12.2,
+      "ko_gain_explosion_ratio": 3.99,
+      "inh_hub_rate_hz": 103.36,
+      "intact_active_frac": 0.0872,
+      "ko_active_frac": 0.3492,
+      "intact_sparseness": 0.968,
+      "ko_sparseness": 0.802,
+      "dynamical_class": "sparse_high_dim_expander"
+    },
+    {
+      "id": "INH_01",
+      "n_inh": 5,
+      "n_partners": 4074,
+      "n_upstream": 80,
+      "expansion_ratio": 50.92,
+      "intact_partner_mean_hz": 0.51,
+      "ko_partner_mean_hz": 1.08,
+      "ko_gain_explosion_ratio": 2.1,
+      "inh_hub_rate_hz": 118.71,
+      "intact_active_frac": 0.025,
+      "ko_active_frac": 0.0481,
+      "intact_sparseness": 0.9924,
+      "ko_sparseness": 0.9733,
+      "dynamical_class": "sparse_high_dim_expander"
+    },
+    {
+      "id": "INH_02",
+      "n_inh": 2,
+      "n_partners": 2683,
+      "n_upstream": 80,
+      "expansion_ratio": 33.54,
+      "intact_partner_mean_hz": 1.87,
+      "ko_partner_mean_hz": 9.34,
+      "ko_gain_explosion_ratio": 4.99,
+      "inh_hub_rate_hz": 141.1,
+      "intact_active_frac": 0.0585,
+      "ko_active_frac": 0.3328,
+      "intact_sparseness": 0.9762,
+      "ko_sparseness": 0.826,
+      "dynamical_class": "sparse_high_dim_expander"
+    },
+    {
+      "id": "INH_03",
+      "n_inh": 4,
+      "n_partners": 3500,
+      "n_upstream": 80,
+      "expansion_ratio": 43.75,
+      "intact_partner_mean_hz": 0.96,
+      "ko_partner_mean_hz": 1.03,
+      "ko_gain_explosion_ratio": 1.07,
+      "inh_hub_rate_hz": 161.09,
+      "intact_active_frac": 0.0249,
+      "ko_active_frac": 0.0531,
+      "intact_sparseness": 0.9845,
+      "ko_sparseness": 0.9758,
+      "dynamical_class": "weak_or_local_feedback"
+    },
+    {
+      "id": "INH_04",
+      "n_inh": 1,
+      "n_partners": 514,
+      "n_upstream": 80,
+      "expansion_ratio": 6.42,
+      "intact_partner_mean_hz": 5.73,
+      "ko_partner_mean_hz": 5.87,
+      "ko_gain_explosion_ratio": 1.02,
+      "inh_hub_rate_hz": 18.19,
+      "intact_active_frac": 0.0447,
+      "ko_active_frac": 0.0447,
+      "intact_sparseness": 0.9689,
+      "ko_sparseness": 0.9684,
+      "dynamical_class": "weak_or_local_feedback"
+    },
+    {
+      "id": "INH_05",
+      "n_inh": 3,
+      "n_partners": 311,
+      "n_upstream": 80,
+      "expansion_ratio": 3.89,
+      "intact_partner_mean_hz": 4.88,
+      "ko_partner_mean_hz": 7.87,
+      "ko_gain_explosion_ratio": 1.61,
+      "inh_hub_rate_hz": 74.36,
+      "intact_active_frac": 0.1222,
+      "ko_active_frac": 0.1865,
+      "intact_sparseness": 0.9258,
+      "ko_sparseness": 0.8772,
+      "dynamical_class": "divisive_gain_normaliser"
+    },
+    {
+      "id": "INH_06",
+      "n_inh": 3,
+      "n_partners": 302,
+      "n_upstream": 80,
+      "expansion_ratio": 3.77,
+      "intact_partner_mean_hz": 6.79,
+      "ko_partner_mean_hz": 11.24,
+      "ko_gain_explosion_ratio": 1.66,
+      "inh_hub_rate_hz": 125.47,
+      "intact_active_frac": 0.1258,
+      "ko_active_frac": 0.1854,
+      "intact_sparseness": 0.9417,
+      "ko_sparseness": 0.9025,
+      "dynamical_class": "divisive_gain_normaliser"
+    },
+    {
+      "id": "INH_07",
+      "n_inh": 1,
+      "n_partners": 472,
+      "n_upstream": 80,
+      "expansion_ratio": 5.9,
+      "intact_partner_mean_hz": 4.69,
+      "ko_partner_mean_hz": 4.68,
+      "ko_gain_explosion_ratio": 1.0,
+      "inh_hub_rate_hz": 0.0,
+      "intact_active_frac": 0.036,
+      "ko_active_frac": 0.0339,
+      "intact_sparseness": 0.9763,
+      "ko_sparseness": 0.9763,
+      "dynamical_class": "weak_or_local_feedback"
+    },
+    {
+      "id": "INH_08",
+      "n_inh": 5,
+      "n_partners": 566,
+      "n_upstream": 80,
+      "expansion_ratio": 7.08,
+      "intact_partner_mean_hz": 9.85,
+      "ko_partner_mean_hz": 11.81,
+      "ko_gain_explosion_ratio": 1.2,
+      "inh_hub_rate_hz": 183.2,
+      "intact_active_frac": 0.0654,
+      "ko_active_frac": 0.0954,
+      "intact_sparseness": 0.9563,
+      "ko_sparseness": 0.9492,
+      "dynamical_class": "weak_or_local_feedback"
+    },
+    {
+      "id": "INH_09",
+      "n_inh": 2,
+      "n_partners": 624,
+      "n_upstream": 80,
+      "expansion_ratio": 7.8,
+      "intact_partner_mean_hz": 1.87,
+      "ko_partner_mean_hz": 2.17,
+      "ko_gain_explosion_ratio": 1.16,
+      "inh_hub_rate_hz": 109.41,
+      "intact_active_frac": 0.0561,
+      "ko_active_frac": 0.0673,
+      "intact_sparseness": 0.9837,
+      "ko_sparseness": 0.9813,
+      "dynamical_class": "weak_or_local_feedback"
+    },
+    {
+      "id": "INH_10",
+      "n_inh": 2,
+      "n_partners": 591,
+      "n_upstream": 80,
+      "expansion_ratio": 7.39,
+      "intact_partner_mean_hz": 4.29,
+      "ko_partner_mean_hz": 4.71,
+      "ko_gain_explosion_ratio": 1.1,
+      "inh_hub_rate_hz": 132.4,
+      "intact_active_frac": 0.0643,
+      "ko_active_frac": 0.0711,
+      "intact_sparseness": 0.9804,
+      "ko_sparseness": 0.9776,
+      "dynamical_class": "weak_or_local_feedback"
+    },
+    {
+      "id": "INH_11",
+      "n_inh": 4,
+      "n_partners": 429,
+      "n_upstream": 80,
+      "expansion_ratio": 5.36,
+      "intact_partner_mean_hz": 13.51,
+      "ko_partner_mean_hz": 13.44,
+      "ko_gain_explosion_ratio": 0.99,
+      "inh_hub_rate_hz": 186.04,
+      "intact_active_frac": 0.0909,
+      "ko_active_frac": 0.0932,
+      "intact_sparseness": 0.9446,
+      "ko_sparseness": 0.9452,
+      "dynamical_class": "weak_or_local_feedback"
+    }
+  ],
+  "ring_topology": [
+    {
+      "id": "RING_00",
+      "n_nodes": 269,
+      "ring_score": 0.3206,
+      "pca_2d_var_frac": 0.2945,
+      "pca_rad_conc": 0.3137,
+      "circular_tracking_corr": 0.8923,
+      "mean_drive_hz": 15.7,
+      "mean_post_100ms_hz": 0.0,
+      "bump_persist_ratio": 0.0,
+      "n_phase_tuned_downstream": 2,
+      "mean_tuned_sin_r2": 0.8954,
+      "top_tuned_downstream": [
+        {
+          "node": 52543,
+          "r2": 0.871,
+          "mod_hz": 63.2,
+          "pref_phase_rad": -0.535
+        },
+        {
+          "node": 96904,
+          "r2": 0.92,
+          "mod_hz": 23.6,
+          "pref_phase_rad": -0.055
+        }
+      ],
+      "decoded_sector_angles_rad": [
+        2.0327,
+        2.1038,
+        0.138,
+        -0.5919,
+        -1.8459,
+        -2.0777,
+        -2.5816,
+        -2.5002
+      ],
+      "dynamical_class": "non_circular_or_weak_ring"
+    },
+    {
+      "id": "RING_01",
+      "n_nodes": 14,
+      "ring_score": 0.2715,
+      "pca_2d_var_frac": 0.3343,
+      "pca_rad_conc": 0.4104,
+      "circular_tracking_corr": 0.4711,
+      "mean_drive_hz": 16.11,
+      "mean_post_100ms_hz": 0.0,
+      "bump_persist_ratio": 0.0,
+      "n_phase_tuned_downstream": 1,
+      "mean_tuned_sin_r2": 0.8233,
+      "top_tuned_downstream": [
+        {
+          "node": 30145,
+          "r2": 0.823,
+          "mod_hz": 45.7,
+          "pref_phase_rad": 1.237
+        }
+      ],
+      "decoded_sector_angles_rad": [
+        3.0777,
+        -0.6778,
+        1.1524,
+        -0.7594,
+        -0.9512,
+        3.0801,
+        -0.1697,
+        3.0864
+      ],
+      "dynamical_class": "non_circular_or_weak_ring"
+    },
+    {
+      "id": "RING_02",
+      "n_nodes": 59,
+      "ring_score": 0.2336,
+      "pca_2d_var_frac": 0.3305,
+      "pca_rad_conc": 0.5066,
+      "circular_tracking_corr": 0.875,
+      "mean_drive_hz": 16.5,
+      "mean_post_100ms_hz": 0.0,
+      "bump_persist_ratio": 0.0,
+      "n_phase_tuned_downstream": 0,
+      "mean_tuned_sin_r2": 0.0,
+      "top_tuned_downstream": [],
+      "decoded_sector_angles_rad": [
+        -0.1639,
+        -0.7362,
+        1.1109,
+        -2.6616,
+        -2.549,
+        1.5869,
+        1.5888,
+        1.5853
+      ],
+      "dynamical_class": "non_circular_or_weak_ring"
+    },
+    {
+      "id": "RING_03",
+      "n_nodes": 41,
+      "ring_score": 0.2289,
+      "pca_2d_var_frac": 0.4866,
+      "pca_rad_conc": 0.7916,
+      "circular_tracking_corr": 0.9722,
+      "mean_drive_hz": 32.06,
+      "mean_post_100ms_hz": 5.69,
+      "bump_persist_ratio": 0.1773,
+      "n_phase_tuned_downstream": 31,
+      "mean_tuned_sin_r2": 0.8789,
+      "top_tuned_downstream": [
+        {
+          "node": 32560,
+          "r2": 0.949,
+          "mod_hz": 150.9,
+          "pref_phase_rad": 2.237
+        },
+        {
+          "node": 126252,
+          "r2": 0.877,
+          "mod_hz": 146.4,
+          "pref_phase_rad": 2.373
+        },
+        {
+          "node": 138691,
+          "r2": 0.949,
+          "mod_hz": 137.2,
+          "pref_phase_rad": -0.221
+        },
+        {
+          "node": 6636,
+          "r2": 0.95,
+          "mod_hz": 135.1,
+          "pref_phase_rad": -0.332
+        },
+        {
+          "node": 100288,
+          "r2": 0.947,
+          "mod_hz": 134.2,
+          "pref_phase_rad": -0.197
+        },
+        {
+          "node": 76704,
+          "r2": 0.834,
+          "mod_hz": 132.3,
+          "pref_phase_rad": 2.278
+        },
+        {
+          "node": 27659,
+          "r2": 0.833,
+          "mod_hz": 130.6,
+          "pref_phase_rad": 1.019
+        },
+        {
+          "node": 74304,
+          "r2": 0.796,
+          "mod_hz": 122.9,
+          "pref_phase_rad": 2.785
+        },
+        {
+          "node": 60744,
+          "r2": 0.913,
+          "mod_hz": 119.3,
+          "pref_phase_rad": -0.182
+        },
+        {
+          "node": 135341,
+          "r2": 0.953,
+          "mod_hz": 114.2,
+          "pref_phase_rad": -0.232
+        }
+      ],
+      "decoded_sector_angles_rad": [
+        1.3685,
+        1.8737,
+        -2.9585,
+        -2.8875,
+        -2.0957,
+        -0.9622,
+        -0.4177,
+        0.2589
+      ],
+      "dynamical_class": "s1_ring_with_phase_readout"
+    },
+    {
+      "id": "RING_04",
+      "n_nodes": 183,
+      "ring_score": 0.2167,
+      "pca_2d_var_frac": 0.3332,
+      "pca_rad_conc": 0.2405,
+      "circular_tracking_corr": 0.9003,
+      "mean_drive_hz": 16.19,
+      "mean_post_100ms_hz": 0.0,
+      "bump_persist_ratio": 0.0,
+      "n_phase_tuned_downstream": 1,
+      "mean_tuned_sin_r2": 0.9436,
+      "top_tuned_downstream": [
+        {
+          "node": 85736,
+          "r2": 0.944,
+          "mod_hz": 14.5,
+          "pref_phase_rad": -0.047
+        }
+      ],
+      "decoded_sector_angles_rad": [
+        2.0154,
+        2.1163,
+        0.0873,
+        0.0674,
+        -2.1609,
+        -2.0308,
+        -2.3943,
+        -2.9731
+      ],
+      "dynamical_class": "non_circular_or_weak_ring"
+    },
+    {
+      "id": "RING_05",
+      "n_nodes": 234,
+      "ring_score": 0.2081,
+      "pca_2d_var_frac": 0.314,
+      "pca_rad_conc": 0.3197,
+      "circular_tracking_corr": 0.6423,
+      "mean_drive_hz": 15.69,
+      "mean_post_100ms_hz": 0.0,
+      "bump_persist_ratio": 0.0,
+      "n_phase_tuned_downstream": 5,
+      "mean_tuned_sin_r2": 0.8791,
+      "top_tuned_downstream": [
+        {
+          "node": 110648,
+          "r2": 0.808,
+          "mod_hz": 68.0,
+          "pref_phase_rad": 0.88
+        },
+        {
+          "node": 40237,
+          "r2": 0.943,
+          "mod_hz": 49.7,
+          "pref_phase_rad": 0.742
+        },
+        {
+          "node": 129611,
+          "r2": 0.94,
+          "mod_hz": 48.5,
+          "pref_phase_rad": 0.717
+        },
+        {
+          "node": 132821,
+          "r2": 0.971,
+          "mod_hz": 41.4,
+          "pref_phase_rad": 0.88
+        },
+        {
+          "node": 136793,
+          "r2": 0.734,
+          "mod_hz": 18.2,
+          "pref_phase_rad": 0.925
+        }
+      ],
+      "decoded_sector_angles_rad": [
+        -2.4191,
+        2.7112,
+        -1.3339,
+        0.2867,
+        0.9735,
+        -1.4927,
+        -1.4682,
+        -1.4586
+      ],
+      "dynamical_class": "non_circular_or_weak_ring"
+    },
+    {
+      "id": "RING_06",
+      "n_nodes": 19,
+      "ring_score": 0.1787,
+      "pca_2d_var_frac": 0.3477,
+      "pca_rad_conc": 0.0094,
+      "circular_tracking_corr": 0.4133,
+      "mean_drive_hz": 14.22,
+      "mean_post_100ms_hz": 0.0,
+      "bump_persist_ratio": 0.0,
+      "n_phase_tuned_downstream": 0,
+      "mean_tuned_sin_r2": 0.0,
+      "top_tuned_downstream": [],
+      "decoded_sector_angles_rad": [
+        -1.3562,
+        0.9125,
+        2.7771,
+        -1.1289,
+        -1.1447,
+        -1.1389,
+        -1.1476,
+        -1.1863
+      ],
+      "dynamical_class": "non_circular_or_weak_ring"
+    },
+    {
+      "id": "RING_07",
+      "n_nodes": 165,
+      "ring_score": 0.1699,
+      "pca_2d_var_frac": 0.2969,
+      "pca_rad_conc": 0.1602,
+      "circular_tracking_corr": 0.5385,
+      "mean_drive_hz": 15.44,
+      "mean_post_100ms_hz": 0.0,
+      "bump_persist_ratio": 0.0,
+      "n_phase_tuned_downstream": 0,
+      "mean_tuned_sin_r2": 0.0,
+      "top_tuned_downstream": [],
+      "decoded_sector_angles_rad": [
+        0.0915,
+        0.0943,
+        2.9979,
+        -3.1174,
+        -1.128,
+        0.1393,
+        1.0349,
+        0.1575
+      ],
+      "dynamical_class": "non_circular_or_weak_ring"
+    },
+    {
+      "id": "RING_08",
+      "n_nodes": 25,
+      "ring_score": 0.1618,
+      "pca_2d_var_frac": 0.385,
+      "pca_rad_conc": 0.4312,
+      "circular_tracking_corr": 0.723,
+      "mean_drive_hz": 17.64,
+      "mean_post_100ms_hz": 0.0,
+      "bump_persist_ratio": 0.0,
+      "n_phase_tuned_downstream": 0,
+      "mean_tuned_sin_r2": 0.0,
+      "top_tuned_downstream": [],
+      "decoded_sector_angles_rad": [
+        -0.559,
+        0.4144,
+        -3.1068,
+        -2.4215,
+        -2.7827,
+        1.5979,
+        1.5518,
+        1.327
+      ],
+      "dynamical_class": "non_circular_or_weak_ring"
+    },
+    {
+      "id": "RING_09",
+      "n_nodes": 218,
+      "ring_score": 0.1593,
+      "pca_2d_var_frac": 0.3009,
+      "pca_rad_conc": 0.3563,
+      "circular_tracking_corr": 0.7677,
+      "mean_drive_hz": 15.78,
+      "mean_post_100ms_hz": 0.0,
+      "bump_persist_ratio": 0.0,
+      "n_phase_tuned_downstream": 12,
+      "mean_tuned_sin_r2": 0.9879,
+      "top_tuned_downstream": [
+        {
+          "node": 79408,
+          "r2": 0.993,
+          "mod_hz": 55.3,
+          "pref_phase_rad": -2.746
+        },
+        {
+          "node": 85267,
+          "r2": 0.993,
+          "mod_hz": 54.7,
+          "pref_phase_rad": -2.746
+        },
+        {
+          "node": 79892,
+          "r2": 0.934,
+          "mod_hz": 41.6,
+          "pref_phase_rad": -0.654
+        },
+        {
+          "node": 93530,
+          "r2": 0.993,
+          "mod_hz": 34.2,
+          "pref_phase_rad": -2.746
+        },
+        {
+          "node": 45919,
+          "r2": 0.993,
+          "mod_hz": 18.7,
+          "pref_phase_rad": -2.746
+        },
+        {
+          "node": 15431,
+          "r2": 0.993,
+          "mod_hz": 18.4,
+          "pref_phase_rad": -2.746
+        },
+        {
+          "node": 137598,
+          "r2": 0.993,
+          "mod_hz": 17.9,
+          "pref_phase_rad": -2.746
+        },
+        {
+          "node": 116122,
+          "r2": 0.993,
+          "mod_hz": 16.9,
+          "pref_phase_rad": -2.746
+        },
+        {
+          "node": 69468,
+          "r2": 0.993,
+          "mod_hz": 16.5,
+          "pref_phase_rad": -2.746
+        },
+        {
+          "node": 96532,
+          "r2": 0.993,
+          "mod_hz": 14.8,
+          "pref_phase_rad": -2.746
+        }
+      ],
+      "decoded_sector_angles_rad": [
+        -2.6361,
+        -0.8426,
+        -0.7102,
+        1.5412,
+        1.5501,
+        1.5535,
+        1.5589,
+        1.6319
+      ],
+      "dynamical_class": "s1_ring_with_phase_readout"
+    }
+  ],
+  "module_interactions": {
+    "module_ids": [
+      "MOD_00",
+      "MOD_01",
+      "MOD_02",
+      "MOD_03",
+      "MOD_04",
+      "MOD_05",
+      "MOD_06",
+      "MOD_07",
+      "MOD_08",
+      "MOD_09",
+      "MOD_10",
+      "MOD_11",
+      "MOD_12",
+      "MOD_13",
+      "MOD_14",
+      "MOD_15"
+    ],
+    "solo_matrix_hz": [
+      [
+        47.29,
+        11.02,
+        23.74,
+        65.56,
+        3.34,
+        5.68,
+        4.33,
+        13.18,
+        35.94,
+        6.98,
+        0.0,
+        8.51,
+        4.63,
+        0.7,
+        26.33,
+        0.0
+      ],
+      [
+        0.0,
+        60.4,
+        24.58,
+        15.98,
+        23.48,
+        26.62,
+        16.53,
+        42.35,
+        14.12,
+        28.91,
+        0.0,
+        12.92,
+        17.99,
+        16.01,
+        19.18,
+        0.0
+      ],
+      [
+        16.53,
+        45.88,
+        158.07,
+        26.33,
+        108.38,
+        20.55,
+        7.08,
+        78.93,
+        37.74,
+        48.81,
+        0.0,
+        16.02,
+        197.86,
+        116.9,
+        211.39,
+        0.0
+      ],
+      [
+        32.51,
+        8.33,
+        16.42,
+        66.51,
+        3.43,
+        5.98,
+        10.06,
+        6.93,
+        14.21,
+        4.92,
+        0.0,
+        7.22,
+        0.02,
+        0.71,
+        15.14,
+        0.0
+      ],
+      [
+        3.52,
+        116.45,
+        153.02,
+        23.99,
+        183.97,
+        68.11,
+        16.44,
+        142.27,
+        28.22,
+        192.99,
+        0.0,
+        35.96,
+        183.55,
+        131.66,
+        174.71,
+        0.44
+      ],
+      [
+        2.97,
+        13.94,
+        8.38,
+        5.69,
+        6.51,
+        66.47,
+        16.22,
+        9.19,
+        1.01,
+        12.9,
+        0.0,
+        1.41,
+        6.34,
+        1.03,
+        2.89,
+        0.0
+      ],
+      [
+        5.87,
+        30.45,
+        9.98,
+        11.96,
+        8.73,
+        37.09,
+        133.59,
+        15.81,
+        5.84,
+        13.58,
+        0.0,
+        4.19,
+        5.1,
+        1.38,
+        3.95,
+        0.0
+      ],
+      [
+        0.0,
+        82.38,
+        90.78,
+        18.81,
+        89.01,
+        29.94,
+        9.63,
+        144.71,
+        11.41,
+        52.99,
+        0.01,
+        21.85,
+        86.25,
+        68.56,
+        87.49,
+        0.0
+      ],
+      [
+        2.19,
+        5.87,
+        12.78,
+        17.02,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        97.81,
+        9.1,
+        0.0,
+        1.13,
+        7.64,
+        1.48,
+        20.67,
+        0.0
+      ],
+      [
+        2.13,
+        110.38,
+        106.69,
+        19.29,
+        154.69,
+        70.52,
+        18.34,
+        127.75,
+        18.92,
+        165.7,
+        0.0,
+        30.94,
+        112.35,
+        85.92,
+        96.26,
+        0.42
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        134.84,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        13.92,
+        2.62,
+        14.73,
+        1.27,
+        0.82,
+        0.15,
+        10.81,
+        0.64,
+        1.48,
+        0.0,
+        87.56,
+        1.1,
+        0.02,
+        1.09,
+        0.0
+      ],
+      [
+        5.69,
+        57.14,
+        138.76,
+        16.79,
+        122.1,
+        18.58,
+        7.96,
+        94.3,
+        29.7,
+        48.13,
+        0.0,
+        20.37,
+        208.16,
+        160.11,
+        192.58,
+        0.0
+      ],
+      [
+        0.49,
+        57.92,
+        101.1,
+        7.97,
+        101.9,
+        14.0,
+        5.89,
+        88.09,
+        13.43,
+        32.54,
+        0.0,
+        15.33,
+        164.23,
+        142.56,
+        132.69,
+        0.0
+      ],
+      [
+        16.15,
+        50.51,
+        158.08,
+        26.75,
+        113.01,
+        22.71,
+        8.28,
+        85.69,
+        37.75,
+        48.72,
+        0.0,
+        16.23,
+        201.7,
+        122.95,
+        216.27,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        83.65
+      ]
+    ],
+    "joint_ratio_matrix": [
+      [
+        1.0,
+        0.905,
+        1.058,
+        1.0,
+        0.92,
+        1.314,
+        0.888,
+        0.615,
+        1.229,
+        0.89,
+        1.0,
+        0.997,
+        1.079,
+        0.945,
+        1.051,
+        1.0
+      ],
+      [
+        0.717,
+        1.0,
+        1.127,
+        0.724,
+        2.159,
+        1.941,
+        1.573,
+        1.85,
+        0.738,
+        2.032,
+        1.002,
+        1.025,
+        1.663,
+        1.825,
+        1.278,
+        0.999
+      ],
+      [
+        1.017,
+        1.061,
+        1.0,
+        1.03,
+        0.999,
+        0.999,
+        0.978,
+        1.068,
+        1.025,
+        0.99,
+        1.0,
+        0.969,
+        1.0,
+        0.992,
+        1.006,
+        0.999
+      ],
+      [
+        1.0,
+        0.895,
+        1.14,
+        1.0,
+        0.99,
+        0.955,
+        0.944,
+        0.934,
+        0.859,
+        0.886,
+        0.999,
+        1.087,
+        0.833,
+        0.674,
+        1.101,
+        0.999
+      ],
+      [
+        0.964,
+        1.027,
+        0.969,
+        0.974,
+        1.0,
+        0.983,
+        0.985,
+        1.041,
+        0.983,
+        1.0,
+        1.0,
+        0.933,
+        1.0,
+        0.986,
+        1.0,
+        0.999
+      ],
+      [
+        0.817,
+        1.403,
+        0.88,
+        0.832,
+        1.351,
+        1.0,
+        1.374,
+        1.067,
+        0.769,
+        1.433,
+        1.0,
+        0.536,
+        0.775,
+        0.722,
+        0.965,
+        1.001
+      ],
+      [
+        0.749,
+        1.047,
+        0.65,
+        0.743,
+        0.732,
+        0.859,
+        1.0,
+        0.747,
+        0.807,
+        0.811,
+        0.998,
+        0.918,
+        0.552,
+        0.527,
+        0.684,
+        0.999
+      ],
+      [
+        0.915,
+        1.155,
+        1.084,
+        0.932,
+        1.197,
+        1.008,
+        0.999,
+        1.0,
+        0.941,
+        1.112,
+        0.999,
+        0.986,
+        1.136,
+        1.117,
+        1.128,
+        1.0
+      ],
+      [
+        1.068,
+        1.054,
+        1.274,
+        0.972,
+        1.103,
+        0.885,
+        0.998,
+        0.909,
+        1.0,
+        0.999,
+        1.0,
+        0.846,
+        0.998,
+        0.857,
+        1.268,
+        1.0
+      ],
+      [
+        0.967,
+        1.031,
+        1.165,
+        0.97,
+        1.0,
+        0.965,
+        1.006,
+        0.819,
+        1.017,
+        1.0,
+        1.0,
+        0.805,
+        1.148,
+        1.048,
+        1.169,
+        0.999
+      ],
+      [
+        1.0,
+        1.001,
+        1.0,
+        1.0,
+        1.001,
+        1.0,
+        1.0,
+        1.005,
+        1.0,
+        1.001,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.056,
+        0.976,
+        1.112,
+        1.039,
+        1.071,
+        1.004,
+        0.977,
+        1.123,
+        1.018,
+        1.024,
+        1.003,
+        1.0,
+        1.039,
+        1.008,
+        1.12,
+        1.0
+      ],
+      [
+        0.936,
+        1.001,
+        1.044,
+        0.925,
+        1.0,
+        0.999,
+        0.99,
+        0.931,
+        1.024,
+        0.887,
+        0.998,
+        0.968,
+        1.0,
+        1.0,
+        1.0,
+        0.989
+      ],
+      [
+        0.97,
+        1.023,
+        1.116,
+        0.976,
+        1.148,
+        0.97,
+        0.986,
+        1.012,
+        1.011,
+        1.001,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.122,
+        0.997
+      ],
+      [
+        0.905,
+        0.967,
+        0.992,
+        0.898,
+        1.0,
+        0.986,
+        0.975,
+        0.934,
+        1.056,
+        0.835,
+        1.0,
+        0.975,
+        1.0,
+        0.942,
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.088,
+        1.0,
+        1.0,
+        1.002,
+        1.0,
+        1.087,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "discovered_vetoes": [
+      {
+        "suppressor": "MOD_13",
+        "target": "MOD_06",
+        "target_solo_hz": 133.59,
+        "suppressor_on_target_solo_hz": 5.89,
+        "joint_target_hz": 70.45,
+        "suppression_pct": 47.3
+      },
+      {
+        "suppressor": "MOD_11",
+        "target": "MOD_05",
+        "target_solo_hz": 66.47,
+        "suppressor_on_target_solo_hz": 0.82,
+        "joint_target_hz": 35.61,
+        "suppression_pct": 46.4
+      },
+      {
+        "suppressor": "MOD_12",
+        "target": "MOD_06",
+        "target_solo_hz": 133.59,
+        "suppressor_on_target_solo_hz": 7.96,
+        "joint_target_hz": 73.73,
+        "suppression_pct": 44.8
+      },
+      {
+        "suppressor": "MOD_07",
+        "target": "MOD_00",
+        "target_solo_hz": 47.29,
+        "suppressor_on_target_solo_hz": 0.0,
+        "joint_target_hz": 29.09,
+        "suppression_pct": 38.5
+      },
+      {
+        "suppressor": "MOD_02",
+        "target": "MOD_06",
+        "target_solo_hz": 133.59,
+        "suppressor_on_target_solo_hz": 7.08,
+        "joint_target_hz": 86.86,
+        "suppression_pct": 35.0
+      },
+      {
+        "suppressor": "MOD_13",
+        "target": "MOD_03",
+        "target_solo_hz": 66.51,
+        "suppressor_on_target_solo_hz": 7.97,
+        "joint_target_hz": 44.84,
+        "suppression_pct": 32.6
+      },
+      {
+        "suppressor": "MOD_14",
+        "target": "MOD_06",
+        "target_solo_hz": 133.59,
+        "suppressor_on_target_solo_hz": 8.28,
+        "joint_target_hz": 91.4,
+        "suppression_pct": 31.6
+      },
+      {
+        "suppressor": "MOD_00",
+        "target": "MOD_01",
+        "target_solo_hz": 60.4,
+        "suppressor_on_target_solo_hz": 11.02,
+        "joint_target_hz": 43.31,
+        "suppression_pct": 28.3
+      },
+      {
+        "suppressor": "MOD_13",
+        "target": "MOD_05",
+        "target_solo_hz": 66.47,
+        "suppressor_on_target_solo_hz": 14.0,
+        "joint_target_hz": 48.0,
+        "suppression_pct": 27.8
+      },
+      {
+        "suppressor": "MOD_03",
+        "target": "MOD_01",
+        "target_solo_hz": 60.4,
+        "suppressor_on_target_solo_hz": 8.33,
+        "joint_target_hz": 43.72,
+        "suppression_pct": 27.6
+      },
+      {
+        "suppressor": "MOD_04",
+        "target": "MOD_06",
+        "target_solo_hz": 133.59,
+        "suppressor_on_target_solo_hz": 16.44,
+        "joint_target_hz": 97.77,
+        "suppression_pct": 26.8
+      },
+      {
+        "suppressor": "MOD_08",
+        "target": "MOD_01",
+        "target_solo_hz": 60.4,
+        "suppressor_on_target_solo_hz": 5.87,
+        "joint_target_hz": 44.6,
+        "suppression_pct": 26.2
+      },
+      {
+        "suppressor": "MOD_03",
+        "target": "MOD_06",
+        "target_solo_hz": 133.59,
+        "suppressor_on_target_solo_hz": 10.06,
+        "joint_target_hz": 99.3,
+        "suppression_pct": 25.7
+      },
+      {
+        "suppressor": "MOD_07",
+        "target": "MOD_06",
+        "target_solo_hz": 133.59,
+        "suppressor_on_target_solo_hz": 9.63,
+        "joint_target_hz": 99.75,
+        "suppression_pct": 25.3
+      },
+      {
+        "suppressor": "MOD_00",
+        "target": "MOD_06",
+        "target_solo_hz": 133.59,
+        "suppressor_on_target_solo_hz": 4.33,
+        "joint_target_hz": 100.07,
+        "suppression_pct": 25.1
+      },
+      {
+        "suppressor": "MOD_08",
+        "target": "MOD_05",
+        "target_solo_hz": 66.47,
+        "suppressor_on_target_solo_hz": 0.0,
+        "joint_target_hz": 51.11,
+        "suppression_pct": 23.1
+      },
+      {
+        "suppressor": "MOD_12",
+        "target": "MOD_05",
+        "target_solo_hz": 66.47,
+        "suppressor_on_target_solo_hz": 18.58,
+        "joint_target_hz": 51.54,
+        "suppression_pct": 22.5
+      }
+    ],
+    "discovered_synergies": [
+      {
+        "enhancer": "MOD_05",
+        "target": "MOD_01",
+        "target_solo_hz": 60.4,
+        "enhancer_on_target_solo_hz": 13.94,
+        "joint_target_hz": 117.24,
+        "boost_pct": 94.1
+      },
+      {
+        "enhancer": "MOD_05",
+        "target": "MOD_00",
+        "target_solo_hz": 47.29,
+        "enhancer_on_target_solo_hz": 2.97,
+        "joint_target_hz": 62.13,
+        "boost_pct": 31.4
+      }
+    ]
+  },
+  "summary": {
+    "n_persistent_bistable_attractors": 7,
+    "n_sparse_high_dim_expanders": 3,
+    "n_divisive_gain_normalisers": 2,
+    "n_s1_rings_with_phase_readout": 2,
+    "n_s1_topographic_rings": 0,
+    "n_causal_vetoes": 17,
+    "n_causal_synergies": 2
+  },
+  "elapsed_s": 8.61
+}

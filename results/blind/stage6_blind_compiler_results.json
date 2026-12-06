@@ -1,0 +1,128 @@
+{
+  "emitted_file": "/home/hilbert/FlyBrainODE/blind_decompiler/blind_compiled_brain.py",
+  "emitted_lines": 370,
+  "rule_counts": {
+    "n_modules": 16,
+    "n_gp_module_laws": 5,
+    "n_hill_module_laws": 11,
+    "n_sparse_cross_exc": 81,
+    "n_sparse_vetoes": 13,
+    "n_sparse_synergies": 2,
+    "n_gp_attractors": 4,
+    "n_gp_gain_normalisers": 3,
+    "n_gp_ring_readouts": 2
+  },
+  "static_blindness_audit": {
+    "checked_files": [
+      "__init__.py",
+      "blind_compiled_brain.py",
+      "oracle.py",
+      "run_blind_decompiler.py",
+      "stage1_blind_partition.py",
+      "stage2_blind_topology.py",
+      "stage3_symbolic_gp.py",
+      "stage4_adversarial_swapin.py",
+      "stage6_blind_compiler.py"
+    ],
+    "violations": {},
+    "strictly_blind": true
+  },
+  "untouched_blind10_per_test": [
+    {
+      "test": "T01_veto_pair_06_13",
+      "T_ms": 250,
+      "pearson_r": 0.8506,
+      "rel_l2_pct": 49.82
+    },
+    {
+      "test": "T02_synergy_05_01",
+      "T_ms": 250,
+      "pearson_r": 0.6211,
+      "rel_l2_pct": 75.2
+    },
+    {
+      "test": "T03_ramp_02_14",
+      "T_ms": 250,
+      "pearson_r": 0.929,
+      "rel_l2_pct": 41.11
+    },
+    {
+      "test": "T04_veto_05_11",
+      "T_ms": 250,
+      "pearson_r": 0.8997,
+      "rel_l2_pct": 46.2
+    },
+    {
+      "test": "T05_triple_wave",
+      "T_ms": 250,
+      "pearson_r": 0.7446,
+      "rel_l2_pct": 58.4
+    },
+    {
+      "test": "T06_pulse_train_14",
+      "T_ms": 250,
+      "pearson_r": 0.8699,
+      "rel_l2_pct": 40.93
+    },
+    {
+      "test": "T07_sine_04_10",
+      "T_ms": 250,
+      "pearson_r": 0.8842,
+      "rel_l2_pct": 42.91
+    },
+    {
+      "test": "T08_quad_multimodal",
+      "T_ms": 250,
+      "pearson_r": 0.9671,
+      "rel_l2_pct": 22.69
+    },
+    {
+      "test": "T09_low_drive_01_03",
+      "T_ms": 250,
+      "pearson_r": 0.8729,
+      "rel_l2_pct": 49.09
+    },
+    {
+      "test": "T10_long_1000ms_rollout",
+      "T_ms": 1000,
+      "pearson_r": 0.8108,
+      "rel_l2_pct": 46.84
+    }
+  ],
+  "untouched_blind10_summary": {
+    "global_pearson_r": 0.8407,
+    "active_only_pearson_r": 0.7984,
+    "global_rel_l2_pct": 45.86,
+    "long_1000ms_rollout_r": 0.8108
+  },
+  "paired_causal_ko_delta": {
+    "per_knockout": [
+      {
+        "silenced_module": "MOD_06",
+        "oracle_self_delta_hz": -147.31,
+        "compiled_self_delta_hz": -116.87,
+        "delta_r_across_16_modules_pearson_r": 0.9785
+      },
+      {
+        "silenced_module": "MOD_14",
+        "oracle_self_delta_hz": -201.51,
+        "compiled_self_delta_hz": -174.64,
+        "delta_r_across_16_modules_pearson_r": 0.9917
+      },
+      {
+        "silenced_module": "MOD_01",
+        "oracle_self_delta_hz": -82.34,
+        "compiled_self_delta_hz": -43.95,
+        "delta_r_across_16_modules_pearson_r": 0.8382
+      },
+      {
+        "silenced_module": "MOD_05",
+        "oracle_self_delta_hz": -51.15,
+        "compiled_self_delta_hz": -40.9,
+        "delta_r_across_16_modules_pearson_r": 0.8022
+      }
+    ],
+    "pooled_delta_r_pearson_r": 0.9622
+  },
+  "elapsed_s": 4.7
+}
