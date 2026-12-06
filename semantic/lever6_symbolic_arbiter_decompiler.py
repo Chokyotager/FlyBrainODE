@@ -424,7 +424,23 @@ def main():
         unseen_gt.append((tname, stim, gt_c, gt_h))
     print(f"  Generated 470 calibration + 10 unseen 139k GT suites in {time.time() - t_gen:.2f}s", flush=True)
 
-    # 3. Sparsity Pareto Sweep!
+    # 3. ZERO-LEAKAGE MODEL SELECTION via internal 390-train / 80-val split of the 470 calibration snapshots!
+    #    ZERO contact with ANY temporal test suite during hyperparameter selection!
+    tr_idx = np.arange(0, 390)   # 150 singles + 240 multi-modal combos
+    va_idx = np.arange(390, 470) # 80 held-out internal validation combos
+
+    def eval_static_val(p: dict, D_va: np.ndarray, Yh_va: np.ndarray, Yc_va: np.ndarray) -> dict:
+        h_pr = p["sat_hub"][None, :] * np.tanh(np.maximum(0.0, D_va @ p["W_in_hub"].T) / np.maximum(p["sat_hub"][None, :], 1.0))
+        h_nm = h_pr / np.maximum(p["sat_hub"][None, :], 1.0)
+        feat = np.hstack([D_va, h_nm]).astype(np.float32)
+        lin = np.maximum(0.0, feat @ p["W_feat"].T)
+        gate = np.exp(-np.maximum(0.0, feat @ p["V_shunt"].T))
+        c_pr = p["sat_cmd"][None, :] * np.tanh((lin * gate) / np.maximum(p["sat_cmd"][None, :], 10.0))
+        rc = float(np.corrcoef(Yc_va.ravel(), c_pr.ravel())[0, 1])
+        l2c = float(np.linalg.norm(Yc_va - c_pr) / max(np.linalg.norm(Yc_va), 1e-6))
+        rh = float(np.corrcoef(Yh_va.ravel(), h_pr.ravel())[0, 1])
+        return {"val_cmd_r": round(rc, 4), "val_cmd_l2_pct": round(l2c * 100.0, 2), "val_hub_r": round(rh, 4)}
+
     configs = [
         ("ultra_sparse_k3_3_2", dict(k_hub=3, k_exc_extra=3, k_shunt=2, bilateral_hubs=True)),
         ("symbolic_k4_5_3",     dict(k_hub=4, k_exc_extra=5, k_shunt=3, bilateral_hubs=True)),
@@ -432,7 +448,69 @@ def main():
         ("rich_sparse_k6_10_5", dict(k_hub=6, k_exc_extra=10, k_shunt=5, bilateral_hubs=True)),
     ]
 
-    # Evaluate the exact dense Lever 2 baseline on the identical 10 unseen tests!
+    print(f"\n  [STEP 1: Internal Validation Model Selection (390 train / 80 val snapshots, ZERO test contact)]")
+    print(f"  {'Candidate':24s} | {'Rules':>6s} | {'Val Cmd r':>9s} | {'Val L2':>8s} | {'Val Hub r':>9s}")
+    print("  " + "-" * 68)
+    val_sweep = {}
+    for cname, cfg in configs:
+        p_tr = fit_sparse_symbolic_2stage(D_in[tr_idx], Y_hub[tr_idx], Y_cmd[tr_idx], **cfg)
+        vm = eval_static_val(p_tr, D_in[va_idx], Y_hub[va_idx], Y_cmd[va_idx])
+        n_tot = p_tr["counts"]["total_rules"]
+        print(f"  {cname:24s} | {n_tot:6d} | {vm['val_cmd_r']:9.4f} | {vm['val_cmd_l2_pct']:7.2f}% | {vm['val_hub_r']:9.4f}", flush=True)
+        val_sweep[cname] = {"config": cfg, "val_counts": p_tr["counts"], "val_metrics": vm}
+
+    # Select winner STRICTLY on internal validation split (never touching any temporal test suite!)
+    winner_name = max(
+        val_sweep.keys(),
+        key=lambda k: val_sweep[k]["val_metrics"]["val_cmd_r"] - 0.00001 * val_sweep[k]["val_counts"]["total_rules"],
+    )
+    print(f"  -> Selected strictly via internal validation: {winner_name}")
+
+    # Refit ONLY the already-selected winner on all 470 calibration snapshots
+    win_params = fit_sparse_symbolic_2stage(D_in, Y_hub, Y_cmd, **val_sweep[winner_name]["config"])
+
+    # 4. Build BRAND-NEW UNTOUCHED BLIND 10-TEST SUITE (fresh seed 20261206, never seen in fitting OR selection!)
+    #    Includes random multi-modal waves, chirps, bilateral switches, VNC+head conflicts, and a 1,000 ms rollout!
+    rng_blind = np.random.default_rng(20261206)
+
+    def mk_blind_rand(n_bins: int, n_active: int, kind: str) -> np.ndarray:
+        s = np.zeros((n_bins, D), dtype=np.float32)
+        chs = rng_blind.choice(D, size=n_active, replace=False)
+        for ch in chs:
+            if kind == "pulse":
+                t1 = int(rng_blind.integers(2, max(3, n_bins // 2)))
+                t2 = int(rng_blind.integers(min(n_bins - 2, t1 + 4), n_bins))
+                s[t1:t2, ch] = float(rng_blind.uniform(110.0, 240.0))
+            elif kind == "ramp":
+                t1 = int(rng_blind.integers(2, 6))
+                peak = float(rng_blind.uniform(130.0, 250.0))
+                s[t1:, ch] = np.linspace(0.0, peak, n_bins - t1, dtype=np.float32)
+            elif kind == "wave":
+                freq = float(rng_blind.uniform(0.25, 0.75))
+                phase = float(rng_blind.uniform(0.0, 2.0 * np.pi))
+                amp = float(rng_blind.uniform(90.0, 140.0))
+                tb = np.arange(n_bins, dtype=np.float32)
+                s[2:, ch] = np.maximum(0.0, amp * (1.0 + np.sin(freq * tb[2:] + phase)))
+        return s
+
+    blind_tests = [
+        ("blind_01_3mod_pulses",           mk_blind_rand(25, 3, "pulse")),
+        ("blind_02_5mod_pulses",           mk_blind_rand(25, 5, "pulse")),
+        ("blind_03_4mod_ramps",            mk_blind_rand(25, 4, "ramp")),
+        ("blind_04_4mod_oscillations",     mk_blind_rand(25, 4, "wave")),
+        ("blind_05_6mod_mixed_storm",      np.maximum(mk_blind_rand(25, 3, "pulse"), mk_blind_rand(25, 3, "wave"))),
+        ("blind_06_bilateral_antiphase",   np.array([np.where(np.arange(D) == 2, 200.0*(tb%10<5), np.where(np.arange(D) == 27, 200.0*(tb%10>=5), np.where(np.arange(D) == 23, 160.0, 0.0))) for tb in range(25)], dtype=np.float32)),
+        ("blind_07_vnc_plus_visual_ramps", mk_blind_rand(25, 6, "ramp")),
+        ("blind_08_sparse_2mod_step",      mk_blind_rand(25, 2, "pulse")),
+        ("blind_09_dense_7mod_waves",      mk_blind_rand(25, 7, "wave")),
+        ("blind_10_long_1000ms_rollout",   np.maximum(mk_blind_rand(100, 4, "wave"), mk_blind_rand(100, 4, "pulse"))),
+    ]
+    blind_gt = []
+    for tname, stim in blind_tests:
+        gt_c, gt_h = rollout_139k_with_hubs(brain, in_L, in_R, rec_all, pos_L, pos_R, pos_H, stim)
+        blind_gt.append((tname, stim, gt_c, gt_h))
+
+    # 5. Evaluate BOTH dense baseline and the frozen winner ONCE on Original-10 AND Untouched-Blind-10!
     from semantic import compiled_wholebrain_2stage as m2
     dense_params = {
         "W_in_hub": m2.W_IN_HUB,
@@ -441,33 +519,20 @@ def main():
         "V_shunt": m2.V_SHUNT,
         "sat_cmd": m2.SAT_CMD,
     }
-    dense_base = eval_2stage_params(dense_params, m2.K_HALF, m2.N_HILL, m2.TAU_MS, unseen_gt)
-    print(f"\n  {'Model':24s} | {'Rules':>6s} | {'Compression':>11s} | {'Global r':>8s} | {'Global L2':>9s} | {'Mean Mod r':>10s} | {'Hub ZeroShot r':>14s}")
-    print("  " + "-" * 94)
-    print(f"  {'dense_lever2 (baseline)':24s} | {'8600':>6s} | {'1.0x':>11s} | {dense_base['global_r']:8.4f} | {dense_base['global_l2_pct']:8.2f}% | {dense_base['mean_mod_r']:10.4f} | {dense_base['hub_zeroshot_r']:14.4f}")
+    dense_orig = eval_2stage_params(dense_params, m2.K_HALF, m2.N_HILL, m2.TAU_MS, unseen_gt)
+    dense_blind = eval_2stage_params(dense_params, m2.K_HALF, m2.N_HILL, m2.TAU_MS, blind_gt)
+    win_orig = eval_2stage_params(win_params, k_half, n_hill, tau_ms, unseen_gt)
+    win_blind = eval_2stage_params(win_params, k_half, n_hill, tau_ms, blind_gt)
 
-    sweep_results = {}
-    best_model = None
-    best_cfg = None
-    for cname, cfg in configs:
-        p = fit_sparse_symbolic_2stage(D_in, Y_hub, Y_cmd, **cfg)
-        m = eval_2stage_params(p, k_half, n_hill, tau_ms, unseen_gt)
-        n_tot = p["counts"]["total_rules"]
-        comp = 8600.0 / max(n_tot, 1)
-        print(f"  {cname:24s} | {n_tot:6d} | {comp:10.1f}x | {m['global_r']:8.4f} | {m['global_l2_pct']:8.2f}% | {m['mean_mod_r']:10.4f} | {m['hub_zeroshot_r']:14.4f}", flush=True)
-        sweep_results[cname] = {"config": cfg, "counts": p["counts"], "compression_vs_dense": round(comp, 1), "metrics": m}
-        if cname == "symbolic_k4_5_3":
-            best_model = p
-            best_cfg = cname
-
-    # Pick the winner that achieves best balance of ultra-high sparsity AND matching/beating dense baseline!
-    winner_name = max(
-        sweep_results.keys(),
-        key=lambda k: sweep_results[k]["metrics"]["global_r"] - 0.00001 * sweep_results[k]["counts"]["total_rules"],
-    )
-    # Re-fit winner cleanly to export full human-readable symbolic rules!
-    win_params = fit_sparse_symbolic_2stage(D_in, Y_hub, Y_cmd, **sweep_results[winner_name]["config"])
-    win_metrics = sweep_results[winner_name]["metrics"]
+    n_win = win_params["counts"]["total_rules"]
+    comp_win = 8600.0 / max(n_win, 1)
+    print(f"\n  [STEP 2: Frozen Model Evaluation — Original-10 & Untouched Blind-10 (incl. 1,000 ms rollout)]")
+    print(f"  {'Model / Suite':38s} | {'Rules':>5s} | {'Global r':>8s} | {'Global L2':>9s} | {'Mean Mod r':>10s} | {'Hub r':>8s}")
+    print("  " + "-" * 92)
+    print(f"  {'dense_lever2   @ Original-10':38s} | {'8600':>5s} | {dense_orig['global_r']:8.4f} | {dense_orig['global_l2_pct']:8.2f}% | {dense_orig['mean_mod_r']:10.4f} | {dense_orig['hub_zeroshot_r']:8.4f}")
+    print(f"  {winner_name + ' @ Original-10':38s} | {n_win:5d} | {win_orig['global_r']:8.4f} | {win_orig['global_l2_pct']:8.2f}% | {win_orig['mean_mod_r']:10.4f} | {win_orig['hub_zeroshot_r']:8.4f}")
+    print(f"  {'dense_lever2   @ UNTOUCHED BLIND-10':38s} | {'8600':>5s} | {dense_blind['global_r']:8.4f} | {dense_blind['global_l2_pct']:8.2f}% | {dense_blind['mean_mod_r']:10.4f} | {dense_blind['hub_zeroshot_r']:8.4f}")
+    print(f"  {winner_name + ' @ UNTOUCHED BLIND-10':38s} | {n_win:5d} | {win_blind['global_r']:8.4f} | {win_blind['global_l2_pct']:8.2f}% | {win_blind['mean_mod_r']:10.4f} | {win_blind['hub_zeroshot_r']:8.4f}", flush=True)
 
     # Build human-readable symbolic rule tables!
     feat_names = (
@@ -499,14 +564,20 @@ def main():
         }
 
     out_payload = {
+        "selection_protocol": "Strict internal validation split (390 train / 80 val snapshots); zero contact with Original-10 or Untouched-Blind-10 during selection.",
         "dense_baseline": {
             "total_matrix_entries": 8600,
-            **dense_base,
+            **dense_blind,
+            "original_10": dense_orig,
+            "untouched_blind_10": dense_blind,
         },
-        "sparsity_sweep": sweep_results,
+        "internal_validation_sweep": val_sweep,
         "selected_symbolic_model": winner_name,
         "selected_counts": win_params["counts"],
-        "selected_metrics": win_metrics,
+        "compression_vs_dense": round(comp_win, 1),
+        "selected_metrics": win_blind,
+        "selected_metrics_original_10": win_orig,
+        "selected_metrics_untouched_blind_10": win_blind,
         "module_ids": mod_ids,
         "hub_names": hub_names,
         "named_hub_equations": named_hub_eqs,

@@ -1,0 +1,230 @@
+{
+  "n_seeds_spiking": 6,
+  "part12_multiregime_active_and_temporal": {
+    "pink_14port": {
+      "all_139k_counts": {
+        "r": 0.9771,
+        "l2_pct": 20.12
+      },
+      "active_ge1_counts": {
+        "n_neurons": 23647,
+        "r": 0.9455,
+        "l2_pct": 19.92,
+        "loo_spiking_r": 0.9374,
+        "loo_spiking_l2_pct": 22.23
+      },
+      "strong_ge5_counts": {
+        "n_neurons": 18604,
+        "r": 0.9344,
+        "l2_pct": 18.55,
+        "loo_spiking_r": 0.9169,
+        "loo_spiking_l2_pct": 21.79
+      },
+      "temporal_10ms_top256_neurons": {
+        "pooled_r": 0.8598,
+        "pooled_l2_pct": 14.83,
+        "loo_spiking_pooled_r": 0.8214,
+        "median_per_neuron_r": 0.923,
+        "median_per_neuron_loo_r": 0.7602
+      },
+      "temporal_10ms_top40_cell_types": {
+        "pooled_r": 0.9919,
+        "pooled_l2_pct": 12.63,
+        "loo_spiking_pooled_r": 0.9974,
+        "median_per_type_r": 0.9735,
+        "sample_types": [
+          "BM_InOm",
+          "JO-B",
+          "JO-E",
+          "LC12",
+          "KCg-m",
+          "LLPC2",
+          "MeTu1",
+          "lLN1_bc",
+          "LC16",
+          "JO-F"
+        ]
+      }
+    },
+    "multimodal_conflict": {
+      "all_139k_counts": {
+        "r": 0.983,
+        "l2_pct": 18.11
+      },
+      "active_ge1_counts": {
+        "n_neurons": 7530,
+        "r": 0.9655,
+        "l2_pct": 17.4,
+        "loo_spiking_r": 0.9663,
+        "loo_spiking_l2_pct": 17.61
+      },
+      "strong_ge5_counts": {
+        "n_neurons": 5703,
+        "r": 0.964,
+        "l2_pct": 15.55,
+        "loo_spiking_r": 0.9576,
+        "loo_spiking_l2_pct": 17.36
+      },
+      "temporal_10ms_top256_neurons": {
+        "pooled_r": 0.953,
+        "pooled_l2_pct": 14.04,
+        "loo_spiking_pooled_r": 0.911,
+        "median_per_neuron_r": 0.9656,
+        "median_per_neuron_loo_r": 0.8874
+      },
+      "temporal_10ms_top40_cell_types": {
+        "pooled_r": 0.9934,
+        "pooled_l2_pct": 11.14,
+        "loo_spiking_pooled_r": 0.9989,
+        "median_per_type_r": 0.9892,
+        "sample_types": [
+          "BM_InOm",
+          "LB3",
+          "lLN1_bc",
+          "claw_tpGRN",
+          "ORN_VA2",
+          "LC16",
+          "LPLC2",
+          "ORN_VM5d",
+          "KCg-m",
+          "LC6"
+        ]
+      }
+    },
+    "oscillating_switching": {
+      "all_139k_counts": {
+        "r": 0.9758,
+        "l2_pct": 20.94
+      },
+      "active_ge1_counts": {
+        "n_neurons": 18543,
+        "r": 0.9422,
+        "l2_pct": 20.7,
+        "loo_spiking_r": 0.9402,
+        "loo_spiking_l2_pct": 21.97
+      },
+      "strong_ge5_counts": {
+        "n_neurons": 14248,
+        "r": 0.93,
+        "l2_pct": 19.03,
+        "loo_spiking_r": 0.9194,
+        "loo_spiking_l2_pct": 21.5
+      },
+      "temporal_10ms_top256_neurons": {
+        "pooled_r": 0.8916,
+        "pooled_l2_pct": 15.43,
+        "loo_spiking_pooled_r": 0.8417,
+        "median_per_neuron_r": 0.9371,
+        "median_per_neuron_loo_r": 0.8017
+      },
+      "temporal_10ms_top40_cell_types": {
+        "pooled_r": 0.961,
+        "pooled_l2_pct": 18.74,
+        "loo_spiking_pooled_r": 0.9864,
+        "median_per_type_r": 0.9794,
+        "sample_types": [
+          "LC12",
+          "JO-B",
+          "MeTu1",
+          "LLPC2",
+          "LLPC3",
+          "LC18",
+          "lLN1_bc",
+          "LPC1",
+          "LLPC1",
+          "MeTu4a"
+        ]
+      }
+    }
+  },
+  "part3_random_internal_perturbations": {
+    "activations": {
+      "WED033": {
+        "n_stimulated": 14,
+        "n_downstream_active": 0,
+        "downstream_active_r": 0.0,
+        "downstream_active_l2_pct": 0.0,
+        "loo_spiking_r": 0.0
+      },
+      "CB1712": {
+        "n_stimulated": 12,
+        "n_downstream_active": 12,
+        "downstream_active_r": 0.996,
+        "downstream_active_l2_pct": 20.44,
+        "loo_spiking_r": 0.9833
+      },
+      "FB7G": {
+        "n_stimulated": 12,
+        "n_downstream_active": 0,
+        "downstream_active_r": 0.0,
+        "downstream_active_l2_pct": 0.0,
+        "loo_spiking_r": 0.0
+      },
+      "CB1078": {
+        "n_stimulated": 26,
+        "n_downstream_active": 360,
+        "downstream_active_r": 0.9819,
+        "downstream_active_l2_pct": 15.23,
+        "loo_spiking_r": 0.9901
+      }
+    },
+    "knockouts": {
+      "PFL1": {
+        "n_silenced": 14,
+        "n_active_ge1": 7545,
+        "active_ge1_r": 0.9613,
+        "active_ge1_l2_pct": 18.37,
+        "loo_spiking_r": 0.965
+      },
+      "FB3B": {
+        "n_silenced": 14,
+        "n_active_ge1": 7533,
+        "active_ge1_r": 0.9648,
+        "active_ge1_l2_pct": 17.54,
+        "loo_spiking_r": 0.9668
+      },
+      "AVLP232": {
+        "n_silenced": 15,
+        "n_active_ge1": 7534,
+        "active_ge1_r": 0.9667,
+        "active_ge1_l2_pct": 17.1,
+        "loo_spiking_r": 0.9668
+      },
+      "FS4B": {
+        "n_silenced": 27,
+        "n_active_ge1": 7532,
+        "active_ge1_r": 0.9656,
+        "active_ge1_l2_pct": 17.33,
+        "loo_spiking_r": 0.966
+      }
+    }
+  },
+  "part4_long_horizon_1000ms": {
+    "duration_ms": 1000,
+    "output_buses_20_1000ms": {
+      "r": 0.9888,
+      "l2_pct": 12.39,
+      "loo_spiking_r": 0.9918,
+      "loo_spiking_l2_pct": 9.15
+    },
+    "early_window_20_250ms": {
+      "r": 0.9854,
+      "l2_pct": 11.55
+    },
+    "late_window_750_1000ms": {
+      "r": 0.9884,
+      "l2_pct": 10.09
+    },
+    "single_neuron_1000ms_all_139k": {
+      "r": 0.9846,
+      "l2_pct": 16.82
+    },
+    "single_neuron_1000ms_active_ge2": {
+      "n_neurons": 22278,
+      "r": 0.9744,
+      "l2_pct": 16.57,
+      "loo_spiking_r": 0.9893
+    }
+  },
+  "elapsed_s": 31.79
+}

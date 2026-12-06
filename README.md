@@ -17,7 +17,11 @@
 | **[`symbolic`](symbolic_brain.py)** | 9 anatomical compartments (310 const) | No | **0.983** (14.0%) | **0.798** (52.9%) | ~5.5 ms (NumPy) |
 | **[`high_level_symbolic`](high_level_symbolic.py)** | 0 matrices; 3 brakes + 4 readouts (115 const) | No | **0.968** (19.1%) | **0.767** (52.7%) | ~2.1 ms (Python) |
 
-* **`full`** is a calibrated moment-closure approximation (Fokker-Planck + Campbell jump-diffusion) with zero per-neuron or readout-specific fitting: `r = 0.9822` across all 139,255 individual 250 ms spike counts (`92.1%` within 1 spike), `8/8` Shiu optogenetic assays (`r = 0.991`), and zero-shot transfer to a 15,000-neuron cortical E/I network (`r = 0.962`).
+* **`full`** is a calibrated moment-closure approximation (Fokker-Planck + Campbell jump-diffusion) with zero per-neuron or readout-specific fitting (`8/8` Shiu optogenetic assays `r = 0.991`; 15,000-neuron cortical transfer `r = 0.962`). Beyond pooled 4-bus benchmarks, [`scripts/audit_single_neuron_dynamics.py`](scripts/audit_single_neuron_dynamics.py) ([results](results/single_neuron_deep_audit.json)) audits single-cell dynamics directly against 6-seed 139,255-neuron spiking `shiu_sim.cpp`:
+  * **Active-only single-neuron counts (excluding silent `< 1` spike neurons):** `r = 0.942-0.966` (`17.4-20.7%` L2 across 3 regimes, `7,530-23,647` active neurons; matching/exceeding single-trial LOO spiking `0.937-0.966`, vs. `0.976-0.983` when silent zeros are included).
+  * **10 ms temporal trajectories:** median per-neuron `r = 0.923-0.966` on the top 256 active single neurons (vs. LOO `0.760-0.887`, pooled `r = 0.860-0.953`) and pooled `r = 0.961-0.993` (median `0.973-0.989`) across the top 40 distinct FlyWire cell types.
+  * **Arbitrary random internal perturbations (`seed = 2026`):** `r = 0.982-0.996` on downstream active neurons for excitatory activations (`CB1078`: 360 downstream active; inhibitory `WED033`/`FB7G` stay identically `0` on a silent brain) and `r = 0.961-0.967` across 4 random central silencing KOs (`PFL1`, `FB3B`, `AVLP232`, `FS4B`).
+  * **Long-horizon 1,000 ms rollout (4× longer):** output buses `r = 0.989` (`12.4%` L2) with zero drift between early `20-250 ms` (`r = 0.985`, `11.6%` L2) and late `750-1000 ms` (`r = 0.988`, `10.1%` L2); 1,000 ms active-only single-neuron counts (`22,278` neurons `>= 2` spikes): `r = 0.974` (`16.6%` L2).
 * **`distilled`**, **`symbolic`**, and **`high_level_symbolic`** are task-specific reduced-order controllers for the **14 pooled inputs -> 4 aggregate outputs** bus over 250 ms (not whole-brain or single-cell compressions). Across all 17 unseen active regimes, the hardest case is `fresh_sparse_microbursts` (full breakdown in [`results/benchmark_results.json`](results/benchmark_results.json)).
 
 ![Asymptotic convergence with neuropil count](assets/neuropil_scaling.png)
@@ -31,7 +35,7 @@
 
 ## Rung 4: Whole-Brain Semantic Brain ([`decoded_fly_brain.py`](decoded_fly_brain.py) & [`semantic/`](semantic/))
 
-[`decoded_fly_brain.py`](decoded_fly_brain.py) packages the Rung-4 decoded brain into **one standalone NumPy file (0 external files, 0 dense black-box matrices)** combining all 5 cognitive organs with **523 explicit named sparse rules** (`96` Dale's-law bilateral sensory-to-hub rules + `331` motor drive rules + `96` shunting veto rules; [`lever6_symbolic_arbiter_decompiler.py`](semantic/lever6_symbolic_arbiter_decompiler.py)). Dropping `93.9%` (`16.4×`) of the `8,600` dense ridge-regressed entries actually improves zero-shot generalisation across 10 unseen 250 ms multi-modal stress tests (`Global r = 0.8500` vs. `0.8310`, `Global L2 = 46.91%` vs. `47.97%`, `24-Hub zero-shot r = 0.8806`):
+[`decoded_fly_brain.py`](decoded_fly_brain.py) packages the Rung-4 decoded brain into **one standalone NumPy file (0 external files, 0 dense black-box matrices)** combining all 5 cognitive organs with **568 explicit named sparse rules** (`15.1×` sparser than the 8,600-entry dense baseline; [`lever6_symbolic_arbiter_decompiler.py`](semantic/lever6_symbolic_arbiter_decompiler.py)). Sparsity hyperparameters are selected strictly on an internal `390/80` train/validation split (zero test contact) and evaluated once frozen on a **brand-new untouched blind 10-test suite** (including a 1,000 ms rollout): **`Global r = 0.8929`**, **`Global L2 = 37.67%`**, `24-Hub r = 0.8100` (vs. dense 8,600-entry `r = 0.9179 / 33.48%` L2, `hub r = 0.7949`; on the original 10 tests: `r = 0.8471 / 46.94%` L2, `hub r = 0.8834` vs. dense `0.8310 / 47.97%`):
 
 | Cognitive Organ / Lever | Mechanistic Result (FlyWire-783) | Source |
 |---|---|---|
@@ -43,7 +47,7 @@
 | **6. Dark-Matter Illumination & Arena** | VNC ascending (`1,750n`) + central tomography (`22,118n`) + `295` coincidence AND-gate DNs illuminate **`98.78%` (`137,558 / 139,255`)** of the connectome (`220n / 0.16%` residual central dark matter). Passes `3/3` closed-loop learning + escape + CX homing trials in `0.35 s`. | [`organ5`](semantic/organ5_dark_matter_and_ascending.py), [`lever4`](semantic/lever4_conjunction_tomography.py), [`lever5`](semantic/lever5_multitrial_arena.py) |
 
 * **Verification tiers (do not conflate):** `98.78%` spans live spiking Swap-In (`8` circuits + `7,664n` simultaneous), direct causal perturbations/KOs (`25` modules, `21,898n` central tomography, `1,200+` DNs, `21,546n` optic surround KO), and organ/filter-class algorithmic laws (`77,370n` optic filter bank). `220` central neurons (`0.16%`) and `1,477` peripheral neurons (`1.06%`) remain unilluminated.
-* **Fidelity vs. abstraction trade-off:** Moving down the funnel trades quantitative single-cell fidelity for semantic readability. Against the 139,255-neuron spiking simulator, `FlyBrainODE(mode="full")` achieves `r = 0.992` (`10.6%` L2), live 10-organ Swap-In reaches `r = 0.879` (`43.8%` L2), and standalone [`decoded_fly_brain.py`](decoded_fly_brain.py) achieves **`r = 0.850` (`46.9%` L2)** globally (`24-hub r = 0.881`, `r = 0.90-0.93` on major tasks like visual pursuit, 8-module storms, and olfactory-looming conflict, but dropping to `r = 0.69-0.72` / `68-87%` L2 on dense 3-way VNC/auditory conflicts in [`lever6_symbolic_arbiter_results.json`](results/semantic/lever6_symbolic_arbiter_results.json)). [`decoded_fly_brain.py`](decoded_fly_brain.py) explicitly abstracts away single-cell micro-ablations and literal cell-by-cell organ wiring (e.g. using 1,000 random-projection KCs instead of the 5,177 FlyWire KC graph, and analytical `sin(err)` steering instead of 42 `PEN` + 16 `EPG` columns). Against a **real living fly**, the underlying Shiu et al. (2024) LIF simulator itself omits gap junctions, neuropeptides, compartmental dendritic ion channels, short-term plasticity, VNC motor CPGs, and male-specific circuits.
+* **Fidelity vs. abstraction trade-off:** Moving down the funnel trades quantitative single-cell fidelity for semantic readability. Against the 139,255-neuron spiking simulator, `FlyBrainODE(mode="full")` achieves `r = 0.992` (`10.6%` L2) on 4-bus rollouts and `r = 0.942-0.974` (`16.6-20.7%` L2) on active-only single neurons; live 10-organ Swap-In reaches `r = 0.879` (`43.8%` L2); and standalone [`decoded_fly_brain.py`](decoded_fly_brain.py) achieves **`r = 0.8929` (`37.67%` L2)** on the untouched blind 10-test suite and **`r = 0.8471` (`46.94%` L2)** on the original 10-test suite (dropping to `r = 0.69-0.72` / `68-87%` L2 on dense 3-way VNC/auditory conflicts in [`lever6_symbolic_arbiter_results.json`](results/semantic/lever6_symbolic_arbiter_results.json)). [`decoded_fly_brain.py`](decoded_fly_brain.py) explicitly abstracts away single-cell micro-ablations and literal cell-by-cell organ wiring (e.g. using 1,000 random-projection KCs instead of the 5,177 FlyWire KC graph, and analytical `sin(err)` steering instead of 42 `PEN` + 16 `EPG` columns). Against a **real living fly**, the underlying Shiu et al. (2024) LIF simulator itself omits gap junctions, neuropeptides, compartmental dendritic ion channels, short-term plasticity, VNC motor CPGs, and male-specific circuits.
 
 ## Quickstart
 
@@ -58,7 +62,7 @@ python3 scripts/reproduce_all.py --quick
 python3 scripts/reproduce_all.py
 
 # 3. Or run individual components directly
-python3 decoded_fly_brain.py                   # Single-file Rung-4 brain (523 named rules, ~30 ms)
+python3 decoded_fly_brain.py                   # Single-file Rung-4 brain (568 named rules, ~30 ms)
 python3 fly_brain.py --decompile DNp02         # Inspect any single neuron's ODE
 make lean && make conformance                  # 41 Lean 4.34.1 proofs + C++17/Python conformance bridge
 ```
@@ -70,7 +74,7 @@ make lean && make conformance                  # 41 Lean 4.34.1 proofs + C++17/P
 
 ## Repository Layout
 
-* [`decoded_fly_brain.py`](decoded_fly_brain.py) - **single-file zero-dense-matrix Rung-4 decoded brain** (all 5 organs + 523 explicit named symbolic rules for 24 central hubs & 50 bilateral commands, NumPy only, 0 external files).
+* [`decoded_fly_brain.py`](decoded_fly_brain.py) - **single-file zero-dense-matrix Rung-4 decoded brain** (all 5 organs + 568 explicit named symbolic rules for 24 central hubs & 50 bilateral commands, NumPy only, 0 external files).
 * [`high_level_symbolic.py`](high_level_symbolic.py), [`symbolic_brain.py`](symbolic_brain.py), [`fly_brain.py`](fly_brain.py) - Rung-2 standalone ODEs, unified Python API, `--verify`, and `--decompile`.
 * [`cpp/flybrain_ode.cpp`](cpp/flybrain_ode.cpp) & [`cpp/shiu_sim.cpp`](cpp/shiu_sim.cpp) - C++17 OpenMP full-graph ODE engine and reference spiking LIF simulator (with live Swap-In hooks).
 * [`functional/`](functional/) & [`semantic/`](semantic/) - Rung 3 self-scaling functional decompiler and Rung 4 cognitive organ + 6-lever pipelines.

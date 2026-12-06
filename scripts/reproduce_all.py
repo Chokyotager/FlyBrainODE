@@ -84,6 +84,7 @@ def main() -> None:
             run_step("Rung 2: Calibrate 4 universal constants (Train-14)", [PY, "scripts/calibrate_full.py"], steps_log)
             run_step("Rung 2: Re-distil compressed models & scaling sweep", [PY, "scripts/distill.py", "--scaling-sweep"], steps_log)
             run_step("Rung 2: Full independent benchmark suite", [PY, "scripts/benchmark.py"], steps_log)
+            run_step("Rung 2: Active-only, 10 ms temporal, cell-type, perturbation & 1,000 ms audit", [PY, "scripts/audit_single_neuron_dynamics.py"], steps_log)
 
         if do_r3:
             run_step("Rung 3: 5-stage self-scaling functional decompiler", [PY, "functional/run_rung3_decompiler.py"], steps_log)
