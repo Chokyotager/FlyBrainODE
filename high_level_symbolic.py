@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """High-Level Equation-Only Symbolic Reduction of the FlyWire-783 Connectome.
 
-Zero recurrent matrices, zero external files, pure Python + math (no NumPy required for `step()`!).
+Zero recurrent matrices, zero external files, pure Python scalar arithmetic in `_step_2ms()`.
 Every dynamical rule is written directly as explicit, readable equations (115 scalar constants):
   - 3 biological receptor saturation constants: K_bitter (hair-trigger), K_chem, K_mech_vis
   - 3 modality filter timescales + phasic onset gains: slow tonic chem, fast mech, phasic vis/body

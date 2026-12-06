@@ -66,7 +66,7 @@ Minimal Python API:
 ```python
 from fly_brain import FlyBrainODE
 
-brain = FlyBrainODE(mode="distilled")   # or mode="symbolic" or mode="exact"
+brain = FlyBrainODE(mode="distilled")   # or "high_level_symbolic", "symbolic", "exact"
 out = brain.run({"sugar": 100.0, "bitter": 0.0}, duration_ms=250.0)
 print(out["totals"])                    # {'desc_left': ..., 'desc_right': ..., 'motor': ..., 'endocrine': ...}
 ```
@@ -87,7 +87,7 @@ An $O(N)$ marginal-rate ODE cannot - and does not claim to - capture every regim
 
 * [`high_level_symbolic.py`](high_level_symbolic.py) - standalone zero-matrix equation-only ODE (115 explicit scalar terms, `r = 0.985` OOD, `r = 0.967` Fresh-8).
 * [`symbolic_brain.py`](symbolic_brain.py) - standalone 9-compartment anatomical Dale's-law ODE (`r = 0.983` Fresh-8, `r = 0.993` OOD, NumPy only, zero external files).
-* [`fly_brain.py`](fly_brain.py) - unified Python interface (`exact`, `distilled`, `symbolic`), pure-NumPy solver, `--verify`, and `--decompile`.
+* [`fly_brain.py`](fly_brain.py) - unified Python interface (`exact`, `distilled`, `symbolic`, `high_level_symbolic`), pure-NumPy solver, `--verify`, and `--decompile`.
 * [`cpp/flybrain_ode.cpp`](cpp/flybrain_ode.cpp) - C++17 OpenMP whole-brain ODE engine (`~87 ms` / 250 ms).
 * [`cpp/shiu_sim.cpp`](cpp/shiu_sim.cpp) - reference spiking LIF simulator for parity benchmarking.
 * [`params/distilled_30neuropils.json`](params/distilled_30neuropils.json) - plain human-inspectable weights for the 30-neuropil ODE.

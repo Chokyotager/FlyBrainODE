@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""FlyBrainODE — Zero-Spiking Continuous-Time ODE Reduction of the FlyWire-783 Drosophila LIF Connectome.
+"""FlyBrainODE - Zero-Spiking Continuous-Time ODE Reduction of the FlyWire-783 Drosophila LIF Connectome.
 
-Three transparent, zero-spiking continuous-time ODE scales in one clean Python module:
+Four transparent, zero-spiking continuous-time ODE scales in one clean Python interface:
   1. `mode="exact"` (default):
        Full 139,255-neuron, 2,753,584-synapse analytical Brunel-Sergi (2003) + Campbell
        Poisson-overlap jump-diffusion ODE with ONLY 4 universal dimensionless constants
@@ -9,10 +9,13 @@ Three transparent, zero-spiking continuous-time ODE scales in one clean Python m
        pure NumPy/SciPy (`backend="numpy"`) or via optional C++ OpenMP accelerator (`cpp/flybrain_ode.so`).
   2. `mode="distilled"`:
        30 named Dale's-law neuropils (20 E + 10 I) loaded from plain JSON (`params/distilled_30neuropils.json`,
-       no `.npz` connectome required, ~5.7 ms pure NumPy).
+       no `.npz` connectome required, ~6 ms pure NumPy).
   3. `mode="symbolic"`:
-       9 named anatomical Dale's-law compartments (6 E + 3 I) inline in pure Python/NumPy
-       (zero external files, ~2 ms, unseen Fresh-8 r = 0.983, OOD r = 0.993).
+       9 named anatomical Dale's-law compartments (6 E + 3 I) in standalone `symbolic_brain.py`
+       (zero external files, ~5 ms, unseen Fresh-8 r = 0.983, OOD r = 0.993).
+  4. `mode="high_level_symbolic"`:
+       Zero-matrix, equation-only ODE in standalone `high_level_symbolic.py`
+       (115 explicit scalar terms, ~2-3 ms, unseen OOD r = 0.985, Fresh-8 r = 0.967).
 
 Quick CLI:
   python3 fly_brain.py --verify
