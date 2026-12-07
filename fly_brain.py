@@ -35,14 +35,14 @@ from typing import Dict, List, Optional, Sequence, Tuple, Union
 import numpy as np
 import scipy.sparse as sp
 
-from symbolic_brain import (
+from models.symbolic_brain import (
     PORT_NAMES,
     RO_NAMES,
     SYMBOLIC_PARAMS,
     SymbolicFlyBrain,
     classify_behaviour as _classify_behaviour,
 )
-from high_level_symbolic import HighLevelSymbolicBrain
+from models.high_level_symbolic import HighLevelSymbolicBrain
 
 REPO_ROOT = Path(__file__).resolve().parent
 
@@ -213,7 +213,7 @@ def _default_cpp_so() -> Path:
 
 
 def _default_distilled_json() -> Path:
-    return REPO_ROOT / "params" / "distilled_30neuropils.json"
+    return REPO_ROOT / "models" / "distilled_30neuropils.json"
 
 
 def build_semantic_ports(meta: Dict[str, np.ndarray]) -> Tuple[Dict[str, np.ndarray], Dict[str, np.ndarray]]:

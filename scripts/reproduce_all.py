@@ -65,9 +65,9 @@ def main() -> None:
     if args.quick:
         run_step("Rung-2 zero-connectome self-test", [PY, "fly_brain.py", "--verify"], steps_log)
         run_step("Single-file Rung-4 decoded brain self-test", [PY, "decoded_fly_brain.py"], steps_log)
-        run_step("Strictly blind compiled brain self-test", [PY, "blind_decompiler/blind_compiled_brain.py"], steps_log)
-        run_step("Static blindness audit (9 discovery + compiled files)", [PY, "blind_decompiler/verify_blindness.py"], steps_log)
-        run_step("3-trial embodied cognitive arena", [PY, "semantic/lever5_multitrial_arena.py"], steps_log)
+        run_step("Strictly blind compiled brain self-test", [PY, "decompilers/blind/blind_compiled_brain.py"], steps_log)
+        run_step("Static blindness audit (9 discovery + compiled files)", [PY, "decompilers/blind/verify_blindness.py"], steps_log)
+        run_step("3-trial embodied cognitive arena", [PY, "decompilers/semantic/lever5_multitrial_arena.py"], steps_log)
         run_step("Lean 4.34.1 verification (41 theorems)", [PY, "lean/verify_lean.py"], steps_log)
         run_step("Executable-to-Lean conformance bridge", [PY, "lean/check_conformance.py"], steps_log)
     else:
@@ -89,18 +89,18 @@ def main() -> None:
             run_step("Rung 2: Active-only, 10 ms temporal, cell-type, perturbation & 1,000 ms audit", [PY, "scripts/audit_single_neuron_dynamics.py"], steps_log)
 
         if do_r3:
-            run_step("Rung 3: 5-stage self-scaling functional decompiler", [PY, "functional/run_rung3_decompiler.py"], steps_log)
-            run_step("Rung 3: Canonical causal backbones", [PY, "functional/causal_backbone.py"], steps_log)
-            run_step("Rung 3: Canonical live spiking Swap-In (4/4)", [PY, "functional/swap_in_verify.py"], steps_log)
-            run_step("Rung 3: CX vector steering & 7-drive arbitration", [PY, "functional/cx_and_arbitration.py"], steps_log)
-            run_step("Rung 3: 6-module functional brain & 2D arena", [PY, "functional/functional_brain.py"], steps_log)
-            run_step("Rung 3: 5-second closed-loop 2D arena", [PY, "functional/closed_loop_arena.py"], steps_log)
+            run_step("Rung 3: 5-stage self-scaling functional decompiler", [PY, "decompilers/functional/run_rung3_decompiler.py"], steps_log)
+            run_step("Rung 3: Canonical causal backbones", [PY, "decompilers/functional/causal_backbone.py"], steps_log)
+            run_step("Rung 3: Canonical live spiking Swap-In (4/4)", [PY, "decompilers/functional/swap_in_verify.py"], steps_log)
+            run_step("Rung 3: CX vector steering & 7-drive arbitration", [PY, "decompilers/functional/cx_and_arbitration.py"], steps_log)
+            run_step("Rung 3: 6-module functional brain & 2D arena", [PY, "decompilers/functional/functional_brain.py"], steps_log)
+            run_step("Rung 3: 5-second closed-loop 2D arena", [PY, "decompilers/functional/closed_loop_arena.py"], steps_log)
 
         if do_r4:
-            run_step("Rung 4: Cognitive organs 1-6 & levers 1-5", [PY, "semantic/run_rung4_semantic.py"], steps_log)
-            run_step("Rung 4: Lever 6 symbolic arbiter & regenerate decoded_fly_brain.py", [PY, "semantic/lever6_symbolic_arbiter_decompiler.py"], steps_log)
+            run_step("Rung 4: Cognitive organs 1-6 & levers 1-5", [PY, "decompilers/semantic/run_rung4_semantic.py"], steps_log)
+            run_step("Rung 4: Lever 6 symbolic arbiter & regenerate decoded_fly_brain.py", [PY, "decompilers/semantic/lever6_symbolic_arbiter_decompiler.py"], steps_log)
             run_step("Rung 4: Self-test regenerated decoded_fly_brain.py", [PY, "decoded_fly_brain.py"], steps_log)
-            run_step("Blind Decompiler: 6-stage zero-label discovery, live Swap-In & compiler", [PY, "blind_decompiler/run_blind_decompiler.py"], steps_log)
+            run_step("Blind Decompiler: 6-stage zero-label discovery, live Swap-In & compiler", [PY, "decompilers/blind/run_blind_decompiler.py"], steps_log)
 
         if do_lean:
             run_step("Lean 4.34.1 verification (41 theorems)", [PY, "lean/verify_lean.py"], steps_log)

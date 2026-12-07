@@ -23,10 +23,10 @@ verify:
 
 semantic:
 	$(PYTHON) decoded_fly_brain.py
-	$(PYTHON) semantic/lever5_multitrial_arena.py
+	$(PYTHON) decompilers/semantic/lever5_multitrial_arena.py
 
 blind: build
-	$(PYTHON) blind_decompiler/run_blind_decompiler.py
+	$(PYTHON) decompilers/blind/run_blind_decompiler.py
 
 benchmark: build
 	$(PYTHON) scripts/benchmark.py
