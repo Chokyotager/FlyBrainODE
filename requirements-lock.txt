@@ -1,3 +1,5 @@
-# Exact Python environment used to generate results/benchmark_results.json (Python 3.12.16)
+# Exact Python environment used to generate results/benchmark_results.json & results/blind/*
 numpy==2.5.4
 scipy==1.18.1
+networkx==3.7
+sympy==1.14.0

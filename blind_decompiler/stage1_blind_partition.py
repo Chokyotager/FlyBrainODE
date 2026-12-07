@@ -112,7 +112,8 @@ def discover_boundary_ports(oracle: BlindConnectomeOracle, n_in_ports: int = 36)
     rn = np.sqrt(np.asarray(M_in.multiply(M_in).sum(axis=1)).ravel()) + 1e-9
     M_in_n = sp.diags(1.0 / rn) @ M_in
     k_svd = min(64, M_in_n.shape[0] - 2)
-    u, s, _ = svds(M_in_n, k=k_svd)
+    v0_det = np.random.default_rng(42).standard_normal(min(M_in_n.shape))
+    u, s, _ = svds(M_in_n, k=k_svd, v0=v0_det)
     emb = (u[:, ::-1] * s[::-1][None, :]).astype(np.float32)
 
     # Drop zero-projection rows into a separate k-means or keep unit-norm active rows

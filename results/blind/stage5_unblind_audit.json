@@ -39,7 +39,7 @@
           "pct": 50.0
         }
       ],
-      "gp_ode": "(0.545*u + 1.43)*Max(0, -sin(x - 3.045))",
+      "gp_ode": "1.008*(u + (Abs(x) + 0.15)*sin(x))/(Abs(x) + 0.15)",
       "novel_candidate": false
     },
     {
@@ -76,7 +76,7 @@
           "pct": 100.0
         }
       ],
-      "gp_ode": "0.514*tanh(u)/((Abs(u) + 0.15)*(Abs(0.234550985613581*x - 0.304287919207197) + 0.15))",
+      "gp_ode": "(0.943*u*(Abs(x + 1.42) + 0.15) + 5.348*cos(0.88*x - 1.584))/(Abs(x + 1.42) + 0.15)",
       "novel_candidate": true
     },
     {
@@ -143,7 +143,7 @@
           "pct": 100.0
         }
       ],
-      "gp_ode": "1.299*Max(0, 0.351*u + sin(x + 0.465) - 0.353)",
+      "gp_ode": "(1.166*u + (1.044*sin(x + 0.286) - 0.3372)*(Abs(x) + 0.15))/(Abs(x) + 0.15)",
       "novel_candidate": true
     },
     {
@@ -257,7 +257,7 @@
           "pct": 100.0
         }
       ],
-      "gp_ode": "0.661*cos(1.052*x - 1.499)",
+      "gp_ode": "3.291*u*(sin(1.631*x) + 1.006)",
       "novel_candidate": true
     },
     {
@@ -440,7 +440,7 @@
           "pct": 6.2
         }
       ],
-      "gp_law": "-((1.707*tanh(u0 + 0.665) - 2.237)*(Max(0, 2.172*u0 + 0.372) + 1.0) + 1.707)/(Max(0, 2.172*u0 + 0.372) + 1.0)",
+      "gp_law": "0.133*u0 - 0.133*(0.075*u1 - 1.401)/(Abs(u0 + 0.249/(Abs(u0) + 0.15)) + 0.15) - 0.096",
       "is_textbook_mb_apl_kc": true,
       "novel_candidate": false
     },
@@ -533,7 +533,7 @@
           "pct": 5.0
         }
       ],
-      "gp_law": "u0*(0.122*Abs(u0 - 0.211) + 0.1498)/(Abs(u0 - 0.211) + 0.15)",
+      "gp_law": "u0*(u0*(0.2138*Abs(u0) + 0.006163) + 1.174)/(5.202*Abs(u0) + 0.15)",
       "is_textbook_mb_apl_kc": true,
       "novel_candidate": false
     },
@@ -636,7 +636,7 @@
           "pct": 1.2
         }
       ],
-      "gp_law": "0.032*u0**2 + 0.005",
+      "gp_law": "0.03147*u0**2 + 0.011*u1 - 0.006",
       "is_textbook_mb_apl_kc": false,
       "novel_candidate": true
     },
@@ -887,8 +887,8 @@
           "pct": 10.0
         }
       ],
-      "gp_readout_node_type": "PEN_b/PEN2",
-      "gp_phase_law": "0.796 - 0.702*cos(phi + 0.089)",
+      "gp_readout_node_type": "ExR8",
+      "gp_phase_law": "0.537*cx + 0.493",
       "is_textbook_central_complex": true
     },
     {
@@ -981,7 +981,7 @@
         }
       ],
       "gp_readout_node_type": "Pm03",
-      "gp_phase_law": "-0.001 + 4.248*exp(-(15.0*Abs(phi - 1.084) + 2.25)/(Abs(phi) + 0.15*Abs(phi - 1.084) + 0.0225))",
+      "gp_phase_law": "3.155*Max(0, cx + cy + sin(cx) - 1.896)",
       "is_textbook_central_complex": false
     },
     {
@@ -1435,55 +1435,45 @@
     },
     {
       "id": "MOD_01",
-      "lesion_drop_pct": 90.4,
-      "direct_1hop_frac": 0.003,
+      "lesion_drop_pct": 92.3,
+      "direct_1hop_frac": 0.005,
       "in_classes": [
-        {
-          "label": "optic_lobe_intrinsic",
-          "count": 379,
-          "pct": 46.7
-        },
-        {
-          "label": "visual",
-          "count": 348,
-          "pct": 42.9
-        },
         {
           "label": "AN",
           "count": 79,
-          "pct": 9.7
+          "pct": 95.2
+        },
+        {
+          "label": "",
+          "count": 4,
+          "pct": 4.8
         }
       ],
       "in_types": [
         {
-          "label": "L4",
-          "count": 350,
-          "pct": 43.1
-        },
-        {
-          "label": "R1-6",
-          "count": 319,
-          "pct": 39.3
-        },
-        {
-          "label": "R8",
-          "count": 26,
-          "pct": 3.2
-        },
-        {
           "label": "",
           "count": 10,
-          "pct": 1.2
+          "pct": 12.0
+        },
+        {
+          "label": "AN_GNG_178",
+          "count": 6,
+          "pct": 7.2
+        },
+        {
+          "label": "AN_GNG_163",
+          "count": 5,
+          "pct": 6.0
+        },
+        {
+          "label": "AN_GNG_181",
+          "count": 4,
+          "pct": 4.8
         }
       ],
       "interior_types": [
         {
-          "label": "SMP177",
-          "count": 2,
-          "pct": 5.7
-        },
-        {
-          "label": "CRE011",
+          "label": "DNg100",
           "count": 2,
           "pct": 5.7
         },
@@ -1493,7 +1483,12 @@
           "pct": 5.7
         },
         {
-          "label": "SMP108",
+          "label": "CB0655",
+          "count": 2,
+          "pct": 5.7
+        },
+        {
+          "label": "SMP177",
           "count": 2,
           "pct": 5.7
         }
@@ -1501,8 +1496,8 @@
       "out_super_classes": [
         {
           "label": "central",
-          "count": 10,
-          "pct": 40.0
+          "count": 11,
+          "pct": 44.0
         },
         {
           "label": "visual_centrifugal",
@@ -1527,7 +1522,130 @@
           "pct": 12.0
         },
         {
+          "label": "SIP087",
+          "count": 2,
+          "pct": 8.0
+        },
+        {
           "label": "OA-AL2i1",
+          "count": 2,
+          "pct": 8.0
+        }
+      ],
+      "live_spiking_swapin_r2": {
+        "intact_mean_hz": 35.32,
+        "lesion_mean_hz": 3.83,
+        "swap_mean_hz": 42.33,
+        "lesion_drop_pct": 89.1,
+        "lesion_rmse_hz": 49.22,
+        "swap_rmse_hz": 17.11,
+        "rmse_recovery_pct": 65.2,
+        "rate_recovery_pct": 77.7,
+        "lesion_temporal_r": 0.6916,
+        "swap_temporal_r": 0.9238,
+        "per_waveform_rmse": [
+          14.11,
+          12.6,
+          14.31,
+          24.65
+        ]
+      }
+    },
+    {
+      "id": "MOD_02",
+      "lesion_drop_pct": 73.9,
+      "direct_1hop_frac": 0.015,
+      "in_classes": [
+        {
+          "label": "optic_lobe_intrinsic",
+          "count": 379,
+          "pct": 52.0
+        },
+        {
+          "label": "visual",
+          "count": 348,
+          "pct": 47.7
+        },
+        {
+          "label": "",
+          "count": 2,
+          "pct": 0.3
+        }
+      ],
+      "in_types": [
+        {
+          "label": "L4",
+          "count": 350,
+          "pct": 48.0
+        },
+        {
+          "label": "R1-6",
+          "count": 319,
+          "pct": 43.8
+        },
+        {
+          "label": "R8",
+          "count": 26,
+          "pct": 3.6
+        },
+        {
+          "label": "L2",
+          "count": 7,
+          "pct": 1.0
+        }
+      ],
+      "interior_types": [
+        {
+          "label": "PS019",
+          "count": 4,
+          "pct": 2.7
+        },
+        {
+          "label": "OA-AL2b2",
+          "count": 4,
+          "pct": 2.7
+        },
+        {
+          "label": "MTe47",
+          "count": 3,
+          "pct": 2.0
+        },
+        {
+          "label": "CB1202",
+          "count": 3,
+          "pct": 2.0
+        }
+      ],
+      "out_super_classes": [
+        {
+          "label": "optic",
+          "count": 8,
+          "pct": 32.0
+        },
+        {
+          "label": "motor",
+          "count": 6,
+          "pct": 24.0
+        },
+        {
+          "label": "central",
+          "count": 4,
+          "pct": 16.0
+        }
+      ],
+      "out_types": [
+        {
+          "label": "Lai",
+          "count": 7,
+          "pct": 28.0
+        },
+        {
+          "label": "OA-AL2i1",
+          "count": 2,
+          "pct": 8.0
+        },
+        {
+          "label": "CB0706",
           "count": 2,
           "pct": 8.0
         },
@@ -1538,87 +1656,193 @@
         }
       ],
       "live_spiking_swapin_r2": {
-        "intact_mean_hz": 43.65,
-        "lesion_mean_hz": 7.25,
-        "swap_mean_hz": 29.05,
-        "lesion_drop_pct": 83.4,
-        "lesion_rmse_hz": 49.27,
-        "swap_rmse_hz": 22.98,
-        "rmse_recovery_pct": 53.4,
-        "rate_recovery_pct": 59.9,
-        "lesion_temporal_r": 0.7573,
-        "swap_temporal_r": 0.8915,
+        "intact_mean_hz": 29.5,
+        "lesion_mean_hz": 13.18,
+        "swap_mean_hz": 23.3,
+        "lesion_drop_pct": 55.3,
+        "lesion_rmse_hz": 23.66,
+        "swap_rmse_hz": 13.0,
+        "rmse_recovery_pct": 45.1,
+        "rate_recovery_pct": 62.0,
+        "lesion_temporal_r": 0.741,
+        "swap_temporal_r": 0.872,
         "per_waveform_rmse": [
-          25.0,
-          19.37,
-          18.93,
-          27.47
+          19.63,
+          10.65,
+          6.63,
+          11.54
         ]
       }
     },
     {
-      "id": "MOD_02",
-      "lesion_drop_pct": 90.1,
-      "direct_1hop_frac": 0.0,
+      "id": "MOD_03",
+      "lesion_drop_pct": 28.7,
+      "direct_1hop_frac": 0.076,
       "in_classes": [
         {
-          "label": "olfactory",
-          "count": 304,
-          "pct": 89.7
+          "label": "AN",
+          "count": 214,
+          "pct": 50.4
         },
         {
-          "label": "ALLN",
-          "count": 23,
-          "pct": 6.8
+          "label": "",
+          "count": 160,
+          "pct": 37.6
         },
         {
-          "label": "ALPN",
-          "count": 6,
-          "pct": 1.8
+          "label": "optic_lobe_intrinsic",
+          "count": 24,
+          "pct": 5.6
         }
       ],
       "in_types": [
         {
-          "label": "ORN_DA1",
-          "count": 77,
-          "pct": 22.7
-        },
-        {
-          "label": "ORN_VA6",
+          "label": "",
           "count": 42,
-          "pct": 12.4
+          "pct": 9.9
         },
         {
-          "label": "ORN_VL2a",
-          "count": 38,
-          "pct": 11.2
-        },
-        {
-          "label": "ORN_DM6",
+          "label": "CB1479",
           "count": 14,
-          "pct": 4.1
+          "pct": 3.3
+        },
+        {
+          "label": "AN_IPS_GNG_6",
+          "count": 9,
+          "pct": 2.1
+        },
+        {
+          "label": "AN_GNG_175",
+          "count": 8,
+          "pct": 1.9
+        }
+      ],
+      "interior_types": [
+        {
+          "label": "CB1138",
+          "count": 4,
+          "pct": 2.7
+        },
+        {
+          "label": "CB1464",
+          "count": 3,
+          "pct": 2.0
+        },
+        {
+          "label": "LPT23",
+          "count": 3,
+          "pct": 2.0
+        },
+        {
+          "label": "PS052",
+          "count": 3,
+          "pct": 2.0
+        }
+      ],
+      "out_super_classes": [
+        {
+          "label": "descending",
+          "count": 16,
+          "pct": 66.7
+        },
+        {
+          "label": "motor",
+          "count": 5,
+          "pct": 20.8
+        },
+        {
+          "label": "central",
+          "count": 2,
+          "pct": 8.3
+        }
+      ],
+      "out_types": [
+        {
+          "label": "DNg26",
+          "count": 3,
+          "pct": 12.5
+        },
+        {
+          "label": "DNp19",
+          "count": 2,
+          "pct": 8.3
+        },
+        {
+          "label": "DNge140",
+          "count": 2,
+          "pct": 8.3
+        },
+        {
+          "label": "CB0017",
+          "count": 2,
+          "pct": 8.3
+        }
+      ],
+      "live_spiking_swapin_r2": null
+    },
+    {
+      "id": "MOD_04",
+      "lesion_drop_pct": 66.3,
+      "direct_1hop_frac": 0.023,
+      "in_classes": [
+        {
+          "label": "AN",
+          "count": 115,
+          "pct": 60.8
+        },
+        {
+          "label": "",
+          "count": 55,
+          "pct": 29.1
+        },
+        {
+          "label": "optic_lobe_intrinsic",
+          "count": 11,
+          "pct": 5.8
+        }
+      ],
+      "in_types": [
+        {
+          "label": "AN_IPS_GNG_7",
+          "count": 8,
+          "pct": 4.2
+        },
+        {
+          "label": "AN_GNG_SAD_33",
+          "count": 6,
+          "pct": 3.2
+        },
+        {
+          "label": "AN_GNG_VES_4",
+          "count": 5,
+          "pct": 2.6
+        },
+        {
+          "label": "AN_IPS_LAL_1",
+          "count": 4,
+          "pct": 2.1
         }
       ],
       "interior_types": [
         {
           "label": "lLN1_bc",
-          "count": 12,
-          "pct": 34.3
+          "count": 11,
+          "pct": 7.3
         },
         {
-          "label": "v2LN30",
-          "count": 2,
-          "pct": 5.7
+          "label": "PEN_b/PEN2",
+          "count": 5,
+          "pct": 3.3
         },
         {
-          "label": "SMP177",
-          "count": 2,
-          "pct": 5.7
+          "label": "EPG",
+          "count": 5,
+          "pct": 3.3
         },
         {
-          "label": "CRE011",
-          "count": 2,
-          "pct": 5.7
+          "label": "LAL030b",
+          "count": 4,
+          "pct": 2.7
         }
       ],
       "out_super_classes": [
@@ -1629,210 +1853,13 @@
         },
         {
           "label": "descending",
-          "count": 12,
-          "pct": 48.0
-        }
-      ],
-      "out_types": [
-        {
-          "label": "lLN1_bc",
-          "count": 3,
-          "pct": 12.0
-        },
-        {
-          "label": "DNge037",
-          "count": 2,
-          "pct": 8.0
-        },
-        {
-          "label": "SIP087",
-          "count": 2,
-          "pct": 8.0
-        },
-        {
-          "label": "PPL107",
-          "count": 2,
-          "pct": 8.0
-        }
-      ],
-      "live_spiking_swapin_r2": null
-    },
-    {
-      "id": "MOD_03",
-      "lesion_drop_pct": 53.7,
-      "direct_1hop_frac": 0.069,
-      "in_classes": [
-        {
-          "label": "AN",
-          "count": 85,
-          "pct": 82.5
-        },
-        {
-          "label": "",
-          "count": 12,
-          "pct": 11.7
-        },
-        {
-          "label": "mechanosensory",
-          "count": 2,
-          "pct": 1.9
-        }
-      ],
-      "in_types": [
-        {
-          "label": "",
-          "count": 8,
-          "pct": 7.8
-        },
-        {
-          "label": "cL03",
-          "count": 3,
-          "pct": 2.9
-        },
-        {
-          "label": "AN_GNG_165",
-          "count": 3,
-          "pct": 2.9
-        },
-        {
-          "label": "AN_GNG_22",
-          "count": 2,
-          "pct": 1.9
-        }
-      ],
-      "interior_types": [
-        {
-          "label": "CB2580",
-          "count": 3,
-          "pct": 2.0
-        },
-        {
-          "label": "CB0553",
-          "count": 2,
-          "pct": 1.3
-        },
-        {
-          "label": "CB0824",
-          "count": 2,
-          "pct": 1.3
-        },
-        {
-          "label": "DNge036",
-          "count": 2,
-          "pct": 1.3
-        }
-      ],
-      "out_super_classes": [
-        {
-          "label": "descending",
-          "count": 11,
-          "pct": 57.9
+          "count": 9,
+          "pct": 36.0
         },
         {
           "label": "motor",
-          "count": 8,
-          "pct": 42.1
-        }
-      ],
-      "out_types": [
-        {
-          "label": "CB0871",
           "count": 2,
-          "pct": 10.5
-        },
-        {
-          "label": "DNge037",
-          "count": 1,
-          "pct": 5.3
-        },
-        {
-          "label": "DNge125",
-          "count": 1,
-          "pct": 5.3
-        },
-        {
-          "label": "CB0703",
-          "count": 1,
-          "pct": 5.3
-        }
-      ],
-      "live_spiking_swapin_r2": null
-    },
-    {
-      "id": "MOD_04",
-      "lesion_drop_pct": 72.3,
-      "direct_1hop_frac": 0.019,
-      "in_classes": [
-        {
-          "label": "AN",
-          "count": 115,
-          "pct": 44.2
-        },
-        {
-          "label": "olfactory",
-          "count": 71,
-          "pct": 27.3
-        },
-        {
-          "label": "",
-          "count": 55,
-          "pct": 21.2
-        }
-      ],
-      "in_types": [
-        {
-          "label": "ORN_VM4",
-          "count": 57,
-          "pct": 21.9
-        },
-        {
-          "label": "ORN_VL1",
-          "count": 14,
-          "pct": 5.4
-        },
-        {
-          "label": "AN_IPS_GNG_7",
-          "count": 8,
-          "pct": 3.1
-        },
-        {
-          "label": "AN_GNG_SAD_33",
-          "count": 6,
-          "pct": 2.3
-        }
-      ],
-      "interior_types": [
-        {
-          "label": "lLN2X12",
-          "count": 9,
-          "pct": 6.0
-        },
-        {
-          "label": "lLN1_bc",
-          "count": 7,
-          "pct": 4.7
-        },
-        {
-          "label": "lLN2X10",
-          "count": 4,
-          "pct": 2.7
-        },
-        {
-          "label": "LAL144b",
-          "count": 4,
-          "pct": 2.7
-        }
-      ],
-      "out_super_classes": [
-        {
-          "label": "central",
-          "count": 16,
-          "pct": 64.0
-        },
-        {
-          "label": "descending",
-          "count": 9,
-          "pct": 36.0
+          "pct": 8.0
         }
       ],
       "out_types": [
@@ -1847,12 +1874,12 @@
           "pct": 8.0
         },
         {
-          "label": "PPL107",
+          "label": "lLN1_bc",
           "count": 2,
           "pct": 8.0
         },
         {
-          "label": "OA-VUMa6",
+          "label": "DNb05",
           "count": 2,
           "pct": 8.0
         }
@@ -1958,27 +1985,414 @@
           "pct": 8.0
         }
       ],
-      "live_spiking_swapin_r2": {
-        "intact_mean_hz": 38.5,
-        "lesion_mean_hz": 15.6,
-        "swap_mean_hz": 31.82,
-        "lesion_drop_pct": 59.5,
-        "lesion_rmse_hz": 30.95,
-        "swap_rmse_hz": 14.59,
-        "rmse_recovery_pct": 52.9,
-        "rate_recovery_pct": 70.8,
-        "lesion_temporal_r": 0.8272,
-        "swap_temporal_r": 0.8928,
-        "per_waveform_rmse": [
-          21.12,
-          13.46,
-          7.13,
-          13.16
-        ]
-      }
+      "live_spiking_swapin_r2": null
     },
     {
       "id": "MOD_06",
+      "lesion_drop_pct": 79.8,
+      "direct_1hop_frac": 0.026,
+      "in_classes": [
+        {
+          "label": "AN",
+          "count": 116,
+          "pct": 76.3
+        },
+        {
+          "label": "",
+          "count": 25,
+          "pct": 16.4
+        },
+        {
+          "label": "optic_lobe_intrinsic",
+          "count": 5,
+          "pct": 3.3
+        }
+      ],
+      "in_types": [
+        {
+          "label": "",
+          "count": 11,
+          "pct": 7.2
+        },
+        {
+          "label": "AN_IPS_GNG_7",
+          "count": 4,
+          "pct": 2.6
+        },
+        {
+          "label": "CB1469",
+          "count": 3,
+          "pct": 2.0
+        },
+        {
+          "label": "AN_GNG_VES_7",
+          "count": 3,
+          "pct": 2.0
+        }
+      ],
+      "interior_types": [
+        {
+          "label": "LAL185",
+          "count": 3,
+          "pct": 2.0
+        },
+        {
+          "label": "CRE103a",
+          "count": 3,
+          "pct": 2.0
+        },
+        {
+          "label": "SMP177",
+          "count": 2,
+          "pct": 1.3
+        },
+        {
+          "label": "CRE011",
+          "count": 2,
+          "pct": 1.3
+        }
+      ],
+      "out_super_classes": [
+        {
+          "label": "central",
+          "count": 15,
+          "pct": 60.0
+        },
+        {
+          "label": "descending",
+          "count": 7,
+          "pct": 28.0
+        },
+        {
+          "label": "motor",
+          "count": 2,
+          "pct": 8.0
+        }
+      ],
+      "out_types": [
+        {
+          "label": "SIP087",
+          "count": 2,
+          "pct": 8.0
+        },
+        {
+          "label": "PPL107",
+          "count": 2,
+          "pct": 8.0
+        },
+        {
+          "label": "OA-VUMa1",
+          "count": 2,
+          "pct": 8.0
+        },
+        {
+          "label": "SMP384",
+          "count": 2,
+          "pct": 8.0
+        }
+      ],
+      "live_spiking_swapin_r2": null
+    },
+    {
+      "id": "MOD_07",
+      "lesion_drop_pct": 55.7,
+      "direct_1hop_frac": 0.046,
+      "in_classes": [
+        {
+          "label": "AN",
+          "count": 131,
+          "pct": 86.8
+        },
+        {
+          "label": "",
+          "count": 14,
+          "pct": 9.3
+        },
+        {
+          "label": "mechanosensory",
+          "count": 2,
+          "pct": 1.3
+        }
+      ],
+      "in_types": [
+        {
+          "label": "",
+          "count": 11,
+          "pct": 7.3
+        },
+        {
+          "label": "AN_GNG_165",
+          "count": 10,
+          "pct": 6.6
+        },
+        {
+          "label": "AN_GNG_92",
+          "count": 7,
+          "pct": 4.6
+        },
+        {
+          "label": "AN_GNG_186",
+          "count": 4,
+          "pct": 2.6
+        }
+      ],
+      "interior_types": [
+        {
+          "label": "SAD044",
+          "count": 3,
+          "pct": 2.0
+        },
+        {
+          "label": "CB2580",
+          "count": 3,
+          "pct": 2.0
+        },
+        {
+          "label": "LT53",
+          "count": 3,
+          "pct": 2.0
+        },
+        {
+          "label": "PS221",
+          "count": 3,
+          "pct": 2.0
+        }
+      ],
+      "out_super_classes": [
+        {
+          "label": "descending",
+          "count": 12,
+          "pct": 92.3
+        },
+        {
+          "label": "motor",
+          "count": 1,
+          "pct": 7.7
+        }
+      ],
+      "out_types": [
+        {
+          "label": "DNge037",
+          "count": 2,
+          "pct": 15.4
+        },
+        {
+          "label": "DNge125",
+          "count": 1,
+          "pct": 7.7
+        },
+        {
+          "label": "DNb06",
+          "count": 1,
+          "pct": 7.7
+        },
+        {
+          "label": "CB0703",
+          "count": 1,
+          "pct": 7.7
+        }
+      ],
+      "live_spiking_swapin_r2": null
+    },
+    {
+      "id": "MOD_08",
+      "lesion_drop_pct": 0.0,
+      "direct_1hop_frac": 0.878,
+      "in_classes": [
+        {
+          "label": "visual",
+          "count": 194,
+          "pct": 94.2
+        },
+        {
+          "label": "optic_lobe_intrinsic",
+          "count": 12,
+          "pct": 5.8
+        }
+      ],
+      "in_types": [
+        {
+          "label": "R1-6",
+          "count": 194,
+          "pct": 94.2
+        },
+        {
+          "label": "Lawf2",
+          "count": 9,
+          "pct": 4.4
+        },
+        {
+          "label": "Lawf1",
+          "count": 2,
+          "pct": 1.0
+        },
+        {
+          "label": "L4",
+          "count": 1,
+          "pct": 0.5
+        }
+      ],
+      "interior_types": [
+        {
+          "label": "Tm4",
+          "count": 9,
+          "pct": 39.1
+        },
+        {
+          "label": "Tm1",
+          "count": 7,
+          "pct": 30.4
+        },
+        {
+          "label": "L5",
+          "count": 3,
+          "pct": 13.0
+        },
+        {
+          "label": "Y3",
+          "count": 2,
+          "pct": 8.7
+        }
+      ],
+      "out_super_classes": [
+        {
+          "label": "optic",
+          "count": 25,
+          "pct": 100.0
+        }
+      ],
+      "out_types": [
+        {
+          "label": "L2",
+          "count": 9,
+          "pct": 36.0
+        },
+        {
+          "label": "L1",
+          "count": 9,
+          "pct": 36.0
+        },
+        {
+          "label": "Lai",
+          "count": 5,
+          "pct": 20.0
+        },
+        {
+          "label": "",
+          "count": 2,
+          "pct": 8.0
+        }
+      ],
+      "live_spiking_swapin_r2": null
+    },
+    {
+      "id": "MOD_09",
+      "lesion_drop_pct": 80.5,
+      "direct_1hop_frac": 0.015,
+      "in_classes": [
+        {
+          "label": "AN",
+          "count": 156,
+          "pct": 42.3
+        },
+        {
+          "label": "",
+          "count": 134,
+          "pct": 36.3
+        },
+        {
+          "label": "gustatory",
+          "count": 27,
+          "pct": 7.3
+        }
+      ],
+      "in_types": [
+        {
+          "label": "AN_AVLP_GNG_23",
+          "count": 12,
+          "pct": 3.3
+        },
+        {
+          "label": "",
+          "count": 8,
+          "pct": 2.2
+        },
+        {
+          "label": "ENS4",
+          "count": 8,
+          "pct": 2.2
+        },
+        {
+          "label": "ENS5",
+          "count": 7,
+          "pct": 1.9
+        }
+      ],
+      "interior_types": [
+        {
+          "label": "lLN1_bc",
+          "count": 16,
+          "pct": 21.3
+        },
+        {
+          "label": "lLN2X12",
+          "count": 11,
+          "pct": 14.7
+        },
+        {
+          "label": "lLN2X10",
+          "count": 4,
+          "pct": 5.3
+        },
+        {
+          "label": "ATL012",
+          "count": 3,
+          "pct": 4.0
+        }
+      ],
+      "out_super_classes": [
+        {
+          "label": "central",
+          "count": 16,
+          "pct": 64.0
+        },
+        {
+          "label": "descending",
+          "count": 7,
+          "pct": 28.0
+        },
+        {
+          "label": "endocrine",
+          "count": 1,
+          "pct": 4.0
+        }
+      ],
+      "out_types": [
+        {
+          "label": "lLN1_bc",
+          "count": 3,
+          "pct": 12.0
+        },
+        {
+          "label": "DNp32",
+          "count": 2,
+          "pct": 8.0
+        },
+        {
+          "label": "PPL107",
+          "count": 2,
+          "pct": 8.0
+        },
+        {
+          "label": "SIP087",
+          "count": 2,
+          "pct": 8.0
+        }
+      ],
+      "live_spiking_swapin_r2": null
+    },
+    {
+      "id": "MOD_10",
       "lesion_drop_pct": 99.7,
       "direct_1hop_frac": 0.0,
       "in_classes": [
@@ -2079,130 +2493,24 @@
       "live_spiking_swapin_r2": {
         "intact_mean_hz": 85.83,
         "lesion_mean_hz": 3.22,
-        "swap_mean_hz": 90.83,
+        "swap_mean_hz": 89.66,
         "lesion_drop_pct": 96.2,
         "lesion_rmse_hz": 98.58,
-        "swap_rmse_hz": 20.98,
-        "rmse_recovery_pct": 78.7,
-        "rate_recovery_pct": 93.9,
+        "swap_rmse_hz": 21.4,
+        "rmse_recovery_pct": 78.3,
+        "rate_recovery_pct": 95.4,
         "lesion_temporal_r": 0.056,
-        "swap_temporal_r": 0.928,
+        "swap_temporal_r": 0.9232,
         "per_waveform_rmse": [
-          17.81,
-          21.68,
-          28.09,
-          13.55
+          19.62,
+          19.38,
+          29.11,
+          14.97
         ]
       }
     },
     {
-      "id": "MOD_07",
-      "lesion_drop_pct": 78.8,
-      "direct_1hop_frac": 0.021,
-      "in_classes": [
-        {
-          "label": "AN",
-          "count": 116,
-          "pct": 76.3
-        },
-        {
-          "label": "",
-          "count": 25,
-          "pct": 16.4
-        },
-        {
-          "label": "optic_lobe_intrinsic",
-          "count": 5,
-          "pct": 3.3
-        }
-      ],
-      "in_types": [
-        {
-          "label": "",
-          "count": 11,
-          "pct": 7.2
-        },
-        {
-          "label": "AN_IPS_GNG_7",
-          "count": 4,
-          "pct": 2.6
-        },
-        {
-          "label": "CB1469",
-          "count": 3,
-          "pct": 2.0
-        },
-        {
-          "label": "AN_GNG_VES_7",
-          "count": 3,
-          "pct": 2.0
-        }
-      ],
-      "interior_types": [
-        {
-          "label": "LAL185",
-          "count": 3,
-          "pct": 2.0
-        },
-        {
-          "label": "CRE103a",
-          "count": 3,
-          "pct": 2.0
-        },
-        {
-          "label": "SMP177",
-          "count": 2,
-          "pct": 1.3
-        },
-        {
-          "label": "CRE011",
-          "count": 2,
-          "pct": 1.3
-        }
-      ],
-      "out_super_classes": [
-        {
-          "label": "central",
-          "count": 13,
-          "pct": 52.0
-        },
-        {
-          "label": "descending",
-          "count": 8,
-          "pct": 32.0
-        },
-        {
-          "label": "motor",
-          "count": 3,
-          "pct": 12.0
-        }
-      ],
-      "out_types": [
-        {
-          "label": "SIP087",
-          "count": 2,
-          "pct": 8.0
-        },
-        {
-          "label": "PPL107",
-          "count": 2,
-          "pct": 8.0
-        },
-        {
-          "label": "OA-VUMa1",
-          "count": 2,
-          "pct": 8.0
-        },
-        {
-          "label": "DNg13",
-          "count": 2,
-          "pct": 8.0
-        }
-      ],
-      "live_spiking_swapin_r2": null
-    },
-    {
-      "id": "MOD_08",
+      "id": "MOD_11",
       "lesion_drop_pct": 89.1,
       "direct_1hop_frac": 0.005,
       "in_classes": [
@@ -2308,487 +2616,285 @@
       "live_spiking_swapin_r2": null
     },
     {
-      "id": "MOD_09",
-      "lesion_drop_pct": 66.6,
-      "direct_1hop_frac": 0.024,
-      "in_classes": [
-        {
-          "label": "AN",
-          "count": 115,
-          "pct": 60.8
-        },
-        {
-          "label": "",
-          "count": 55,
-          "pct": 29.1
-        },
-        {
-          "label": "optic_lobe_intrinsic",
-          "count": 11,
-          "pct": 5.8
-        }
-      ],
-      "in_types": [
-        {
-          "label": "AN_IPS_GNG_7",
-          "count": 8,
-          "pct": 4.2
-        },
-        {
-          "label": "AN_GNG_SAD_33",
-          "count": 6,
-          "pct": 3.2
-        },
-        {
-          "label": "AN_GNG_VES_4",
-          "count": 5,
-          "pct": 2.6
-        },
-        {
-          "label": "AN_IPS_LAL_1",
-          "count": 4,
-          "pct": 2.1
-        }
-      ],
-      "interior_types": [
-        {
-          "label": "lLN1_bc",
-          "count": 13,
-          "pct": 8.7
-        },
-        {
-          "label": "PEN_b/PEN2",
-          "count": 7,
-          "pct": 4.7
-        },
-        {
-          "label": "EPG",
-          "count": 5,
-          "pct": 3.3
-        },
-        {
-          "label": "lLN2X12",
-          "count": 3,
-          "pct": 2.0
-        }
-      ],
-      "out_super_classes": [
-        {
-          "label": "central",
-          "count": 13,
-          "pct": 52.0
-        },
-        {
-          "label": "descending",
-          "count": 7,
-          "pct": 28.0
-        },
-        {
-          "label": "visual_centrifugal",
-          "count": 2,
-          "pct": 8.0
-        }
-      ],
-      "out_types": [
-        {
-          "label": "OA-VUMa1",
-          "count": 2,
-          "pct": 8.0
-        },
-        {
-          "label": "EL",
-          "count": 2,
-          "pct": 8.0
-        },
-        {
-          "label": "lLN1_bc",
-          "count": 2,
-          "pct": 8.0
-        },
-        {
-          "label": "DNb06",
-          "count": 2,
-          "pct": 8.0
-        }
-      ],
-      "live_spiking_swapin_r2": null
-    },
-    {
-      "id": "MOD_10",
-      "lesion_drop_pct": 0.0,
-      "direct_1hop_frac": 0.878,
-      "in_classes": [
-        {
-          "label": "visual",
-          "count": 189,
-          "pct": 94.0
-        },
-        {
-          "label": "optic_lobe_intrinsic",
-          "count": 12,
-          "pct": 6.0
-        }
-      ],
-      "in_types": [
-        {
-          "label": "R1-6",
-          "count": 189,
-          "pct": 94.0
-        },
-        {
-          "label": "Lawf2",
-          "count": 9,
-          "pct": 4.5
-        },
-        {
-          "label": "Lawf1",
-          "count": 2,
-          "pct": 1.0
-        },
-        {
-          "label": "L4",
-          "count": 1,
-          "pct": 0.5
-        }
-      ],
-      "interior_types": [
-        {
-          "label": "Tm4",
-          "count": 9,
-          "pct": 37.5
-        },
-        {
-          "label": "Tm1",
-          "count": 7,
-          "pct": 29.2
-        },
-        {
-          "label": "Y3",
-          "count": 3,
-          "pct": 12.5
-        },
-        {
-          "label": "L5",
-          "count": 3,
-          "pct": 12.5
-        }
-      ],
-      "out_super_classes": [
-        {
-          "label": "optic",
-          "count": 25,
-          "pct": 100.0
-        }
-      ],
-      "out_types": [
-        {
-          "label": "L2",
-          "count": 9,
-          "pct": 36.0
-        },
-        {
-          "label": "L1",
-          "count": 9,
-          "pct": 36.0
-        },
-        {
-          "label": "Lai",
-          "count": 5,
-          "pct": 20.0
-        },
-        {
-          "label": "",
-          "count": 2,
-          "pct": 8.0
-        }
-      ],
-      "live_spiking_swapin_r2": null
-    },
-    {
-      "id": "MOD_11",
-      "lesion_drop_pct": 24.0,
-      "direct_1hop_frac": 0.082,
-      "in_classes": [
-        {
-          "label": "AN",
-          "count": 214,
-          "pct": 50.4
-        },
-        {
-          "label": "",
-          "count": 160,
-          "pct": 37.6
-        },
-        {
-          "label": "optic_lobe_intrinsic",
-          "count": 24,
-          "pct": 5.6
-        }
-      ],
-      "in_types": [
-        {
-          "label": "",
-          "count": 42,
-          "pct": 9.9
-        },
-        {
-          "label": "CB1479",
-          "count": 14,
-          "pct": 3.3
-        },
-        {
-          "label": "AN_IPS_GNG_6",
-          "count": 9,
-          "pct": 2.1
-        },
-        {
-          "label": "AN_GNG_175",
-          "count": 8,
-          "pct": 1.9
-        }
-      ],
-      "interior_types": [
-        {
-          "label": "CB1138",
-          "count": 4,
-          "pct": 2.7
-        },
-        {
-          "label": "MeMe_e11",
-          "count": 4,
-          "pct": 2.7
-        },
-        {
-          "label": "CB1464",
-          "count": 3,
-          "pct": 2.0
-        },
-        {
-          "label": "LPT23",
-          "count": 3,
-          "pct": 2.0
-        }
-      ],
-      "out_super_classes": [
-        {
-          "label": "descending",
-          "count": 15,
-          "pct": 60.0
-        },
-        {
-          "label": "motor",
-          "count": 5,
-          "pct": 20.0
-        },
-        {
-          "label": "central",
-          "count": 2,
-          "pct": 8.0
-        }
-      ],
-      "out_types": [
-        {
-          "label": "DNg26",
-          "count": 3,
-          "pct": 12.0
-        },
-        {
-          "label": "DNp19",
-          "count": 2,
-          "pct": 8.0
-        },
-        {
-          "label": "DNge140",
-          "count": 2,
-          "pct": 8.0
-        },
-        {
-          "label": "CB0017",
-          "count": 2,
-          "pct": 8.0
-        }
-      ],
-      "live_spiking_swapin_r2": null
-    },
-    {
       "id": "MOD_12",
-      "lesion_drop_pct": 86.8,
-      "direct_1hop_frac": 0.003,
+      "lesion_drop_pct": 89.1,
+      "direct_1hop_frac": 0.0,
       "in_classes": [
-        {
-          "label": "AN",
-          "count": 156,
-          "pct": 35.5
-        },
-        {
-          "label": "",
-          "count": 134,
-          "pct": 30.5
-        },
         {
           "label": "olfactory",
-          "count": 71,
-          "pct": 16.1
+          "count": 333,
+          "pct": 91.2
+        },
+        {
+          "label": "ALLN",
+          "count": 20,
+          "pct": 5.5
+        },
+        {
+          "label": "ALPN",
+          "count": 6,
+          "pct": 1.6
         }
       ],
       "in_types": [
         {
+          "label": "ORN_DA1",
+          "count": 77,
+          "pct": 21.1
+        },
+        {
           "label": "ORN_VM4",
-          "count": 57,
-          "pct": 13.0
+          "count": 58,
+          "pct": 15.9
+        },
+        {
+          "label": "ORN_VL2a",
+          "count": 38,
+          "pct": 10.4
         },
         {
           "label": "ORN_VL1",
           "count": 14,
-          "pct": 3.2
-        },
-        {
-          "label": "AN_AVLP_GNG_23",
-          "count": 12,
-          "pct": 2.7
-        },
-        {
-          "label": "",
-          "count": 8,
-          "pct": 1.8
+          "pct": 3.8
         }
       ],
       "interior_types": [
         {
           "label": "lLN1_bc",
-          "count": 5,
-          "pct": 33.3
+          "count": 11,
+          "pct": 31.4
         },
         {
           "label": "SMP177",
           "count": 2,
-          "pct": 13.3
+          "pct": 5.7
         },
         {
           "label": "CRE011",
           "count": 2,
-          "pct": 13.3
+          "pct": 5.7
         },
         {
           "label": "v2LN30",
           "count": 2,
-          "pct": 13.3
+          "pct": 5.7
         }
       ],
       "out_super_classes": [
         {
           "label": "central",
-          "count": 11,
-          "pct": 64.7
+          "count": 12,
+          "pct": 60.0
         },
         {
           "label": "descending",
-          "count": 6,
-          "pct": 35.3
+          "count": 8,
+          "pct": 40.0
         }
       ],
       "out_types": [
         {
           "label": "lLN1_bc",
           "count": 3,
-          "pct": 17.6
+          "pct": 15.0
         },
         {
           "label": "SIP087",
           "count": 2,
-          "pct": 11.8
+          "pct": 10.0
         },
         {
           "label": "DNb05",
           "count": 2,
-          "pct": 11.8
+          "pct": 10.0
         },
         {
-          "label": "PPL107",
+          "label": "OA-VUMa1",
           "count": 2,
-          "pct": 11.8
+          "pct": 10.0
         }
       ],
       "live_spiking_swapin_r2": null
     },
     {
       "id": "MOD_13",
-      "lesion_drop_pct": 83.5,
-      "direct_1hop_frac": 0.017,
+      "lesion_drop_pct": 91.1,
+      "direct_1hop_frac": 0.001,
       "in_classes": [
         {
-          "label": "AN",
-          "count": 156,
-          "pct": 42.3
+          "label": "olfactory",
+          "count": 176,
+          "pct": 73.3
         },
         {
-          "label": "",
-          "count": 134,
-          "pct": 36.3
+          "label": "ALLN",
+          "count": 31,
+          "pct": 12.9
         },
         {
-          "label": "gustatory",
-          "count": 27,
-          "pct": 7.3
+          "label": "ALPN",
+          "count": 12,
+          "pct": 5.0
         }
       ],
       "in_types": [
         {
-          "label": "AN_AVLP_GNG_23",
-          "count": 12,
-          "pct": 3.3
+          "label": "ORN_VA6",
+          "count": 42,
+          "pct": 17.5
         },
         {
-          "label": "",
-          "count": 8,
-          "pct": 2.2
+          "label": "ORN_VM5d",
+          "count": 35,
+          "pct": 14.6
         },
         {
-          "label": "ENS4",
-          "count": 8,
-          "pct": 2.2
+          "label": "ORN_VA1d",
+          "count": 34,
+          "pct": 14.2
         },
         {
-          "label": "ENS5",
-          "count": 7,
-          "pct": 1.9
+          "label": "ORN_VM2",
+          "count": 16,
+          "pct": 6.7
         }
       ],
       "interior_types": [
         {
           "label": "lLN1_bc",
-          "count": 23,
-          "pct": 15.3
+          "count": 11,
+          "pct": 31.4
         },
         {
-          "label": "lLN2X12",
-          "count": 12,
-          "pct": 8.0
+          "label": "SMP177",
+          "count": 2,
+          "pct": 5.7
         },
         {
-          "label": "lLN2X10",
-          "count": 4,
-          "pct": 2.7
+          "label": "v2LN30",
+          "count": 2,
+          "pct": 5.7
         },
         {
-          "label": "lLN2P_b",
-          "count": 4,
-          "pct": 2.7
+          "label": "CRE011",
+          "count": 2,
+          "pct": 5.7
         }
       ],
       "out_super_classes": [
         {
           "label": "central",
-          "count": 18,
-          "pct": 72.0
+          "count": 12,
+          "pct": 50.0
         },
         {
           "label": "descending",
-          "count": 5,
-          "pct": 20.0
+          "count": 12,
+          "pct": 50.0
+        }
+      ],
+      "out_types": [
+        {
+          "label": "lLN1_bc",
+          "count": 3,
+          "pct": 12.5
         },
         {
-          "label": "endocrine",
+          "label": "DNge037",
+          "count": 2,
+          "pct": 8.3
+        },
+        {
+          "label": "SIP087",
+          "count": 2,
+          "pct": 8.3
+        },
+        {
+          "label": "DNg35",
+          "count": 2,
+          "pct": 8.3
+        }
+      ],
+      "live_spiking_swapin_r2": null
+    },
+    {
+      "id": "MOD_14",
+      "lesion_drop_pct": 91.3,
+      "direct_1hop_frac": 0.0,
+      "in_classes": [
+        {
+          "label": "olfactory",
+          "count": 333,
+          "pct": 91.2
+        },
+        {
+          "label": "ALLN",
+          "count": 20,
+          "pct": 5.5
+        },
+        {
+          "label": "ALPN",
+          "count": 6,
+          "pct": 1.6
+        }
+      ],
+      "in_types": [
+        {
+          "label": "ORN_DA1",
+          "count": 77,
+          "pct": 21.1
+        },
+        {
+          "label": "ORN_VM4",
+          "count": 58,
+          "pct": 15.9
+        },
+        {
+          "label": "ORN_VL2a",
+          "count": 38,
+          "pct": 10.4
+        },
+        {
+          "label": "ORN_VL1",
+          "count": 14,
+          "pct": 3.8
+        }
+      ],
+      "interior_types": [
+        {
+          "label": "lLN1_bc",
+          "count": 11,
+          "pct": 31.4
+        },
+        {
+          "label": "SMP177",
+          "count": 2,
+          "pct": 5.7
+        },
+        {
+          "label": "v2LN30",
+          "count": 2,
+          "pct": 5.7
+        },
+        {
+          "label": "CRE011",
+          "count": 2,
+          "pct": 5.7
+        }
+      ],
+      "out_super_classes": [
+        {
+          "label": "descending",
+          "count": 14,
+          "pct": 56.0
+        },
+        {
+          "label": "central",
+          "count": 10,
+          "pct": 40.0
+        },
+        {
+          "label": "motor",
           "count": 1,
           "pct": 4.0
         }
@@ -2800,7 +2906,7 @@
           "pct": 12.0
         },
         {
-          "label": "DNp32",
+          "label": "DNge037",
           "count": 2,
           "pct": 8.0
         },
@@ -2815,123 +2921,22 @@
           "pct": 8.0
         }
       ],
-      "live_spiking_swapin_r2": null
-    },
-    {
-      "id": "MOD_14",
-      "lesion_drop_pct": 90.7,
-      "direct_1hop_frac": 0.0,
-      "in_classes": [
-        {
-          "label": "olfactory",
-          "count": 205,
-          "pct": 77.1
-        },
-        {
-          "label": "ALLN",
-          "count": 28,
-          "pct": 10.5
-        },
-        {
-          "label": "ALPN",
-          "count": 12,
-          "pct": 4.5
-        }
-      ],
-      "in_types": [
-        {
-          "label": "ORN_VM4",
-          "count": 57,
-          "pct": 21.4
-        },
-        {
-          "label": "ORN_VM5d",
-          "count": 35,
-          "pct": 13.2
-        },
-        {
-          "label": "ORN_VA1d",
-          "count": 34,
-          "pct": 12.8
-        },
-        {
-          "label": "ORN_VM2",
-          "count": 16,
-          "pct": 6.0
-        }
-      ],
-      "interior_types": [
-        {
-          "label": "lLN1_bc",
-          "count": 6,
-          "pct": 40.0
-        },
-        {
-          "label": "SMP177",
-          "count": 2,
-          "pct": 13.3
-        },
-        {
-          "label": "CRE011",
-          "count": 2,
-          "pct": 13.3
-        },
-        {
-          "label": "v2LN30",
-          "count": 2,
-          "pct": 13.3
-        }
-      ],
-      "out_super_classes": [
-        {
-          "label": "central",
-          "count": 9,
-          "pct": 52.9
-        },
-        {
-          "label": "descending",
-          "count": 8,
-          "pct": 47.1
-        }
-      ],
-      "out_types": [
-        {
-          "label": "lLN1_bc",
-          "count": 3,
-          "pct": 17.6
-        },
-        {
-          "label": "DNg35",
-          "count": 2,
-          "pct": 11.8
-        },
-        {
-          "label": "DNge037",
-          "count": 2,
-          "pct": 11.8
-        },
-        {
-          "label": "PPL107",
-          "count": 2,
-          "pct": 11.8
-        }
-      ],
       "live_spiking_swapin_r2": {
-        "intact_mean_hz": 146.76,
-        "lesion_mean_hz": 13.26,
-        "swap_mean_hz": 153.63,
-        "lesion_drop_pct": 91.0,
-        "lesion_rmse_hz": 160.18,
-        "swap_rmse_hz": 31.9,
-        "rmse_recovery_pct": 80.1,
-        "rate_recovery_pct": 94.9,
-        "lesion_temporal_r": 0.694,
-        "swap_temporal_r": 0.9464,
+        "intact_mean_hz": 128.8,
+        "lesion_mean_hz": 10.83,
+        "swap_mean_hz": 128.45,
+        "lesion_drop_pct": 91.6,
+        "lesion_rmse_hz": 137.86,
+        "swap_rmse_hz": 22.75,
+        "rmse_recovery_pct": 83.5,
+        "rate_recovery_pct": 99.7,
+        "lesion_temporal_r": 0.6691,
+        "swap_temporal_r": 0.9567,
         "per_waveform_rmse": [
-          30.14,
-          28.42,
-          35.78,
-          32.78
+          17.8,
+          18.45,
+          32.07,
+          19.63
         ]
       }
     },
@@ -3024,8 +3029,8 @@
   ],
   "vetoes_audit": [
     {
-      "suppressor": "MOD_13",
-      "target": "MOD_06",
+      "suppressor": "MOD_09",
+      "target": "MOD_10",
       "target_solo_hz": 133.59,
       "suppressor_on_target_solo_hz": 5.89,
       "joint_target_hz": 70.45,
@@ -3035,7 +3040,7 @@
       "target_out": "DNp01(2), CB1498(2), PPM1201(2)"
     },
     {
-      "suppressor": "MOD_11",
+      "suppressor": "MOD_03",
       "target": "MOD_05",
       "target_solo_hz": 66.47,
       "suppressor_on_target_solo_hz": 0.82,
@@ -3046,18 +3051,18 @@
       "target_out": "PPM1201(4), DNp12(2), DNp13(2)"
     },
     {
-      "suppressor": "MOD_12",
-      "target": "MOD_06",
-      "target_solo_hz": 133.59,
-      "suppressor_on_target_solo_hz": 7.96,
-      "joint_target_hz": 73.73,
-      "suppression_pct": 44.8,
-      "suppressor_in": "AN(156), (134) / ORN_VM4(57), ORN_VL1(14)",
-      "target_in": "optic_lobe_intrinsic(52), (2) / T2a(43), T2(2)",
-      "target_out": "DNp01(2), CB1498(2), PPM1201(2)"
+      "suppressor": "MOD_03",
+      "target": "MOD_02",
+      "target_solo_hz": 61.37,
+      "suppressor_on_target_solo_hz": 10.8,
+      "joint_target_hz": 34.45,
+      "suppression_pct": 43.9,
+      "suppressor_in": "AN(214), (160) / (42), CB1479(14)",
+      "target_in": "optic_lobe_intrinsic(379), visual(348) / L4(350), R1-6(319)",
+      "target_out": "Lai(7), OA-AL2i1(2), CB0706(2)"
     },
     {
-      "suppressor": "MOD_07",
+      "suppressor": "MOD_06",
       "target": "MOD_00",
       "target_solo_hz": 47.29,
       "suppressor_on_target_solo_hz": 0.0,
@@ -3068,51 +3073,62 @@
       "target_out": "CB0701(2), CB0750(2), CB0904(2)"
     },
     {
-      "suppressor": "MOD_02",
-      "target": "MOD_06",
+      "suppressor": "MOD_11",
+      "target": "MOD_01",
+      "target_solo_hz": 47.59,
+      "suppressor_on_target_solo_hz": 0.0,
+      "joint_target_hz": 30.81,
+      "suppression_pct": 35.3,
+      "suppressor_in": "mechanosensory(53), AN(42) / BM_InOm(22), BM_vOcci_vPoOr(13)",
+      "target_in": "AN(79), (4) / (10), AN_GNG_178(6)",
+      "target_out": "cL16(3), PPM1201(3), SIP087(2)"
+    },
+    {
+      "suppressor": "MOD_12",
+      "target": "MOD_10",
       "target_solo_hz": 133.59,
-      "suppressor_on_target_solo_hz": 7.08,
-      "joint_target_hz": 86.86,
-      "suppression_pct": 35.0,
-      "suppressor_in": "olfactory(304), ALLN(23) / ORN_DA1(77), ORN_VA6(42)",
+      "suppressor_on_target_solo_hz": 7.65,
+      "joint_target_hz": 88.63,
+      "suppression_pct": 33.7,
+      "suppressor_in": "olfactory(333), ALLN(20) / ORN_DA1(77), ORN_VM4(58)",
       "target_in": "optic_lobe_intrinsic(52), (2) / T2a(43), T2(2)",
       "target_out": "DNp01(2), CB1498(2), PPM1201(2)"
     },
     {
-      "suppressor": "MOD_13",
-      "target": "MOD_03",
-      "target_solo_hz": 66.51,
-      "suppressor_on_target_solo_hz": 7.97,
-      "joint_target_hz": 44.84,
-      "suppression_pct": 32.6,
-      "suppressor_in": "AN(156), (134) / AN_AVLP_GNG_23(12), (8)",
-      "target_in": "AN(85), (12) / (8), cL03(3)",
-      "target_out": "CB0871(2), DNge037(1), DNge125(1)"
-    },
-    {
       "suppressor": "MOD_14",
-      "target": "MOD_06",
+      "target": "MOD_10",
       "target_solo_hz": 133.59,
-      "suppressor_on_target_solo_hz": 8.28,
-      "joint_target_hz": 91.4,
-      "suppression_pct": 31.6,
-      "suppressor_in": "olfactory(205), ALLN(28) / ORN_VM4(57), ORN_VM5d(35)",
+      "suppressor_on_target_solo_hz": 7.65,
+      "joint_target_hz": 88.63,
+      "suppression_pct": 33.7,
+      "suppressor_in": "olfactory(333), ALLN(20) / ORN_DA1(77), ORN_VM4(58)",
       "target_in": "optic_lobe_intrinsic(52), (2) / T2a(43), T2(2)",
       "target_out": "DNp01(2), CB1498(2), PPM1201(2)"
     },
     {
       "suppressor": "MOD_00",
       "target": "MOD_01",
-      "target_solo_hz": 60.4,
-      "suppressor_on_target_solo_hz": 11.02,
-      "joint_target_hz": 43.31,
-      "suppression_pct": 28.3,
+      "target_solo_hz": 47.59,
+      "suppressor_on_target_solo_hz": 6.91,
+      "joint_target_hz": 31.86,
+      "suppression_pct": 33.1,
       "suppressor_in": "AN(110), mechanosensory(71) / BM_InOm(42), (10)",
-      "target_in": "optic_lobe_intrinsic(379), visual(348) / L4(350), R1-6(319)",
-      "target_out": "cL16(3), PPM1201(3), OA-AL2i1(2)"
+      "target_in": "AN(79), (4) / (10), AN_GNG_178(6)",
+      "target_out": "cL16(3), PPM1201(3), SIP087(2)"
     },
     {
       "suppressor": "MOD_13",
+      "target": "MOD_10",
+      "target_solo_hz": 133.59,
+      "suppressor_on_target_solo_hz": 8.46,
+      "joint_target_hz": 89.9,
+      "suppression_pct": 32.7,
+      "suppressor_in": "olfactory(176), ALLN(31) / ORN_VA6(42), ORN_VM5d(35)",
+      "target_in": "optic_lobe_intrinsic(52), (2) / T2a(43), T2(2)",
+      "target_out": "DNp01(2), CB1498(2), PPM1201(2)"
+    },
+    {
+      "suppressor": "MOD_09",
       "target": "MOD_05",
       "target_solo_hz": 66.47,
       "suppressor_on_target_solo_hz": 14.0,
@@ -3121,30 +3137,41 @@
       "suppressor_in": "AN(156), (134) / AN_AVLP_GNG_23(12), (8)",
       "target_in": "(65), AN(46) / CB1078(13), JO-B(10)",
       "target_out": "PPM1201(4), DNp12(2), DNp13(2)"
-    },
-    {
-      "suppressor": "MOD_03",
-      "target": "MOD_01",
-      "target_solo_hz": 60.4,
-      "suppressor_on_target_solo_hz": 8.33,
-      "joint_target_hz": 43.72,
-      "suppression_pct": 27.6,
-      "suppressor_in": "AN(85), (12) / (8), cL03(3)",
-      "target_in": "optic_lobe_intrinsic(379), visual(348) / L4(350), R1-6(319)",
-      "target_out": "cL16(3), PPM1201(3), OA-AL2i1(2)"
     }
   ],
   "synergies_audit": [
     {
+      "enhancer": "MOD_09",
+      "target": "MOD_01",
+      "target_solo_hz": 47.59,
+      "enhancer_on_target_solo_hz": 65.63,
+      "joint_target_hz": 123.99,
+      "boost_pct": 160.5,
+      "enhancer_in": "AN(156), (134) / AN_AVLP_GNG_23(12), (8)",
+      "target_in": "AN(79), (4) / (10), AN_GNG_178(6)",
+      "target_out": "cL16(3), PPM1201(3), SIP087(2)"
+    },
+    {
       "enhancer": "MOD_05",
       "target": "MOD_01",
-      "target_solo_hz": 60.4,
-      "enhancer_on_target_solo_hz": 13.94,
-      "joint_target_hz": 117.24,
-      "boost_pct": 94.1,
+      "target_solo_hz": 47.59,
+      "enhancer_on_target_solo_hz": 19.99,
+      "joint_target_hz": 116.57,
+      "boost_pct": 144.9,
       "enhancer_in": "(65), AN(46) / CB1078(13), JO-B(10)",
-      "target_in": "optic_lobe_intrinsic(379), visual(348) / L4(350), R1-6(319)",
-      "target_out": "cL16(3), PPM1201(3), OA-AL2i1(2)"
+      "target_in": "AN(79), (4) / (10), AN_GNG_178(6)",
+      "target_out": "cL16(3), PPM1201(3), SIP087(2)"
+    },
+    {
+      "enhancer": "MOD_10",
+      "target": "MOD_01",
+      "target_solo_hz": 47.59,
+      "enhancer_on_target_solo_hz": 26.95,
+      "joint_target_hz": 87.4,
+      "boost_pct": 83.6,
+      "enhancer_in": "optic_lobe_intrinsic(52), (2) / T2a(43), T2(2)",
+      "target_in": "AN(79), (4) / (10), AN_GNG_178(6)",
+      "target_out": "cL16(3), PPM1201(3), SIP087(2)"
     },
     {
       "enhancer": "MOD_05",
@@ -3164,7 +3191,7 @@
     "rediscovered_known_bistable_attractors": 2,
     "novel_uncharacterized_bistable_attractors": 5,
     "novel_non_mb_inhibitory_normalisers": 3,
-    "total_causal_vetoes_discovered": 17,
-    "total_causal_synergies_discovered": 2
+    "total_causal_vetoes_discovered": 20,
+    "total_causal_synergies_discovered": 4
   }
 }

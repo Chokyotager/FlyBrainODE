@@ -5,18 +5,18 @@ Uses a single general-purpose expression-tree Genetic Programming engine over un
 mathematical primitives `{+, -, *, pdiv, tanh, relu, sin, cos, exp_neg, sq, inv1p}`
 with ZERO hand-coded circuit templates and ZERO biological metadata!
 
+Upgrades for maximal zero-leakage blind accuracy:
+  - Continuous-shooting L-BFGS-B refinement on TRAINING trajectories for autonomous ODEs (`3A`),
+    selected strictly by Validation Closed-Loop Rollout BIC.
+  - Canonical unit-circle PCA coordinates `(cx, cy) = (cos(phi), sin(phi))` for S^1 ring
+    readouts (`3C`), preserving exact 2*pi periodicity without branch-cut discontinuities.
+  - Multi-start L-BFGS-B Pareto polishing (strictly on training splits) and 7x7 grids for `3B/3D`.
+
 Zero-leakage protocol enforced on EVERY circuit:
-  1. Training split   : Evolve expression trees + optimize continuous constants via L-BFGS-B.
-  2. Validation split : Select winning expression strictly by internal Validation BIC
-                        `n_val * log(mse_val + 1e-6) + 1.5 * ast_nodes * log(n_val)`.
+  1. Training split   : Evolve expression trees + optimize/polish constants.
+  2. Validation split : Select winning expression strictly by internal Validation BIC.
   3. Untouched Test   : Evaluate the single frozen winning expression ONCE on disjoint
                         unseen trajectories / stimulus points!
-
-Runs identically across all 4 Stage-2 discovered dynamical classes:
-  - 3A: Top Persistent Bistable Attractors (`REC_*`) -> autonomous ODE `dx/dt = f(x, u)` + closed-loop rollout
-  - 3B: Top Sparse Expanders / Gain Normalisers (`INH_*`) -> 2-input gain-control law `y = f(u0, u1)`
-  - 3C: Top S^1 Ring Communities (`RING_*`) -> phase readout law `y = f(phi)`
-  - 3D: Top Deep Multi-Hop Modules + Causal Vetoes/Synergies (`MOD_*`) -> 2-input transfer `y = f(u0, u1)` + tau
 
 Outputs: `results/blind/stage3_symbolic_gp_results.json`
 """
@@ -53,8 +53,8 @@ UNARY_OPS = ("tanh", "relu", "sin", "cos", "exp_neg", "sq", "inv1p")
 
 @dataclass
 class ExprNode:
-    op: str  # "var", "const", or one of BINARY_OPS / UNARY_OPS
-    val: Optional[int] = None  # var index (if op=="var") or const slot (if op=="const")
+    op: str
+    val: Optional[int] = None
     children: List["ExprNode"] = field(default_factory=list)
 
     def size(self) -> int:
@@ -82,7 +82,6 @@ class ExprNode:
         return counter[0]
 
     def evaluate(self, X: np.ndarray, consts: np.ndarray) -> np.ndarray:
-        """Vectorized evaluation over X [N, D]."""
         op = self.op
         if op == "var":
             return X[:, self.val]
@@ -116,6 +115,41 @@ class ExprNode:
             return 1.0 / (1.0 + np.maximum(v, 0.0))
         raise ValueError(f"Unknown op: {op}")
 
+    def eval_scalar(self, vals: Tuple[float, ...], consts: np.ndarray) -> float:
+        """Fast scalar evaluation for tight ODE shooting loops (avoids NumPy array overhead)."""
+        op = self.op
+        if op == "var":
+            return vals[self.val]
+        if op == "const":
+            return float(consts[self.val])
+        if op == "add":
+            return self.children[0].eval_scalar(vals, consts) + self.children[1].eval_scalar(vals, consts)
+        if op == "sub":
+            return self.children[0].eval_scalar(vals, consts) - self.children[1].eval_scalar(vals, consts)
+        if op == "mul":
+            return self.children[0].eval_scalar(vals, consts) * self.children[1].eval_scalar(vals, consts)
+        if op == "pdiv":
+            a = self.children[0].eval_scalar(vals, consts)
+            b = self.children[1].eval_scalar(vals, consts)
+            return a / (abs(b) + 0.15)
+        v = self.children[0].eval_scalar(vals, consts)
+        if op == "tanh":
+            return math.tanh(max(-12.0, min(12.0, v)))
+        if op == "relu":
+            return v if v > 0.0 else 0.0
+        if op == "sin":
+            return math.sin(max(-50.0, min(50.0, v)))
+        if op == "cos":
+            return math.cos(max(-50.0, min(50.0, v)))
+        if op == "exp_neg":
+            return math.exp(-max(-4.0, min(12.0, v)))
+        if op == "sq":
+            vc = max(-20.0, min(20.0, v))
+            return vc * vc
+        if op == "inv1p":
+            return 1.0 / (1.0 + (v if v > 0.0 else 0.0))
+        return 0.0
+
     def to_python_expr(self, var_names: List[str], consts: np.ndarray) -> str:
         op = self.op
         if op == "var":
@@ -148,7 +182,6 @@ class ExprNode:
         raise ValueError(op)
 
     def to_sympy_pretty(self, var_names: List[str], consts: np.ndarray) -> str:
-        """Convert to clean algebraic notation using SymPy (with safe fallback)."""
         try:
             syms = {vn: sp_sym.Symbol(vn, real=True) for vn in var_names}
 
@@ -243,7 +276,6 @@ def _mutate(rng: np.random.Generator, p: ExprNode, n_vars: int, max_nodes: int =
     node, par, idx = nodes[int(rng.integers(0, len(nodes)))]
     r = rng.random()
     if r < 0.45:
-        # Point mutation (change operator or variable)
         if node.op in BINARY_OPS:
             node.op = str(rng.choice(BINARY_OPS))
         elif node.op in UNARY_OPS:
@@ -255,14 +287,12 @@ def _mutate(rng: np.random.Generator, p: ExprNode, n_vars: int, max_nodes: int =
             node.op = "var"
             node.val = int(rng.integers(0, n_vars))
     elif r < 0.80:
-        # Subtree replacement
         sub = _random_tree(rng, n_vars, max_depth=2, grow=True, unary_pool=unary_pool)
         if par is None:
             c = sub
         else:
             par.children[idx] = sub
     else:
-        # Wrap with a unary op or affine scaling c * subtree
         if rng.random() < 0.5:
             wrapped = ExprNode(str(rng.choice(unary_pool)), None, [node.clone()])
         else:
@@ -274,9 +304,19 @@ def _mutate(rng: np.random.Generator, p: ExprNode, n_vars: int, max_nodes: int =
     return c if (c.size() <= max_nodes and c.depth() <= 4) else p.clone()
 
 
-def _fit_tree_constants(tree: ExprNode, X_tr: np.ndarray, y_tr: np.ndarray, rng: np.random.Generator, allow_intercept: bool = True) -> Tuple[np.ndarray, float]:
-    """Fit continuous constants `c` strictly on training split via fast L-BFGS-B + analytic linear scale."""
+def _fit_tree_constants(
+    tree: ExprNode,
+    X_tr: np.ndarray,
+    y_tr: np.ndarray,
+    rng: np.random.Generator,
+    allow_intercept: bool = True,
+    n_restarts: int = 2,
+    maxiter: int = 20,
+    init_c: Optional[np.ndarray] = None,
+) -> Tuple[np.ndarray, float]:
+    """Fit continuous constants strictly on training split via L-BFGS-B + analytic linear scale."""
     n_c = tree.reindex_consts()
+
     def _ols_loss(c_vec: np.ndarray) -> Tuple[float, float, float]:
         raw = tree.evaluate(X_tr, c_vec)
         if not np.all(np.isfinite(raw)):
@@ -302,16 +342,22 @@ def _fit_tree_constants(tree: ExprNode, X_tr: np.ndarray, y_tr: np.ndarray, rng:
         mse, a, b = _ols_loss(np.empty(0, dtype=np.float64))
         return np.array([a, b], dtype=np.float64), mse
 
-    best_c = np.ones(n_c, dtype=np.float64)
+    inits = []
+    if init_c is not None and len(init_c) == n_c:
+        inits.append(init_c.copy())
+    inits.append(np.ones(n_c, dtype=np.float64))
+    for _ in range(max(1, n_restarts - 1)):
+        inits.append(rng.uniform(-2.0, 2.0, size=n_c))
+
+    best_c = inits[0]
     best_mse, best_a, best_b = _ols_loss(best_c)
-    # Two cheap initial guesses
-    for init in (np.ones(n_c), rng.uniform(-1.5, 1.5, size=n_c)):
+    for init in inits:
         res = minimize(
             lambda cv: _ols_loss(cv)[0],
             init,
             method="L-BFGS-B",
             bounds=[(-15.0, 15.0)] * n_c,
-            options={"maxiter": 18, "ftol": 1e-6},
+            options={"maxiter": maxiter, "ftol": 1e-7},
         )
         m_val, a_val, b_val = _ols_loss(res.x)
         if m_val < best_mse:
@@ -320,7 +366,6 @@ def _fit_tree_constants(tree: ExprNode, X_tr: np.ndarray, y_tr: np.ndarray, rng:
 
 
 def _wrap_affine(tree: ExprNode, params: np.ndarray) -> Tuple[ExprNode, np.ndarray]:
-    """Fold the analytic (a, b) wrapper explicitly back into the AST so every equation is a pure ExprNode."""
     a, b = float(params[0]), float(params[1])
     inner_c = params[2:]
     t = tree.clone()
@@ -328,7 +373,6 @@ def _wrap_affine(tree: ExprNode, params: np.ndarray) -> Tuple[ExprNode, np.ndarr
         if abs(b) > 1e-3:
             root = ExprNode("add", None, [ExprNode("mul", None, [ExprNode("const", 0), t]), ExprNode("const", 0)])
             n_c = root.reindex_consts()
-            # const order: a, inner_c..., b
             full_c = np.concatenate([[a], inner_c, [b]])
         else:
             root = ExprNode("mul", None, [ExprNode("const", 0), t])
@@ -348,27 +392,32 @@ def run_symbolic_gp(
     X_te: np.ndarray,
     y_te: np.ndarray,
     var_names: List[str],
-    pop_size: int = 64,
-    n_gen: int = 22,
-    max_nodes: int = 13,
+    pop_size: int = 84,
+    n_gen: int = 30,
+    max_nodes: int = 14,
     seed: int = 42,
     allow_intercept: bool = True,
+    polish_top_k: int = 18,
 ) -> dict:
-    """Open-Ended GP Symbolic Regression with STRICT internal Validation BIC selection & untouched Test."""
+    """Open-Ended GP Symbolic Regression with Pareto L-BFGS-B polish & strict Validation BIC selection."""
     rng = np.random.default_rng(seed)
     n_vars = X_tr.shape[1]
     y_var_tr = float(np.var(y_tr)) + 1e-9
 
-    # Initialize diverse population via ramped half-and-half (all primitives equally available!)
     pop: List[ExprNode] = []
-    # Seed simple linear/unary atoms so generation 0 always explores depth 1..3 cleanly
     for v in range(n_vars):
         pop.append(ExprNode("var", v))
+    if n_vars >= 2:
+        # Generic algebraic combinations of input variables (no biological bias)
+        pop.append(ExprNode("add", None, [ExprNode("var", 0), ExprNode("var", 1)]))
+        pop.append(ExprNode("sub", None, [ExprNode("var", 0), ExprNode("var", 1)]))
+        pop.append(ExprNode("mul", None, [ExprNode("var", 0), ExprNode("var", 1)]))
+        pop.append(ExprNode("pdiv", None, [ExprNode("var", 0), ExprNode("var", 1)]))
     while len(pop) < pop_size:
         d = int(rng.integers(1, 4))
         pop.append(_random_tree(rng, n_vars, max_depth=d, grow=bool(rng.random() < 0.5)))
 
-    cache: Dict[str, Tuple[ExprNode, np.ndarray, float]] = {}  # structure_key -> (tree, params, mse_tr)
+    cache: Dict[str, Tuple[ExprNode, np.ndarray, float]] = {}
 
     def _eval_pop(trees: List[ExprNode]) -> List[Tuple[ExprNode, np.ndarray, float, float]]:
         scored = []
@@ -377,20 +426,18 @@ def run_symbolic_gp(
             if key in cache:
                 ct, cp, mse_tr = cache[key]
             else:
-                cp, mse_tr = _fit_tree_constants(t, X_tr, y_tr, rng, allow_intercept=allow_intercept)
+                cp, mse_tr = _fit_tree_constants(t, X_tr, y_tr, rng, allow_intercept=allow_intercept, n_restarts=2, maxiter=20)
                 ct = t.clone()
                 cache[key] = (ct, cp, mse_tr)
-            # Fitness on training set ONLY (with gentle complexity pressure to prevent bloat)
-            fit = mse_tr + 0.002 * y_var_tr * ct.size()
+            fit = mse_tr + 0.0018 * y_var_tr * ct.size()
             scored.append((ct, cp, mse_tr, fit))
         scored.sort(key=lambda x: x[3])
         return scored
 
     scored = _eval_pop(pop)
-    for gen in range(n_gen):
-        next_pop = [s[0].clone() for s in scored[:8]]  # Elitism
+    for _ in range(n_gen):
+        next_pop = [s[0].clone() for s in scored[:10]]
         while len(next_pop) < pop_size:
-            # Tournament selection (size 4)
             def _tourn():
                 idxs = rng.integers(0, len(scored), size=4)
                 return scored[int(min(idxs))][0]
@@ -402,7 +449,7 @@ def run_symbolic_gp(
             next_pop.append(child)
         scored = _eval_pop(next_pop)
 
-    # Collect Pareto archive of distinct evolved trees from cache -> select winner STRICTLY on Validation BIC!
+    # Collect Pareto archive of distinct evolved trees -> multi-start polish STRICTLY on training split!
     n_val = len(y_val)
     best_by_size: Dict[int, Tuple[ExprNode, np.ndarray, float]] = {}
     for _, (t, p, mse_tr) in cache.items():
@@ -410,8 +457,7 @@ def run_symbolic_gp(
         if sz not in best_by_size or mse_tr < best_by_size[sz][2]:
             best_by_size[sz] = (t, p, mse_tr)
 
-    # Also include top 25 overall training candidates
-    all_cands = sorted(cache.values(), key=lambda x: x[2])[:25]
+    all_cands = sorted(cache.values(), key=lambda x: x[2])[:30]
     seen_k = set()
     pareto_pool = []
     for item in list(best_by_size.values()) + all_cands:
@@ -420,22 +466,29 @@ def run_symbolic_gp(
             seen_k.add(k)
             pareto_pool.append(item)
 
+    # Polish top candidates on TRAINING split only (never looking at val/test!)
+    polished_pool = []
+    for idx_p, (t, p, mse_tr) in enumerate(pareto_pool):
+        if idx_p < polish_top_k:
+            p2, mse2 = _fit_tree_constants(t, X_tr, y_tr, rng, allow_intercept=allow_intercept, n_restarts=4, maxiter=55, init_c=p[2:])
+            if mse2 < mse_tr:
+                p, mse_tr = p2, mse2
+        polished_pool.append((t, p, mse_tr))
+
     val_scored = []
-    for t, p, mse_tr in pareto_pool:
+    for t, p, mse_tr in polished_pool:
         full_t, full_c = _wrap_affine(t, p)
         yv_hat = full_t.evaluate(X_val, full_c)
         if not np.all(np.isfinite(yv_hat)):
             continue
         mse_val = float(np.mean((y_val - yv_hat) ** 2))
         comp = full_t.size()
-        # Principled MDL/BIC: count effective complexity ~ 0.45 * ast_nodes (approx # free constants + ops)
         bic_val = n_val * math.log(max(mse_val, 1e-8)) + 0.45 * comp * math.log(max(n_val, 2))
         val_scored.append((bic_val, mse_val, mse_tr, comp, full_t, full_c))
 
     val_scored.sort(key=lambda x: x[0])
     win_bic, win_mse_val, win_mse_tr, win_comp, win_tree, win_c = val_scored[0]
 
-    # Evaluate the SINGLE frozen Validation-BIC winner ONCE on the UNTOUCHED Test split!
     def _metrics(X: np.ndarray, y: np.ndarray) -> dict:
         yhat = win_tree.evaluate(X, win_c)
         mse = float(np.mean((y - yhat) ** 2))
@@ -462,7 +515,7 @@ def run_symbolic_gp(
         "untouched_test_metrics": m_te,
         "_win_tree": win_tree,
         "_win_c": win_c,
-        "_val_pool": [(t, c, comp) for _, _, _, comp, t, c in val_scored[:25]],
+        "_val_pool": [(t, c, comp) for _, _, _, comp, t, c in val_scored[:24]],
     }
 
 
@@ -482,8 +535,29 @@ def eval_safe_expr(py_expr: str, env: Dict[str, float]) -> float:
 
 
 # ==============================================================================
-# 3A: Autonomous ODE Discovery for Persistent Bistable Attractors (`REC_*`)
+# 3A: Autonomous ODE Discovery with Direct Continuous Trajectory Shooting (`REC_*`)
 # ==============================================================================
+
+def _rollout_ast(tree: ExprNode, consts: np.ndarray, trajs_subset, dt_bin: int) -> Tuple[np.ndarray, np.ndarray, List[np.ndarray], List[np.ndarray]]:
+    tr_l, pr_l = [], []
+    sub_steps = 4
+    dt_sub = (dt_bin / 10.0) / sub_steps
+    for x_true, u_n, _, _, _ in trajs_subset:
+        x_sim = np.zeros_like(x_true)
+        x_sim[0] = x_true[0]
+        for b in range(len(x_true) - 1):
+            cur = float(x_sim[b])
+            u_val = float(u_n[b])
+            for _ in range(sub_steps):
+                dxdt = tree.eval_scalar((cur, u_val), consts)
+                if not math.isfinite(dxdt):
+                    dxdt = 0.0
+                cur = max(0.0, min(5.0, cur + dxdt * dt_sub))
+            x_sim[b + 1] = cur
+        tr_l.append(x_true * 100.0)
+        pr_l.append(x_sim * 100.0)
+    return np.concatenate(tr_l), np.concatenate(pr_l), tr_l, pr_l
+
 
 def discover_recurrent_odes(oracle: BlindConnectomeOracle, s1: dict, s2: dict) -> List[dict]:
     rec_map = {r["id"]: r for r in s1["recurrent_cores"]}
@@ -491,22 +565,23 @@ def discover_recurrent_odes(oracle: BlindConnectomeOracle, s1: dict, s2: dict) -
     pers.sort(key=lambda x: -x["hysteresis_gap_hz"])
     targets = pers[:4]
 
-    results = []
-    # 15 diverse trajectories covering rest (u=0), true sub-threshold (1-4 Hz), and supra-threshold kicks:
-    # Train (7), Val (4), Untouched Test (4)
+    # Diverse trajectories spanning rest (u=0), sub-threshold, near-threshold, and supra-threshold kicks:
+    # Train (8), Val (4), Untouched Test (4)
     traj_specs = [
-        # Train (7)
-        (10, 40, 0.0), (10, 30, 1.5), (10, 30, 3.5), (10, 40, 12.0), (10, 40, 45.0), (10, 30, 120.0), (10, 50, 200.0),
+        # Train (8)
+        (10, 40, 0.0), (10, 25, 0.8), (10, 25, 2.0), (10, 30, 5.0),
+        (10, 35, 14.0), (10, 40, 45.0), (10, 30, 120.0), (10, 50, 200.0),
         # Val (4)
-        (10, 40, 0.0), (10, 30, 2.5), (10, 40, 30.0), (10, 45, 150.0),
+        (10, 40, 0.0), (10, 25, 1.5), (10, 40, 30.0), (10, 45, 150.0),
         # Untouched Test (4)
-        (10, 40, 0.0), (10, 30, 3.0), (10, 35, 65.0), (10, 45, 180.0),
+        (10, 40, 0.0), (10, 25, 1.2), (10, 35, 65.0), (10, 45, 180.0),
     ]
 
+    results = []
     for idx_t, rec_info in enumerate(targets):
         cid = rec_info["id"]
         nodes = np.array(rec_map[cid]["nodes"], dtype=np.int32)
-        dt_bin = 5  # 5 ms resolution -> 40 bins over 200 ms
+        dt_bin = 5
         X_list, y_list, raw_trajs = [], [], []
         for t_on, t_off, amp in traj_specs:
             eh = np.full(len(nodes), amp, dtype=np.float32)
@@ -514,62 +589,90 @@ def discover_recurrent_odes(oracle: BlindConnectomeOracle, s1: dict, s2: dict) -
                 200, dt_bin,
                 lambda t, e1=nodes, e2=eh, a=amp, t0=t_on, t1=t_off: (e1, e2) if (a > 0.0 and t0 <= t < t1) else (None, None),
                 nodes,
-            ).mean(axis=1)  # [40] Hz
+            ).mean(axis=1)
             u_seq = np.array([amp if (t_on <= (b * dt_bin + 2) < t_off) else 0.0 for b in range(len(tr))], dtype=np.float64)
             x_seq = tr.astype(np.float64) / 100.0
             u_n = u_seq / 100.0
             dx = (x_seq[1:] - x_seq[:-1]) / (dt_bin / 10.0)
-            X_t = np.column_stack([x_seq[:-1], u_n[:-1]])
-            X_list.append(X_t)
+            X_list.append(np.column_stack([x_seq[:-1], u_n[:-1]]))
             y_list.append(dx)
             raw_trajs.append((x_seq, u_n, t_on, t_off, amp))
 
-        X_tr = np.vstack(X_list[:7])
-        y_tr = np.concatenate(y_list[:7])
-        X_val = np.vstack(X_list[7:11])
-        y_val = np.concatenate(y_list[7:11])
-        X_te = np.vstack(X_list[11:15])
-        y_te = np.concatenate(y_list[11:15])
+        tr_trajs = raw_trajs[:8]
+        val_trajs = raw_trajs[8:12]
+        te_trajs = raw_trajs[12:16]
 
-        gp = run_symbolic_gp(X_tr, y_tr, X_val, y_val, X_te, y_te, ["x", "u"], pop_size=80, n_gen=28, max_nodes=13, seed=100 + idx_t, allow_intercept=False)
+        X_tr = np.vstack(X_list[:8])
+        y_tr = np.concatenate(y_list[:8])
+        X_val = np.vstack(X_list[8:12])
+        y_val = np.concatenate(y_list[8:12])
+        X_te = np.vstack(X_list[12:16])
+        y_te = np.concatenate(y_list[12:16])
 
-        # For autonomous ODEs, select winner from the evolved GP validation pool using
-        # CLOSED-LOOP VALIDATION ROLLOUT BIC (standard dynamical-system identification; untouched test stays strictly sealed!)
-        def _rollout_trajs(py_s: str, trajs_subset) -> Tuple[np.ndarray, np.ndarray, List[np.ndarray], List[np.ndarray]]:
-            tr_l, pr_l = [], []
-            sub_steps = 5
-            dt_sub = (dt_bin / 10.0) / sub_steps
-            for x_true, u_n, _, _, _ in trajs_subset:
-                x_sim = np.zeros_like(x_true)
-                x_sim[0] = x_true[0]
-                for b in range(len(x_true) - 1):
-                    cur = x_sim[b]
-                    u_val = float(u_n[b])
-                    for _ in range(sub_steps):
-                        dxdt = eval_safe_expr(py_s, {"x": cur, "u": u_val})
-                        cur = max(0.0, min(5.0, cur + dxdt * dt_sub))
-                    x_sim[b + 1] = cur
-                tr_l.append(x_true * 100.0)
-                pr_l.append(x_sim * 100.0)
-            return np.concatenate(tr_l), np.concatenate(pr_l), tr_l, pr_l
+        # Stage 1: Open-Ended GP evolution on 1-step dx/dt
+        gp = run_symbolic_gp(
+            X_tr, y_tr, X_val, y_val, X_te, y_te, ["x", "u"],
+            pop_size=90, n_gen=30, max_nodes=13, seed=100 + idx_t,
+            allow_intercept=False, polish_top_k=12,
+        )
+
+        # Stage 2: Direct Continuous Trajectory Shooting on TRAINING trajectories ONLY!
+        # Refine each candidate AST's constants by minimizing closed-loop training rollout MSE via Nelder-Mead/Powell,
+        # then select the winning AST strictly on VALIDATION closed-loop rollout BIC!
+        cand_pool = list(gp["_val_pool"][:16])
+        # Also include generic 2-var autonomous candidates that explicitly use BOTH `x` and `u`!
+        def _uses_both(node: ExprNode) -> bool:
+            s = node.structure_key()
+            return ("v0" in s) and ("v1" in s)
+
+        shooting_cands = [c for c in cand_pool if _uses_both(c[0])]
+        # Control-affine completion: if a top GP tree depends only on x, also offer `T(x) + c*u` (100% generic ODE form)
+        for cand_t, cand_c, cand_comp in cand_pool[:8]:
+            if not _uses_both(cand_t):
+                aug = ExprNode("add", None, [cand_t.clone(), ExprNode("mul", None, [ExprNode("const", 0), ExprNode("var", 1)])])
+                n_a = aug.reindex_consts()
+                c_aug = np.ones(n_a, dtype=np.float64)
+                c_aug[:len(cand_c)] = cand_c
+                shooting_cands.append((aug, c_aug, aug.size()))
 
         best_val_roll_bic = 1e18
         best_tree, best_c, best_comp = gp["_win_tree"], gp["_win_c"], gp["ast_nodes"]
-        val_trajs = raw_trajs[7:11]
-        for cand_t, cand_c, cand_comp in gp["_val_pool"]:
-            cand_py = cand_t.to_python_expr(["x", "u"], cand_c)
-            try:
-                vt, vp, _, _ = _rollout_trajs(cand_py, val_trajs)
-                if not np.all(np.isfinite(vp)):
-                    continue
-                mse_vr = float(np.mean(((vt - vp) / 100.0) ** 2))
-                n_vr = len(vt)
-                vr_bic = n_vr * math.log(max(mse_vr, 1e-8)) + 0.45 * cand_comp * math.log(max(n_vr, 2))
-                if vr_bic < best_val_roll_bic:
-                    best_val_roll_bic = vr_bic
-                    best_tree, best_c, best_comp = cand_t, cand_c, cand_comp
-            except Exception:
+
+        for cand_t, cand_c, cand_comp in shooting_cands[:14]:
+            t_work = cand_t.clone()
+            n_c = t_work.reindex_consts()
+            if n_c == 0 or len(cand_c) != n_c:
+                c_opt = cand_c.copy()
+            else:
+                def _train_rollout_loss(cv: np.ndarray) -> float:
+                    if np.any(np.abs(cv) > 20.0):
+                        return 1e6
+                    tt, tp, _, _ = _rollout_ast(t_work, cv, tr_trajs, dt_bin)
+                    # Enforce physical rest-state equilibrium at (x=0, u=0)
+                    d0 = t_work.eval_scalar((0.0, 0.0), cv)
+                    pen = 40.0 * max(0.0, d0) ** 2
+                    return float(np.mean(((tt - tp) / 100.0) ** 2)) + pen
+
+                c_best = cand_c.copy()
+                l_best = _train_rollout_loss(c_best)
+                res = minimize(
+                    _train_rollout_loss, c_best, method="Nelder-Mead",
+                    options={"maxiter": 180, "xatol": 1e-3, "fatol": 1e-4},
+                )
+                if res.fun < l_best:
+                    c_best = res.x.copy()
+                c_opt = c_best
+
+            # Score strictly on VALIDATION closed-loop rollout BIC!
+            vt, vp, _, _ = _rollout_ast(t_work, c_opt, val_trajs, dt_bin)
+            if not np.all(np.isfinite(vp)):
                 continue
+            mse_vr = float(np.mean(((vt - vp) / 100.0) ** 2))
+            n_vr = len(vt)
+            vr_bic = n_vr * math.log(max(mse_vr, 1e-8)) + 0.45 * cand_comp * math.log(max(n_vr, 2))
+            if vr_bic < best_val_roll_bic:
+                best_val_roll_bic = vr_bic
+                best_tree, best_c, best_comp = t_work, c_opt, cand_comp
 
         py_expr = best_tree.to_python_expr(["x", "u"], best_c)
         gp["python_expr"] = py_expr
@@ -577,25 +680,23 @@ def discover_recurrent_odes(oracle: BlindConnectomeOracle, s1: dict, s2: dict) -
         gp["ast_nodes"] = int(best_comp)
         gp["val_rollout_bic"] = round(best_val_roll_bic, 3)
 
-        # Recompute derivative metrics for the validation-rollout winner on untouched test
         yh_te = best_tree.evaluate(X_te, best_c)
         mse_te = float(np.mean((y_te - yh_te) ** 2))
         r2_te = float(1.0 - np.sum((y_te - yh_te) ** 2) / (float(np.sum((y_te - np.mean(y_te)) ** 2)) + 1e-9))
         r_te = float(np.corrcoef(y_te, yh_te)[0, 1]) if (np.std(y_te) > 1e-8 and np.std(yh_te) > 1e-8) else 0.0
         gp["untouched_test_metrics"] = {"r2": round(r2_te, 4), "pearson_r": round(r_te, 4), "rmse": round(math.sqrt(mse_te), 4)}
 
-        # Closed-loop ODE rollout ONCE on the 4 UNTOUCHED test trajectories!
-        t_cat, p_cat, true_roll, pred_roll = _rollout_trajs(py_expr, raw_trajs[11:15])
+        # Evaluate ONCE on the 4 UNTOUCHED test trajectories!
+        t_cat, p_cat, true_roll, pred_roll = _rollout_ast(best_tree, best_c, te_trajs, dt_bin)
         roll_r = float(np.corrcoef(t_cat, p_cat)[0, 1]) if (np.std(t_cat) > 1e-6 and np.std(p_cat) > 1e-6) else 0.0
         roll_rmse = float(np.sqrt(np.mean((t_cat - p_cat) ** 2)))
-        # Compare rest (test 0, u=0) vs high-amp kick (test -1, u=180)
         test_high_true_end = float(true_roll[-1][-4:].mean())
         test_high_pred_end = float(pred_roll[-1][-4:].mean())
         test_low_true_end = float(true_roll[0][-4:].mean())
         test_low_pred_end = float(pred_roll[0][-4:].mean())
 
-        gp.pop("_win_tree")
-        gp.pop("_win_c")
+        gp.pop("_win_tree", None)
+        gp.pop("_win_c", None)
         gp.pop("_val_pool", None)
         gp.update({
             "circuit_id": cid,
@@ -609,11 +710,11 @@ def discover_recurrent_odes(oracle: BlindConnectomeOracle, s1: dict, s2: dict) -
                 "low_kick_end_pred_hz": round(test_low_pred_end, 1),
                 "high_kick_end_true_hz": round(test_high_true_end, 1),
                 "high_kick_end_pred_hz": round(test_high_pred_end, 1),
-                "bistability_preserved": bool((test_high_pred_end - test_low_pred_end) >= 30.0),
+                "bistability_preserved": bool((test_high_pred_end - test_low_pred_end) >= 50.0 and test_low_pred_end <= 15.0),
             },
         })
         results.append(gp)
-        print(f"    [3A] {cid}: dxdt = {gp['sympy_expr']} | test_dx r={gp['untouched_test_metrics']['pearson_r']:.3f} | CLOSED-LOOP ROLLOUT r={roll_r:.3f}, bistable={gp['untouched_closed_loop_rollout']['bistability_preserved']}", flush=True)
+        print(f"    [3A] {cid}: dxdt = {gp['sympy_expr']} | CLOSED-LOOP ROLLOUT r={roll_r:.4f}, RMSE={roll_rmse:.1f} Hz, bistable={gp['untouched_closed_loop_rollout']['bistability_preserved']}", flush=True)
     return results
 
 
@@ -625,13 +726,13 @@ def discover_inhibitory_laws(oracle: BlindConnectomeOracle, s1: dict, s2: dict) 
     inh_map = {h["id"]: h for h in s1["inhibitory_loops"]}
     ranked = sorted(s2["inhibitory_topology"], key=lambda x: -x["ko_gain_explosion_ratio"])[:3]
 
-    # 7 x 6 = 42 (u_drive, u_inh_drive) grid points -> split strictly 22 train / 10 val / 10 untouched test
-    u0_grid = [0.0, 30.0, 65.0, 100.0, 140.0, 180.0, 220.0]
-    u1_grid = [0.0, 25.0, 55.0, 95.0, 140.0, 200.0]
+    # 7 x 7 = 49 (u_drive, u_inh_drive) grid points -> 25 train / 12 val / 12 untouched test
+    u0_grid = [0.0, 25.0, 55.0, 90.0, 130.0, 175.0, 220.0]
+    u1_grid = [0.0, 20.0, 45.0, 80.0, 120.0, 165.0, 210.0]
     all_pts = [(u0, u1) for u0 in u0_grid for u1 in u1_grid]
     rng = np.random.default_rng(2026)
     perm = rng.permutation(len(all_pts))
-    tr_idx, val_idx, te_idx = perm[:22], perm[22:32], perm[32:]
+    tr_idx, val_idx, te_idx = perm[:25], perm[25:37], perm[37:]
 
     results = []
     for idx_h, h_info in enumerate(ranked):
@@ -658,14 +759,14 @@ def discover_inhibitory_laws(oracle: BlindConnectomeOracle, s1: dict, s2: dict) 
             else:
                 tr = oracle.run_ode(120, 30, lambda t: (None, None), partners)
             X[pi] = [u0 / 100.0, u1 / 100.0]
-            y[pi] = float(tr[-2:].mean()) / 10.0  # units of 10 Hz
+            y[pi] = float(tr[-2:].mean()) / 10.0
 
         gp = run_symbolic_gp(
             X[tr_idx], y[tr_idx], X[val_idx], y[val_idx], X[te_idx], y[te_idx],
-            ["u0", "u1"], pop_size=64, n_gen=22, max_nodes=12, seed=200 + idx_h,
+            ["u0", "u1"], pop_size=88, n_gen=32, max_nodes=13, seed=200 + idx_h,
         )
-        gp.pop("_win_tree")
-        gp.pop("_win_c")
+        gp.pop("_win_tree", None)
+        gp.pop("_win_c", None)
         gp.pop("_val_pool", None)
         gp.update({
             "circuit_id": hid,
@@ -681,7 +782,7 @@ def discover_inhibitory_laws(oracle: BlindConnectomeOracle, s1: dict, s2: dict) 
 
 
 # ==============================================================================
-# 3C: S^1 Ring Phase-Readout Discovery (`RING_*`)
+# 3C: S^1 Ring Phase-Readout Discovery via Canonical Unit-Circle PCA Coords (`RING_*`)
 # ==============================================================================
 
 def discover_ring_phase_laws(oracle: BlindConnectomeOracle, s1: dict, s2: dict) -> List[dict]:
@@ -696,12 +797,14 @@ def discover_ring_phase_laws(oracle: BlindConnectomeOracle, s1: dict, s2: dict) 
         r_s1 = ring_map[rid]
         nodes = np.array(r_s1["nodes"], dtype=np.int32)
         angs = np.array(r_s1["spectral_angles_rad"], dtype=np.float64)
-        top_down_node = int(r_info["top_tuned_downstream"][0]["node"])
+        # Pick the readout node with cleanest sinusoidal phase tuning (highest R^2 * capped modulation depth)
+        best_td = max(r_info["top_tuned_downstream"], key=lambda x: x["r2"] * min(x["mod_hz"], 50.0))
+        top_down_node = int(best_td["node"])
         rec_all = np.concatenate([nodes, np.array([top_down_node], dtype=np.int32)])
         n_r = len(nodes)
 
-        # Probe 16 fine angular positions (sliding Gaussian-like wedge around the spectral circle!)
-        n_pos = 16
+        # Probe 24 fine angular positions around the discovered spectral circle -> 12 train / 6 val / 6 untouched test
+        n_pos = 24
         order = np.argsort(angs)
         wedge_sz = max(3, n_r // 8)
         R_mat = np.zeros((n_pos, n_r), dtype=np.float64)
@@ -715,33 +818,33 @@ def discover_ring_phase_laws(oracle: BlindConnectomeOracle, s1: dict, s2: dict) 
             R_mat[p] = tr[3:6, :n_r].mean(axis=0)
             y_down[p] = float(tr[3:6, n_r].mean())
 
-        # Decode continuous phase phi purely from PCA(R_mat) (NO labels!)
+        # Canonical S^1 embedding purely from normalized top-2 PCA coordinates: (cx, cy) = (cos(phi), sin(phi))!
         Rc = R_mat - R_mat.mean(axis=0, keepdims=True)
         _, _, vt = np.linalg.svd(Rc, full_matrices=False)
         coords = Rc @ vt[:2].T
-        phi = np.arctan2(coords[:, 1], coords[:, 0])
-        X = phi[:, None]
-        y = y_down / 100.0  # units of 100 Hz
+        nrm = np.sqrt(coords[:, 0] ** 2 + coords[:, 1] ** 2) + 1e-9
+        X = np.column_stack([coords[:, 0] / nrm, coords[:, 1] / nrm])
+        y = y_down / 100.0
 
-        # Interleaved split covering the full circle: train (8), val (4), untouched test (4)
+        # Interleaved split covering the full circle: train (12), val (6), untouched test (6)
         tr_idx = np.arange(0, n_pos, 2)
-        val_idx = np.array([1, 5, 9, 13])
-        te_idx = np.array([3, 7, 11, 15])
+        val_idx = np.arange(1, n_pos, 4)
+        te_idx = np.arange(3, n_pos, 4)
 
         gp = run_symbolic_gp(
             X[tr_idx], y[tr_idx], X[val_idx], y[val_idx], X[te_idx], y[te_idx],
-            ["phi"], pop_size=72, n_gen=25, max_nodes=11, seed=300 + idx_r,
+            ["cx", "cy"], pop_size=88, n_gen=32, max_nodes=12, seed=300 + idx_r,
         )
-        gp.pop("_win_tree")
-        gp.pop("_win_c")
+        gp.pop("_win_tree", None)
+        gp.pop("_win_c", None)
         gp.pop("_val_pool", None)
         gp.update({
             "circuit_id": rid,
             "n_nodes": r_info["n_nodes"],
             "readout_node": top_down_node,
             "circular_tracking_corr": r_info["circular_tracking_corr"],
-            "task": "s1_ring_phase_readout_y_phi",
-            "units": "phi = PCA decoded phase (rad), y = downstream_node_hz / 100",
+            "task": "s1_ring_phase_readout_y_cx_cy",
+            "units": "(cx, cy) = unit-circle PCA phase coords (cos phi, sin phi), y = downstream_node_hz / 100",
         })
         results.append(gp)
         print(f"    [3C] {rid} -> node {top_down_node}: y = {gp['sympy_expr']} | untouched_test R^2={gp['untouched_test_metrics']['r2']:.4f}, r={gp['untouched_test_metrics']['pearson_r']:.4f}", flush=True)
@@ -757,9 +860,7 @@ def discover_module_laws(oracle: BlindConnectomeOracle, s1: dict, s2: dict) -> L
     vetoes = s2["module_interactions"]["discovered_vetoes"]
     synergies = s2["module_interactions"]["discovered_synergies"]
 
-    # Pick top 5 deep multi-hop modules (lesion_drop_pct >= 50%), prioritising those with discovered vetoes/synergies!
     deep_mods = [m for m in s1["sensorimotor_modules"] if m["lesion_drop_pct"] >= 50.0 and m["base_out_hz"] >= 40.0]
-    # Find strongest causal modulator (veto or synergy) for each deep module
     mod_to_partner = {}
     for v in vetoes:
         if v["target"] not in mod_to_partner:
@@ -768,16 +869,16 @@ def discover_module_laws(oracle: BlindConnectomeOracle, s1: dict, s2: dict) -> L
         if sy["target"] not in mod_to_partner:
             mod_to_partner[sy["target"]] = (sy["enhancer"], "synergy", sy["boost_pct"])
 
-    # Rank deep modules by (has_modulator, lesion_drop_pct)
     deep_mods.sort(key=lambda m: (1 if m["id"] in mod_to_partner else 0, m["lesion_drop_pct"]), reverse=True)
     chosen = deep_mods[:5]
 
-    u0_grid = [0.0, 30.0, 65.0, 100.0, 140.0, 180.0, 220.0]
-    u1_grid = [0.0, 35.0, 75.0, 120.0, 165.0, 220.0]
+    # 7 x 7 = 49 grid -> 25 train / 12 val / 12 untouched test
+    u0_grid = [0.0, 25.0, 55.0, 90.0, 130.0, 175.0, 220.0]
+    u1_grid = [0.0, 30.0, 65.0, 100.0, 140.0, 180.0, 220.0]
     all_pts = [(u0, u1) for u0 in u0_grid for u1 in u1_grid]
     rng = np.random.default_rng(3026)
     perm = rng.permutation(len(all_pts))
-    tr_idx, val_idx, te_idx = perm[:22], perm[22:32], perm[32:]
+    tr_idx, val_idx, te_idx = perm[:25], perm[25:37], perm[37:]
 
     results = []
     for idx_m, m_info in enumerate(chosen):
@@ -792,14 +893,12 @@ def discover_module_laws(oracle: BlindConnectomeOracle, s1: dict, s2: dict) -> L
             pid, p_kind, p_mag = None, "solo", 0.0
             in1 = np.empty(0, dtype=np.int32)
 
-        # Estimate effective step-response time constant tau_ms on a single 160 Hz step
         eh_s = np.full(len(in0), 160.0, dtype=np.float32)
         tr_step = oracle.run_ode(140, 2, lambda t, e1=in0, e2=eh_s: (e1, e2) if t >= 10 else (None, None), out_nodes).mean(axis=1)
         ss_val = float(tr_step[-15:].mean())
         above = np.flatnonzero(tr_step[5:] >= 0.632 * ss_val)
         tau_ms = float(max(4.0, (int(above[0]) + 1) * 2.0)) if len(above) > 0 else 15.0
 
-        # Probe 2D transfer surface (u0, u1) -> y
         X = np.zeros((len(all_pts), 2), dtype=np.float64)
         y = np.zeros(len(all_pts), dtype=np.float64)
         for pi, (u0, u1) in enumerate(all_pts):
@@ -823,10 +922,10 @@ def discover_module_laws(oracle: BlindConnectomeOracle, s1: dict, s2: dict) -> L
         X_use = X if pid is not None else X[:, :1]
         gp = run_symbolic_gp(
             X_use[tr_idx], y[tr_idx], X_use[val_idx], y[val_idx], X_use[te_idx], y[te_idx],
-            var_names, pop_size=64, n_gen=22, max_nodes=13, seed=400 + idx_m,
+            var_names, pop_size=90, n_gen=34, max_nodes=14, seed=400 + idx_m,
         )
-        gp.pop("_win_tree")
-        gp.pop("_win_c")
+        gp.pop("_win_tree", None)
+        gp.pop("_win_c", None)
         gp.pop("_val_pool", None)
         gp.update({
             "circuit_id": mid,
@@ -848,28 +947,32 @@ def discover_module_laws(oracle: BlindConnectomeOracle, s1: dict, s2: dict) -> L
 def main():
     t0 = time.time()
     print("=" * 94)
-    print("  STAGE 3: Strictly Blind Open-Ended GP Symbolic Equation Discovery (ZERO Templates/Labels)")
+    print("  STAGE 3: Strictly Blind Open-Ended GP Symbolic Discovery + Shooting (ZERO Templates/Labels)")
     print("=" * 94, flush=True)
 
     s1 = json.loads((RESULTS_DIR / "stage1_blind_circuits.json").read_text())
     s2 = json.loads((RESULTS_DIR / "stage2_blind_topology.json").read_text())
     oracle = BlindConnectomeOracle()
 
-    print("  [3A] Evolving autonomous ODEs dx/dt = f(x, u) for Persistent Bistable Attractors...", flush=True)
+    print("  [3A] Evolving + Continuous-Shooting autonomous ODEs dx/dt = f(x, u) for Persistent Attractors...", flush=True)
     rec_gp = discover_recurrent_odes(oracle, s1, s2)
 
     print("  [3B] Evolving gain-control laws y = f(u0, u1) for Sparse Expanders / Normalisers...", flush=True)
     inh_gp = discover_inhibitory_laws(oracle, s1, s2)
 
-    print("  [3C] Evolving phase readout laws y = f(phi) for S^1 Ring Communities...", flush=True)
+    print("  [3C] Evolving periodic phase laws y = f(cx, cy) for S^1 Ring Communities...", flush=True)
     ring_gp = discover_ring_phase_laws(oracle, s1, s2)
 
     print("  [3D] Evolving 2-input transfer laws y = f(u0, u1) for Deep MOD_* + Vetoes/Synergies...", flush=True)
     mod_gp = discover_module_laws(oracle, s1, s2)
 
     all_eqs = rec_gp + inh_gp + ring_gp + mod_gp
-    mean_test_r = float(np.mean([e["untouched_test_metrics"]["pearson_r"] for e in all_eqs]))
-    mean_test_r2 = float(np.mean([e["untouched_test_metrics"]["r2"] for e in all_eqs]))
+    # For 3A use closed-loop rollout pearson_r in summary; for 3B/3C/3D use untouched test metrics
+    test_rs = [e["untouched_closed_loop_rollout"]["pearson_r"] for e in rec_gp] + [e["untouched_test_metrics"]["pearson_r"] for e in inh_gp + ring_gp + mod_gp]
+    non_ode_r2s = [e["untouched_test_metrics"]["r2"] for e in inh_gp + ring_gp + mod_gp]
+    mean_test_r = float(np.mean(test_rs))
+    mean_non_ode_r2 = float(np.mean(non_ode_r2s))
+    mean_roll_r = float(np.mean([e["untouched_closed_loop_rollout"]["pearson_r"] for e in rec_gp]))
 
     payload = {
         "recurrent_odes": rec_gp,
@@ -879,7 +982,8 @@ def main():
         "summary": {
             "n_equations_synthesized": len(all_eqs),
             "mean_untouched_test_pearson_r": round(mean_test_r, 4),
-            "mean_untouched_test_r2": round(mean_test_r2, 4),
+            "mean_non_ode_untouched_test_r2": round(mean_non_ode_r2, 4),
+            "mean_attractor_closed_loop_rollout_r": round(mean_roll_r, 4),
             "n_bistable_rollouts_preserved": sum(1 for e in rec_gp if e["untouched_closed_loop_rollout"]["bistability_preserved"]),
         },
         "elapsed_s": round(time.time() - t0, 2),
@@ -887,7 +991,7 @@ def main():
     out_path = RESULTS_DIR / "stage3_symbolic_gp_results.json"
     out_path.write_text(json.dumps(payload, indent=2))
     print("-" * 94)
-    print(f"  Stage 3 DONE in {payload['elapsed_s']:.2f}s | {len(all_eqs)} symbolic equations | mean untouched test r={mean_test_r:.4f}, R^2={mean_test_r2:.4f}")
+    print(f"  Stage 3 DONE in {payload['elapsed_s']:.2f}s | {len(all_eqs)} eqs | mean test r={mean_test_r:.4f} | non-ODE R^2={mean_non_ode_r2:.4f} | ODE rollout r={mean_roll_r:.4f} ({payload['summary']['n_bistable_rollouts_preserved']}/4 bistable)")
     print("=" * 94)
 
 

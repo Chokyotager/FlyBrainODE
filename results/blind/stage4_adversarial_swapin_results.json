@@ -1,15 +1,23 @@
 {
   "single_circuit_swapin": [
     {
-      "circuit_id": "MOD_06",
-      "modulator_id": "MOD_13",
+      "circuit_id": "MOD_10",
+      "modulator_id": "MOD_09",
       "n_excised_neurons": 15,
+      "n_nmf_modes_final": 1,
+      "validation_gate_decision": "R2_adversarial",
+      "calibrated_shot_noise_gain": 1.0,
       "n_live_downstream_synapses_injected": 1062,
-      "tau_bottleneck_ms": 12.0,
-      "round1_sympy": "(0.171*u0 - 0.171*u1 + 2.503*Abs(u0 + 0.313) - 0.7822)/(Abs(u0 + 0.313) + 0.15)",
-      "round1_python": "(((-0.1711) * ((u1 + ((6.7703) - u0)) / (abs(((-0.3126) - u0)) + 0.15))) + (2.5028))",
-      "round2_adversarial_sympy": "(2.768*Abs(u0) - 0.03215)/(Abs(u0) + 0.548)",
-      "round2_adversarial_python": "(((3.8924) * (1.0 / (1.0 + max(0.0, ((0.3975) / (abs(u0) + 0.15)))))) + (-1.1238))",
+      "round2_modes": [
+        {
+          "mode_idx": 0,
+          "delay_ms": 5.7,
+          "tau_rise_ms": 4.3,
+          "tau_fall_ms": 17.3,
+          "sympy_expr": "2.189 - 0.3794/((0.15 + 1/(Max(0, u1) + 1.0))*(Abs(u0*(1.608*u0 - 0.388)) + 0.15))",
+          "python_expr": "(((-0.3339) * (((1.1361) / (abs((1.0 / (1.0 + max(0.0, u1)))) + 0.15)) / (abs(((((-1.6081) * u0) + (0.3880)) * u0)) + 0.15))) + (2.1890))"
+        }
+      ],
       "worst_adversarial_waveforms": [
         "step",
         "step"
@@ -20,231 +28,271 @@
         "swap_mean_hz": 90.27,
         "lesion_drop_pct": 96.2,
         "lesion_rmse_hz": 98.58,
-        "swap_rmse_hz": 20.74,
-        "rmse_recovery_pct": 79.0,
+        "swap_rmse_hz": 19.29,
+        "rmse_recovery_pct": 80.4,
         "rate_recovery_pct": 94.6,
         "lesion_temporal_r": 0.056,
-        "swap_temporal_r": 0.9269,
+        "swap_temporal_r": 0.9375,
         "per_waveform_rmse": [
-          21.56,
-          17.05,
-          26.67,
-          15.93
+          19.38,
+          18.52,
+          23.17,
+          15.26
         ]
       },
       "untouched_live_spiking_r2": {
         "intact_mean_hz": 85.83,
         "lesion_mean_hz": 3.22,
-        "swap_mean_hz": 90.83,
+        "swap_mean_hz": 89.66,
         "lesion_drop_pct": 96.2,
         "lesion_rmse_hz": 98.58,
-        "swap_rmse_hz": 20.98,
-        "rmse_recovery_pct": 78.7,
-        "rate_recovery_pct": 93.9,
+        "swap_rmse_hz": 21.4,
+        "rmse_recovery_pct": 78.3,
+        "rate_recovery_pct": 95.4,
         "lesion_temporal_r": 0.056,
-        "swap_temporal_r": 0.928,
+        "swap_temporal_r": 0.9232,
         "per_waveform_rmse": [
-          17.81,
-          21.68,
-          28.09,
-          13.55
+          19.62,
+          19.38,
+          29.11,
+          14.97
+        ]
+      }
+    },
+    {
+      "circuit_id": "MOD_01",
+      "modulator_id": "MOD_11",
+      "n_excised_neurons": 35,
+      "n_nmf_modes_final": 2,
+      "validation_gate_decision": "R2_adversarial",
+      "calibrated_shot_noise_gain": 1.0,
+      "n_live_downstream_synapses_injected": 3532,
+      "round2_modes": [
+        {
+          "mode_idx": 0,
+          "delay_ms": 34.0,
+          "tau_rise_ms": 13.1,
+          "tau_fall_ms": 80.0,
+          "sympy_expr": "0.3 - 0.353*cos(u0)",
+          "python_expr": "(((-0.3530) * cos(u0)) + (0.3001))"
+        },
+        {
+          "mode_idx": 1,
+          "delay_ms": 0.5,
+          "tau_rise_ms": 43.0,
+          "tau_fall_ms": 6.7,
+          "sympy_expr": "1.428*cos(sin(cos(u0))) - 1.058",
+          "python_expr": "(((1.4280) * cos(sin(cos(u0)))) + (-1.0583))"
+        }
+      ],
+      "worst_adversarial_waveforms": [
+        "sine_wave",
+        "step"
+      ],
+      "untouched_live_spiking_r1": {
+        "intact_mean_hz": 35.32,
+        "lesion_mean_hz": 3.83,
+        "swap_mean_hz": 37.12,
+        "lesion_drop_pct": 89.1,
+        "lesion_rmse_hz": 49.22,
+        "swap_rmse_hz": 18.19,
+        "rmse_recovery_pct": 63.1,
+        "rate_recovery_pct": 94.3,
+        "lesion_temporal_r": 0.6916,
+        "swap_temporal_r": 0.8952,
+        "per_waveform_rmse": [
+          16.82,
+          18.04,
+          15.4,
+          21.85
+        ]
+      },
+      "untouched_live_spiking_r2": {
+        "intact_mean_hz": 35.32,
+        "lesion_mean_hz": 3.83,
+        "swap_mean_hz": 42.33,
+        "lesion_drop_pct": 89.1,
+        "lesion_rmse_hz": 49.22,
+        "swap_rmse_hz": 17.11,
+        "rmse_recovery_pct": 65.2,
+        "rate_recovery_pct": 77.7,
+        "lesion_temporal_r": 0.6916,
+        "swap_temporal_r": 0.9238,
+        "per_waveform_rmse": [
+          14.11,
+          12.6,
+          14.31,
+          24.65
         ]
       }
     },
     {
       "circuit_id": "MOD_14",
       "modulator_id": null,
-      "n_excised_neurons": 15,
-      "n_live_downstream_synapses_injected": 1471,
-      "tau_bottleneck_ms": 34.0,
-      "round1_sympy": "(5.223*Max(0, u0) + 0.509)/(Max(0, u0) + 1.0)",
-      "round1_python": "(((-4.7142) * (1.0 / (1.0 + max(0.0, u0)))) + (5.2234))",
-      "round2_adversarial_sympy": "3.279 - 0.04165*exp(1.579/(Abs(u0) + 0.15))",
-      "round2_adversarial_python": "(((-0.0601) * exp(-min(12.0, max(-4.0, (((-1.5793) / (abs(u0) + 0.15)) - (-0.3647)))))) + (3.2793))",
-      "worst_adversarial_waveforms": [
-        "ramp",
-        "step"
-      ],
-      "untouched_live_spiking_r1": {
-        "intact_mean_hz": 146.76,
-        "lesion_mean_hz": 13.26,
-        "swap_mean_hz": 161.86,
-        "lesion_drop_pct": 91.0,
-        "lesion_rmse_hz": 160.18,
-        "swap_rmse_hz": 44.12,
-        "rmse_recovery_pct": 72.5,
-        "rate_recovery_pct": 88.7,
-        "lesion_temporal_r": 0.694,
-        "swap_temporal_r": 0.9034,
-        "per_waveform_rmse": [
-          38.31,
-          31.55,
-          60.8,
-          40.35
-        ]
-      },
-      "untouched_live_spiking_r2": {
-        "intact_mean_hz": 146.76,
-        "lesion_mean_hz": 13.26,
-        "swap_mean_hz": 153.63,
-        "lesion_drop_pct": 91.0,
-        "lesion_rmse_hz": 160.18,
-        "swap_rmse_hz": 31.9,
-        "rmse_recovery_pct": 80.1,
-        "rate_recovery_pct": 94.9,
-        "lesion_temporal_r": 0.694,
-        "swap_temporal_r": 0.9464,
-        "per_waveform_rmse": [
-          30.14,
-          28.42,
-          35.78,
-          32.78
-        ]
-      }
-    },
-    {
-      "circuit_id": "MOD_01",
-      "modulator_id": "MOD_00",
       "n_excised_neurons": 35,
-      "n_live_downstream_synapses_injected": 3556,
-      "tau_bottleneck_ms": 76.0,
-      "round1_sympy": "0.214*u0**2 - 0.214*tanh(u1) + 0.007",
-      "round1_python": "(((-0.2140) * (tanh(u1) - (u0 * u0))) + (0.0066))",
-      "round2_adversarial_sympy": "0.8 - 0.741*cos(19.254544*u0**2/(Abs(u1 + 6.145) + 0.15)**2)",
-      "round2_adversarial_python": "(((-0.7413) * cos(((((u0 * (4.3876)) / (abs(((6.1445) + u1)) + 0.15)))**2))) + (0.8001))",
+      "n_nmf_modes_final": 1,
+      "validation_gate_decision": "R2_adversarial",
+      "calibrated_shot_noise_gain": 0.85,
+      "n_live_downstream_synapses_injected": 2700,
+      "round2_modes": [
+        {
+          "mode_idx": 0,
+          "delay_ms": 11.1,
+          "tau_rise_ms": 11.1,
+          "tau_fall_ms": 80.0,
+          "sympy_expr": "2.9*u0/(Abs(u0 - 0.135) + 0.15)",
+          "python_expr": "((2.9000) * (u0 / (abs((u0 - (0.1349))) + 0.15)))"
+        }
+      ],
       "worst_adversarial_waveforms": [
-        "double_pulse",
-        "ramp"
+        "step",
+        "sine_wave"
       ],
       "untouched_live_spiking_r1": {
-        "intact_mean_hz": 43.65,
-        "lesion_mean_hz": 7.25,
-        "swap_mean_hz": 28.83,
-        "lesion_drop_pct": 83.4,
-        "lesion_rmse_hz": 49.27,
-        "swap_rmse_hz": 23.19,
-        "rmse_recovery_pct": 52.9,
-        "rate_recovery_pct": 59.3,
-        "lesion_temporal_r": 0.7573,
-        "swap_temporal_r": 0.8894,
+        "intact_mean_hz": 128.8,
+        "lesion_mean_hz": 10.83,
+        "swap_mean_hz": 143.42,
+        "lesion_drop_pct": 91.6,
+        "lesion_rmse_hz": 137.86,
+        "swap_rmse_hz": 25.92,
+        "rmse_recovery_pct": 81.2,
+        "rate_recovery_pct": 87.6,
+        "lesion_temporal_r": 0.6691,
+        "swap_temporal_r": 0.9623,
         "per_waveform_rmse": [
-          22.08,
-          21.54,
-          18.85,
-          29.05
+          24.91,
+          26.18,
+          27.6,
+          24.89
         ]
       },
       "untouched_live_spiking_r2": {
-        "intact_mean_hz": 43.65,
-        "lesion_mean_hz": 7.25,
-        "swap_mean_hz": 29.05,
-        "lesion_drop_pct": 83.4,
-        "lesion_rmse_hz": 49.27,
-        "swap_rmse_hz": 22.98,
-        "rmse_recovery_pct": 53.4,
-        "rate_recovery_pct": 59.9,
-        "lesion_temporal_r": 0.7573,
-        "swap_temporal_r": 0.8915,
+        "intact_mean_hz": 128.8,
+        "lesion_mean_hz": 10.83,
+        "swap_mean_hz": 128.45,
+        "lesion_drop_pct": 91.6,
+        "lesion_rmse_hz": 137.86,
+        "swap_rmse_hz": 22.75,
+        "rmse_recovery_pct": 83.5,
+        "rate_recovery_pct": 99.7,
+        "lesion_temporal_r": 0.6691,
+        "swap_temporal_r": 0.9567,
         "per_waveform_rmse": [
-          25.0,
-          19.37,
-          18.93,
-          27.47
+          17.8,
+          18.45,
+          32.07,
+          19.63
         ]
       }
     },
     {
-      "circuit_id": "MOD_05",
-      "modulator_id": "MOD_11",
+      "circuit_id": "MOD_02",
+      "modulator_id": "MOD_03",
       "n_excised_neurons": 150,
-      "n_live_downstream_synapses_injected": 5624,
-      "tau_bottleneck_ms": 50.0,
-      "round1_sympy": "2.854*u0**2*(Max(0, u1) + 1.0)**2/(5.909*Max(0, u1) + 4.909)**2 - 0.003",
-      "round1_python": "(((2.8544) * (((u0 / (abs(((1.0 / (1.0 + max(0.0, u1))) - (5.7585))) + 0.15)))**2)) + (-0.0031))",
-      "round2_adversarial_sympy": "0.263 - 0.316*sin(cos(u0))",
-      "round2_adversarial_python": "(((-0.3158) * sin(cos(u0))) + (0.2632))",
+      "n_nmf_modes_final": 2,
+      "validation_gate_decision": "R2_adversarial",
+      "calibrated_shot_noise_gain": 0.72,
+      "n_live_downstream_synapses_injected": 25072,
+      "round2_modes": [
+        {
+          "mode_idx": 0,
+          "delay_ms": 21.0,
+          "tau_rise_ms": 16.5,
+          "tau_fall_ms": 47.1,
+          "sympy_expr": "(0.024*u0 - 0.028*Abs(u1) - 0.0042)/(Abs(u1) + 0.15)",
+          "python_expr": "(((0.0242) * (u0 / (abs(u1) + 0.15))) + (-0.0285))"
+        },
+        {
+          "mode_idx": 1,
+          "delay_ms": 10.1,
+          "tau_rise_ms": 3.2,
+          "tau_fall_ms": 3.5,
+          "sympy_expr": "0.045*u0 + 0.084",
+          "python_expr": "(((0.0455) * u0) + (0.0841))"
+        }
+      ],
       "worst_adversarial_waveforms": [
-        "veto_interrupt",
-        "step"
+        "step",
+        "sine_wave"
       ],
       "untouched_live_spiking_r1": {
-        "intact_mean_hz": 38.5,
-        "lesion_mean_hz": 15.6,
-        "swap_mean_hz": 32.8,
-        "lesion_drop_pct": 59.5,
-        "lesion_rmse_hz": 30.95,
-        "swap_rmse_hz": 13.93,
-        "rmse_recovery_pct": 55.0,
-        "rate_recovery_pct": 75.1,
-        "lesion_temporal_r": 0.8272,
-        "swap_temporal_r": 0.8975,
+        "intact_mean_hz": 29.5,
+        "lesion_mean_hz": 13.18,
+        "swap_mean_hz": 34.48,
+        "lesion_drop_pct": 55.3,
+        "lesion_rmse_hz": 23.66,
+        "swap_rmse_hz": 14.24,
+        "rmse_recovery_pct": 39.8,
+        "rate_recovery_pct": 69.5,
+        "lesion_temporal_r": 0.741,
+        "swap_temporal_r": 0.8958,
         "per_waveform_rmse": [
-          18.22,
-          14.42,
-          7.85,
-          13.24
+          17.52,
+          18.93,
+          8.28,
+          8.8
         ]
       },
       "untouched_live_spiking_r2": {
-        "intact_mean_hz": 38.5,
-        "lesion_mean_hz": 15.6,
-        "swap_mean_hz": 31.82,
-        "lesion_drop_pct": 59.5,
-        "lesion_rmse_hz": 30.95,
-        "swap_rmse_hz": 14.59,
-        "rmse_recovery_pct": 52.9,
-        "rate_recovery_pct": 70.8,
-        "lesion_temporal_r": 0.8272,
-        "swap_temporal_r": 0.8928,
+        "intact_mean_hz": 29.5,
+        "lesion_mean_hz": 13.18,
+        "swap_mean_hz": 23.3,
+        "lesion_drop_pct": 55.3,
+        "lesion_rmse_hz": 23.66,
+        "swap_rmse_hz": 13.0,
+        "rmse_recovery_pct": 45.1,
+        "rate_recovery_pct": 62.0,
+        "lesion_temporal_r": 0.741,
+        "swap_temporal_r": 0.872,
         "per_waveform_rmse": [
-          21.12,
-          13.46,
-          7.13,
-          13.16
+          19.63,
+          10.65,
+          6.63,
+          11.54
         ]
       }
     }
   ],
   "simultaneous_multi_circuit_swapin": {
     "n_circuits_swapped": 4,
-    "n_total_excised_neurons": 197,
-    "lesion_rmse_hz": 96.05,
-    "multi_swap_rmse_hz": 29.96,
-    "rmse_recovery_pct": 68.8,
-    "global_temporal_r": 0.924,
+    "n_total_excised_neurons": 213,
+    "lesion_rmse_hz": 80.1,
+    "multi_swap_rmse_hz": 14.46,
+    "rmse_recovery_pct": 81.9,
+    "global_temporal_r": 0.9706,
     "per_module": {
-      "MOD_06": {
-        "lesion_rmse_hz": 84.67,
-        "multi_swap_rmse_hz": 21.23,
-        "rmse_recovery_pct": 74.9,
-        "temporal_r": 0.9535
-      },
-      "MOD_14": {
-        "lesion_rmse_hz": 156.03,
-        "multi_swap_rmse_hz": 51.51,
-        "rmse_recovery_pct": 67.0,
-        "temporal_r": 0.879
+      "MOD_10": {
+        "lesion_rmse_hz": 98.83,
+        "multi_swap_rmse_hz": 12.48,
+        "rmse_recovery_pct": 87.4,
+        "temporal_r": 0.9829
       },
       "MOD_01": {
-        "lesion_rmse_hz": 63.96,
-        "multi_swap_rmse_hz": 13.54,
-        "rmse_recovery_pct": 78.8,
-        "temporal_r": 0.9491
+        "lesion_rmse_hz": 67.0,
+        "multi_swap_rmse_hz": 19.7,
+        "rmse_recovery_pct": 70.6,
+        "temporal_r": 0.8953
       },
-      "MOD_05": {
-        "lesion_rmse_hz": 36.09,
-        "multi_swap_rmse_hz": 17.38,
-        "rmse_recovery_pct": 51.9,
-        "temporal_r": 0.9095
+      "MOD_14": {
+        "lesion_rmse_hz": 104.19,
+        "multi_swap_rmse_hz": 12.17,
+        "rmse_recovery_pct": 88.3,
+        "temporal_r": 0.989
+      },
+      "MOD_02": {
+        "lesion_rmse_hz": 23.5,
+        "multi_swap_rmse_hz": 12.01,
+        "rmse_recovery_pct": 48.9,
+        "temporal_r": 0.8715
       }
     }
   },
   "summary": {
-    "mean_r1_rmse_recovery_pct": 64.8,
-    "mean_r2_adversarial_rmse_recovery_pct": 66.3,
-    "mean_r2_temporal_r": 0.9147,
-    "simultaneous_4circuit_recovery_pct": 68.8,
-    "simultaneous_4circuit_temporal_r": 0.924
+    "mean_r1_rmse_recovery_pct": 66.1,
+    "mean_r2_adversarial_rmse_recovery_pct": 68.0,
+    "mean_r2_temporal_r": 0.9189,
+    "simultaneous_4circuit_recovery_pct": 81.9,
+    "simultaneous_4circuit_temporal_r": 0.9706
   },
-  "elapsed_s": 59.6
+  "elapsed_s": 142.81
 }

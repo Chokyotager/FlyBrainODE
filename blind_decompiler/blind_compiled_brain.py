@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""AUTO-GENERATED STRICTLY BLIND COMPILED CONNECTOME EXECUTABLE.
+"""AUTO-GENERATED STRICTLY BLIND MULTI-TIMESCALE + BISTABLE-ATTRACTOR COMPILED EXECUTABLE.
 
 Generated automatically by `blind_decompiler/stage6_blind_compiler.py` purely from
-unlabelled graph partitioning (Stage 1), active dynamical probing (Stage 2), and
-open-ended symbolic Genetic Programming (Stage 3).
+anonymous graph partitioning (Stage 1), dynamical probing (Stage 2), open-ended symbolic
+GP (Stage 3), and clipped-ReLU zero-exposure-bias latent-hub + bistable-attractor identification (Stage 6).
 
 Contains ZERO dense parameter matrices, ZERO biological labels, and ZERO hand-coded organs.
 """
@@ -14,346 +14,282 @@ from math import cos, exp, sin, tanh
 from typing import Dict, List, Optional, Set
 
 MODULE_IDS: List[str] = ["MOD_00", "MOD_01", "MOD_02", "MOD_03", "MOD_04", "MOD_05", "MOD_06", "MOD_07", "MOD_08", "MOD_09", "MOD_10", "MOD_11", "MOD_12", "MOD_13", "MOD_14", "MOD_15"]
-
-# Per-module blind symbolic laws (GP-synthesized trees where available, Hill laws otherwise)
-MODULE_TAU_MS: Dict[str, float] = {
-    "MOD_00": 12.0,
-    "MOD_01": 80.0,
-    "MOD_02": 38.0,
-    "MOD_03": 22.0,
-    "MOD_04": 40.0,
-    "MOD_05": 42.0,
-    "MOD_06": 36.0,
-    "MOD_07": 62.0,
-    "MOD_08": 20.0,
-    "MOD_09": 26.0,
-    "MOD_10": 14.0,
-    "MOD_11": 14.0,
-    "MOD_12": 34.0,
-    "MOD_13": 32.0,
-    "MOD_14": 48.0,
-    "MOD_15": 16.0,
-}
+ATTRACTOR_IDS: List[str] = ["REC_00", "REC_02", "REC_04", "REC_07", "REC_09", "REC_13", "REC_19"]
+N_MODULES: int = 16
+N_LATENT_HUBS: int = 20
+N_ATTRACTORS: int = 7
+TAU_FAST_MS: float = 10.0
+TAU_MID_MS: float = 40.0
+TAU_SLOW_MS: float = 140.0
 
 MODULE_LESION_FRAC: Dict[str, float] = {
     "MOD_00": 0.079,
-    "MOD_01": 0.904,
-    "MOD_02": 0.901,
-    "MOD_03": 0.537,
-    "MOD_04": 0.723,
+    "MOD_01": 0.923,
+    "MOD_02": 0.739,
+    "MOD_03": 0.287,
+    "MOD_04": 0.663,
     "MOD_05": 0.723,
-    "MOD_06": 0.997,
-    "MOD_07": 0.788,
-    "MOD_08": 0.891,
-    "MOD_09": 0.666,
-    "MOD_10": 0.0,
-    "MOD_11": 0.24,
-    "MOD_12": 0.868,
-    "MOD_13": 0.835,
-    "MOD_14": 0.907,
+    "MOD_06": 0.798,
+    "MOD_07": 0.557,
+    "MOD_08": 0.0,
+    "MOD_09": 0.805,
+    "MOD_10": 0.997,
+    "MOD_11": 0.891,
+    "MOD_12": 0.891,
+    "MOD_13": 0.911,
+    "MOD_14": 0.913,
     "MOD_15": 0.122,
 }
 
-def _eval_module_target_hz(mid: str, u: Dict[str, float]) -> float:
-    """Evaluate steady-state firing rate (Hz) of anonymous module `mid` from input drives (Hz)."""
-    if mid == "MOD_00":
-        u0 = max(0.0, u.get("MOD_00", 0.0)) / 100.0
-        if u0 <= 1e-4:
-            return 0.0
-        up = u0 ** 1.278
-        return 78.452 * up / (up + 1.11564)
-    if mid == "MOD_01":
-        u0 = max(0.0, u.get("MOD_01", 0.0)) / 100.0
-        u1 = max(0.0, u.get("MOD_00", 0.0)) / 100.0
-        val = 100.0 * ((((0.6646) * (((exp(-min(12.0, max(-4.0, u1))) - cos(u0)) - (0.8965)) * (1.0 / (1.0 + max(0.0, u1))))) + (0.5663)))
-        return max(0.0, min(350.0, val)) if u0 > 1e-4 else 0.0
-    if mid == "MOD_02":
-        u0 = max(0.0, u.get("MOD_02", 0.0)) / 100.0
-        if u0 <= 1e-4:
-            return 0.0
-        up = u0 ** 0.4
-        return 203.824 * up / (up + 0.30171)
-    if mid == "MOD_03":
-        u0 = max(0.0, u.get("MOD_03", 0.0)) / 100.0
-        u1 = max(0.0, u.get("MOD_13", 0.0)) / 100.0
-        val = 100.0 * ((((0.3135) * ((sin((u0 - (1.2138))) - (-0.5356)) / (abs(tanh((u1 + (0.5324)))) + 0.15))) + (0.1960)))
-        return max(0.0, min(350.0, val)) if u0 > 1e-4 else 0.0
-    if mid == "MOD_04":
-        u0 = max(0.0, u.get("MOD_04", 0.0)) / 100.0
-        if u0 <= 1e-4:
-            return 0.0
-        up = u0 ** 2.2967
-        return 191.775 * up / (up + 0.11996)
-    if mid == "MOD_05":
-        u0 = max(0.0, u.get("MOD_05", 0.0)) / 100.0
-        u1 = max(0.0, u.get("MOD_11", 0.0)) / 100.0
-        val = 100.0 * ((((-0.0579) * (((u0)**2) * (((u1 - (0.8572)) - (0.8572)) - ((4.3488) / (abs(u0) + 0.15))))) + (-0.0087)))
-        return max(0.0, min(350.0, val)) if u0 > 1e-4 else 0.0
-    if mid == "MOD_06":
-        u0 = max(0.0, u.get("MOD_06", 0.0)) / 100.0
-        u1 = max(0.0, u.get("MOD_13", 0.0)) / 100.0
-        val = 100.0 * ((((-0.1792) * ((1.0000) / (abs(((u0 * (0.2195)) / (abs(max(0.0, u1)) + 0.15))) + 0.15))) + (1.3085)))
-        return max(0.0, min(350.0, val)) if u0 > 1e-4 else 0.0
-    if mid == "MOD_07":
-        u0 = max(0.0, u.get("MOD_07", 0.0)) / 100.0
-        if u0 <= 1e-4:
-            return 0.0
-        up = u0 ** 3.0813
-        return 182.408 * up / (up + 1.06806)
-    if mid == "MOD_08":
-        u0 = max(0.0, u.get("MOD_08", 0.0)) / 100.0
-        if u0 <= 1e-4:
-            return 0.0
-        up = u0 ** 1.3977
-        return 272.597 * up / (up + 3.17814)
-    if mid == "MOD_09":
-        u0 = max(0.0, u.get("MOD_09", 0.0)) / 100.0
-        if u0 <= 1e-4:
-            return 0.0
-        up = u0 ** 2.2888
-        return 188.744 * up / (up + 0.38127)
-    if mid == "MOD_10":
-        u0 = max(0.0, u.get("MOD_10", 0.0)) / 100.0
-        if u0 <= 1e-4:
-            return 0.0
-        up = u0 ** 1.8058
-        return 212.561 * up / (up + 1.30879)
-    if mid == "MOD_11":
-        u0 = max(0.0, u.get("MOD_11", 0.0)) / 100.0
-        if u0 <= 1e-4:
-            return 0.0
-        up = u0 ** 1.856
-        return 145.798 * up / (up + 1.58325)
-    if mid == "MOD_12":
-        u0 = max(0.0, u.get("MOD_12", 0.0)) / 100.0
-        if u0 <= 1e-4:
-            return 0.0
-        up = u0 ** 2.1034
-        return 210.833 * up / (up + 0.03135)
-    if mid == "MOD_13":
-        u0 = max(0.0, u.get("MOD_13", 0.0)) / 100.0
-        if u0 <= 1e-4:
-            return 0.0
-        up = u0 ** 0.707
-        return 215.175 * up / (up + 0.71167)
-    if mid == "MOD_14":
-        u0 = max(0.0, u.get("MOD_14", 0.0)) / 100.0
-        val = 100.0 * ((((-2.2937) * (1.0 / (1.0 + max(0.0, (((-2.4472) * ((-4.5925) * u0)) + (-2.3994)))))) + (2.2938)))
-        return max(0.0, min(350.0, val)) if u0 > 1e-4 else 0.0
-    if mid == "MOD_15":
-        u0 = max(0.0, u.get("MOD_15", 0.0)) / 100.0
-        if u0 <= 1e-4:
-            return 0.0
-        up = u0 ** 2.1877
-        return 136.301 * up / (up + 1.6904)
-    return 0.0
+# Structural overlap of each module bottleneck with blind latent interior hubs
+MODULE_HUB_OVERLAP: Dict[str, List[float]] = {
+    "MOD_00": [0.0873, 0.0144, 0.005, 0.4867, 0.0181, 0.1185, 0.0188, 0.0731, 0.0039, 0.0041, 0.028, 0.0301, 0.0002, 0.0037, 0.0102, 0.01, 0.0105, 0.485, 0.0495, 0.0004],
+    "MOD_01": [0.0955, 0.061, 0.0897, 0.0281, 0.2135, 0.025, 0.0633, 0.0331, 0.0057, 0.02, 0.0218, 0.0319, 0.0132, 0.0428, 0.0071, 0.0276, 0.0373, 0.0006, 0.0629, 0.0087],
+    "MOD_02": [0.1022, 0.0104, 0.0118, 0.07, 0.0267, 0.8179, 0.0032, 0.2664, 0.005, 0.0005, 0.003, 0.0182, 0.0002, 0.0067, 0.0048, 0.172, 0.2286, 0.0004, 0.0105, 0.0],
+    "MOD_03": [0.042, 0.0055, 0.0001, 0.0999, 0.0322, 0.0802, 0.0033, 0.2319, 0.0031, 0.0001, 0.0082, 0.2469, 0.0006, 0.0344, 0.0008, 0.004, 0.0415, 0.0001, 0.0136, 0.0],
+    "MOD_04": [0.4623, 0.5875, 0.6032, 0.2528, 0.4875, 0.0682, 0.5337, 0.7048, 0.6753, 0.4958, 0.4295, 0.6789, 0.3236, 0.5543, 0.3711, 0.0102, 0.7258, 0.0036, 0.3093, 0.562],
+    "MOD_05": [0.0791, 0.0058, 0.0902, 0.0508, 0.091, 0.3003, 0.0121, 0.1288, 0.008, 0.0031, 0.027, 0.0331, 0.006, 0.0076, 0.0015, 0.0486, 0.0337, 0.0009, 0.0533, 0.0006],
+    "MOD_06": [0.5762, 0.1658, 0.5056, 0.1715, 0.7824, 0.5, 0.1973, 0.1761, 0.0512, 0.0692, 0.1051, 0.5417, 0.0426, 0.1856, 0.0244, 0.0026, 0.375, 0.1001, 0.3961, 0.0324],
+    "MOD_07": [0.0961, 0.0331, 0.0225, 0.6837, 0.0324, 0.2007, 0.011, 0.1098, 0.0078, 0.0037, 0.0177, 0.0406, 0.0008, 0.0143, 0.0103, 0.0128, 0.1999, 0.1988, 0.0379, 0.0002],
+    "MOD_08": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0001, 0.0, 0.0, 0.0, 0.0, 0.0],
+    "MOD_09": [0.5967, 0.9068, 0.7599, 0.2217, 0.6765, 0.0158, 0.9213, 0.0308, 0.969, 0.977, 0.8853, 0.5104, 0.9709, 0.8697, 0.5591, 0.0006, 0.1717, 0.0064, 0.7408, 0.9782],
+    "MOD_10": [0.0, 0.0, 0.0, 0.0, 0.0014, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7766, 0.0, 0.0, 0.0, 0.0],
+    "MOD_11": [0.0203, 0.0033, 0.0001, 0.0106, 0.0002, 0.0054, 0.0, 0.0001, 0.0004, 0.0, 0.0001, 0.0008, 0.0, 0.0003, 0.0, 0.0, 0.0014, 0.6991, 0.0232, 0.0],
+    "MOD_12": [0.2829, 0.5112, 0.5063, 0.1229, 0.3964, 0.0088, 0.5646, 0.0173, 0.5721, 0.5404, 0.5119, 0.5427, 0.691, 0.5531, 0.2416, 0.0004, 0.0951, 0.0038, 0.3552, 0.5693],
+    "MOD_13": [0.2987, 0.5255, 0.4476, 0.1051, 0.2703, 0.006, 0.5255, 0.0155, 0.567, 0.5074, 0.4731, 0.2908, 0.511, 0.4817, 0.6552, 0.0003, 0.0987, 0.0033, 0.2787, 0.5487],
+    "MOD_14": [0.3066, 0.5296, 0.4952, 0.1126, 0.31, 0.0061, 0.5317, 0.0147, 0.5722, 0.5267, 0.523, 0.3136, 0.6872, 0.5259, 0.261, 0.0003, 0.1064, 0.0036, 0.3238, 0.5644],
+    "MOD_15": [0.0, 0.0, 0.0, 0.0052, 0.0001, 0.0006, 0.0, 0.0239, 0.0002, 0.0, 0.0, 0.0, 0.0015, 0.0, 0.0, 0.0, 0.0, 0.0001, 0.0, 0.0],
+}
 
-# Sparse cross-module feedforward excitation rules (discovered blind)
-SPARSE_CROSS_EXC = [
-    ("MOD_03", "MOD_00", 19.91),
-    ("MOD_02", "MOD_01", 27.77),
-    ("MOD_04", "MOD_01", 71.2),
-    ("MOD_06", "MOD_01", 18.81),
-    ("MOD_07", "MOD_01", 50.65),
-    ("MOD_09", "MOD_01", 67.24),
-    ("MOD_12", "MOD_01", 34.62),
-    ("MOD_13", "MOD_01", 35.16),
-    ("MOD_14", "MOD_01", 30.7),
-    ("MOD_00", "MOD_02", 14.66),
-    ("MOD_01", "MOD_02", 17.62),
-    ("MOD_04", "MOD_02", 92.63),
-    ("MOD_07", "MOD_02", 55.86),
-    ("MOD_09", "MOD_02", 64.35),
-    ("MOD_12", "MOD_02", 84.27),
-    ("MOD_13", "MOD_02", 61.36),
-    ("MOD_14", "MOD_02", 95.91),
-    ("MOD_00", "MOD_03", 40.79),
-    ("MOD_02", "MOD_03", 15.8),
-    ("MOD_04", "MOD_03", 14.32),
-    ("MOD_14", "MOD_03", 16.23),
-    ("MOD_01", "MOD_04", 16.67),
-    ("MOD_02", "MOD_04", 65.63),
-    ("MOD_07", "MOD_04", 54.79),
-    ("MOD_09", "MOD_04", 93.8),
-    ("MOD_12", "MOD_04", 74.1),
-    ("MOD_13", "MOD_04", 61.79),
-    ("MOD_14", "MOD_04", 68.62),
-    ("MOD_01", "MOD_05", 17.53),
-    ("MOD_02", "MOD_05", 12.45),
-    ("MOD_04", "MOD_05", 41.84),
-    ("MOD_06", "MOD_05", 22.91),
-    ("MOD_07", "MOD_05", 18.51),
-    ("MOD_09", "MOD_05", 43.33),
-    ("MOD_14", "MOD_05", 13.83),
-    ("MOD_01", "MOD_07", 28.64),
-    ("MOD_02", "MOD_07", 47.73),
-    ("MOD_04", "MOD_07", 86.26),
-    ("MOD_09", "MOD_07", 77.16),
-    ("MOD_12", "MOD_07", 57.25),
-    ("MOD_13", "MOD_07", 53.5),
-    ("MOD_14", "MOD_07", 52.03),
-    ("MOD_00", "MOD_08", 22.37),
-    ("MOD_02", "MOD_08", 22.78),
-    ("MOD_04", "MOD_08", 17.08),
-    ("MOD_12", "MOD_08", 18.12),
-    ("MOD_14", "MOD_08", 22.91),
-    ("MOD_01", "MOD_09", 18.19),
-    ("MOD_02", "MOD_09", 29.52),
-    ("MOD_04", "MOD_09", 117.83),
-    ("MOD_07", "MOD_09", 33.15),
-    ("MOD_12", "MOD_09", 29.22),
-    ("MOD_13", "MOD_09", 19.84),
-    ("MOD_14", "MOD_09", 29.58),
-    ("MOD_04", "MOD_11", 21.94),
-    ("MOD_07", "MOD_11", 13.35),
-    ("MOD_09", "MOD_11", 18.94),
-    ("MOD_12", "MOD_11", 12.38),
-    ("MOD_01", "MOD_12", 14.7),
-    ("MOD_02", "MOD_12", 119.86),
-    ("MOD_04", "MOD_12", 110.91),
-    ("MOD_07", "MOD_12", 52.91),
-    ("MOD_09", "MOD_12", 67.34),
-    ("MOD_13", "MOD_12", 99.84),
-    ("MOD_14", "MOD_12", 122.33),
-    ("MOD_01", "MOD_13", 12.23),
-    ("MOD_02", "MOD_13", 70.84),
-    ("MOD_04", "MOD_13", 79.59),
-    ("MOD_07", "MOD_13", 42.13),
-    ("MOD_09", "MOD_13", 51.57),
-    ("MOD_12", "MOD_13", 97.67),
-    ("MOD_14", "MOD_13", 74.57),
-    ("MOD_00", "MOD_14", 16.27),
-    ("MOD_01", "MOD_14", 15.15),
-    ("MOD_02", "MOD_14", 127.83),
-    ("MOD_04", "MOD_14", 105.46),
-    ("MOD_07", "MOD_14", 53.64),
-    ("MOD_08", "MOD_14", 12.86),
-    ("MOD_09", "MOD_14", 57.61),
-    ("MOD_12", "MOD_14", 116.72),
-    ("MOD_13", "MOD_14", 80.38),
+HUB_TAUS_MS: List[tuple] = [
+    (14.7, 90.0),
+    (13.9, 90.0),
+    (13.0, 90.0),
+    (4.0, 1.2),
+    (10.7, 7.5),
+    (5.7, 8.7),
+    (10.1, 76.5),
+    (5.4, 5.0),
+    (18.2, 90.0),
+    (6.8, 90.0),
+    (8.6, 25.9),
+    (8.5, 90.0),
+    (3.0, 17.4),
+    (13.5, 90.0),
+    (4.7, 8.3),
+    (7.7, 4.7),
+    (7.5, 42.9),
+    (1.2, 7.1),
+    (13.3, 90.0),
+    (5.1, 58.2),
 ]
 
-# Sparse cross-module divisive veto rules (discovered blind in Stage 2D)
-SPARSE_VETOES = [
-    ("MOD_12", "MOD_06", 0.5072),
-    ("MOD_07", "MOD_00", 0.3913),
-    ("MOD_02", "MOD_06", 0.3365),
-    ("MOD_14", "MOD_06", 0.2887),
-    ("MOD_13", "MOD_05", 0.2407),
-    ("MOD_03", "MOD_01", 0.2383),
-    ("MOD_04", "MOD_06", 0.2288),
-    ("MOD_08", "MOD_01", 0.2219),
-    ("MOD_03", "MOD_06", 0.2162),
-    ("MOD_07", "MOD_06", 0.2117),
-    ("MOD_00", "MOD_06", 0.2094),
-    ("MOD_08", "MOD_05", 0.1877),
-    ("MOD_12", "MOD_05", 0.1815),
+ATTRACTOR_PARAMS: List[tuple] = [
+    (25.0, 0.0, 0.125, 1.0),
+    (27.64, 2.1661, 0.25076, 0.439),
+    (10.1, 0.0084, 0.00053, 0.0502),
+    (58.56, 0.7732, 0.07984, 0.05),
+    (9.94, 2.3506, 0.06304, 0.074),
+    (10.71, 0.0017, 0.02216, 0.05),
+    (22.15, 0.0219, 0.03189, 0.0576),
 ]
 
-# Sparse cross-module super-additive synergy rules (discovered blind in Stage 2D)
-SPARSE_SYNERGIES = [
-    ("MOD_05", "MOD_01", 0.5881),
-    ("MOD_05", "MOD_00", 0.1962),
+MODULE_TAUS_MS: List[tuple] = [
+    (6.5, 9.2),
+    (6.4, 11.2),
+    (3.7, 6.4),
+    (5.0, 5.2),
+    (5.1, 3.6),
+    (4.8, 1.2),
+    (6.9, 14.4),
+    (4.5, 1.2),
+    (3.8, 5.5),
+    (4.2, 1.2),
+    (5.9, 4.9),
+    (3.9, 1.2),
+    (4.6, 90.0),
+    (3.5, 56.4),
+    (3.4, 90.0),
+    (4.2, 4.8),
 ]
 
-# GP-synthesized Autonomous Persistent Attractor ODEs (dx/dt per 10 ms; x=rate/100, u=drive/100)
+def _eval_latent_hub_targets(pf1: List[float], pf2: List[float], pm1: List[float], pm2: List[float], ps1: List[float]) -> List[float]:
+    """Sparse symbolic equations for blind interior latent hubs (zero dense matrices)."""
+    out = [0.0] * N_LATENT_HUBS
+    out[0] = max(0.0, min(350.0, (197.298 * ps1[12]) + (156.971 * ps1[14]) + (137.602 * ps1[13]) + (77.484 * ps1[9]) + (39.720 * ps1[6]) + (-95.323 * pf2[12]) + (-66.474 * pf2[13]) + (-63.518 * pf2[14]) + (-97.866 * (pm1[9] * pm1[14])) + (-196.552 * (pm1[4] * pm1[12]))))
+    out[1] = max(0.0, min(350.0, (82.759 * ps1[14]) + (96.305 * ps1[12]) + (67.564 * ps1[13]) + (121.185 * ps1[9]) + (108.863 * ps1[4]) + (-61.756 * pf1[4]) + (-57.482 * pf1[9]) + (19.506 * ps1[6]) + (-115.051 * (pm1[4] * pm1[12])) + (-76.326 * (pm1[9] * pm1[14]))))
+    out[2] = max(0.0, min(350.0, (117.952 * ps1[9]) + (54.514 * pm1[14]) + (85.750 * ps1[12]) + (61.422 * ps1[13]) + (67.357 * ps1[6]) + (-171.192 * (pm1[9] * pm1[14])) + (-102.524 * (pm1[9] * pm1[12])) + (-55.318 * pf2[9]) + (20.006 * ps1[10]) + (-43.913 * pf2[6])))
+    out[3] = max(0.0, min(350.0, (133.413 * pm2[7]) + (86.305 * pf2[0]) + (39.324 * ps1[14]) + (47.933 * ps1[12]) + (34.739 * ps1[13]) + (-142.115 * (pf1[0] * pf1[6])) + (-67.632 * (pf1[0] * pf1[4])) + (-73.282 * (pm1[7] * pm1[8])) + (-57.220 * (pm1[2] * pm1[7])) + (43.392 * (pf1[7] * pf1[14]))))
+    out[4] = max(0.0, min(350.0, (89.050 * pm1[9]) + (56.939 * ps1[6]) + (29.156 * ps1[1]) + (-173.705 * (pm1[9] * pm1[14])) + (18.436 * pm1[4]) + (-113.975 * (pm1[9] * pm1[12])) + (24.130 * ps1[12]) + (17.178 * ps1[14]) + (118.178 * (pm1[3] * pm1[4])) + (-76.916 * (pm1[9] * pm1[13]))))
+    out[5] = max(0.0, min(350.0, (104.670 * pf2[6]) + (55.748 * pm1[2]) + (34.270 * ps1[6]) + (-37.186 * (pf1[4] * pf1[6])) + (-89.306 * (pm1[2] * pm1[4])) + (-43.495 * (pm1[2] * pm1[6])) + (9.465 * pf2[3]) + (5.647 * pm2[7]) + (4.402 * ps1[10]) + (-20.996 * (pm1[2] * pm1[3]))))
+    out[6] = max(0.0, min(350.0, (79.962 * pm1[14]) + (96.851 * pm1[12]) + (99.917 * ps1[13]) + (39.517 * ps1[9]) + (16.029 * ps1[6]) + (-67.700 * (pf1[9] * pf1[12])) + (-68.672 * (pm1[6] * pm1[9])) + (-81.759 * (pm1[13] * pm1[14])) + (16.060 * ps1[4]) + (-78.680 * (pm1[4] * pm1[12]))))
+    out[7] = max(0.0, min(350.0, (84.158 * pm2[4]) + (44.038 * pf1[4]) + (-42.379 * (pf1[4] * pf1[6])) + (6.357 * ps1[7]) + (5.148 * pm2[1]) + (5.088 * pm2[3]) + (-18.753 * (pm1[4] * pm1[10])) + (3.737 * ps1[2]) + (19.239 * (pm1[4] * pm1[11])) + (29.045 * pf2[4])))
+    out[8] = max(0.0, min(350.0, (58.466 * ps1[9]) + (44.055 * ps1[14]) + (46.644 * ps1[12]) + (36.685 * ps1[4]) + (27.937 * ps1[13]) + (46.442 * ps1[6]) + (-84.531 * (pm1[9] * pm1[14])) + (-71.066 * (pm1[9] * pm1[12])) + (-27.697 * pf2[6]) + (-54.090 * (pm1[4] * pm1[14]))))
+    out[9] = max(0.0, min(350.0, (79.254 * pm1[14]) + (118.056 * ps1[12]) + (105.346 * ps1[13]) + (57.533 * ps1[9]) + (28.343 * ps1[4]) + (-101.331 * (pm1[13] * pm1[14])) + (-103.172 * (pm1[12] * pm1[14])) + (74.553 * (pm1[7] * pm1[13])) + (12.200 * ps1[6]) + (-32.352 * pf2[9])))
+    out[10] = max(0.0, min(350.0, (122.758 * ps1[14]) + (131.418 * ps1[12]) + (98.706 * ps1[13]) + (61.004 * ps1[4]) + (21.105 * ps1[9]) + (-127.473 * (pm1[12] * pm1[14])) + (10.863 * ps1[6]) + (100.678 * (pm1[6] * pm1[12])) + (98.666 * (pm1[6] * pm1[13])) + (-37.884 * pf1[4])))
+    out[11] = max(0.0, min(350.0, (106.368 * ps1[14]) + (143.611 * ps1[12]) + (126.737 * ps1[13]) + (55.432 * ps1[9]) + (-35.825 * pf2[12]) + (-34.901 * pf2[13]) + (13.017 * ps1[6]) + (-66.392 * (pm1[9] * pm1[14])) + (-85.666 * (pm1[12] * pm1[14])) + (-28.349 * pf2[9])))
+    out[12] = max(0.0, min(350.0, (99.878 * pf1[14]) + (102.948 * pf1[12]) + (38.516 * ps1[13]) + (21.826 * ps1[9]) + (-138.051 * (pf1[12] * pf1[14])) + (-66.208 * (pf1[13] * pf1[14])) + (13.780 * ps1[4]) + (44.082 * (pm1[3] * pm1[12])) + (-68.700 * (pf1[12] * pf1[13])) + (-59.753 * (pm1[4] * pm1[9]))))
+    out[13] = max(0.0, min(350.0, (87.609 * ps1[14]) + (97.486 * ps1[12]) + (68.641 * ps1[13]) + (74.597 * ps1[9]) + (92.362 * ps1[4]) + (22.318 * ps1[10]) + (18.272 * ps1[6]) + (-37.820 * pf2[9]) + (-43.212 * pf1[4]) + (-78.728 * (pm1[13] * pm1[14]))))
+    out[14] = max(0.0, min(350.0, (79.588 * pm1[13]) + (134.065 * ps1[12]) + (103.800 * pm1[14]) + (-122.421 * (pm1[13] * pm1[14])) + (-122.774 * (pm1[12] * pm1[14])) + (-97.233 * pm2[12]) + (-99.277 * pm2[14]) + (-125.388 * (pm1[12] * pm1[13])) + (63.711 * pf1[13]) + (10.576 * ps1[9])))
+    out[15] = max(0.0, min(350.0, (96.905 * pm1[10]) + (45.493 * pf1[10]) + (-34.737 * (pm1[9] * pm1[11])) + (5.016 * ps1[2]) + (4.681 * pm2[5]) + (-35.707 * (pm1[0] * pm1[14])) + (-48.839 * (pm1[7] * pm1[9])) + (-34.050 * (pm1[4] * pm1[11])) + (-18.365 * (pf1[1] * pf1[7])) + (3.971 * pm2[1])))
+    out[16] = max(0.0, min(350.0, (224.667 * ps1[4]) + (-112.370 * pf2[4]) + (25.289 * pm2[6]) + (-111.344 * (pm1[4] * pm1[6])) + (12.615 * ps1[14]) + (13.587 * ps1[12]) + (49.715 * (pm1[7] * pm1[13])) + (-50.583 * (pf1[3] * pf1[4])) + (6.636 * ps1[9]) + (-42.961 * (pf1[4] * pf1[12]))))
+    out[17] = max(0.0, min(350.0, (140.142 * pf2[11]) + (16.204 * pm2[0]) + (-18.828 * (pf1[10] * pf1[11])) + (12.526 * ps1[11]) + (4.246 * pm2[7]) + (3.897 * ps1[12]) + (3.636 * ps1[13]) + (-23.190 * (pf1[6] * pf1[11])) + (-19.955 * (pm1[4] * pm1[11])) + (21.597 * (pf1[8] * pf1[11]))))
+    out[18] = max(0.0, min(350.0, (185.591 * ps1[14]) + (203.886 * ps1[12]) + (161.375 * ps1[13]) + (31.275 * ps1[9]) + (-91.081 * pf2[12]) + (-74.805 * pf2[14]) + (-145.474 * (pm1[13] * pm1[14])) + (-66.972 * pf2[13]) + (-119.896 * (pm1[12] * pm1[14])) + (-99.152 * (pm1[12] * pm1[13]))))
+    out[19] = max(0.0, min(350.0, (77.124 * pm1[13]) + (52.266 * pm1[14]) + (65.215 * pm1[12]) + (37.098 * ps1[9]) + (28.127 * ps1[4]) + (-127.146 * (pm1[13] * pm1[14])) + (-168.063 * (pm1[12] * pm1[13])) + (-121.499 * (pm1[12] * pm1[14])) + (-69.156 * (pm1[9] * pm1[13])) + (-65.133 * (pm1[9] * pm1[12]))))
+    return out
+
+def _eval_attractor_drives(pf1: List[float], pf2: List[float], pm1: List[float], pm2: List[float], ps1: List[float]) -> List[float]:
+    """Sparse symbolic input drives for Stage-2A blind persistent bistable attractors."""
+    out = [0.0] * N_ATTRACTORS
+    out[0] = 0.0
+    out[1] = (8.078 * ps1[14]) + (9.240 * ps1[12]) + (8.523 * ps1[13]) + (6.108 * ps1[9]) + (2.715 * ps1[4]) + (1.702 * ps1[6]) + (-7.163 * (pm1[13] * pm1[14])) + (-2.936 * pf2[9])
+    out[2] = (5.578 * ps1[14]) + (6.033 * ps1[12]) + (4.416 * pm1[13]) + (2.806 * ps1[9]) + (1.824 * ps1[4]) + (1.315 * ps1[6]) + (-5.089 * (pm1[13] * pm1[14])) + (-3.583 * (pm1[9] * pm1[14]))
+    out[3] = (1.477 * ps1[10]) + (0.292 * ps1[4]) + (0.173 * ps1[13]) + (-1.318 * (pm1[7] * pm1[10])) + (-2.305 * (pm1[0] * pm1[10])) + (-2.503 * (pm1[9] * pm1[10])) + (-0.630 * pf1[10]) + (-1.341 * (pm1[10] * pm1[11]))
+    out[4] = (1.487 * ps1[14]) + (1.688 * ps1[12]) + (1.549 * ps1[13]) + (0.972 * ps1[9]) + (0.422 * ps1[4]) + (0.259 * ps1[6]) + (-1.323 * (pm1[13] * pm1[14])) + (-0.473 * pf2[9])
+    out[5] = (5.094 * pm1[13]) + (3.937 * pm1[14]) + (5.881 * ps1[12]) + (1.725 * ps1[9]) + (1.073 * ps1[4]) + (-5.717 * (pm1[13] * pm1[14])) + (0.691 * ps1[6]) + (-5.450 * (pm1[12] * pm1[14]))
+    out[6] = (5.563 * ps1[4]) + (0.952 * ps1[2]) + (-4.702 * (pm1[4] * pm1[6])) + (0.734 * pm2[6]) + (-1.348 * pf1[4]) + (0.648 * pm2[7]) + (-4.640 * (pm1[3] * pm1[4])) + (-2.530 * (pm1[2] * pm1[3]))
+    return out
+
+def _eval_module_targets(pf1: List[float], pf2: List[float], pm1: List[float], pm2: List[float], ps1: List[float], hn: List[float], an: List[float]) -> List[float]:
+    """Sparse symbolic equations for anonymous modules MOD_00..MOD_15 (zero dense matrices)."""
+    out = [0.0] * N_MODULES
+    out[0] = max(0.0, min(350.0, (31.026 * (hn[3] / (hn[3] + 0.45))) + (54.023 * pf2[0]) + (122.815 * ps1[9]) + (43.238 * an[3]) + (16.588 * hn[1]) + (32.768 * (pm1[11] * pm1[14])) + (-44.641 * pf1[9]) + (-135.621 * (pm1[6] * pm1[9])) + (-51.273 * hn[4]) + (64.040 * (pm1[11] * pm1[12])) + (-162.708 * (pm1[4] * pm1[12])) + (-97.510 * (pm1[7] * pm1[9])) + (-8.123 * (pm1[6] * pm1[7])) + (38.133 * pm2[4]) + (-80.673 * (pm1[4] * pm1[10])) + (-69.532 * (pm1[4] * pm1[13])) + (-32.203 * (pf1[4] * pf1[14])) + (-87.201 * (pm1[9] * pm1[13]))))
+    out[1] = max(0.0, min(350.0, (131.000 * (hn[8] / (hn[8] + 0.45))) + (65.986 * pf2[6]) + (19.590 * (hn[7] / (hn[7] + 0.45))) + (52.343 * pm2[1]) + (28.544 * pm2[5]) + (25.089 * ps1[10]) + (7.121 * ps1[2]) + (32.894 * (pf1[9] * pf1[14])) + (31.051 * (hn[18] / (hn[18] + 0.45))) + (-20.205 * pm2[14]) + (-22.202 * pm2[12]) + (66.942 * (pm1[1] * pm1[9])) + (-43.585 * (pm1[9] * pm1[13])) + (91.100 * (pm1[7] * pm1[11])) + (22.999 * pm2[3]) + (21.589 * (an[6] / (an[6] + 0.45))) + (-55.534 * (pm1[0] * pm1[6])) + (51.968 * pf2[4])))
+    out[2] = max(0.0, min(350.0, (28.492 * (an[6] / (an[6] + 0.45))) + (16.580 * pf1[6]) + (26.873 * pf2[4]) + (13.411 * (hn[0] / (hn[0] + 0.45))) + (55.131 * pm2[2]) + (15.294 * pm2[1]) + (14.006 * pf2[3]) + (8.380 * ps1[10]) + (5.611 * hn[17]) + (45.132 * (pm1[3] * pm1[4])) + (9.179 * pm2[9]) + (-17.461 * (pm1[7] * pm1[9])) + (7.205 * pm2[0]) + (33.139 * pm2[6]) + (-22.169 * (pm1[3] * pm1[6])) + (45.988 * pm2[4]) + (-33.521 * (pm1[2] * pm1[12])) + (4.319 * pm2[5])))
+    out[3] = max(0.0, min(350.0, (80.798 * pf2[3]) + (12.054 * (an[1] / (an[1] + 0.45))) + (11.893 * (an[6] / (an[6] + 0.45))) + (13.225 * pf2[6]) + (14.084 * hn[0]) + (12.830 * pm2[7]) + (48.811 * pm2[3]) + (-25.564 * (pm1[3] * pm1[12])) + (11.019 * pm2[4]) + (6.332 * pm2[0]) + (-27.818 * (pm1[7] * pm1[9])) + (-4.576 * hn[12]) + (-16.600 * (pm1[3] * pm1[6])) + (8.467 * an[3]) + (3.237 * pf2[5]) + (4.002 * pm2[1]) + (-14.476 * (pf1[7] * pf1[13])) + (-16.840 * (pf1[2] * pf1[12]))))
+    out[4] = max(0.0, min(350.0, (66.232 * (an[1] / (an[1] + 0.45))) + (111.892 * hn[7]) + (30.725 * hn[5]) + (28.999 * hn[16]) + (45.738 * hn[18]) + (19.351 * ps1[1]) + (13.685 * ps1[10]) + (20.406 * pm2[5]) + (14.415 * pf2[9]) + (-35.900 * (pf1[2] * pf1[12])) + (-24.043 * (hn[14] / (hn[14] + 0.45))) + (-8.433 * pf1[3]) + (61.040 * (pm1[7] * pm1[11])) + (48.086 * (pf1[13] * pf1[14])) + (10.881 * pm2[11]) + (-11.599 * hn[12]) + (34.872 * (pf1[4] * pf1[14])) + (47.006 * (pm1[4] * pm1[12]))))
+    out[5] = max(0.0, min(350.0, (14.395 * (an[2] / (an[2] + 0.45))) + (87.481 * pm2[5]) + (50.438 * hn[7]) + (34.277 * ps1[10]) + (28.602 * pm2[6]) + (25.283 * pm2[1]) + (16.504 * pf2[9]) + (17.279 * (an[3] / (an[3] + 0.45))) + (10.135 * hn[18]) + (-20.823 * (pm1[9] * pm1[11])) + (-30.043 * (pm1[10] * pm1[14])) + (-33.128 * (pm1[10] * pm1[12])) + (-24.759 * (pm1[9] * pm1[12])) + (-27.695 * (pm1[4] * pm1[10])) + (-29.106 * (pm1[9] * pm1[10])) + (-25.809 * (pm1[5] * pm1[11])) + (-34.105 * (pm1[4] * pm1[5])) + (-23.012 * (pm1[5] * pm1[15]))))
+    out[6] = max(0.0, min(350.0, (190.466 * (hn[8] / (hn[8] + 0.45))) + (111.538 * pf2[6]) + (41.772 * (hn[7] / (hn[7] + 0.45))) + (29.552 * ps1[1]) + (35.846 * (an[6] / (an[6] + 0.45))) + (43.084 * (hn[18] / (hn[18] + 0.45))) + (15.496 * ps1[10]) + (-75.167 * (pm1[4] * pm1[13])) + (-33.087 * pm2[14]) + (-68.735 * (pm1[4] * pm1[12])) + (58.854 * (pf1[9] * pf1[14])) + (-86.690 * (pm1[6] * pm1[11])) + (-51.157 * (pm1[9] * pm1[13])) + (-37.059 * pm2[12]) + (51.725 * (pf1[9] * pf1[12])) + (90.548 * (pm1[3] * pm1[4])) + (-15.830 * pf2[13]) + (86.868 * (pm1[7] * pm1[11]))))
+    out[7] = max(0.0, min(350.0, (21.789 * an[1]) + (101.849 * pm2[7]) + (81.084 * pm2[0]) + (24.850 * pm1[11]) + (10.934 * ps1[2]) + (-15.963 * pf1[4]) + (15.835 * an[6]) + (-97.612 * (pm1[7] * pm1[9])) + (9.533 * ps1[1]) + (-51.135 * (pm1[9] * pm1[12])) + (7.992 * pm1[5]) + (-58.732 * (pm1[7] * pm1[14])) + (-77.397 * (pm1[6] * pm1[9])) + (10.526 * ps1[3]) + (-55.837 * (pm1[4] * pm1[6])) + (13.438 * ps1[6]) + (-78.848 * (pm1[0] * pm1[6])) + (-55.504 * pm2[4])))
+    out[8] = max(0.0, min(350.0, (145.480 * pf2[8]) + (-11.816 * ps1[8]) + (74.553 * pm2[8]) + (6.669 * (pm1[8] * pm1[13])) + (7.001 * (pm1[8] * pm1[14])) + (10.613 * (pm1[7] * pm1[8])) + (-15.884 * (pm1[8] * pm1[12])) + (-13.397 * (pm1[2] * pm1[8])) + (-31.992 * (pf1[11] * pf1[15])) + (15.418 * (pf1[8] * pf1[15])) + (23.944 * (pf1[5] * pf1[8])) + (-10.647 * (pm1[1] * pm1[8])) + (-0.393 * (pf1[8] * pf1[11])) + (-22.881 * (pm1[10] * pm1[15])) + (9.158 * (pf1[8] * pf1[10])) + (-58.965 * (pf1[5] * pf1[6])) + (8.545 * (pf1[6] * pf1[12])) + (8.684 * (pm1[8] * pm1[9]))))
+    out[9] = max(0.0, min(350.0, (72.217 * (an[1] / (an[1] + 0.45))) + (96.664 * pm2[9]) + (11.549 * hn[18]) + (-39.507 * pf1[13]) + (23.949 * ps1[1]) + (-25.443 * hn[12]) + (-17.083 * pf2[6]) + (-28.530 * pf2[4]) + (114.904 * (pm1[7] * pm1[11])) + (51.391 * (pf1[13] * pf1[14])) + (4.142 * an[6]) + (-101.739 * (pm1[6] * pm1[11])) + (84.627 * (pm1[12] * pm1[13])) + (94.373 * (pm1[2] * pm1[14])) + (15.099 * an[1]) + (70.058 * (pf1[9] * pf1[15])) + (44.221 * (pf1[9] * pf1[10])) + (78.935 * (pm1[3] * pm1[4]))))
+    out[10] = max(0.0, min(350.0, (113.905 * hn[15]) + (8.328 * (an[2] / (an[2] + 0.45))) + (7.107 * an[3]) + (-64.894 * (pm1[10] * pm1[14])) + (-72.102 * (pm1[10] * pm1[12])) + (-124.326 * (pm1[9] * pm1[10])) + (12.337 * pf2[9]) + (5.192 * pm1[7]) + (10.341 * pm2[1]) + (15.057 * pf2[4]) + (-25.960 * (pf1[4] * pf1[10])) + (-72.299 * pf2[10]) + (86.680 * pm2[10]) + (-22.078 * (pm1[10] * pm1[11])) + (59.948 * (pf1[9] * pf1[10])) + (-31.173 * (pm1[5] * pm1[10])) + (6.925 * pm2[5]) + (-29.979 * (pm1[4] * pm1[5]))))
+    out[11] = max(0.0, min(350.0, (45.398 * (hn[17] / (hn[17] + 0.45))) + (8.308 * an[1]) + (31.442 * pm2[7]) + (112.057 * pm2[11]) + (21.710 * pm2[0]) + (9.096 * ps1[2]) + (-57.214 * (pm1[4] * pm1[6])) + (-43.581 * (pm1[9] * pm1[11])) + (-33.747 * (pm1[11] * pm1[14])) + (-10.750 * pf2[12]) + (-52.289 * (pm1[0] * pm1[6])) + (8.872 * ps1[6]) + (-38.843 * (pm1[6] * pm1[9])) + (-32.671 * (pf1[4] * pf1[11])) + (-31.565 * (pm1[7] * pm1[14])) + (-38.011 * (pm1[7] * pm1[9])) + (46.274 * (pf1[10] * pf1[15])) + (-25.902 * (pf1[7] * pf1[13]))))
+    out[12] = max(0.0, min(350.0, (104.116 * (an[1] / (an[1] + 0.45))) + (44.027 * hn[18]) + (31.269 * hn[4]) + (8.741 * an[6]) + (158.704 * (pm1[7] * pm1[11])) + (-10.943 * pf2[6]) + (20.708 * ps1[5]) + (-60.301 * (hn[14] / (hn[14] + 0.45))) + (71.965 * (pf1[13] * pf1[14])) + (-23.020 * pf1[12]) + (44.053 * (pm1[10] * pm1[11])) + (-102.220 * (pm1[0] * pm1[6])) + (107.375 * (pm1[12] * pm1[13])) + (28.993 * ps1[1]) + (39.700 * pf2[9]) + (-22.846 * pf2[14]) + (21.373 * an[1]) + (132.013 * (pm1[2] * pm1[14]))))
+    out[13] = max(0.0, min(350.0, (39.639 * an[1]) + (76.525 * hn[4]) + (32.602 * ps1[7]) + (-113.367 * (pm1[4] * pm1[6])) + (19.141 * pm1[11]) + (-130.213 * (pm1[6] * pm1[9])) + (19.827 * ps1[5]) + (61.701 * (pm1[1] * pm1[10])) + (120.077 * (pm1[2] * pm1[14])) + (21.253 * ps1[0]) + (-89.079 * (pm1[4] * pm1[9])) + (-64.104 * (pf1[4] * pf1[13])) + (-94.511 * (pm1[6] * pm1[11])) + (67.449 * (pf1[9] * pf1[14])) + (-50.103 * (pm1[4] * pm1[14])) + (-49.115 * (pm1[9] * pm1[12])) + (-77.100 * (pm1[6] * pm1[12])) + (-48.909 * (pf1[6] * pf1[7]))))
+    out[14] = max(0.0, min(350.0, (39.353 * an[1]) + (69.503 * hn[4]) + (29.143 * ps1[7]) + (24.221 * ps1[11]) + (-132.632 * (pm1[4] * pm1[6])) + (-116.139 * (pm1[6] * pm1[9])) + (16.955 * pm1[0]) + (-21.428 * pf2[13]) + (-23.946 * pf2[12]) + (15.873 * ps1[5]) + (132.913 * (pm1[2] * pm1[14])) + (105.347 * (pm1[7] * pm1[11])) + (-89.673 * (pm1[6] * pm1[11])) + (-110.654 * (pm1[4] * pm1[9])) + (-15.241 * pf2[14]) + (66.656 * (pf1[9] * pf1[14])) + (-65.015 * (pm1[4] * pm1[13])) + (15.770 * (hn[16] / (hn[16] + 0.45)))))
+    out[15] = max(0.0, min(350.0, (69.221 * pf2[15]) + (108.001 * pm2[15]) + (3.323 * (pm1[7] * pm1[15])) + (-2.077 * (pm1[0] * pm1[15])) + (-45.787 * ps1[15]) + (6.335 * (pm1[4] * pm1[10])) + (-4.322 * pf1[15]) + (14.282 * (pm1[3] * pm1[15])) + (11.934 * (pm1[11] * pm1[15])) + (13.251 * (pf1[14] * pf1[15])) + (-5.857 * (pm1[13] * pm1[15])) + (-25.731 * (pm1[7] * pm1[14])) + (10.085 * (pm1[2] * pm1[15])) + (5.011 * (pf1[4] * pf1[15])) + (8.291 * (pm1[12] * pm1[15])) + (-9.889 * (pf1[7] * pf1[14])) + (10.761 * (pf1[3] * pf1[5])) + (-8.977 * (pm1[14] * pm1[15]))))
+    return out
+
+# Stage-3 Open-Ended GP Persistent Bistable Attractor ODEs (dx/dt per 10 ms)
 def step_persistent_attractor(cid: str, x: float, u_hz: float, dt_ms: float) -> float:
     u = max(0.0, u_hz) / 100.0
     if cid == "REC_02":
-        dxdt = ((0.5138) * ((tanh(u) / (abs(u) + 0.15)) / (abs((((((1.1394))**2) - x) * tanh((0.2385)))) + 0.15)))
+        dxdt = (((5.3479) * (cos(((0.8802) * ((1.8001) - x))) / (abs((x + (1.4196))) + 0.15))) + ((0.9428) * u))
         return max(0.0, min(5.0, x + dxdt * (dt_ms / 10.0)))
     if cid == "REC_00":
-        dxdt = ((0.5451) * (max(0.0, sin(((3.0449) - x))) * ((2.6225) + u)))
+        dxdt = ((-1.0464) * ((sin(x) + (u / (abs(x) + 0.15))) * (-0.9644)))
         return max(0.0, min(5.0, x + dxdt * (dt_ms / 10.0)))
     if cid == "REC_09":
-        dxdt = ((0.6611) * cos((((1.0517) * x) - (1.4986))))
+        dxdt = ((-3.2913) * ((u + (0.0003)) * (sin((x * (-1.6314))) + (-1.0056))))
         return max(0.0, min(5.0, x + dxdt * (dt_ms / 10.0)))
     if cid == "REC_04":
-        dxdt = ((1.2992) * max(0.0, (sin(((0.4649) + x)) + (((0.3513) * u) - (0.3533)))))
+        dxdt = ((1.0439) * (sin((x - (-0.2863))) - ((((-1.1171) * u) / (abs(x) + 0.15)) + (0.3226))))
         return max(0.0, min(5.0, x + dxdt * (dt_ms / 10.0)))
     return x
 
-# GP-synthesized High-Dim Gain Normaliser Transfer Laws (y in 10 Hz units; u0, u1 in 100 Hz units)
+# Stage-3 Open-Ended GP High-Dim Gain Normaliser Transfer Laws
 def eval_gain_normaliser_hz(cid: str, u0_hz: float, u1_hz: float = 0.0) -> float:
     u0 = max(0.0, u0_hz) / 100.0
     u1 = max(0.0, u1_hz) / 100.0
     if cid == "INH_02":
-        return max(0.0, 10.0 * ((((-1.7069) * (tanh(((0.6654) + u0)) + (1.0 / (1.0 + max(0.0, (((2.1720) * u0) + (0.3724))))))) + (2.2371))))
+        return max(0.0, 10.0 * ((((0.1330) * (u0 - ((((0.0750) * u1) - (1.4011)) / (abs((u0 + ((0.2492) / (abs(u0) + 0.15)))) + 0.15)))) + (-0.0964))))
     if cid == "INH_00":
-        return max(0.0, 10.0 * (((0.1224) * (u0 + (((1.0784) * u0) / (abs(((0.2105) - u0)) + 0.15))))))
+        return max(0.0, 10.0 * (((1.1743) * ((u0 * ((0.0350) * u0)) + (u0 / (abs(((5.2020) * u0)) + 0.15))))))
     if cid == "INH_01":
-        return max(0.0, 10.0 * ((((0.0316) * ((u0)**2)) + (0.0053))))
+        return max(0.0, 10.0 * ((((0.0111) * (((2.8614) * ((u0)**2)) + u1)) + (-0.0060))))
     return 0.0
 
-# GP-synthesized S^1 Circular Manifold Phase Readout Laws (phi in rad -> rate in Hz)
+# Stage-3 Open-Ended GP S^1 Ring Manifold Phase Readout Laws ((cx, cy) = (cos phi, sin phi))
 def eval_ring_phase_readout_hz(cid: str, phi: float) -> float:
+    cx, cy = cos(phi), sin(phi)
     if cid == "RING_03":
-        return max(0.0, 100.0 * ((((-0.7019) * cos((phi - (-0.0886)))) + (0.7955))))
+        return max(0.0, 100.0 * ((((0.5373) * cx) + (0.4927))))
     if cid == "RING_09":
-        return max(0.0, 100.0 * ((((4.2484) * exp(-min(12.0, max(-4.0, ((15.0000) / (abs((phi / (abs((phi - (1.0837))) + 0.15))) + 0.15)))))) + (-0.0010))))
+        return max(0.0, 100.0 * (((3.1553) * max(0.0, ((((-1.8959) + cy) + cx) + sin(cx))))))
     return 0.0
 
 class BlindCompiledBrain:
-    """Strictly blind, zero-dense-matrix dynamical executable over all 16 anonymous modules."""
+    """Strictly blind, zero-dense-matrix, BIBO-stable dynamical executable with blind persistent attractors."""
 
     def __init__(self):
         self.reset()
 
     def reset(self) -> None:
+        self.uf: List[float] = [0.0] * N_MODULES
+        self.um: List[float] = [0.0] * N_MODULES
+        self.us: List[float] = [0.0] * N_MODULES
+        self.hubs: List[float] = [0.0] * N_LATENT_HUBS
+        self.attractors: List[float] = [0.0] * N_ATTRACTORS
+        self.rates_vec: List[float] = [0.0] * N_MODULES
         self.rates: Dict[str, float] = {m: 0.0 for m in MODULE_IDS}
-        self.attractor_states: Dict[str, float] = {cid: 0.0 for cid in ("REC_02", "REC_00", "REC_09", "REC_04")}
 
     def step(self, u_hz: Dict[str, float], dt_ms: float = 1.0, silenced_modules: Optional[Set[str]] = None) -> Dict[str, float]:
-        """Advance all 16 anonymous modules by `dt_ms` under input drives `u_hz` (Hz)."""
         sil = silenced_modules or set()
-        targets: Dict[str, float] = {}
-        # 1) Direct per-module GP / Hill drive
-        for mid in MODULE_IDS:
-            base = _eval_module_target_hz(mid, u_hz)
-            if mid in sil:
-                # Excising the causal interior bottleneck removes `MODULE_LESION_FRAC[mid]` of indirect throughput
-                base *= max(0.0, 1.0 - MODULE_LESION_FRAC.get(mid, 0.0))
-            targets[mid] = base
+        af = exp(-dt_ms / TAU_FAST_MS)
+        am = exp(-dt_ms / TAU_MID_MS)
+        asw = exp(-dt_ms / TAU_SLOW_MS)
+        pf1 = [0.0] * N_MODULES
+        pf2 = [0.0] * N_MODULES
+        pm1 = [0.0] * N_MODULES
+        pm2 = [0.0] * N_MODULES
+        ps1 = [0.0] * N_MODULES
+        for i, mid in enumerate(MODULE_IDS):
+            raw_u = max(0.0, float(u_hz.get(mid, 0.0)))
+            self.uf[i] = af * self.uf[i] + (1.0 - af) * raw_u
+            self.um[i] = am * self.um[i] + (1.0 - am) * raw_u
+            self.us[i] = asw * self.us[i] + (1.0 - asw) * raw_u
+            uf = self.uf[i] / 100.0
+            um = self.um[i] / 100.0
+            us = self.us[i] / 100.0
+            keep = max(0.0, 1.0 - MODULE_LESION_FRAC.get(mid, 0.0)) if mid in sil else 1.0
+            pf1[i] = keep * (uf / (uf + 0.50))
+            pf2[i] = keep * ((uf * uf) / (uf * uf + 1.0))
+            pm1[i] = keep * (um / (um + 0.50))
+            pm2[i] = keep * ((um * um) / (um * um + 1.0))
+            ps1[i] = keep * (us / (us + 0.50))
 
-        # 2) Sparse cross-module feedforward excitation
-        for src, dst, gain in SPARSE_CROSS_EXC:
-            us = max(0.0, u_hz.get(src, 0.0)) / 100.0
-            if us > 1e-4:
-                contrib = gain * us
-                if src in sil:
-                    contrib *= max(0.0, 1.0 - MODULE_LESION_FRAC.get(src, 0.0))
-                if dst in sil:
-                    contrib *= max(0.0, 1.0 - MODULE_LESION_FRAC.get(dst, 0.0))
-                targets[dst] = min(350.0, targets[dst] + contrib)
+        # 1) Advance blind latent interior hubs
+        h_tgts = _eval_latent_hub_targets(pf1, pf2, pm1, pm2, ps1)
+        if sil:
+            for k in range(N_LATENT_HUBS):
+                keep_h = 1.0
+                for sm in sil:
+                    ov = MODULE_HUB_OVERLAP.get(sm)
+                    if ov is not None:
+                        keep_h *= max(0.0, 1.0 - ov[k])
+                h_tgts[k] *= keep_h
+        for k in range(N_LATENT_HUBS):
+            tr, tf = HUB_TAUS_MS[k]
+            a = exp(-dt_ms / (tr if h_tgts[k] >= self.hubs[k] else tf))
+            self.hubs[k] = a * self.hubs[k] + (1.0 - a) * h_tgts[k]
 
-        # 3) Sparse cross-module divisive vetoes (only active when suppressor is not silenced)
-        for src, dst, alpha in SPARSE_VETOES:
-            if src in sil:
-                continue
-            us = max(0.0, u_hz.get(src, 0.0)) / 100.0
-            if us > 1e-4 and targets[dst] > 0.0:
-                targets[dst] /= (1.0 + alpha * us)
+        # 2) Advance Stage-2A blind persistent bistable attractors (strict zero-drift rest + inhibitory reset)
+        a_drvs = _eval_attractor_drives(pf1, pf2, pm1, pm2, ps1)
+        for q in range(N_ATTRACTORS):
+            tau, g, thr3, bias = ATTRACTOR_PARAMS[q]
+            x = self.attractors[q]
+            dr = a_drvs[q]
+            d_q = max(0.0, dr - bias) + min(0.0, dr)
+            x3 = x * x * x
+            fb = g * x3 / (x3 + thr3 + 1e-9)
+            self.attractors[q] = max(0.0, min(4.2, x + (dt_ms / tau) * (-x + fb + d_q)))
 
-        # 4) Sparse cross-module super-additive synergies
-        for src, dst, beta in SPARSE_SYNERGIES:
-            if src in sil or dst in sil:
-                continue
-            us = max(0.0, u_hz.get(src, 0.0)) / 100.0
-            if us > 1e-4 and targets[dst] > 1.0:
-                targets[dst] = min(350.0, targets[dst] * (1.0 + beta * us))
-
-        # 5) First-order exponential relaxation per module
-        for mid in MODULE_IDS:
-            tau = max(2.0, MODULE_TAU_MS[mid])
-            a = exp(-dt_ms / tau)
-            self.rates[mid] = a * self.rates[mid] + (1.0 - a) * targets[mid]
+        # 3) Advance 16 anonymous sensorimotor modules
+        hn = [h / 100.0 for h in self.hubs]
+        an = list(self.attractors)
+        m_tgts = _eval_module_targets(pf1, pf2, pm1, pm2, ps1, hn, an)
+        for i, mid in enumerate(MODULE_IDS):
+            tr, tf = MODULE_TAUS_MS[i]
+            a = exp(-dt_ms / (tr if m_tgts[i] >= self.rates_vec[i] else tf))
+            self.rates_vec[i] = a * self.rates_vec[i] + (1.0 - a) * m_tgts[i]
+            self.rates[mid] = self.rates_vec[i]
         return dict(self.rates)
 
     def run(self, T_ms: int, dt_bin_ms: int, stim_fn, silenced_modules: Optional[Set[str]] = None) -> List[List[float]]:
-        """Run for T_ms (1 ms steps) and return binned [T_ms//dt_bin_ms, 16] output rates (Hz)."""
         self.reset()
         n_bins = T_ms // dt_bin_ms
-        acc = [[0.0] * len(MODULE_IDS) for _ in range(n_bins)]
+        acc = [[0.0] * N_MODULES for _ in range(n_bins)]
         for t in range(T_ms):
             u_hz = stim_fn(t) or {}
             r = self.step(u_hz, dt_ms=1.0, silenced_modules=silenced_modules)

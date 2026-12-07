@@ -3,7 +3,7 @@ CXXFLAGS ?= -O3 -march=native -fopenmp -shared -fPIC -std=c++17
 PYTHON ?= python3
 TARGET ?= DNp02
 
-.PHONY: all build verify semantic benchmark lean conformance reproduce fetch decompile clean
+.PHONY: all build verify semantic blind benchmark lean conformance reproduce fetch decompile clean
 
 all: build verify semantic lean conformance
 
@@ -24,6 +24,9 @@ verify:
 semantic:
 	$(PYTHON) decoded_fly_brain.py
 	$(PYTHON) semantic/lever5_multitrial_arena.py
+
+blind: build
+	$(PYTHON) blind_decompiler/run_blind_decompiler.py
 
 benchmark: build
 	$(PYTHON) scripts/benchmark.py

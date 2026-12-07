@@ -290,7 +290,7 @@ class BlindConnectomeOracle:
                 in_set_map[int(x)] = gi
         grp_sizes = np.array([max(len(g), 1) for g in probe_in_groups], dtype=np.float64)
         u_filt = np.zeros(len(probe_in_groups), dtype=np.float64)
-        alpha_u = float(np.exp(-self.dt_sim / 6.0))
+        alpha_u = float(np.exp(-self.dt_sim / 2.5))
 
         rec_map = {int(x): i for i, x in enumerate(rec_idx)}
         n_bins = T_steps // bin_steps
@@ -387,7 +387,7 @@ class BlindConnectomeOracle:
                 for x in g:
                     node_to_trackers.setdefault(int(x), []).append((ci, gi))
 
-        alpha_u = float(np.exp(-self.dt_sim / 6.0))
+        alpha_u = float(np.exp(-self.dt_sim / 2.5))
         rec_map = {int(x): i for i, x in enumerate(rec_idx)}
         n_bins = T_steps // bin_steps
         cnts = np.zeros((n_bins, len(rec_idx)), dtype=np.int32)

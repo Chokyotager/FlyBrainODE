@@ -5,38 +5,38 @@
         "x",
         "u"
       ],
-      "ast_nodes": 14,
-      "val_bic": -430.918,
-      "n_unique_trees_evaluated": 600,
-      "python_expr": "((0.5138) * ((tanh(u) / (abs(u) + 0.15)) / (abs((((((1.1394))**2) - x) * tanh((0.2385)))) + 0.15)))",
-      "sympy_expr": "0.514*tanh(u)/((Abs(u) + 0.15)*(Abs(0.234550985613581*x - 0.304287919207197) + 0.15))",
+      "ast_nodes": 16,
+      "val_bic": -442.515,
+      "n_unique_trees_evaluated": 1008,
+      "python_expr": "(((5.3479) * (cos(((0.8802) * ((1.8001) - x))) / (abs((x + (1.4196))) + 0.15))) + ((0.9428) * u))",
+      "sympy_expr": "(0.943*u*(Abs(x + 1.42) + 0.15) + 5.348*cos(0.88*x - 1.584))/(Abs(x + 1.42) + 0.15)",
       "train_metrics": {
-        "r2": 0.4454,
-        "pearson_r": 0.6734,
-        "rmse": 0.2737
+        "r2": 0.6062,
+        "pearson_r": 0.78,
+        "rmse": 0.2366
       },
       "val_metrics": {
-        "r2": 0.5327,
-        "pearson_r": 0.7363,
-        "rmse": 0.2269
+        "r2": 0.5401,
+        "pearson_r": 0.7436,
+        "rmse": 0.2251
       },
       "untouched_test_metrics": {
-        "r2": 0.4001,
-        "pearson_r": 0.6465,
-        "rmse": 0.275
+        "r2": -0.9881,
+        "pearson_r": 0.6014,
+        "rmse": 0.5005
       },
-      "val_rollout_bic": -194.999,
+      "val_rollout_bic": -350.22,
       "circuit_id": "REC_02",
       "n_nodes": 9,
       "task": "autonomous_ode_dxdt",
       "units": "x = rate_hz / 100, u = drive_hz / 100, dt = 10 ms",
       "untouched_closed_loop_rollout": {
-        "pearson_r": 0.9754,
-        "rmse_hz": 63.54,
+        "pearson_r": 0.9844,
+        "rmse_hz": 32.86,
         "low_kick_end_true_hz": 0.0,
         "low_kick_end_pred_hz": 0.0,
         "high_kick_end_true_hz": 365.9,
-        "high_kick_end_pred_hz": 278.7,
+        "high_kick_end_pred_hz": 358.5,
         "bistability_preserved": true
       }
     },
@@ -45,39 +45,39 @@
         "x",
         "u"
       ],
-      "ast_nodes": 11,
-      "val_bic": -401.85,
-      "n_unique_trees_evaluated": 752,
-      "python_expr": "((0.5451) * (max(0.0, sin(((3.0449) - x))) * ((2.6225) + u)))",
-      "sympy_expr": "(0.545*u + 1.43)*Max(0, -sin(x - 3.045))",
+      "ast_nodes": 10,
+      "val_bic": -399.484,
+      "n_unique_trees_evaluated": 753,
+      "python_expr": "((-1.0464) * ((sin(x) + (u / (abs(x) + 0.15))) * (-0.9644)))",
+      "sympy_expr": "1.008*(u + (Abs(x) + 0.15)*sin(x))/(Abs(x) + 0.15)",
       "train_metrics": {
-        "r2": 0.5955,
-        "pearson_r": 0.7718,
-        "rmse": 0.2772
+        "r2": 0.5871,
+        "pearson_r": 0.7703,
+        "rmse": 0.2735
       },
       "val_metrics": {
-        "r2": 0.6097,
-        "pearson_r": 0.7814,
-        "rmse": 0.2546
+        "r2": 0.5859,
+        "pearson_r": 0.768,
+        "rmse": 0.2622
       },
       "untouched_test_metrics": {
-        "r2": 0.5324,
-        "pearson_r": 0.7297,
-        "rmse": 0.3001
+        "r2": 0.5001,
+        "pearson_r": 0.7208,
+        "rmse": 0.3101
       },
-      "val_rollout_bic": 143.862,
+      "val_rollout_bic": -517.85,
       "circuit_id": "REC_00",
       "n_nodes": 2,
       "task": "autonomous_ode_dxdt",
       "units": "x = rate_hz / 100, u = drive_hz / 100, dt = 10 ms",
       "untouched_closed_loop_rollout": {
-        "pearson_r": 0.4381,
-        "rmse_hz": 145.14,
+        "pearson_r": 0.9914,
+        "rmse_hz": 19.61,
         "low_kick_end_true_hz": 0.0,
-        "low_kick_end_pred_hz": 304.5,
+        "low_kick_end_pred_hz": 0.0,
         "high_kick_end_true_hz": 317.5,
-        "high_kick_end_pred_hz": 304.5,
-        "bistability_preserved": false
+        "high_kick_end_pred_hz": 314.2,
+        "bistability_preserved": true
       }
     },
     {
@@ -85,39 +85,39 @@
         "x",
         "u"
       ],
-      "ast_nodes": 8,
-      "val_bic": -464.585,
-      "n_unique_trees_evaluated": 589,
-      "python_expr": "((0.6611) * cos((((1.0517) * x) - (1.4986))))",
-      "sympy_expr": "0.661*cos(1.052*x - 1.499)",
+      "ast_nodes": 12,
+      "val_bic": -464.7,
+      "n_unique_trees_evaluated": 751,
+      "python_expr": "((-3.2913) * ((u + (0.0003)) * (sin((x * (-1.6314))) + (-1.0056))))",
+      "sympy_expr": "3.291*u*(sin(1.631*x) + 1.006)",
       "train_metrics": {
-        "r2": 0.2799,
-        "pearson_r": 0.536,
-        "rmse": 0.2409
+        "r2": 0.2866,
+        "pearson_r": 0.5413,
+        "rmse": 0.2258
       },
       "val_metrics": {
-        "r2": 0.3091,
-        "pearson_r": 0.5619,
+        "r2": 0.3094,
+        "pearson_r": 0.5624,
         "rmse": 0.2159
       },
       "untouched_test_metrics": {
-        "r2": 0.2548,
-        "pearson_r": 0.5081,
-        "rmse": 0.2548
+        "r2": -10.8984,
+        "pearson_r": 0.5131,
+        "rmse": 1.0179
       },
-      "val_rollout_bic": 200.317,
+      "val_rollout_bic": -371.89,
       "circuit_id": "REC_09",
       "n_nodes": 6,
       "task": "autonomous_ode_dxdt",
       "units": "x = rate_hz / 100, u = drive_hz / 100, dt = 10 ms",
       "untouched_closed_loop_rollout": {
-        "pearson_r": 0.2097,
-        "rmse_hz": 179.53,
+        "pearson_r": 0.9866,
+        "rmse_hz": 22.95,
         "low_kick_end_true_hz": 0.0,
-        "low_kick_end_pred_hz": 291.8,
+        "low_kick_end_pred_hz": 2.1,
         "high_kick_end_true_hz": 292.4,
-        "high_kick_end_pred_hz": 291.8,
-        "bistability_preserved": false
+        "high_kick_end_pred_hz": 291.3,
+        "bistability_preserved": true
       }
     },
     {
@@ -125,38 +125,38 @@
         "x",
         "u"
       ],
-      "ast_nodes": 13,
-      "val_bic": -420.267,
-      "n_unique_trees_evaluated": 642,
-      "python_expr": "((1.2992) * max(0.0, (sin(((0.4649) + x)) + (((0.3513) * u) - (0.3533)))))",
-      "sympy_expr": "1.299*Max(0, 0.351*u + sin(x + 0.465) - 0.353)",
+      "ast_nodes": 14,
+      "val_bic": -422.499,
+      "n_unique_trees_evaluated": 1016,
+      "python_expr": "((1.0439) * (sin((x - (-0.2863))) - ((((-1.1171) * u) / (abs(x) + 0.15)) + (0.3226))))",
+      "sympy_expr": "(1.166*u + (1.044*sin(x + 0.286) - 0.3372)*(Abs(x) + 0.15))/(Abs(x) + 0.15)",
       "train_metrics": {
-        "r2": 0.4509,
-        "pearson_r": 0.6715,
-        "rmse": 0.2586
+        "r2": 0.4745,
+        "pearson_r": 0.6888,
+        "rmse": 0.2436
       },
       "val_metrics": {
-        "r2": 0.4631,
-        "pearson_r": 0.6816,
-        "rmse": 0.2365
+        "r2": 0.4623,
+        "pearson_r": 0.6809,
+        "rmse": 0.2366
       },
       "untouched_test_metrics": {
-        "r2": 0.4015,
-        "pearson_r": 0.6342,
-        "rmse": 0.2791
+        "r2": 0.3339,
+        "pearson_r": 0.602,
+        "rmse": 0.2943
       },
-      "val_rollout_bic": 60.802,
+      "val_rollout_bic": -602.571,
       "circuit_id": "REC_04",
       "n_nodes": 5,
       "task": "autonomous_ode_dxdt",
       "units": "x = rate_hz / 100, u = drive_hz / 100, dt = 10 ms",
       "untouched_closed_loop_rollout": {
-        "pearson_r": 0.5316,
-        "rmse_hz": 111.02,
+        "pearson_r": 0.9908,
+        "rmse_hz": 16.23,
         "low_kick_end_true_hz": 0.0,
-        "low_kick_end_pred_hz": 231.6,
+        "low_kick_end_pred_hz": 0.0,
         "high_kick_end_true_hz": 257.7,
-        "high_kick_end_pred_hz": 291.6,
+        "high_kick_end_pred_hz": 252.7,
         "bistability_preserved": true
       }
     }
@@ -167,25 +167,25 @@
         "u0",
         "u1"
       ],
-      "ast_nodes": 15,
-      "val_bic": -78.609,
-      "n_unique_trees_evaluated": 440,
-      "python_expr": "(((-1.7069) * (tanh(((0.6654) + u0)) + (1.0 / (1.0 + max(0.0, (((2.1720) * u0) + (0.3724))))))) + (2.2371))",
-      "sympy_expr": "-((1.707*tanh(u0 + 0.665) - 2.237)*(Max(0, 2.172*u0 + 0.372) + 1.0) + 1.707)/(Max(0, 2.172*u0 + 0.372) + 1.0)",
+      "ast_nodes": 17,
+      "val_bic": -96.049,
+      "n_unique_trees_evaluated": 584,
+      "python_expr": "(((0.1330) * (u0 - ((((0.0750) * u1) - (1.4011)) / (abs((u0 + ((0.2492) / (abs(u0) + 0.15)))) + 0.15)))) + (-0.0964))",
+      "sympy_expr": "0.133*u0 - 0.133*(0.075*u1 - 1.401)/(Abs(u0 + 0.249/(Abs(u0) + 0.15)) + 0.15) - 0.096",
       "train_metrics": {
-        "r2": 0.9824,
-        "pearson_r": 0.9912,
-        "rmse": 0.0111
+        "r2": 0.9927,
+        "pearson_r": 0.9963,
+        "rmse": 0.0073
       },
       "val_metrics": {
-        "r2": 0.9827,
-        "pearson_r": 0.9918,
-        "rmse": 0.009
+        "r2": 0.9814,
+        "pearson_r": 0.9938,
+        "rmse": 0.0083
       },
       "untouched_test_metrics": {
-        "r2": 0.9826,
-        "pearson_r": 0.9917,
-        "rmse": 0.0104
+        "r2": 0.9692,
+        "pearson_r": 0.985,
+        "rmse": 0.0128
       },
       "circuit_id": "INH_02",
       "dynamical_class": "sparse_high_dim_expander",
@@ -199,25 +199,25 @@
         "u0",
         "u1"
       ],
-      "ast_nodes": 11,
-      "val_bic": -77.73,
-      "n_unique_trees_evaluated": 390,
-      "python_expr": "((0.1224) * (u0 + (((1.0784) * u0) / (abs(((0.2105) - u0)) + 0.15))))",
-      "sympy_expr": "u0*(0.122*Abs(u0 - 0.211) + 0.1498)/(Abs(u0 - 0.211) + 0.15)",
+      "ast_nodes": 13,
+      "val_bic": -80.419,
+      "n_unique_trees_evaluated": 903,
+      "python_expr": "((1.1743) * ((u0 * ((0.0350) * u0)) + (u0 / (abs(((5.2020) * u0)) + 0.15))))",
+      "sympy_expr": "u0*(u0*(0.2138*Abs(u0) + 0.006163) + 1.174)/(5.202*Abs(u0) + 0.15)",
       "train_metrics": {
-        "r2": 0.9844,
-        "pearson_r": 0.9922,
-        "rmse": 0.0159
+        "r2": 0.9896,
+        "pearson_r": 0.9948,
+        "rmse": 0.0133
       },
       "val_metrics": {
-        "r2": 0.9886,
-        "pearson_r": 0.9943,
-        "rmse": 0.0116
+        "r2": 0.9593,
+        "pearson_r": 0.9834,
+        "rmse": 0.0191
       },
       "untouched_test_metrics": {
-        "r2": 0.9791,
-        "pearson_r": 0.9903,
-        "rmse": 0.0171
+        "r2": 0.9654,
+        "pearson_r": 0.9848,
+        "rmse": 0.0202
       },
       "circuit_id": "INH_00",
       "dynamical_class": "sparse_high_dim_expander",
@@ -231,25 +231,25 @@
         "u0",
         "u1"
       ],
-      "ast_nodes": 6,
-      "val_bic": -84.162,
-      "n_unique_trees_evaluated": 344,
-      "python_expr": "(((0.0316) * ((u0)**2)) + (0.0053))",
-      "sympy_expr": "0.032*u0**2 + 0.005",
+      "ast_nodes": 10,
+      "val_bic": -107.49,
+      "n_unique_trees_evaluated": 720,
+      "python_expr": "(((0.0111) * (((2.8614) * ((u0)**2)) + u1)) + (-0.0060))",
+      "sympy_expr": "0.03147*u0**2 + 0.011*u1 - 0.006",
       "train_metrics": {
-        "r2": 0.9811,
-        "pearson_r": 0.9905,
-        "rmse": 0.0081
+        "r2": 0.991,
+        "pearson_r": 0.9955,
+        "rmse": 0.0054
       },
       "val_metrics": {
-        "r2": 0.6007,
-        "pearson_r": 0.9159,
-        "rmse": 0.0109
+        "r2": 0.8636,
+        "pearson_r": 0.9627,
+        "rmse": 0.0071
       },
       "untouched_test_metrics": {
-        "r2": 0.9834,
-        "pearson_r": 0.9922,
-        "rmse": 0.0072
+        "r2": 0.9739,
+        "pearson_r": 0.9876,
+        "rmse": 0.0095
       },
       "circuit_id": "INH_01",
       "dynamical_class": "sparse_high_dim_expander",
@@ -262,65 +262,67 @@
   "ring_phase_laws": [
     {
       "var_names": [
-        "phi"
+        "cx",
+        "cy"
       ],
-      "ast_nodes": 8,
-      "val_bic": -12.915,
-      "n_unique_trees_evaluated": 375,
-      "python_expr": "(((-0.7019) * cos((phi - (-0.0886)))) + (0.7955))",
-      "sympy_expr": "0.796 - 0.702*cos(phi + 0.089)",
+      "ast_nodes": 5,
+      "val_bic": -24.766,
+      "n_unique_trees_evaluated": 587,
+      "python_expr": "(((0.5373) * cx) + (0.4927))",
+      "sympy_expr": "0.537*cx + 0.493",
       "train_metrics": {
-        "r2": 0.9669,
-        "pearson_r": 0.9833,
-        "rmse": 0.095
+        "r2": 0.9332,
+        "pearson_r": 0.966,
+        "rmse": 0.1014
       },
       "val_metrics": {
-        "r2": 0.9603,
-        "pearson_r": 0.983,
-        "rmse": 0.1066
+        "r2": 0.939,
+        "pearson_r": 0.9704,
+        "rmse": 0.0907
       },
       "untouched_test_metrics": {
-        "r2": 0.9328,
-        "pearson_r": 0.9984,
-        "rmse": 0.11
+        "r2": 0.917,
+        "pearson_r": 0.9589,
+        "rmse": 0.1238
       },
       "circuit_id": "RING_03",
       "n_nodes": 41,
-      "readout_node": 32560,
+      "readout_node": 135341,
       "circular_tracking_corr": 0.9722,
-      "task": "s1_ring_phase_readout_y_phi",
-      "units": "phi = PCA decoded phase (rad), y = downstream_node_hz / 100"
+      "task": "s1_ring_phase_readout_y_cx_cy",
+      "units": "(cx, cy) = unit-circle PCA phase coords (cos phi, sin phi), y = downstream_node_hz / 100"
     },
     {
       "var_names": [
-        "phi"
+        "cx",
+        "cy"
       ],
-      "ast_nodes": 12,
-      "val_bic": -47.412,
-      "n_unique_trees_evaluated": 468,
-      "python_expr": "(((4.2484) * exp(-min(12.0, max(-4.0, ((15.0000) / (abs((phi / (abs((phi - (1.0837))) + 0.15))) + 0.15)))))) + (-0.0010))",
-      "sympy_expr": "-0.001 + 4.248*exp(-(15.0*Abs(phi - 1.084) + 2.25)/(Abs(phi) + 0.15*Abs(phi - 1.084) + 0.0225))",
+      "ast_nodes": 11,
+      "val_bic": -22.414,
+      "n_unique_trees_evaluated": 720,
+      "python_expr": "((3.1553) * max(0.0, ((((-1.8959) + cy) + cx) + sin(cx))))",
+      "sympy_expr": "3.155*Max(0, cx + cy + sin(cx) - 1.896)",
       "train_metrics": {
-        "r2": 0.9999,
-        "pearson_r": 0.9999,
-        "rmse": 0.002
+        "r2": 1.0,
+        "pearson_r": 1.0,
+        "rmse": 0.0
       },
       "val_metrics": {
-        "r2": -4379.7004,
-        "pearson_r": 0.0,
-        "rmse": 0.001
+        "r2": 0.8594,
+        "pearson_r": 1.0,
+        "rmse": 0.0738
       },
       "untouched_test_metrics": {
-        "r2": -0.2276,
-        "pearson_r": 0.9999,
-        "rmse": 0.2552
+        "r2": -0.2,
+        "pearson_r": 0.0,
+        "rmse": 0.2391
       },
       "circuit_id": "RING_09",
       "n_nodes": 218,
       "readout_node": 79408,
       "circular_tracking_corr": 0.7677,
-      "task": "s1_ring_phase_readout_y_phi",
-      "units": "phi = PCA decoded phase (rad), y = downstream_node_hz / 100"
+      "task": "s1_ring_phase_readout_y_cx_cy",
+      "units": "(cx, cy) = unit-circle PCA phase coords (cos phi, sin phi), y = downstream_node_hz / 100"
     }
   ],
   "module_transfer_laws": [
@@ -329,28 +331,28 @@
         "u0",
         "u1"
       ],
-      "ast_nodes": 12,
-      "val_bic": -47.483,
-      "n_unique_trees_evaluated": 587,
-      "python_expr": "(((-0.1792) * ((1.0000) / (abs(((u0 * (0.2195)) / (abs(max(0.0, u1)) + 0.15))) + 0.15))) + (1.3085))",
-      "sympy_expr": "(0.2878*Abs(u0) + 0.0172*Max(0, u1) + 0.00258)/(0.22*Abs(u0) + 0.15*Max(0, u1) + 0.0225)",
+      "ast_nodes": 16,
+      "val_bic": -42.169,
+      "n_unique_trees_evaluated": 1159,
+      "python_expr": "(((-0.3217) * (tanh(((0.1110) - tanh(u0))) * (exp(-min(12.0, max(-4.0, (u1 - (1.2788))))) - (-1.9942)))) + (0.1692))",
+      "sympy_expr": "(0.322*(1.994*exp(u1) + 3.593)*tanh(1.0*tanh(u0) - 0.111) + 0.169*exp(u1))*exp(-u1)",
       "train_metrics": {
-        "r2": 0.923,
-        "pearson_r": 0.9607,
-        "rmse": 0.1182
+        "r2": 0.9793,
+        "pearson_r": 0.9896,
+        "rmse": 0.0642
       },
       "val_metrics": {
-        "r2": 0.9191,
-        "pearson_r": 0.9622,
-        "rmse": 0.05
+        "r2": 0.9324,
+        "pearson_r": 0.9737,
+        "rmse": 0.0819
       },
       "untouched_test_metrics": {
-        "r2": 0.8843,
-        "pearson_r": 0.9415,
-        "rmse": 0.1197
+        "r2": 0.9622,
+        "pearson_r": 0.9816,
+        "rmse": 0.0532
       },
-      "circuit_id": "MOD_06",
-      "modulator_id": "MOD_13",
+      "circuit_id": "MOD_10",
+      "modulator_id": "MOD_09",
       "interaction_type": "veto",
       "interaction_strength_pct": 47.3,
       "lesion_drop_pct": 99.7,
@@ -364,33 +366,33 @@
         "u0",
         "u1"
       ],
-      "ast_nodes": 14,
-      "val_bic": -53.319,
-      "n_unique_trees_evaluated": 531,
-      "python_expr": "(((0.6646) * (((exp(-min(12.0, max(-4.0, u1))) - cos(u0)) - (0.8965)) * (1.0 / (1.0 + max(0.0, u1))))) + (0.5663))",
-      "sympy_expr": "(-(0.665*cos(u0) + 0.5965)*exp(u1) + 0.566*(Max(0, u1) + 1.0)*exp(u1) + 0.665)*exp(-u1)/(Max(0, u1) + 1.0)",
+      "ast_nodes": 15,
+      "val_bic": -62.647,
+      "n_unique_trees_evaluated": 841,
+      "python_expr": "(((2.7839) * ((((1.0 / (1.0 + max(0.0, (u0 - (0.9969))))) - ((1.0412) + ((-0.0428) * u1))))**2)) + (0.0020))",
+      "sympy_expr": "2.784*(0.043*u1 - 1.041 + 1/(Max(0, u0 - 0.997) + 1.0))**2 + 0.002",
       "train_metrics": {
-        "r2": 0.986,
-        "pearson_r": 0.993,
-        "rmse": 0.0329
+        "r2": 0.9949,
+        "pearson_r": 0.9974,
+        "rmse": 0.0229
       },
       "val_metrics": {
-        "r2": 0.9548,
-        "pearson_r": 0.9847,
-        "rmse": 0.0337
+        "r2": 0.9821,
+        "pearson_r": 0.9914,
+        "rmse": 0.0365
       },
       "untouched_test_metrics": {
-        "r2": 0.928,
-        "pearson_r": 0.9644,
-        "rmse": 0.0573
+        "r2": 0.9803,
+        "pearson_r": 0.9903,
+        "rmse": 0.0419
       },
       "circuit_id": "MOD_01",
-      "modulator_id": "MOD_00",
+      "modulator_id": "MOD_11",
       "interaction_type": "veto",
-      "interaction_strength_pct": 28.3,
-      "lesion_drop_pct": 90.4,
+      "interaction_strength_pct": 35.3,
+      "lesion_drop_pct": 92.3,
       "n_interior": 35,
-      "tau_ms": 80.0,
+      "tau_ms": 88.0,
       "task": "sensorimotor_module_transfer",
       "units": "u0, u1 = input_hz/100, y = out_hz/100"
     },
@@ -399,28 +401,63 @@
         "u0",
         "u1"
       ],
-      "ast_nodes": 16,
-      "val_bic": -51.721,
-      "n_unique_trees_evaluated": 517,
-      "python_expr": "(((-0.0579) * (((u0)**2) * (((u1 - (0.8572)) - (0.8572)) - ((4.3488) / (abs(u0) + 0.15))))) + (-0.0087))",
-      "sympy_expr": "(u0**2*(0.058*(1.714 - u1)*(Abs(u0) + 0.15) + 0.2522) - 0.009*Abs(u0) - 0.00135)/(Abs(u0) + 0.15)",
+      "ast_nodes": 15,
+      "val_bic": -72.956,
+      "n_unique_trees_evaluated": 1011,
+      "python_expr": "(((0.4282) * (sin((1.0 / (1.0 + max(0.0, u1)))) * (sin((1.0 / (1.0 + max(0.0, u1)))) + ((-1.5942) + u0)))) + (0.2751))",
+      "sympy_expr": "0.428*(u0 + sin(1/(Max(0, u1) + 1)) - 1.594)*sin(1/(Max(0, u1) + 1)) + 0.275",
       "train_metrics": {
-        "r2": 0.9882,
-        "pearson_r": 0.9941,
-        "rmse": 0.0332
+        "r2": 0.9834,
+        "pearson_r": 0.9917,
+        "rmse": 0.0275
       },
       "val_metrics": {
-        "r2": 0.945,
-        "pearson_r": 0.9764,
-        "rmse": 0.0329
+        "r2": 0.971,
+        "pearson_r": 0.9882,
+        "rmse": 0.0238
       },
       "untouched_test_metrics": {
-        "r2": 0.9847,
-        "pearson_r": 0.9937,
-        "rmse": 0.0293
+        "r2": 0.9845,
+        "pearson_r": 0.9925,
+        "rmse": 0.0185
+      },
+      "circuit_id": "MOD_02",
+      "modulator_id": "MOD_03",
+      "interaction_type": "veto",
+      "interaction_strength_pct": 43.9,
+      "lesion_drop_pct": 73.9,
+      "n_interior": 150,
+      "tau_ms": 46.0,
+      "task": "sensorimotor_module_transfer",
+      "units": "u0, u1 = input_hz/100, y = out_hz/100"
+    },
+    {
+      "var_names": [
+        "u0",
+        "u1"
+      ],
+      "ast_nodes": 14,
+      "val_bic": -82.474,
+      "n_unique_trees_evaluated": 1034,
+      "python_expr": "(((0.7361) * (tanh((exp(-min(12.0, max(-4.0, u1))) + (0.2628))) * ((0.8412) - cos(u0)))) + (0.0875))",
+      "sympy_expr": "-0.736*(cos(u0) - 0.841)*tanh(0.263 + exp(-u1)) + 0.087",
+      "train_metrics": {
+        "r2": 0.9932,
+        "pearson_r": 0.9966,
+        "rmse": 0.0238
+      },
+      "val_metrics": {
+        "r2": 0.993,
+        "pearson_r": 0.9966,
+        "rmse": 0.0168
+      },
+      "untouched_test_metrics": {
+        "r2": 0.9905,
+        "pearson_r": 0.9969,
+        "rmse": 0.0232
       },
       "circuit_id": "MOD_05",
-      "modulator_id": "MOD_11",
+      "modulator_id": "MOD_03",
       "interaction_type": "veto",
       "interaction_strength_pct": 46.4,
       "lesion_drop_pct": 72.3,
@@ -431,79 +468,45 @@
     },
     {
       "var_names": [
-        "u0",
-        "u1"
-      ],
-      "ast_nodes": 15,
-      "val_bic": -73.343,
-      "n_unique_trees_evaluated": 616,
-      "python_expr": "(((0.3135) * ((sin((u0 - (1.2138))) - (-0.5356)) / (abs(tanh((u1 + (0.5324)))) + 0.15))) + (0.1960))",
-      "sympy_expr": "(0.313*sin(u0 - 1.214) + 0.196*Abs(tanh(u1 + 0.532)) + 0.1972)/(Abs(tanh(u1 + 0.532)) + 0.15)",
-      "train_metrics": {
-        "r2": 0.995,
-        "pearson_r": 0.9975,
-        "rmse": 0.0175
-      },
-      "val_metrics": {
-        "r2": 0.9928,
-        "pearson_r": 0.9969,
-        "rmse": 0.0117
-      },
-      "untouched_test_metrics": {
-        "r2": 0.9871,
-        "pearson_r": 0.996,
-        "rmse": 0.0225
-      },
-      "circuit_id": "MOD_03",
-      "modulator_id": "MOD_13",
-      "interaction_type": "veto",
-      "interaction_strength_pct": 32.6,
-      "lesion_drop_pct": 53.7,
-      "n_interior": 150,
-      "tau_ms": 22.0,
-      "task": "sensorimotor_module_transfer",
-      "units": "u0, u1 = input_hz/100, y = out_hz/100"
-    },
-    {
-      "var_names": [
         "u0"
       ],
       "ast_nodes": 12,
-      "val_bic": -93.321,
-      "n_unique_trees_evaluated": 421,
-      "python_expr": "(((-2.2937) * (1.0 / (1.0 + max(0.0, (((-2.4472) * ((-4.5925) * u0)) + (-2.3994)))))) + (2.2938))",
-      "sympy_expr": "2.294*Max(0, 11.24*u0 - 2.399)/(Max(0, 11.24*u0 - 2.399) + 1.0)",
+      "val_bic": -146.842,
+      "n_unique_trees_evaluated": 784,
+      "python_expr": "(((-2.0624) * (1.0 / (1.0 + max(0.0, ((u0 / (abs(u0) + 0.15)) / (abs(((-0.0298) * u0)) + 0.15)))))) + (2.0624))",
+      "sympy_expr": "2.062 - 2.062/(Max(0, u0/((0.03*Abs(u0) + 0.15)*(Abs(u0) + 0.15))) + 1.0)",
       "train_metrics": {
         "r2": 1.0,
         "pearson_r": 1.0,
-        "rmse": 0.0028
+        "rmse": 0.0008
       },
       "val_metrics": {
-        "r2": 0.9998,
-        "pearson_r": 0.9999,
-        "rmse": 0.0051
+        "r2": 1.0,
+        "pearson_r": 1.0,
+        "rmse": 0.0013
       },
       "untouched_test_metrics": {
-        "r2": 0.9999,
+        "r2": 1.0,
         "pearson_r": 1.0,
-        "rmse": 0.0062
+        "rmse": 0.001
       },
       "circuit_id": "MOD_14",
       "modulator_id": null,
       "interaction_type": "solo",
       "interaction_strength_pct": 0.0,
-      "lesion_drop_pct": 90.7,
-      "n_interior": 15,
-      "tau_ms": 48.0,
+      "lesion_drop_pct": 91.3,
+      "n_interior": 35,
+      "tau_ms": 38.0,
       "task": "sensorimotor_module_transfer",
       "units": "u0, u1 = input_hz/100, y = out_hz/100"
     }
   ],
   "summary": {
     "n_equations_synthesized": 14,
-    "mean_untouched_test_pearson_r": 0.8848,
-    "mean_untouched_test_r2": 0.7159,
-    "n_bistable_rollouts_preserved": 2
+    "mean_untouched_test_pearson_r": 0.9165,
+    "mean_non_ode_untouched_test_r2": 0.8543,
+    "mean_attractor_closed_loop_rollout_r": 0.9883,
+    "n_bistable_rollouts_preserved": 4
   },
-  "elapsed_s": 43.18
+  "elapsed_s": 109.88
 }
