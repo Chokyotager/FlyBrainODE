@@ -1,0 +1,439 @@
+{
+  "emitted_file": "/home/hilbert/FlyBrainODE/decompilers/blind/blind_semantic_brain.py",
+  "emitted_source_sha256": "954bf9b95644d536cac5db465c5858ad784dcccd6f83e55beeb668b1192940fb",
+  "blind_graph_sha256": "209788a7f216eb30b8d4236c9227f0cba28c62d79db4ab91caf2a9bff7cb2254",
+  "upstream_artifact_sha256": {
+    "stage1_blind_circuits": "4f9e5ea55c77cded810f85a9340ac8be14367380e1ff9b9e0d1c51def6b242fd",
+    "stage2_blind_topology": "3c68465aeecd77ae6b43b6f7fd0bb2892a00c3612445450090cec830c801b962",
+    "stage3_symbolic_gp_results": "29ffab87e4148a31a5bbbcdbcd55ff1e6a440c0692433d4d7209174ebb310040"
+  },
+  "upstream_provenance_status": {
+    "stage1_blind_circuits": "legacy_unhashed_dimensions_checked_only",
+    "stage2_blind_topology": "legacy_unhashed_dimensions_checked_only",
+    "stage3_symbolic_gp_results": "legacy_unhashed_dimensions_checked_only"
+  },
+  "emitted_lines": 557,
+  "teacher_note": "Fitted with 2-stage decomposition (binned pathway weights + exact 1 ms bin-averaged asymmetric tau) on the deterministic blind ODE (oracle.run_ode), gated on internal validation (val_r >= 0.85), then evaluated on held-out Blind-10, Fixed Holdout-10, 3-seed live-spiking LIF spot-check, and 8-module KO audit (pooled KO includes Stage-1 calibrated self-lesions; off-diagonal strata isolate cross-pathway predictions). standalone_organ_validation verifies RingIntegrator against Stage-3 GP curves (correlation + scale-sensitive Hz RMSE) + algebraic consistency, and DivisiveNormalizer for algebraic 100 Hz KO-ratio consistency.",
+  "internal_val_gate": {
+    "min_val_r": 0.85,
+    "achieved_val_r": 0.919,
+    "achieved_val_l2_pct": 37.71,
+    "passed": true
+  },
+  "organ_counts": {
+    "pathways": 16,
+    "bistable_latches": 5,
+    "latch_roles": {
+      "REC_00": "persistent_bistable_latch",
+      "REC_02": "persistent_bistable_latch",
+      "REC_09": "persistent_bistable_latch",
+      "REC_13": "persistent_bistable_latch",
+      "REC_19": "persistent_bistable_latch"
+    },
+    "ring_integrators": 2,
+    "divisive_normalizers": 5,
+    "total_predictive_links": 185,
+    "shared_bottleneck_entries": 47,
+    "nmf_hubs": 0,
+    "dense_or_overlap_arrays": 0
+  },
+  "pathway_roles": {
+    "MOD_00": "recurrent_modulated_relay",
+    "MOD_01": "synergy_integrator",
+    "MOD_02": "persistent_modulated_pathway",
+    "MOD_03": "recurrent_modulated_relay",
+    "MOD_04": "persistent_modulated_pathway",
+    "MOD_05": "persistent_modulated_pathway",
+    "MOD_06": "persistent_modulated_pathway",
+    "MOD_07": "persistent_modulated_pathway",
+    "MOD_08": "direct_feedforward",
+    "MOD_09": "persistent_modulated_pathway",
+    "MOD_10": "persistent_modulated_pathway",
+    "MOD_11": "persistent_modulated_pathway",
+    "MOD_12": "persistent_modulated_pathway",
+    "MOD_13": "persistent_modulated_pathway",
+    "MOD_14": "persistent_modulated_pathway",
+    "MOD_15": "direct_feedforward"
+  },
+  "internal_val_sweep": [
+    {
+      "k_exc_extra": 3,
+      "k_veto_extra": 3,
+      "total_links": 126,
+      "val_r": 0.8318,
+      "val_l2_pct": 51.95,
+      "val_penalized_score": 82601.9
+    },
+    {
+      "k_exc_extra": 5,
+      "k_veto_extra": 4,
+      "total_links": 156,
+      "val_r": 0.9152,
+      "val_l2_pct": 38.41,
+      "val_penalized_score": 75159.4
+    },
+    {
+      "k_exc_extra": 7,
+      "k_veto_extra": 5,
+      "total_links": 175,
+      "val_r": 0.9173,
+      "val_l2_pct": 37.97,
+      "val_penalized_score": 75039.7
+    },
+    {
+      "k_exc_extra": 9,
+      "k_veto_extra": 6,
+      "total_links": 185,
+      "val_r": 0.919,
+      "val_l2_pct": 37.71,
+      "val_penalized_score": 74962.6
+    }
+  ],
+  "static_blindness_audit": {
+    "scan_scope": "static_ast_source_scan",
+    "checked_files": [
+      "__init__.py",
+      "blind_compiled_brain.py",
+      "blind_semantic_brain.py",
+      "oracle.py",
+      "run_blind_decompiler.py",
+      "stage1_blind_partition.py",
+      "stage2_blind_topology.py",
+      "stage3_symbolic_gp.py",
+      "stage4_adversarial_swapin.py",
+      "stage6_blind_compiler.py",
+      "stage6_blind_semantic_compiler.py"
+    ],
+    "violations": {},
+    "strictly_blind": true
+  },
+  "untouched_blind10_per_test": [
+    {
+      "test": "T01_veto_pair_06_13",
+      "T_ms": 250,
+      "pearson_r": 0.9356,
+      "rel_l2_pct": 27.36
+    },
+    {
+      "test": "T02_synergy_05_01",
+      "T_ms": 250,
+      "pearson_r": 0.5632,
+      "rel_l2_pct": 80.77
+    },
+    {
+      "test": "T03_ramp_02_14",
+      "T_ms": 250,
+      "pearson_r": 0.9951,
+      "rel_l2_pct": 13.02
+    },
+    {
+      "test": "T04_veto_05_11",
+      "T_ms": 250,
+      "pearson_r": 0.8712,
+      "rel_l2_pct": 44.93
+    },
+    {
+      "test": "T05_triple_wave",
+      "T_ms": 250,
+      "pearson_r": 0.9565,
+      "rel_l2_pct": 29.7
+    },
+    {
+      "test": "T06_pulse_train_14",
+      "T_ms": 250,
+      "pearson_r": 0.9911,
+      "rel_l2_pct": 10.56
+    },
+    {
+      "test": "T07_sine_04_10",
+      "T_ms": 250,
+      "pearson_r": 0.8803,
+      "rel_l2_pct": 34.88
+    },
+    {
+      "test": "T08_quad_multimodal",
+      "T_ms": 250,
+      "pearson_r": 0.9553,
+      "rel_l2_pct": 23.3
+    },
+    {
+      "test": "T09_low_drive_01_03",
+      "T_ms": 250,
+      "pearson_r": 0.9892,
+      "rel_l2_pct": 12.77
+    },
+    {
+      "test": "T10_long_1000ms_rollout",
+      "T_ms": 1000,
+      "pearson_r": 0.9352,
+      "rel_l2_pct": 27.7
+    }
+  ],
+  "untouched_blind10_summary": {
+    "global_pearson_r": 0.9322,
+    "active_only_pearson_r": 0.9091,
+    "active_sample_count": 2869,
+    "global_rel_l2_pct": 29.48,
+    "long_1000ms_rollout_r": 0.9352
+  },
+  "fixed_holdout10_per_test": [
+    {
+      "test": "S01_dual_veto_06_12",
+      "T_ms": 250,
+      "pearson_r": 0.9559,
+      "rel_l2_pct": 23.77
+    },
+    {
+      "test": "S02_synergy_05_00",
+      "T_ms": 250,
+      "pearson_r": 0.9206,
+      "rel_l2_pct": 42.31
+    },
+    {
+      "test": "S03_ramp_03_07",
+      "T_ms": 250,
+      "pearson_r": 0.9467,
+      "rel_l2_pct": 33.14
+    },
+    {
+      "test": "S04_burst_08_11",
+      "T_ms": 250,
+      "pearson_r": 0.9152,
+      "rel_l2_pct": 45.4
+    },
+    {
+      "test": "S05_quad_conflict",
+      "T_ms": 250,
+      "pearson_r": 0.9637,
+      "rel_l2_pct": 26.14
+    },
+    {
+      "test": "S06_sine_01_14",
+      "T_ms": 250,
+      "pearson_r": 0.9911,
+      "rel_l2_pct": 10.84
+    },
+    {
+      "test": "S07_pair_10_15",
+      "T_ms": 250,
+      "pearson_r": 0.9093,
+      "rel_l2_pct": 36.96
+    },
+    {
+      "test": "S08_low_amp_trio",
+      "T_ms": 250,
+      "pearson_r": 0.9606,
+      "rel_l2_pct": 21.72
+    },
+    {
+      "test": "S09_staggered_four",
+      "T_ms": 250,
+      "pearson_r": 0.8776,
+      "rel_l2_pct": 40.54
+    },
+    {
+      "test": "S10_sealed_1000ms",
+      "T_ms": 1000,
+      "pearson_r": 0.9781,
+      "rel_l2_pct": 19.98
+    }
+  ],
+  "fixed_holdout10_summary": {
+    "global_pearson_r": 0.9579,
+    "active_only_pearson_r": 0.9475,
+    "active_sample_count": 2623,
+    "global_rel_l2_pct": 24.43,
+    "long_1000ms_rollout_r": 0.9781
+  },
+  "paired_causal_ko_delta": {
+    "note": "Single-KO calibrated attenuation model. Diagonal self-lesion uses Stage-1 lesion_drop_frac; off-diagonal pairs are stratified into modeled overlap (>=15%), unmodeled low overlap (0 < ov < 15%, zero prediction), and strictly disjoint (0% overlap, zero prediction), each reported with both model RMSE and zero-predictor baseline RMSE.",
+    "per_knockout": [
+      {
+        "silenced_module": "MOD_10",
+        "oracle_self_delta_hz": -157.85,
+        "semantic_self_delta_hz": -121.08,
+        "delta_r_across_16_modules_pearson_r": 0.9539,
+        "off_diagonal_15_modules_pearson_r": null
+      },
+      {
+        "silenced_module": "MOD_01",
+        "oracle_self_delta_hz": -81.47,
+        "semantic_self_delta_hz": -23.47,
+        "delta_r_across_16_modules_pearson_r": 0.7338,
+        "off_diagonal_15_modules_pearson_r": 0.4445
+      },
+      {
+        "silenced_module": "MOD_14",
+        "oracle_self_delta_hz": -156.15,
+        "semantic_self_delta_hz": -148.55,
+        "delta_r_across_16_modules_pearson_r": 0.8745,
+        "off_diagonal_15_modules_pearson_r": 0.8501
+      },
+      {
+        "silenced_module": "MOD_13",
+        "oracle_self_delta_hz": -161.66,
+        "semantic_self_delta_hz": -143.68,
+        "delta_r_across_16_modules_pearson_r": 0.8645,
+        "off_diagonal_15_modules_pearson_r": 0.8382
+      },
+      {
+        "silenced_module": "MOD_11",
+        "oracle_self_delta_hz": -92.26,
+        "semantic_self_delta_hz": -70.76,
+        "delta_r_across_16_modules_pearson_r": 0.9416,
+        "off_diagonal_15_modules_pearson_r": null
+      },
+      {
+        "silenced_module": "MOD_12",
+        "oracle_self_delta_hz": -170.77,
+        "semantic_self_delta_hz": -170.17,
+        "delta_r_across_16_modules_pearson_r": 0.8729,
+        "off_diagonal_15_modules_pearson_r": 0.8461
+      },
+      {
+        "silenced_module": "MOD_09",
+        "oracle_self_delta_hz": -130.97,
+        "semantic_self_delta_hz": -129.74,
+        "delta_r_across_16_modules_pearson_r": 0.847,
+        "off_diagonal_15_modules_pearson_r": 0.8304
+      },
+      {
+        "silenced_module": "MOD_06",
+        "oracle_self_delta_hz": -132.37,
+        "semantic_self_delta_hz": -83.34,
+        "delta_r_across_16_modules_pearson_r": 0.7213,
+        "off_diagonal_15_modules_pearson_r": 0.9177
+      }
+    ],
+    "pooled_4ko_delta_r_pearson_r": 0.875,
+    "pooled_8ko_delta_r_pearson_r": 0.8378,
+    "pooled_8ko_off_diagonal_delta_r_pearson_r": 0.7958,
+    "modeled_overlap_ge_15pct_off_diagonal": {
+      "n_pairs": 30,
+      "model_rmse_hz": 56.96,
+      "zero_predictor_rmse_hz": 109.32,
+      "pearson_r": 0.9044
+    },
+    "strictly_disjoint_off_diagonal": {
+      "n_pairs": 57,
+      "model_rmse_hz": 20.86,
+      "zero_predictor_rmse_hz": 20.86,
+      "pearson_r": null
+    },
+    "low_overlap_unmodeled_off_diagonal": {
+      "n_pairs": 33,
+      "model_rmse_hz": 41.34,
+      "zero_predictor_rmse_hz": 41.34,
+      "pearson_r": null
+    }
+  },
+  "direct_spiking_lif_spotcheck": {
+    "per_test": [
+      {
+        "test": "T01_veto_pair_06_13",
+        "spiking_3seed_pearson_r": 0.9339
+      },
+      {
+        "test": "T02_synergy_05_01",
+        "spiking_3seed_pearson_r": 0.419
+      },
+      {
+        "test": "T03_ramp_02_14",
+        "spiking_3seed_pearson_r": 0.9809
+      },
+      {
+        "test": "T04_veto_05_11",
+        "spiking_3seed_pearson_r": 0.4416
+      }
+    ],
+    "global_pearson_r": 0.7798
+  },
+  "standalone_organ_validation": {
+    "ring_integrators": {
+      "RING_03": {
+        "check_type": "stage3_gp_phase_curve_fidelity_and_algebraic_consistency",
+        "readout_source": "stage3_gp_fit",
+        "stage3_gp_72phase_pearson_r": 1.0,
+        "stage3_gp_72phase_rmse_hz": 0.0,
+        "stage3_gp_72phase_rmse_tol_hz": 10.3,
+        "peak_readout_hz": 103.0,
+        "anti_readout_hz": 0.0,
+        "phase_integration_err_rad": 0.0,
+        "amplitude_decay_err": 0.0,
+        "algebraic_consistency_passed": true,
+        "passed": true
+      },
+      "RING_09": {
+        "check_type": "stage3_gp_phase_curve_fidelity_and_algebraic_consistency",
+        "readout_source": "stage3_gp_fit",
+        "stage3_gp_72phase_pearson_r": 0.9999,
+        "stage3_gp_72phase_rmse_hz": 0.29,
+        "stage3_gp_72phase_rmse_tol_hz": 7.32,
+        "peak_readout_hz": 73.23,
+        "anti_readout_hz": 0.0,
+        "phase_integration_err_rad": 0.0,
+        "amplitude_decay_err": 0.0,
+        "algebraic_consistency_passed": true,
+        "passed": true
+      }
+    },
+    "divisive_normalizers": {
+      "INH_00": {
+        "check_type": "algebraic_ko_ratio_consistency_at_100hz_reference",
+        "target_ko_gain_explosion": 3.99,
+        "emitted_ko_ratio_at_50hz": 3.3744,
+        "emitted_ko_ratio_at_100hz": 3.99,
+        "emitted_ko_ratio_at_200hz": 4.4353,
+        "monotonic_saturation": true,
+        "passed": true
+      },
+      "INH_01": {
+        "check_type": "algebraic_ko_ratio_consistency_at_100hz_reference",
+        "target_ko_gain_explosion": 2.1,
+        "emitted_ko_ratio_at_50hz": 1.8735,
+        "emitted_ko_ratio_at_100hz": 2.1,
+        "emitted_ko_ratio_at_200hz": 2.2638,
+        "monotonic_saturation": true,
+        "passed": true
+      },
+      "INH_02": {
+        "check_type": "algebraic_ko_ratio_consistency_at_100hz_reference",
+        "target_ko_gain_explosion": 4.99,
+        "emitted_ko_ratio_at_50hz": 4.1685,
+        "emitted_ko_ratio_at_100hz": 4.99,
+        "emitted_ko_ratio_at_200hz": 5.5843,
+        "monotonic_saturation": true,
+        "passed": true
+      },
+      "INH_05": {
+        "check_type": "algebraic_ko_ratio_consistency_at_100hz_reference",
+        "target_ko_gain_explosion": 1.61,
+        "emitted_ko_ratio_at_50hz": 1.4844,
+        "emitted_ko_ratio_at_100hz": 1.61,
+        "emitted_ko_ratio_at_200hz": 1.7009,
+        "monotonic_saturation": true,
+        "passed": true
+      },
+      "INH_06": {
+        "check_type": "algebraic_ko_ratio_consistency_at_100hz_reference",
+        "target_ko_gain_explosion": 1.66,
+        "emitted_ko_ratio_at_50hz": 1.5241,
+        "emitted_ko_ratio_at_100hz": 1.66,
+        "emitted_ko_ratio_at_200hz": 1.7583,
+        "monotonic_saturation": true,
+        "passed": true
+      }
+    }
+  },
+  "head_to_head_vs_array_compiler": {
+    "note": "Unverified archived OMP snapshot from stage6_blind_compiler_results.json (legacy artifact without graph/stage1 provenance hashes).",
+    "archived_file_sha256": "02c0e6a7c6b24d8b510231b5e94220e877768353e386009c0d31a5bcca6d20c8",
+    "provenance_status": "legacy_unhashed",
+    "provenance_verified": false,
+    "omp_total_rules": 536,
+    "omp_blind10_r": 0.9535,
+    "omp_holdout10_r": 0.9636,
+    "omp_ko8_delta_r": 0.9872
+  },
+  "elapsed_s": 220.99
+}

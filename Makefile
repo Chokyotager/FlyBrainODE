@@ -1,11 +1,11 @@
 CXX ?= g++
-CXXFLAGS ?= -O3 -march=native -fopenmp -shared -fPIC -std=c++17
+CXXFLAGS ?= -O3 -Wall -Wextra -march=native -fopenmp -shared -fPIC -std=c++17
 PYTHON ?= python3
 TARGET ?= DNp02
 
-.PHONY: all build verify semantic blind benchmark lean conformance reproduce fetch decompile clean
+.PHONY: all build test verify semantic blind benchmark lean conformance reproduce fetch decompile clean
 
-all: build verify semantic lean conformance
+all: build test verify semantic lean conformance
 
 build: cpp/flybrain_ode.so cpp/shiu_sim.so
 
@@ -13,13 +13,16 @@ cpp/flybrain_ode.so: cpp/flybrain_ode.cpp
 	$(CXX) $(CXXFLAGS) $< -o $@
 
 cpp/shiu_sim.so: cpp/shiu_sim.cpp
-	$(CXX) -O3 -shared -fPIC -std=c++17 $< -o $@
+	$(CXX) -O3 -Wall -Wextra -shared -fPIC -std=c++17 $< -o $@
 
 fetch:
 	$(PYTHON) scripts/fetch_flywire.py
 
 verify:
 	$(PYTHON) fly_brain.py --verify
+
+test: build
+	$(PYTHON) -m unittest discover -s tests -v
 
 semantic:
 	$(PYTHON) decoded_fly_brain.py

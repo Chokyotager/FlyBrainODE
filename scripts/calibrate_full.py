@@ -27,7 +27,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-from fly_brain import FlyBrainODE, PORT_NAMES, UNIVERSAL_PARAMS
+from fly_brain import FlyBrainODE, UNIVERSAL_PARAMS
 from benchmark import (
     SEEDS,
     ShiuSpikingSim,
@@ -49,7 +49,7 @@ def _set_4_universal_params(exact_ode, tau_base: float, c_adapt: float, c_bs: fl
         pf32 = exact_ode._pf32
         ones4 = np.ones(4, dtype=np.float32)
         zeros4 = np.zeros(4, dtype=np.float32)
-        exact_ode._lib.fp_set_params(
+        rc = exact_ode._lib.fp_set_params(
             exact_ode._h,
             ctypes.c_float(tau_base), ctypes.c_float(c_adapt),
             ctypes.c_float(c_bs), ctypes.c_float(c_bs),
@@ -59,6 +59,10 @@ def _set_4_universal_params(exact_ode, tau_base: float, c_adapt: float, c_bs: fl
             ctypes.c_float(p["sigma_0"]),
             ones4.ctypes.data_as(pf32), zeros4.ctypes.data_as(pf32), ones4.ctypes.data_as(pf32),
         )
+        if rc != 0:
+            raise ValueError(f"Native fp_set_params rejected ({tau_base}, {c_adapt}, {c_bs}, {c_var}).")
+    else:
+        exact_ode._refresh_numpy_derived()
 
 
 def main():

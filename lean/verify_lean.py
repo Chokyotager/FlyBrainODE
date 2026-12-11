@@ -49,7 +49,7 @@ THEOREM_META = [
     (
         "refractory_rate_ceiling",
         "Refractory Firing-Rate Ceiling Invariant",
-        "For all raw rates, clamped output strictly obeys 0 <= rate <= 2/5 = 0.40 spk/ms (tau_ref = 2.5 ms).",
+        "For all raw rates, clamped output strictly obeys 0 <= rate <= 5/11 = 1/2.2 spk/ms (Shiu et al. 2024 tau_ref = 2.2 ms).",
         "cpp/flybrain_ode.cpp / fly_brain.py",
     ),
     (

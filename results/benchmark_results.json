@@ -1,7 +1,7 @@
 {
   "environment": {
-    "timestamp_utc": "2026-12-06T20:03:21Z",
-    "git_commit": "7faec8897a9f787d6f4cfe699a8cafb8b9f0b42f",
+    "timestamp_utc": "2026-12-11T18:34:07Z",
+    "git_commit": "91c86cbff8bf5b34eff25e5cd0ec0409c2538cf3",
     "git_dirty": true,
     "python": "3.12.16",
     "numpy": "2.5.4",
@@ -28,120 +28,120 @@
     "single_trial_spiking_loo_reference": {
       "window_20_250ms": {
         "fresh_8": {
-          "r": 0.9906,
-          "rel_l2": 0.1019
+          "r": 0.9917,
+          "rel_l2": 0.097
         },
         "ood_5": {
-          "r": 0.9962,
-          "rel_l2": 0.0745
+          "r": 0.9955,
+          "rel_l2": 0.0794
         },
         "held_out_4": {
-          "r": 0.987,
-          "rel_l2": 0.1118
+          "r": 0.9857,
+          "rel_l2": 0.1175
         }
       },
       "window_0_250ms": {
         "fresh_8": {
-          "r": 0.9912,
-          "rel_l2": 0.1019
+          "r": 0.9922,
+          "rel_l2": 0.097
         },
         "ood_5": {
-          "r": 0.9962,
-          "rel_l2": 0.075
+          "r": 0.9955,
+          "rel_l2": 0.0808
         },
         "held_out_4": {
-          "r": 0.988,
-          "rel_l2": 0.1118
+          "r": 0.9868,
+          "rel_l2": 0.1175
         }
       }
     },
     "full": {
       "window_20_250ms": {
         "fresh_8": {
-          "r": 0.9921,
-          "rel_l2": 0.1062
+          "r": 0.9923,
+          "rel_l2": 0.1079
         },
         "ood_5": {
-          "r": 0.9953,
-          "rel_l2": 0.0971
+          "r": 0.9954,
+          "rel_l2": 0.0991
         },
         "held_out_4": {
-          "r": 0.9822,
-          "rel_l2": 0.139
+          "r": 0.9858,
+          "rel_l2": 0.1297
         }
       },
       "window_0_250ms": {
         "fresh_8": {
-          "r": 0.9925,
-          "rel_l2": 0.1068
+          "r": 0.9927,
+          "rel_l2": 0.1085
         },
         "ood_5": {
-          "r": 0.9951,
-          "rel_l2": 0.0985
+          "r": 0.9952,
+          "rel_l2": 0.1001
         },
         "held_out_4": {
-          "r": 0.9834,
-          "rel_l2": 0.1395
+          "r": 0.9868,
+          "rel_l2": 0.1302
         }
       },
       "silent_max": 0.0,
       "per_regime": {
         "held_out": {
           "heldout_wholebrain_mm": {
-            "r_20_250ms": 0.9889,
-            "rel_l2_20_250ms": 0.0963,
-            "r_0_250ms": 0.99,
-            "rel_l2_0_250ms": 0.0963
+            "r_20_250ms": 0.9867,
+            "rel_l2_20_250ms": 0.1047,
+            "r_0_250ms": 0.9881,
+            "rel_l2_0_250ms": 0.1047
           },
           "heldout_flight_looming": {
-            "r_20_250ms": 0.9945,
-            "rel_l2_20_250ms": 0.1983,
-            "r_0_250ms": 0.9946,
-            "rel_l2_0_250ms": 0.1994
+            "r_20_250ms": 0.9929,
+            "rel_l2_20_250ms": 0.1877,
+            "r_0_250ms": 0.9932,
+            "rel_l2_0_250ms": 0.1887
           },
           "heldout_feed_groom_conflict": {
-            "r_20_250ms": 0.9839,
-            "rel_l2_20_250ms": 0.1183,
-            "r_0_250ms": 0.9854,
-            "rel_l2_0_250ms": 0.1183
+            "r_20_250ms": 0.9914,
+            "rel_l2_20_250ms": 0.0895,
+            "r_0_250ms": 0.9922,
+            "rel_l2_0_250ms": 0.0895
           },
           "heldout_social_walk": {
-            "r_20_250ms": 0.9932,
-            "rel_l2_20_250ms": 0.0969,
-            "r_0_250ms": 0.9938,
-            "rel_l2_0_250ms": 0.0969
+            "r_20_250ms": 0.9963,
+            "rel_l2_20_250ms": 0.0676,
+            "r_0_250ms": 0.9966,
+            "rel_l2_0_250ms": 0.0676
           }
         },
         "ood": {
           "ood_rapid_switch": {
-            "r_20_250ms": 0.9901,
-            "rel_l2_20_250ms": 0.1854,
-            "r_0_250ms": 0.9869,
-            "rel_l2_0_250ms": 0.1845
+            "r_20_250ms": 0.9934,
+            "rel_l2_20_250ms": 0.1775,
+            "r_0_250ms": 0.9905,
+            "rel_l2_0_250ms": 0.1758
           },
           "ood_antiphase_osc": {
-            "r_20_250ms": 0.9907,
-            "rel_l2_20_250ms": 0.1108,
-            "r_0_250ms": 0.9894,
-            "rel_l2_0_250ms": 0.1144
+            "r_20_250ms": 0.9912,
+            "rel_l2_20_250ms": 0.1121,
+            "r_0_250ms": 0.99,
+            "rel_l2_0_250ms": 0.115
           },
           "ood_double_startle": {
-            "r_20_250ms": 0.983,
-            "rel_l2_20_250ms": 0.2111,
-            "r_0_250ms": 0.9833,
-            "rel_l2_0_250ms": 0.2111
+            "r_20_250ms": 0.9848,
+            "rel_l2_20_250ms": 0.2054,
+            "r_0_250ms": 0.985,
+            "rel_l2_0_250ms": 0.2054
           },
           "ood_slow_ramp": {
             "r_20_250ms": 0.9931,
-            "rel_l2_20_250ms": 0.0909,
+            "rel_l2_20_250ms": 0.0931,
             "r_0_250ms": 0.9935,
-            "rel_l2_0_250ms": 0.0909
+            "rel_l2_0_250ms": 0.0931
           },
           "ood_overdrive": {
-            "r_20_250ms": 0.9973,
-            "rel_l2_20_250ms": 0.0684,
-            "r_0_250ms": 0.9975,
-            "rel_l2_0_250ms": 0.0684
+            "r_20_250ms": 0.9967,
+            "rel_l2_20_250ms": 0.0749,
+            "r_0_250ms": 0.997,
+            "rel_l2_0_250ms": 0.0749
           },
           "ood_silent": {
             "r_20_250ms": 0.0,
@@ -152,52 +152,52 @@
         },
         "fresh_8": {
           "fresh_chirp_sweeps": {
-            "r_20_250ms": 0.9845,
-            "rel_l2_20_250ms": 0.1738,
-            "r_0_250ms": 0.9855,
-            "rel_l2_0_250ms": 0.1738
+            "r_20_250ms": 0.9832,
+            "rel_l2_20_250ms": 0.1714,
+            "r_0_250ms": 0.9843,
+            "rel_l2_0_250ms": 0.1714
           },
           "fresh_sparse_microbursts": {
-            "r_20_250ms": 0.9341,
-            "rel_l2_20_250ms": 0.3217,
-            "r_0_250ms": 0.9375,
-            "rel_l2_0_250ms": 0.3217
+            "r_20_250ms": 0.9373,
+            "rel_l2_20_250ms": 0.3314,
+            "r_0_250ms": 0.9406,
+            "rel_l2_0_250ms": 0.3314
           },
           "fresh_low_rate_threshold": {
-            "r_20_250ms": 0.986,
-            "rel_l2_20_250ms": 0.1471,
-            "r_0_250ms": 0.9867,
-            "rel_l2_0_250ms": 0.1471
+            "r_20_250ms": 0.9788,
+            "rel_l2_20_250ms": 0.1679,
+            "r_0_250ms": 0.9798,
+            "rel_l2_0_250ms": 0.1679
           },
           "fresh_bitter_override_pulses": {
-            "r_20_250ms": 0.9883,
-            "rel_l2_20_250ms": 0.092,
-            "r_0_250ms": 0.99,
-            "rel_l2_0_250ms": 0.092
+            "r_20_250ms": 0.9923,
+            "rel_l2_20_250ms": 0.0725,
+            "r_0_250ms": 0.9934,
+            "rel_l2_0_250ms": 0.0725
           },
           "fresh_thermo_asc_courtship": {
-            "r_20_250ms": 0.9963,
-            "rel_l2_20_250ms": 0.0622,
-            "r_0_250ms": 0.9963,
-            "rel_l2_0_250ms": 0.065
+            "r_20_250ms": 0.9966,
+            "rel_l2_20_250ms": 0.0594,
+            "r_0_250ms": 0.9966,
+            "rel_l2_0_250ms": 0.062
           },
           "fresh_random_14port_pink": {
-            "r_20_250ms": 0.9972,
-            "rel_l2_20_250ms": 0.0801,
-            "r_0_250ms": 0.9972,
-            "rel_l2_0_250ms": 0.0816
+            "r_20_250ms": 0.9976,
+            "rel_l2_20_250ms": 0.0795,
+            "r_0_250ms": 0.9976,
+            "rel_l2_0_250ms": 0.081
           },
           "fresh_ultra_high_350hz": {
-            "r_20_250ms": 0.9967,
-            "rel_l2_20_250ms": 0.0639,
-            "r_0_250ms": 0.997,
-            "rel_l2_0_250ms": 0.0639
+            "r_20_250ms": 0.9965,
+            "rel_l2_20_250ms": 0.0719,
+            "r_0_250ms": 0.9967,
+            "rel_l2_0_250ms": 0.0719
           },
           "fresh_flight_avoidance": {
             "r_20_250ms": 0.9959,
-            "rel_l2_20_250ms": 0.1207,
+            "rel_l2_20_250ms": 0.1236,
             "r_0_250ms": 0.9961,
-            "rel_l2_0_250ms": 0.1207
+            "rel_l2_0_250ms": 0.1236
           }
         }
       }
@@ -205,90 +205,90 @@
     "distilled": {
       "window_20_250ms": {
         "fresh_8": {
-          "r": 0.9882,
-          "rel_l2": 0.1246
+          "r": 0.989,
+          "rel_l2": 0.113
         },
         "ood_5": {
-          "r": 0.9934,
-          "rel_l2": 0.1097
+          "r": 0.9933,
+          "rel_l2": 0.1011
         },
         "held_out_4": {
-          "r": 0.9731,
-          "rel_l2": 0.1735
+          "r": 0.9759,
+          "rel_l2": 0.1601
         }
       },
       "window_0_250ms": {
         "fresh_8": {
-          "r": 0.9887,
-          "rel_l2": 0.1257
+          "r": 0.9894,
+          "rel_l2": 0.1141
         },
         "ood_5": {
-          "r": 0.9933,
-          "rel_l2": 0.1103
+          "r": 0.9932,
+          "rel_l2": 0.1018
         },
         "held_out_4": {
-          "r": 0.9751,
-          "rel_l2": 0.1738
+          "r": 0.9777,
+          "rel_l2": 0.1604
         }
       },
       "silent_max": 0.0,
       "per_regime": {
         "held_out": {
           "heldout_wholebrain_mm": {
-            "r_20_250ms": 0.9829,
-            "rel_l2_20_250ms": 0.1203,
-            "r_0_250ms": 0.9846,
-            "rel_l2_0_250ms": 0.1203
+            "r_20_250ms": 0.9809,
+            "rel_l2_20_250ms": 0.1277,
+            "r_0_250ms": 0.9828,
+            "rel_l2_0_250ms": 0.1277
           },
           "heldout_flight_looming": {
-            "r_20_250ms": 0.9938,
-            "rel_l2_20_250ms": 0.2509,
-            "r_0_250ms": 0.9941,
-            "rel_l2_0_250ms": 0.2515
+            "r_20_250ms": 0.9908,
+            "rel_l2_20_250ms": 0.2145,
+            "r_0_250ms": 0.9913,
+            "rel_l2_0_250ms": 0.2151
           },
           "heldout_feed_groom_conflict": {
-            "r_20_250ms": 0.9848,
-            "rel_l2_20_250ms": 0.1262,
-            "r_0_250ms": 0.9865,
-            "rel_l2_0_250ms": 0.1262
+            "r_20_250ms": 0.9825,
+            "rel_l2_20_250ms": 0.1381,
+            "r_0_250ms": 0.9844,
+            "rel_l2_0_250ms": 0.1381
           },
           "heldout_social_walk": {
-            "r_20_250ms": 0.9928,
-            "rel_l2_20_250ms": 0.123,
-            "r_0_250ms": 0.9934,
-            "rel_l2_0_250ms": 0.123
+            "r_20_250ms": 0.9947,
+            "rel_l2_20_250ms": 0.1159,
+            "r_0_250ms": 0.9951,
+            "rel_l2_0_250ms": 0.1159
           }
         },
         "ood": {
           "ood_rapid_switch": {
-            "r_20_250ms": 0.9791,
-            "rel_l2_20_250ms": 0.2223,
-            "r_0_250ms": 0.979,
-            "rel_l2_0_250ms": 0.2168
+            "r_20_250ms": 0.9785,
+            "rel_l2_20_250ms": 0.2077,
+            "r_0_250ms": 0.9788,
+            "rel_l2_0_250ms": 0.2025
           },
           "ood_antiphase_osc": {
-            "r_20_250ms": 0.991,
-            "rel_l2_20_250ms": 0.0994,
-            "r_0_250ms": 0.99,
-            "rel_l2_0_250ms": 0.1034
+            "r_20_250ms": 0.9898,
+            "rel_l2_20_250ms": 0.102,
+            "r_0_250ms": 0.9891,
+            "rel_l2_0_250ms": 0.1058
           },
           "ood_double_startle": {
-            "r_20_250ms": 0.9647,
-            "rel_l2_20_250ms": 0.2912,
-            "r_0_250ms": 0.9647,
-            "rel_l2_0_250ms": 0.2912
+            "r_20_250ms": 0.9674,
+            "rel_l2_20_250ms": 0.272,
+            "r_0_250ms": 0.9674,
+            "rel_l2_0_250ms": 0.272
           },
           "ood_slow_ramp": {
-            "r_20_250ms": 0.9877,
-            "rel_l2_20_250ms": 0.1191,
-            "r_0_250ms": 0.9884,
-            "rel_l2_0_250ms": 0.1191
+            "r_20_250ms": 0.9891,
+            "rel_l2_20_250ms": 0.1119,
+            "r_0_250ms": 0.9897,
+            "rel_l2_0_250ms": 0.1119
           },
           "ood_overdrive": {
-            "r_20_250ms": 0.9963,
-            "rel_l2_20_250ms": 0.076,
-            "r_0_250ms": 0.9966,
-            "rel_l2_0_250ms": 0.076
+            "r_20_250ms": 0.9961,
+            "rel_l2_20_250ms": 0.0646,
+            "r_0_250ms": 0.9964,
+            "rel_l2_0_250ms": 0.0646
           },
           "ood_silent": {
             "r_20_250ms": 0.0,
@@ -299,52 +299,52 @@
         },
         "fresh_8": {
           "fresh_chirp_sweeps": {
-            "r_20_250ms": 0.9809,
-            "rel_l2_20_250ms": 0.1736,
-            "r_0_250ms": 0.9824,
-            "rel_l2_0_250ms": 0.1736
+            "r_20_250ms": 0.9782,
+            "rel_l2_20_250ms": 0.1626,
+            "r_0_250ms": 0.9799,
+            "rel_l2_0_250ms": 0.1627
           },
           "fresh_sparse_microbursts": {
-            "r_20_250ms": 0.8996,
-            "rel_l2_20_250ms": 0.3677,
-            "r_0_250ms": 0.9043,
-            "rel_l2_0_250ms": 0.3677
+            "r_20_250ms": 0.9019,
+            "rel_l2_20_250ms": 0.3648,
+            "r_0_250ms": 0.9066,
+            "rel_l2_0_250ms": 0.3648
           },
           "fresh_low_rate_threshold": {
-            "r_20_250ms": 0.9809,
-            "rel_l2_20_250ms": 0.1651,
-            "r_0_250ms": 0.9823,
-            "rel_l2_0_250ms": 0.1651
+            "r_20_250ms": 0.9815,
+            "rel_l2_20_250ms": 0.1647,
+            "r_0_250ms": 0.9827,
+            "rel_l2_0_250ms": 0.1647
           },
           "fresh_bitter_override_pulses": {
-            "r_20_250ms": 0.9806,
-            "rel_l2_20_250ms": 0.1203,
-            "r_0_250ms": 0.9835,
-            "rel_l2_0_250ms": 0.1203
+            "r_20_250ms": 0.9848,
+            "rel_l2_20_250ms": 0.1072,
+            "r_0_250ms": 0.987,
+            "rel_l2_0_250ms": 0.1073
           },
           "fresh_thermo_asc_courtship": {
-            "r_20_250ms": 0.9967,
-            "rel_l2_20_250ms": 0.0567,
-            "r_0_250ms": 0.9963,
-            "rel_l2_0_250ms": 0.063
+            "r_20_250ms": 0.9968,
+            "rel_l2_20_250ms": 0.0575,
+            "r_0_250ms": 0.9965,
+            "rel_l2_0_250ms": 0.0627
           },
           "fresh_random_14port_pink": {
-            "r_20_250ms": 0.9939,
-            "rel_l2_20_250ms": 0.0944,
-            "r_0_250ms": 0.9938,
-            "rel_l2_0_250ms": 0.097
+            "r_20_250ms": 0.9951,
+            "rel_l2_20_250ms": 0.0704,
+            "r_0_250ms": 0.9949,
+            "rel_l2_0_250ms": 0.0736
           },
           "fresh_ultra_high_350hz": {
-            "r_20_250ms": 0.9935,
-            "rel_l2_20_250ms": 0.092,
-            "r_0_250ms": 0.9939,
-            "rel_l2_0_250ms": 0.092
+            "r_20_250ms": 0.9934,
+            "rel_l2_20_250ms": 0.0871,
+            "r_0_250ms": 0.9938,
+            "rel_l2_0_250ms": 0.0871
           },
           "fresh_flight_avoidance": {
-            "r_20_250ms": 0.9925,
-            "rel_l2_20_250ms": 0.1533,
-            "r_0_250ms": 0.9929,
-            "rel_l2_0_250ms": 0.1533
+            "r_20_250ms": 0.9922,
+            "rel_l2_20_250ms": 0.137,
+            "r_0_250ms": 0.9926,
+            "rel_l2_0_250ms": 0.1371
           }
         }
       }
@@ -352,90 +352,90 @@
     "symbolic": {
       "window_20_250ms": {
         "fresh_8": {
-          "r": 0.983,
-          "rel_l2": 0.1395
+          "r": 0.9836,
+          "rel_l2": 0.134
         },
         "ood_5": {
           "r": 0.9924,
-          "rel_l2": 0.1075
+          "rel_l2": 0.1042
         },
         "held_out_4": {
-          "r": 0.9643,
-          "rel_l2": 0.2067
+          "r": 0.9684,
+          "rel_l2": 0.1901
         }
       },
       "window_0_250ms": {
         "fresh_8": {
-          "r": 0.9838,
-          "rel_l2": 0.1409
+          "r": 0.9843,
+          "rel_l2": 0.1353
         },
         "ood_5": {
           "r": 0.9923,
-          "rel_l2": 0.109
+          "rel_l2": 0.1056
         },
         "held_out_4": {
-          "r": 0.9668,
-          "rel_l2": 0.2071
+          "r": 0.9706,
+          "rel_l2": 0.1905
         }
       },
       "silent_max": 0.0,
       "per_regime": {
         "held_out": {
           "heldout_wholebrain_mm": {
-            "r_20_250ms": 0.9823,
-            "rel_l2_20_250ms": 0.1252,
-            "r_0_250ms": 0.9839,
-            "rel_l2_0_250ms": 0.1252
+            "r_20_250ms": 0.9815,
+            "rel_l2_20_250ms": 0.1281,
+            "r_0_250ms": 0.9832,
+            "rel_l2_0_250ms": 0.1281
           },
           "heldout_flight_looming": {
-            "r_20_250ms": 0.9855,
-            "rel_l2_20_250ms": 0.3173,
-            "r_0_250ms": 0.9863,
-            "rel_l2_0_250ms": 0.3181
+            "r_20_250ms": 0.9825,
+            "rel_l2_20_250ms": 0.2787,
+            "r_0_250ms": 0.9835,
+            "rel_l2_0_250ms": 0.2794
           },
           "heldout_feed_groom_conflict": {
-            "r_20_250ms": 0.9747,
-            "rel_l2_20_250ms": 0.1448,
-            "r_0_250ms": 0.9772,
-            "rel_l2_0_250ms": 0.1448
+            "r_20_250ms": 0.9792,
+            "rel_l2_20_250ms": 0.131,
+            "r_0_250ms": 0.9813,
+            "rel_l2_0_250ms": 0.131
           },
           "heldout_social_walk": {
-            "r_20_250ms": 0.9908,
-            "rel_l2_20_250ms": 0.1208,
-            "r_0_250ms": 0.9916,
-            "rel_l2_0_250ms": 0.1208
+            "r_20_250ms": 0.9913,
+            "rel_l2_20_250ms": 0.1182,
+            "r_0_250ms": 0.9921,
+            "rel_l2_0_250ms": 0.1182
           }
         },
         "ood": {
           "ood_rapid_switch": {
-            "r_20_250ms": 0.9761,
-            "rel_l2_20_250ms": 0.164,
-            "r_0_250ms": 0.9745,
-            "rel_l2_0_250ms": 0.1676
+            "r_20_250ms": 0.9769,
+            "rel_l2_20_250ms": 0.1562,
+            "r_0_250ms": 0.9757,
+            "rel_l2_0_250ms": 0.1597
           },
           "ood_antiphase_osc": {
-            "r_20_250ms": 0.9921,
-            "rel_l2_20_250ms": 0.0932,
-            "r_0_250ms": 0.9911,
-            "rel_l2_0_250ms": 0.0988
+            "r_20_250ms": 0.9907,
+            "rel_l2_20_250ms": 0.0973,
+            "r_0_250ms": 0.9899,
+            "rel_l2_0_250ms": 0.1023
           },
           "ood_double_startle": {
-            "r_20_250ms": 0.9197,
-            "rel_l2_20_250ms": 0.3826,
-            "r_0_250ms": 0.9199,
-            "rel_l2_0_250ms": 0.3826
+            "r_20_250ms": 0.9233,
+            "rel_l2_20_250ms": 0.3706,
+            "r_0_250ms": 0.9235,
+            "rel_l2_0_250ms": 0.3706
           },
           "ood_slow_ramp": {
-            "r_20_250ms": 0.9808,
-            "rel_l2_20_250ms": 0.1815,
-            "r_0_250ms": 0.9819,
-            "rel_l2_0_250ms": 0.1815
+            "r_20_250ms": 0.9793,
+            "rel_l2_20_250ms": 0.1795,
+            "r_0_250ms": 0.9804,
+            "rel_l2_0_250ms": 0.1795
           },
           "ood_overdrive": {
-            "r_20_250ms": 0.9968,
-            "rel_l2_20_250ms": 0.0602,
-            "r_0_250ms": 0.997,
-            "rel_l2_0_250ms": 0.0602
+            "r_20_250ms": 0.9969,
+            "rel_l2_20_250ms": 0.0567,
+            "r_0_250ms": 0.9972,
+            "rel_l2_0_250ms": 0.0567
           },
           "ood_silent": {
             "r_20_250ms": 0.0,
@@ -446,52 +446,52 @@
         },
         "fresh_8": {
           "fresh_chirp_sweeps": {
-            "r_20_250ms": 0.9618,
-            "rel_l2_20_250ms": 0.2307,
-            "r_0_250ms": 0.9647,
-            "rel_l2_0_250ms": 0.2307
+            "r_20_250ms": 0.9601,
+            "rel_l2_20_250ms": 0.2157,
+            "r_0_250ms": 0.9633,
+            "rel_l2_0_250ms": 0.2157
           },
           "fresh_sparse_microbursts": {
-            "r_20_250ms": 0.7978,
-            "rel_l2_20_250ms": 0.5293,
-            "r_0_250ms": 0.8096,
-            "rel_l2_0_250ms": 0.5293
+            "r_20_250ms": 0.7995,
+            "rel_l2_20_250ms": 0.5295,
+            "r_0_250ms": 0.8115,
+            "rel_l2_0_250ms": 0.5295
           },
           "fresh_low_rate_threshold": {
-            "r_20_250ms": 0.9733,
-            "rel_l2_20_250ms": 0.1638,
-            "r_0_250ms": 0.9754,
-            "rel_l2_0_250ms": 0.1638
+            "r_20_250ms": 0.9685,
+            "rel_l2_20_250ms": 0.1769,
+            "r_0_250ms": 0.9709,
+            "rel_l2_0_250ms": 0.1769
           },
           "fresh_bitter_override_pulses": {
-            "r_20_250ms": 0.9716,
-            "rel_l2_20_250ms": 0.1541,
-            "r_0_250ms": 0.9758,
-            "rel_l2_0_250ms": 0.1542
+            "r_20_250ms": 0.9778,
+            "rel_l2_20_250ms": 0.1394,
+            "r_0_250ms": 0.9811,
+            "rel_l2_0_250ms": 0.1394
           },
           "fresh_thermo_asc_courtship": {
             "r_20_250ms": 0.9943,
             "rel_l2_20_250ms": 0.0744,
-            "r_0_250ms": 0.9939,
-            "rel_l2_0_250ms": 0.0807
+            "r_0_250ms": 0.994,
+            "rel_l2_0_250ms": 0.0797
           },
           "fresh_random_14port_pink": {
-            "r_20_250ms": 0.9947,
-            "rel_l2_20_250ms": 0.0674,
-            "r_0_250ms": 0.9943,
-            "rel_l2_0_250ms": 0.0726
+            "r_20_250ms": 0.9958,
+            "rel_l2_20_250ms": 0.0561,
+            "r_0_250ms": 0.9953,
+            "rel_l2_0_250ms": 0.062
           },
           "fresh_ultra_high_350hz": {
-            "r_20_250ms": 0.9924,
-            "rel_l2_20_250ms": 0.0941,
-            "r_0_250ms": 0.9929,
-            "rel_l2_0_250ms": 0.0941
+            "r_20_250ms": 0.9921,
+            "rel_l2_20_250ms": 0.106,
+            "r_0_250ms": 0.9925,
+            "rel_l2_0_250ms": 0.106
           },
           "fresh_flight_avoidance": {
-            "r_20_250ms": 0.991,
-            "rel_l2_20_250ms": 0.1495,
-            "r_0_250ms": 0.9914,
-            "rel_l2_0_250ms": 0.1495
+            "r_20_250ms": 0.9913,
+            "rel_l2_20_250ms": 0.1322,
+            "r_0_250ms": 0.9917,
+            "rel_l2_0_250ms": 0.1322
           }
         }
       }
@@ -499,90 +499,90 @@
     "high_level_symbolic": {
       "window_20_250ms": {
         "fresh_8": {
-          "r": 0.9676,
-          "rel_l2": 0.1912
+          "r": 0.969,
+          "rel_l2": 0.1836
         },
         "ood_5": {
-          "r": 0.984,
-          "rel_l2": 0.1583
+          "r": 0.9842,
+          "rel_l2": 0.1518
         },
         "held_out_4": {
-          "r": 0.9636,
-          "rel_l2": 0.206
+          "r": 0.9637,
+          "rel_l2": 0.2
         }
       },
       "window_0_250ms": {
         "fresh_8": {
-          "r": 0.969,
-          "rel_l2": 0.1932
+          "r": 0.9703,
+          "rel_l2": 0.1855
         },
         "ood_5": {
-          "r": 0.9834,
-          "rel_l2": 0.1617
+          "r": 0.9836,
+          "rel_l2": 0.1553
         },
         "held_out_4": {
-          "r": 0.966,
-          "rel_l2": 0.207
+          "r": 0.9662,
+          "rel_l2": 0.201
         }
       },
       "silent_max": 0.0,
       "per_regime": {
         "held_out": {
           "heldout_wholebrain_mm": {
-            "r_20_250ms": 0.9756,
-            "rel_l2_20_250ms": 0.1658,
-            "r_0_250ms": 0.9779,
-            "rel_l2_0_250ms": 0.1658
+            "r_20_250ms": 0.9732,
+            "rel_l2_20_250ms": 0.1688,
+            "r_0_250ms": 0.9758,
+            "rel_l2_0_250ms": 0.1688
           },
           "heldout_flight_looming": {
-            "r_20_250ms": 0.9695,
-            "rel_l2_20_250ms": 0.2863,
-            "r_0_250ms": 0.9706,
-            "rel_l2_0_250ms": 0.2885
+            "r_20_250ms": 0.9653,
+            "rel_l2_20_250ms": 0.2612,
+            "r_0_250ms": 0.9667,
+            "rel_l2_0_250ms": 0.2633
           },
           "heldout_feed_groom_conflict": {
-            "r_20_250ms": 0.9648,
-            "rel_l2_20_250ms": 0.1747,
-            "r_0_250ms": 0.9685,
-            "rel_l2_0_250ms": 0.1747
+            "r_20_250ms": 0.9548,
+            "rel_l2_20_250ms": 0.1996,
+            "r_0_250ms": 0.9596,
+            "rel_l2_0_250ms": 0.1996
           },
           "heldout_social_walk": {
-            "r_20_250ms": 0.9851,
-            "rel_l2_20_250ms": 0.1378,
-            "r_0_250ms": 0.9865,
-            "rel_l2_0_250ms": 0.1378
+            "r_20_250ms": 0.9855,
+            "rel_l2_20_250ms": 0.136,
+            "r_0_250ms": 0.9868,
+            "rel_l2_0_250ms": 0.136
           }
         },
         "ood": {
           "ood_rapid_switch": {
-            "r_20_250ms": 0.9298,
-            "rel_l2_20_250ms": 0.2882,
-            "r_0_250ms": 0.928,
-            "rel_l2_0_250ms": 0.2905
+            "r_20_250ms": 0.9307,
+            "rel_l2_20_250ms": 0.2822,
+            "r_0_250ms": 0.9295,
+            "rel_l2_0_250ms": 0.284
           },
           "ood_antiphase_osc": {
-            "r_20_250ms": 0.9845,
-            "rel_l2_20_250ms": 0.1932,
-            "r_0_250ms": 0.9783,
-            "rel_l2_0_250ms": 0.2009
+            "r_20_250ms": 0.984,
+            "rel_l2_20_250ms": 0.1831,
+            "r_0_250ms": 0.9778,
+            "rel_l2_0_250ms": 0.192
           },
           "ood_double_startle": {
-            "r_20_250ms": 0.9624,
-            "rel_l2_20_250ms": 0.2959,
-            "r_0_250ms": 0.9631,
-            "rel_l2_0_250ms": 0.2959
+            "r_20_250ms": 0.9637,
+            "rel_l2_20_250ms": 0.3011,
+            "r_0_250ms": 0.9645,
+            "rel_l2_0_250ms": 0.3011
           },
           "ood_slow_ramp": {
-            "r_20_250ms": 0.926,
-            "rel_l2_20_250ms": 0.3301,
-            "r_0_250ms": 0.9298,
-            "rel_l2_0_250ms": 0.3301
+            "r_20_250ms": 0.9243,
+            "rel_l2_20_250ms": 0.3276,
+            "r_0_250ms": 0.9282,
+            "rel_l2_0_250ms": 0.3276
           },
           "ood_overdrive": {
-            "r_20_250ms": 0.9912,
-            "rel_l2_20_250ms": 0.1054,
-            "r_0_250ms": 0.9915,
-            "rel_l2_0_250ms": 0.1054
+            "r_20_250ms": 0.9918,
+            "rel_l2_20_250ms": 0.0991,
+            "r_0_250ms": 0.9922,
+            "rel_l2_0_250ms": 0.0991
           },
           "ood_silent": {
             "r_20_250ms": 0.0,
@@ -593,52 +593,52 @@
         },
         "fresh_8": {
           "fresh_chirp_sweeps": {
-            "r_20_250ms": 0.9185,
-            "rel_l2_20_250ms": 0.3637,
-            "r_0_250ms": 0.9246,
-            "rel_l2_0_250ms": 0.3637
+            "r_20_250ms": 0.9136,
+            "rel_l2_20_250ms": 0.345,
+            "r_0_250ms": 0.9205,
+            "rel_l2_0_250ms": 0.345
           },
           "fresh_sparse_microbursts": {
-            "r_20_250ms": 0.7675,
-            "rel_l2_20_250ms": 0.5271,
-            "r_0_250ms": 0.7819,
-            "rel_l2_0_250ms": 0.5271
+            "r_20_250ms": 0.7681,
+            "rel_l2_20_250ms": 0.5233,
+            "r_0_250ms": 0.7827,
+            "rel_l2_0_250ms": 0.5233
           },
           "fresh_low_rate_threshold": {
-            "r_20_250ms": 0.9693,
-            "rel_l2_20_250ms": 0.2968,
-            "r_0_250ms": 0.9716,
-            "rel_l2_0_250ms": 0.2968
+            "r_20_250ms": 0.9782,
+            "rel_l2_20_250ms": 0.278,
+            "r_0_250ms": 0.98,
+            "rel_l2_0_250ms": 0.2781
           },
           "fresh_bitter_override_pulses": {
-            "r_20_250ms": 0.9476,
-            "rel_l2_20_250ms": 0.1835,
-            "r_0_250ms": 0.9554,
-            "rel_l2_0_250ms": 0.1836
+            "r_20_250ms": 0.9532,
+            "rel_l2_20_250ms": 0.1728,
+            "r_0_250ms": 0.9602,
+            "rel_l2_0_250ms": 0.1729
           },
           "fresh_thermo_asc_courtship": {
-            "r_20_250ms": 0.9799,
-            "rel_l2_20_250ms": 0.1365,
-            "r_0_250ms": 0.9802,
-            "rel_l2_0_250ms": 0.1415
+            "r_20_250ms": 0.9807,
+            "rel_l2_20_250ms": 0.1367,
+            "r_0_250ms": 0.981,
+            "rel_l2_0_250ms": 0.1409
           },
           "fresh_random_14port_pink": {
-            "r_20_250ms": 0.9821,
-            "rel_l2_20_250ms": 0.133,
-            "r_0_250ms": 0.981,
-            "rel_l2_0_250ms": 0.1397
+            "r_20_250ms": 0.9839,
+            "rel_l2_20_250ms": 0.1193,
+            "r_0_250ms": 0.9826,
+            "rel_l2_0_250ms": 0.1262
           },
           "fresh_ultra_high_350hz": {
-            "r_20_250ms": 0.9829,
-            "rel_l2_20_250ms": 0.1438,
-            "r_0_250ms": 0.984,
-            "rel_l2_0_250ms": 0.1438
+            "r_20_250ms": 0.9825,
+            "rel_l2_20_250ms": 0.1563,
+            "r_0_250ms": 0.9835,
+            "rel_l2_0_250ms": 0.1563
           },
           "fresh_flight_avoidance": {
-            "r_20_250ms": 0.9819,
-            "rel_l2_20_250ms": 0.1621,
-            "r_0_250ms": 0.9828,
-            "rel_l2_0_250ms": 0.1623
+            "r_20_250ms": 0.9826,
+            "rel_l2_20_250ms": 0.1515,
+            "r_0_250ms": 0.9834,
+            "rel_l2_0_250ms": 0.1516
           }
         }
       }
@@ -647,15 +647,15 @@
   "unpooled_139255_neurons": {
     "regime": "fresh_random_14port_pink",
     "metric": "250ms_accumulated_counts",
-    "r": 0.9822,
-    "rel_l2": 0.1818,
-    "pct_within_1_spike": 92.14
+    "r": 0.9836,
+    "rel_l2": 0.1739,
+    "pct_within_1_spike": 92.4
   },
   "optogenetics_shiu_2024": {
     "passed": 8,
     "total": 8,
-    "named_neuron_pearson_r": 0.9907,
-    "named_neuron_rel_l2": 0.1301,
+    "named_neuron_pearson_r": 0.9918,
+    "named_neuron_rel_l2": 0.1212,
     "checks": [
       {
         "check": "1. Sugar drives proboscis MNs (>20 Hz)",
@@ -710,236 +710,236 @@
       {
         "assay": "1_sugar_proboscis_activation",
         "key_readout": "proboscis_MN",
-        "gt_key_hz": 83.33,
-        "exact_key_hz": 87.43,
+        "gt_key_hz": 84.28,
+        "exact_key_hz": 88.34,
         "gt_hz": {
-          "proboscis_MN": 83.33,
+          "proboscis_MN": 84.28,
           "haustellum_MN": 0.0,
           "DNp01_GF_chem": 0.0,
           "DN_escape": 0.0,
           "DN_escape_L": 0.0,
           "DN_escape_R": 0.0,
-          "DN_groom_ant": 6.0,
-          "DNa01_02_L": 28.0,
-          "DNa01_02_R": 4.0,
+          "DN_groom_ant": 2.83,
+          "DNa01_02_L": 16.67,
+          "DNa01_02_R": 0.0,
           "DNp09_walk": 0.0,
           "MDN_back": 0.0,
           "DNg02_flight": 0.0,
-          "desc_L": 6.4,
-          "desc_R": 4.3
+          "desc_L": 6.04,
+          "desc_R": 3.92
         },
         "exact_hz": {
-          "proboscis_MN": 87.43,
-          "haustellum_MN": 0.92,
+          "proboscis_MN": 88.34,
+          "haustellum_MN": 0.89,
           "DNp01_GF_chem": 0.0,
           "DN_escape": 0.0,
           "DN_escape_L": 0.0,
           "DN_escape_R": 0.0,
-          "DN_groom_ant": 3.45,
-          "DNa01_02_L": 8.12,
-          "DNa01_02_R": 2.82,
+          "DN_groom_ant": 3.12,
+          "DNa01_02_L": 8.33,
+          "DNa01_02_R": 2.79,
           "DNp09_walk": 0.0,
           "MDN_back": 0.0,
           "DNg02_flight": 0.0,
-          "desc_L": 5.94,
-          "desc_R": 3.93
+          "desc_L": 6.02,
+          "desc_R": 3.99
         }
       },
       {
         "assay": "2_bitter_suppresses_feeding",
         "key_readout": "proboscis_MN",
-        "gt_key_hz": 70.83,
-        "exact_key_hz": 72.09,
+        "gt_key_hz": 70.17,
+        "exact_key_hz": 72.13,
         "gt_hz": {
-          "proboscis_MN": 70.83,
+          "proboscis_MN": 70.17,
           "haustellum_MN": 0.0,
           "DNp01_GF_chem": 0.0,
           "DN_escape": 0.0,
           "DN_escape_L": 0.0,
           "DN_escape_R": 0.0,
           "DN_groom_ant": 4.5,
-          "DNa01_02_L": 15.33,
-          "DNa01_02_R": 0.67,
+          "DNa01_02_L": 14.67,
+          "DNa01_02_R": 1.33,
           "DNp09_walk": 0.0,
           "MDN_back": 0.0,
           "DNg02_flight": 0.0,
-          "desc_L": 5.65,
-          "desc_R": 3.49
+          "desc_L": 5.68,
+          "desc_R": 3.58
         },
         "exact_hz": {
-          "proboscis_MN": 72.09,
-          "haustellum_MN": 1.53,
+          "proboscis_MN": 72.13,
+          "haustellum_MN": 1.58,
           "DNp01_GF_chem": 0.0,
           "DN_escape": 0.0,
           "DN_escape_L": 0.0,
           "DN_escape_R": 0.0,
-          "DN_groom_ant": 3.12,
-          "DNa01_02_L": 6.85,
-          "DNa01_02_R": 4.27,
+          "DN_groom_ant": 2.86,
+          "DNa01_02_L": 6.98,
+          "DNa01_02_R": 4.38,
           "DNp09_walk": 0.0,
           "MDN_back": 0.0,
           "DNg02_flight": 0.0,
-          "desc_L": 5.52,
-          "desc_R": 3.51
+          "desc_L": 5.57,
+          "desc_R": 3.54
         }
       },
       {
         "assay": "3_sez_relay_silencing_blocks_feeding",
         "key_readout": "proboscis_MN",
-        "gt_key_hz": 66.5,
-        "exact_key_hz": 59.46,
+        "gt_key_hz": 65.06,
+        "exact_key_hz": 60.13,
         "gt_hz": {
-          "proboscis_MN": 66.5,
+          "proboscis_MN": 65.06,
           "haustellum_MN": 0.0,
           "DNp01_GF_chem": 0.0,
           "DN_escape": 0.0,
           "DN_escape_L": 0.0,
           "DN_escape_R": 0.0,
-          "DN_groom_ant": 2.67,
-          "DNa01_02_L": 2.0,
+          "DN_groom_ant": 2.0,
+          "DNa01_02_L": 1.33,
           "DNa01_02_R": 0.0,
           "DNp09_walk": 0.0,
           "MDN_back": 0.0,
           "DNg02_flight": 0.0,
-          "desc_L": 5.14,
-          "desc_R": 3.96
+          "desc_L": 4.99,
+          "desc_R": 3.91
         },
         "exact_hz": {
-          "proboscis_MN": 59.46,
-          "haustellum_MN": 5.69,
+          "proboscis_MN": 60.13,
+          "haustellum_MN": 5.44,
           "DNp01_GF_chem": 0.0,
           "DN_escape": 0.0,
           "DN_escape_L": 0.0,
           "DN_escape_R": 0.0,
           "DN_groom_ant": 2.14,
-          "DNa01_02_L": 2.72,
-          "DNa01_02_R": 5.7,
+          "DNa01_02_L": 2.71,
+          "DNa01_02_R": 5.96,
           "DNp09_walk": 0.0,
           "MDN_back": 0.0,
           "DNg02_flight": 0.0,
-          "desc_L": 4.61,
-          "desc_R": 3.56
+          "desc_L": 4.68,
+          "desc_R": 3.63
         }
       },
       {
         "assay": "4_antennal_grooming_circuit",
         "key_readout": "DN_groom_ant",
         "gt_key_hz": 91.17,
-        "exact_key_hz": 85.81,
+        "exact_key_hz": 87.75,
         "gt_hz": {
           "proboscis_MN": 0.0,
           "haustellum_MN": 0.0,
           "DNp01_GF_chem": 0.0,
-          "DN_escape": 3.33,
+          "DN_escape": 2.89,
           "DN_escape_L": 0.0,
-          "DN_escape_R": 6.67,
+          "DN_escape_R": 5.78,
           "DN_groom_ant": 91.17,
           "DNa01_02_L": 0.0,
           "DNa01_02_R": 0.0,
           "DNp09_walk": 0.0,
           "MDN_back": 0.0,
           "DNg02_flight": 0.0,
-          "desc_L": 0.79,
-          "desc_R": 2.19
+          "desc_L": 0.86,
+          "desc_R": 2.27
         },
         "exact_hz": {
           "proboscis_MN": 0.0,
           "haustellum_MN": 0.0,
           "DNp01_GF_chem": 0.0,
-          "DN_escape": 3.28,
+          "DN_escape": 3.3,
           "DN_escape_L": 0.0,
-          "DN_escape_R": 6.55,
-          "DN_groom_ant": 85.81,
-          "DNa01_02_L": 0.31,
-          "DNa01_02_R": 1.89,
+          "DN_escape_R": 6.61,
+          "DN_groom_ant": 87.75,
+          "DNa01_02_L": 0.14,
+          "DNa01_02_R": 0.82,
           "DNp09_walk": 0.0,
           "MDN_back": 0.0,
           "DNg02_flight": 0.0,
-          "desc_L": 0.8,
-          "desc_R": 2.22
+          "desc_L": 0.81,
+          "desc_R": 2.29
         }
       },
       {
         "assay": "5_looming_escape_takeoff",
         "key_readout": "DN_escape",
-        "gt_key_hz": 253.56,
-        "exact_key_hz": 245.91,
+        "gt_key_hz": 256.67,
+        "exact_key_hz": 250.23,
         "gt_hz": {
-          "proboscis_MN": 4.5,
-          "haustellum_MN": 3.67,
+          "proboscis_MN": 4.44,
+          "haustellum_MN": 3.0,
           "DNp01_GF_chem": 0.0,
-          "DN_escape": 253.56,
-          "DN_escape_L": 273.33,
-          "DN_escape_R": 233.78,
-          "DN_groom_ant": 3.33,
-          "DNa01_02_L": 9.33,
+          "DN_escape": 256.67,
+          "DN_escape_L": 279.11,
+          "DN_escape_R": 234.22,
+          "DN_groom_ant": 6.0,
+          "DNa01_02_L": 15.33,
           "DNa01_02_R": 0.0,
           "DNp09_walk": 0.0,
-          "MDN_back": 0.67,
+          "MDN_back": 0.0,
           "DNg02_flight": 0.0,
-          "desc_L": 6.37,
+          "desc_L": 6.5,
           "desc_R": 5.76
         },
         "exact_hz": {
-          "proboscis_MN": 3.58,
-          "haustellum_MN": 4.4,
-          "DNp01_GF_chem": 0.96,
-          "DN_escape": 245.91,
-          "DN_escape_L": 272.25,
-          "DN_escape_R": 219.56,
-          "DN_groom_ant": 8.78,
-          "DNa01_02_L": 9.57,
-          "DNa01_02_R": 1.58,
+          "proboscis_MN": 3.71,
+          "haustellum_MN": 4.66,
+          "DNp01_GF_chem": 0.34,
+          "DN_escape": 250.23,
+          "DN_escape_L": 276.51,
+          "DN_escape_R": 223.96,
+          "DN_groom_ant": 8.97,
+          "DNa01_02_L": 10.1,
+          "DNa01_02_R": 1.72,
           "DNp09_walk": 0.08,
-          "MDN_back": 0.21,
+          "MDN_back": 0.33,
           "DNg02_flight": 0.0,
-          "desc_L": 6.91,
-          "desc_R": 6.47
+          "desc_L": 7.07,
+          "desc_R": 6.58
         }
       },
       {
         "assay": "6_unilateral_right_looming_asymmetry",
         "key_readout": "DN_escape_R",
-        "gt_key_hz": 247.56,
-        "exact_key_hz": 245.69,
+        "gt_key_hz": 252.0,
+        "exact_key_hz": 250.07,
         "gt_hz": {
-          "proboscis_MN": 2.72,
-          "haustellum_MN": 0.33,
-          "DNp01_GF_chem": 62.67,
-          "DN_escape": 123.78,
+          "proboscis_MN": 2.78,
+          "haustellum_MN": 0.67,
+          "DNp01_GF_chem": 67.33,
+          "DN_escape": 126.0,
           "DN_escape_L": 0.0,
-          "DN_escape_R": 247.56,
+          "DN_escape_R": 252.0,
           "DN_groom_ant": 0.0,
-          "DNa01_02_L": 38.67,
+          "DNa01_02_L": 33.33,
           "DNa01_02_R": 0.0,
           "DNp09_walk": 0.0,
-          "MDN_back": 85.67,
+          "MDN_back": 86.67,
           "DNg02_flight": 0.0,
-          "desc_L": 4.66,
-          "desc_R": 4.51
+          "desc_L": 4.8,
+          "desc_R": 4.71
         },
         "exact_hz": {
-          "proboscis_MN": 1.9,
-          "haustellum_MN": 1.78,
-          "DNp01_GF_chem": 77.41,
-          "DN_escape": 122.85,
+          "proboscis_MN": 2.0,
+          "haustellum_MN": 1.93,
+          "DNp01_GF_chem": 78.49,
+          "DN_escape": 125.04,
           "DN_escape_L": 0.0,
-          "DN_escape_R": 245.69,
-          "DN_groom_ant": 0.03,
-          "DNa01_02_L": 32.16,
-          "DNa01_02_R": 0.08,
+          "DN_escape_R": 250.07,
+          "DN_groom_ant": 0.02,
+          "DNa01_02_L": 34.12,
+          "DNa01_02_R": 0.07,
           "DNp09_walk": 0.07,
-          "MDN_back": 19.9,
+          "MDN_back": 23.28,
           "DNg02_flight": 0.0,
-          "desc_L": 5.17,
-          "desc_R": 5.41
+          "desc_L": 5.27,
+          "desc_R": 5.49
         }
       },
       {
         "assay": "7_unilateral_left_odour_steering",
         "key_readout": "DNa01_02_L",
-        "gt_key_hz": 38.0,
-        "exact_key_hz": 46.48,
+        "gt_key_hz": 32.67,
+        "exact_key_hz": 47.28,
         "gt_hz": {
           "proboscis_MN": 0.0,
           "haustellum_MN": 0.0,
@@ -947,37 +947,37 @@
           "DN_escape": 0.0,
           "DN_escape_L": 0.0,
           "DN_escape_R": 0.0,
-          "DN_groom_ant": 28.17,
-          "DNa01_02_L": 38.0,
+          "DN_groom_ant": 26.17,
+          "DNa01_02_L": 32.67,
           "DNa01_02_R": 20.0,
           "DNp09_walk": 0.0,
           "MDN_back": 0.0,
           "DNg02_flight": 0.0,
-          "desc_L": 3.73,
-          "desc_R": 4.05
+          "desc_L": 3.87,
+          "desc_R": 4.22
         },
         "exact_hz": {
-          "proboscis_MN": 0.09,
+          "proboscis_MN": 0.08,
           "haustellum_MN": 0.14,
           "DNp01_GF_chem": 0.01,
           "DN_escape": 0.0,
           "DN_escape_L": 0.0,
           "DN_escape_R": 0.0,
-          "DN_groom_ant": 34.49,
-          "DNa01_02_L": 46.48,
-          "DNa01_02_R": 32.31,
+          "DN_groom_ant": 34.35,
+          "DNa01_02_L": 47.28,
+          "DNa01_02_R": 36.89,
           "DNp09_walk": 0.01,
           "MDN_back": 0.0,
           "DNg02_flight": 0.0,
-          "desc_L": 3.63,
-          "desc_R": 3.96
+          "desc_L": 3.64,
+          "desc_R": 4.0
         }
       },
       {
         "assay": "8_direct_mdn_moonwalker_activation",
         "key_readout": "MDN_back",
-        "gt_key_hz": 183.0,
-        "exact_key_hz": 177.27,
+        "gt_key_hz": 186.0,
+        "exact_key_hz": 183.91,
         "gt_hz": {
           "proboscis_MN": 0.0,
           "haustellum_MN": 0.0,
@@ -989,10 +989,10 @@
           "DNa01_02_L": 0.0,
           "DNa01_02_R": 0.0,
           "DNp09_walk": 0.0,
-          "MDN_back": 183.0,
+          "MDN_back": 186.0,
           "DNg02_flight": 0.0,
-          "desc_L": 0.81,
-          "desc_R": 0.94
+          "desc_L": 0.82,
+          "desc_R": 0.96
         },
         "exact_hz": {
           "proboscis_MN": 0.0,
@@ -1003,12 +1003,12 @@
           "DN_escape_R": 0.0,
           "DN_groom_ant": 0.0,
           "DNa01_02_L": 0.0,
-          "DNa01_02_R": 0.01,
+          "DNa01_02_R": 0.02,
           "DNp09_walk": 0.0,
-          "MDN_back": 177.27,
+          "MDN_back": 183.91,
           "DNg02_flight": 0.0,
-          "desc_L": 0.76,
-          "desc_R": 0.91
+          "desc_L": 0.79,
+          "desc_R": 0.94
         }
       }
     ]
@@ -1023,38 +1023,38 @@
       "w_poi_mv": 150.0
     },
     "window_20_250ms": {
-      "exact_r": 0.9619,
-      "exact_rel_l2": 0.261,
-      "loo_ref_r": 0.7782,
-      "loo_ref_rel_l2": 0.4196
+      "exact_r": 0.9596,
+      "exact_rel_l2": 0.2566,
+      "loo_ref_r": 0.8181,
+      "loo_ref_rel_l2": 0.3902
     },
     "window_0_250ms": {
-      "exact_r": 0.9676,
-      "exact_rel_l2": 0.261,
-      "loo_ref_r": 0.805,
-      "loo_ref_rel_l2": 0.4196
+      "exact_r": 0.9649,
+      "exact_rel_l2": 0.2566,
+      "loo_ref_r": 0.8385,
+      "loo_ref_rel_l2": 0.3902
     }
   },
   "runtimes_250ms": {
     "spiking_1seed_cpp": {
-      "median_ms": 238.28,
-      "min_ms": 237.76
+      "median_ms": 250.69,
+      "min_ms": 248.47
     },
     "full": {
-      "median_ms": 149.07,
-      "min_ms": 148.92
+      "median_ms": 135.15,
+      "min_ms": 135.02
     },
     "distilled": {
-      "median_ms": 5.74,
-      "min_ms": 5.72
+      "median_ms": 5.78,
+      "min_ms": 5.77
     },
     "symbolic": {
-      "median_ms": 5.42,
-      "min_ms": 5.4
+      "median_ms": 5.58,
+      "min_ms": 5.56
     },
     "high_level_symbolic": {
-      "median_ms": 2.17,
-      "min_ms": 2.16
+      "median_ms": 2.12,
+      "min_ms": 2.12
     }
   }
 }

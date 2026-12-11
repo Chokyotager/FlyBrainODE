@@ -4,9 +4,9 @@
 Zero external files, zero connectome downloads, only NumPy (~5 ms for a 250 ms rollout).
 Distilled with zero test-set overlap from the 139,255-neuron spiking LIF connectome model
 (Shiu et al., 2024 / FlyWire v783):
-  - Unseen Fresh-8 adversarial suite : r = 0.9831 (14.0% L2)
-  - Unseen OOD-5 suite               : r = 0.9929 (10.6% L2)
-  - Unseen Held-Out-4 suite          : r = 0.9653 (19.8% L2)
+  - Unseen Fresh-8 adversarial suite : r = 0.9836 (13.4% L2)
+  - Unseen OOD-5 suite               : r = 0.9924 (10.4% L2)
+  - Unseen Held-Out-4 suite          : r = 0.9684 (19.0% L2)
   - Zero-input resting state         : 0.000000 identically
 
 Anatomical Dale's-law compartments (6 Excitatory + 3 Inhibitory):
@@ -27,6 +27,7 @@ Run directly for a self-contained demo:
 """
 from __future__ import annotations
 
+import threading
 import time
 from typing import Dict, List, Tuple, Union
 
@@ -136,10 +137,14 @@ SYMBOLIC_PARAMS: Dict[str, object] = {
 }
 
 
-def classify_behaviour(sens: Dict[str, float], dl: float, dr: float, mot: float) -> str:
-    """Coarse behavioural-regime label from sensory drive and descending/motor output."""
+def classify_behaviour(sens: Dict[str, float], dl: float, dr: float, mot: float, window_ms: float = 10.0) -> str:
+    """Coarse behavioural-regime label from sensory drive and descending/motor output.
+    Normalizes accumulated counts `(dl, dr, mot)` to the 10 ms reference window so steady-state
+    classification is invariant to the reporting window duration."""
     tot_s = sum(float(v) for v in sens.values())
-    if tot_s < 10.0 and (dl + dr + mot) < 2.0:
+    scale_10ms = (10.0 / float(window_ms)) if (window_ms is not None and float(window_ms) > 0.0) else 1.0
+    dl10, dr10, mot10 = float(dl) * scale_10ms, float(dr) * scale_10ms, float(mot) * scale_10ms
+    if tot_s < 10.0 and (dl10 + dr10 + mot10) < 2.0:
         return "SILENT_REST"
     if sens.get("vis_looming", 0.0) > 50.0:
         return "LOOMING_ESCAPE"
@@ -149,7 +154,7 @@ def classify_behaviour(sens: Dict[str, float], dl: float, dr: float, mot: float)
         return "GROOMING"
     if sens.get("sugar", 0.0) > 40.0 and sens.get("bitter", 0.0) > 60.0:
         return "BITTER_AVERSIVE_VETO"
-    if sens.get("sugar", 0.0) > 40.0 and mot > 0.45 * max(dl, dr, 1e-3):
+    if sens.get("sugar", 0.0) > 40.0 and mot10 > 0.45 * max(dl10, dr10, 1e-3):
         return "SUGAR_FEEDING"
     if (sens.get("vis_object_flow", 0.0) + sens.get("vis_compass", 0.0)) > 60.0 and sens.get("wind_gravity", 0.0) > 40.0:
         return "FLIGHT_STABILISATION"
@@ -212,73 +217,155 @@ class SymbolicFlyBrain:
         self.brake_gain = 1.0
         self.bitter_gain = 1.0
         self.last_endocrine = 0.0
+        self._lock = threading.RLock()
         self.reset()
 
     def reset(self) -> None:
-        self.u1 = np.zeros(len(PORT_NAMES), dtype=np.float32)
-        self.u2 = np.zeros(len(PORT_NAMES), dtype=np.float32)
-        self.e = np.zeros(6, dtype=np.float32)
-        self.inh = np.zeros(3, dtype=np.float32)
-        self.last_endocrine = 0.0
+        with self._lock:
+            self.u1 = np.zeros(len(PORT_NAMES), dtype=np.float32)
+            self.u2 = np.zeros(len(PORT_NAMES), dtype=np.float32)
+            self.e = np.zeros(6, dtype=np.float32)
+            self.inh = np.zeros(3, dtype=np.float32)
+            self.last_endocrine = 0.0
+
+    def _validate_gains(self) -> np.ndarray:
+        btg, brg = float(self.bitter_gain), float(self.brake_gain)
+        with np.errstate(over="ignore"):
+            gain = np.array([btg, brg, 1.0], dtype=np.float32)
+            ok = (
+                np.isfinite(btg) and btg >= 0.0
+                and np.isfinite(brg) and brg >= 0.0
+                and bool(np.all(np.isfinite(gain)))
+            )
+        if not ok:
+            raise ValueError(f"bitter_gain ({btg!r}) and brake_gain ({brg!r}) must be finite non-negative float32 values.")
+        return gain
 
     def _step_2ms(self, x_norm: np.ndarray) -> np.ndarray:
-        p = x_norm / (self.K + x_norm + np.float32(1e-6))
-        self.u1 = self._dec_s * self.u1 + self._om_s * p
-        self.u2 = self._dec_s * self.u2 + self._om_s * self.u1
-        ue = self.u2 + self.g_ph * np.maximum(np.float32(0.0), self.u1 - self.u2)
+        gain = self._validate_gains()
+        x_pos = np.maximum(np.float32(0.0), x_norm)
+        p = x_pos / (self.K + x_pos + np.float32(1e-6))
+        u1_n = self._dec_s * self.u1 + self._om_s * p
+        u2_n = self._dec_s * self.u2 + self._om_s * u1_n
+        ue = u2_n + self.g_ph * np.maximum(np.float32(0.0), u1_n - u2_n)
 
         d_e = np.empty(6, dtype=np.float32)
         d_e[:5] = (ue * self.w_pe) @ self.M_anat
         d_e[5] = float(np.dot(ue, self.w_pp))
         d_i = np.array([ue[1] * self.w_bit, float(np.dot(ue, self.w_pb)), 0.0], dtype=np.float32)
 
-        gain = np.array([self.bitter_gain, self.brake_gain, 1.0], dtype=np.float32)
         ig = self.inh * gain
-        e_tgt = np.maximum(np.float32(0.0), d_e + self.e @ self.W_ee - ig @ self.W_ie_sub) / (np.float32(1.0) + ig @ self.W_ie_sh)
-        i_tgt = np.maximum(np.float32(0.0), d_i + self.e @ self.W_ei - ig @ self.W_ii_sub) / (np.float32(1.0) + ig @ self.W_ii_sh)
-        self.e = self._dec_e * self.e + self._om_e * e_tgt
-        self.inh = self._dec_i * self.inh + self._om_i * i_tgt
+        with np.errstate(over="ignore", invalid="ignore"):
+            e_tgt = np.maximum(np.float32(0.0), d_e + self.e @ self.W_ee - ig @ self.W_ie_sub) / (np.float32(1.0) + ig @ self.W_ie_sh)
+            i_tgt = np.maximum(np.float32(0.0), d_i + self.e @ self.W_ei - ig @ self.W_ii_sub) / (np.float32(1.0) + ig @ self.W_ii_sh)
+            e_n = self._dec_e * self.e + self._om_e * e_tgt
+            inh_n = self._dec_i * self.inh + self._om_i * i_tgt
+            ig2 = inh_n * gain
+            out = self.out_scale * np.maximum(np.float32(0.0), e_n @ self.W_eo + ue @ self.W_so - ig2 @ self.W_io_sub) / (np.float32(1.0) + ig2 @ self.W_io_sh)
+        if not (np.all(np.isfinite(e_n)) and np.all(np.isfinite(inh_n)) and np.all(np.isfinite(out))):
+            raise ValueError("SymbolicFlyBrain state or readout became non-finite for active gains.")
+        self.u1, self.u2, self.e, self.inh = u1_n, u2_n, e_n, inh_n
+        return out
 
-        ig = self.inh * gain
-        return self.out_scale * np.maximum(np.float32(0.0), self.e @ self.W_eo + ue @ self.W_so - ig @ self.W_io_sub) / (np.float32(1.0) + ig @ self.W_io_sh)
+    def _step_with_endocrine(self, sens_hz: Dict[str, float], dt_ms: float = 10.0) -> Tuple[float, float, float, float, str]:
+        if not np.isfinite(dt_ms) or dt_ms < 0.0:
+            raise ValueError(f"dt_ms must be finite and non-negative, got {dt_ms}.")
+        if dt_ms == 0.0:
+            with self._lock:
+                self.last_endocrine = 0.0
+            return 0.0, 0.0, 0.0, 0.0, "REST"
+        n_sub_f = dt_ms / self.dt_internal_ms
+        n_sub = int(round(n_sub_f))
+        if n_sub < 1 or abs(n_sub_f - n_sub) > 1e-6:
+            raise ValueError(f"dt_ms ({dt_ms}) must be a positive integer multiple of {self.dt_internal_ms} ms.")
+        unknown_keys = [k for k in sens_hz if k not in PORT_NAMES]
+        if unknown_keys:
+            raise ValueError(f"Unknown stimulus port(s): {unknown_keys}; expected subset of {PORT_NAMES}.")
+        raw_vals = [float(sens_hz.get(k, 0.0)) for k in PORT_NAMES]
+        if not all(np.isfinite(v) for v in raw_vals):
+            raise ValueError("sens_hz contains non-finite values.")
+        with np.errstate(over="ignore"):
+            x_hz = np.array([max(0.0, v) for v in raw_vals], dtype=np.float32)
+        if not np.all(np.isfinite(x_hz)):
+            raise ValueError("sens_hz overflows float32.")
+        canon_sens = {k: float(x_hz[i]) for i, k in enumerate(PORT_NAMES)}
+        x = x_hz * np.float32(1.0 / 200.0)
+        with self._lock:
+            acc = np.zeros(len(RO_NAMES), dtype=np.float64)
+            for _ in range(n_sub):
+                acc += self._step_2ms(x).astype(np.float64)
+            # out_scale is calibrated in expected spikes per 10 ms bin; scale proportionally for arbitrary dt_ms
+            out = ((acc / float(n_sub)) * (float(dt_ms) / 10.0)).astype(np.float32)
+            dl, dr, mot, endo = float(out[0]), float(out[1]), float(out[2]), float(out[3])
+            self.last_endocrine = endo
+        return dl, dr, mot, endo, classify_behaviour(canon_sens, dl, dr, mot, window_ms=float(dt_ms))
 
     def step(self, sens_hz: Dict[str, float], dt_ms: float = 10.0) -> Tuple[float, float, float, str]:
-        x = np.array([float(sens_hz.get(k, 0.0)) for k in PORT_NAMES], dtype=np.float32) * np.float32(1.0 / 200.0)
-        n_sub = max(1, int(round(dt_ms / self.dt_internal_ms)))
-        acc = np.zeros(len(RO_NAMES), dtype=np.float32)
-        for _ in range(n_sub):
-            acc += self._step_2ms(x)
-        out = acc / np.float32(n_sub)
-        dl, dr, mot, endo = float(out[0]), float(out[1]), float(out[2]), float(out[3])
-        self.last_endocrine = endo
-        return dl, dr, mot, classify_behaviour(sens_hz, dl, dr, mot)
+        dl, dr, mot, _, beh = self._step_with_endocrine(sens_hz, dt_ms=dt_ms)
+        return dl, dr, mot, beh
 
     def run_waves(self, waves: Dict[str, np.ndarray], bin_steps: int = 20) -> Dict[str, object]:
-        self.reset()
+        if not waves:
+            raise ValueError("waves dict must be non-empty.")
+        unknown_keys = [k for k in waves if k not in PORT_NAMES]
+        if unknown_keys:
+            raise ValueError(f"Unknown stimulus port(s) in waves: {unknown_keys}; expected subset of {PORT_NAMES}.")
+        if isinstance(bin_steps, bool) or not isinstance(bin_steps, (int, np.integer)):
+            raise ValueError(f"SymbolicFlyBrain.run_waves requires bin_steps to be a positive integer multiple of 4 (2 ms step), got {bin_steps}.")
+        bin_steps = int(bin_steps)
+        if bin_steps <= 0 or (bin_steps % 4 != 0):
+            raise ValueError(f"SymbolicFlyBrain.run_waves requires bin_steps to be a positive integer multiple of 4 (2 ms step), got {bin_steps}.")
         T = len(next(iter(waves.values())))
+        if T % bin_steps != 0:
+            raise ValueError(f"Wave length T={T} must be an exact multiple of bin_steps={bin_steps} so no requested simulation time is truncated.")
+        for k, arr in waves.items():
+            a = np.asarray(arr, dtype=np.float32)
+            if a.ndim != 1 or len(a) != T:
+                raise ValueError(f"Wave {k!r} must be 1D of length {T}, got shape {a.shape}.")
+            if not np.all(np.isfinite(a)):
+                raise ValueError(f"Wave {k!r} contains non-finite values.")
         n_bins = T // bin_steps
-        S_2ms = np.column_stack([
-            np.asarray(waves[k][:(T // 4) * 4], dtype=np.float32).reshape(-1, 4).mean(axis=1)
-            if k in waves else np.zeros(T // 4, dtype=np.float32)
-            for k in PORT_NAMES
-        ]) * np.float32(1.0 / 200.0)
-        sub_per_bin = max(1, bin_steps // 4)
-        mot_bins = np.zeros((n_bins, len(RO_NAMES)), dtype=np.float32)
-        modes: List[str] = []
-        for b in range(n_bins):
-            acc = np.zeros(len(RO_NAMES), dtype=np.float32)
-            for s in range(sub_per_bin):
-                idx = b * sub_per_bin + s
-                if idx < len(S_2ms):
-                    acc += self._step_2ms(S_2ms[idx])
-            mot_bins[b] = acc / np.float32(sub_per_bin)
-            s_hz = {k: float(waves[k][b * bin_steps:(b + 1) * bin_steps].mean()) if k in waves else 0.0 for k in PORT_NAMES}
-            modes.append(classify_behaviour(s_hz, float(mot_bins[b, 0]), float(mot_bins[b, 1]), float(mot_bins[b, 2])))
+        with self._lock:
+            self.reset()
+            if n_bins == 0:
+                return {"motor_bins": np.zeros((0, len(RO_NAMES)), dtype=np.float32), "behavioural_modes": [], "spiking_neurons_used": 0, "backend": "symbolic"}
+            # Clamp negative raw samples & average in float64 so large finite float32 samples cannot overflow!
+            S_2ms = (np.column_stack([
+                np.maximum(0.0, np.asarray(waves[k], dtype=np.float64)).reshape(-1, 4).mean(axis=1)
+                if k in waves else np.zeros(T // 4, dtype=np.float64)
+                for k in PORT_NAMES
+            ]) * (1.0 / 200.0)).astype(np.float32)
+            sub_per_bin = bin_steps // 4
+            bin_scale = float(bin_steps * 0.5) / 10.0
+            win_ms = float(bin_steps) * 0.5
+            mot_bins = np.zeros((n_bins, len(RO_NAMES)), dtype=np.float32)
+            modes: List[str] = []
+            for b in range(n_bins):
+                acc = np.zeros(len(RO_NAMES), dtype=np.float64)
+                for s in range(sub_per_bin):
+                    acc += self._step_2ms(S_2ms[b * sub_per_bin + s]).astype(np.float64)
+                mot_bins[b] = ((acc / float(sub_per_bin)) * bin_scale).astype(np.float32)
+                s_hz = {k: float(np.maximum(0.0, np.asarray(waves[k][b * bin_steps:(b + 1) * bin_steps], dtype=np.float64)).mean()) if k in waves else 0.0 for k in PORT_NAMES}
+                modes.append(classify_behaviour(s_hz, float(mot_bins[b, 0]), float(mot_bins[b, 1]), float(mot_bins[b, 2]), window_ms=win_ms))
+            self.last_endocrine = float(mot_bins[-1, 3]) if n_bins > 0 else 0.0
         return {"motor_bins": mot_bins, "behavioural_modes": modes, "spiking_neurons_used": 0, "backend": "symbolic"}
 
     def run(self, stim: Dict[str, Union[float, int, np.ndarray]], duration_ms: float = 250.0, bin_steps: int = 20) -> Dict[str, object]:
-        T_default = max(bin_steps, int(round(duration_ms * 2.0)))
-        T = next((len(v) for v in stim.values() if isinstance(v, (np.ndarray, list, tuple))), T_default)
+        if not np.isfinite(duration_ms) or duration_ms < 0.0:
+            raise ValueError(f"duration_ms must be finite and non-negative, got {duration_ms}.")
+        unknown_keys = [k for k in stim if k not in PORT_NAMES]
+        if unknown_keys:
+            raise ValueError(f"Unknown stimulus port(s): {unknown_keys}; expected subset of {PORT_NAMES}.")
+        seq_lens = [len(stim[k]) for k in PORT_NAMES if k in stim and isinstance(stim[k], (np.ndarray, list, tuple))]
+        if seq_lens:
+            if len(set(seq_lens)) != 1:
+                raise ValueError(f"Stimulus waveforms have mismatched lengths: {seq_lens}.")
+            T = seq_lens[0]
+        else:
+            T_f = duration_ms * 2.0
+            T = int(round(T_f))
+            if abs(T_f - T) > 1e-6:
+                raise ValueError(f"duration_ms ({duration_ms}) must be an exact multiple of 0.5 ms.")
         waves = {
             k: np.asarray(stim[k], dtype=np.float32) if isinstance(stim.get(k, 0.0), (np.ndarray, list, tuple))
             else np.full(T, float(stim.get(k, 0.0)), dtype=np.float32)

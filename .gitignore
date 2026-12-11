@@ -8,3 +8,4 @@ __pycache__/
 data/
 lean/lean_verification_report.json
 results/reproduction_manifest.json
+*.lock

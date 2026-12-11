@@ -189,7 +189,28 @@ def build_xyz_npz() -> Path:
     return out_xyz
 
 
+def build_blind_graph_only_npz() -> Path:
+    """Export physically isolated graph-only archive (`n_nodes, src, dst, weight_mv`) with zero metadata."""
+    out_blind = DATA_DIR / "blind_graph_only.npz"
+    if out_blind.exists():
+        print(f"{out_blind} already exists; skipping rebuild.", flush=True)
+        return out_blind
+    d = np.load(DATA_DIR / "flywire_783.npz", allow_pickle=False)
+    n_nodes = np.int32(len(d["roots"]))
+    src = d["src"].astype(np.int32)
+    dst = d["dst"].astype(np.int32)
+    syn = d["syn_count"].astype(np.float32)
+    ent = d["edge_nt"].astype(np.int32)
+    pol = np.array([+1.0, -1.0, -1.0, 0.0, 0.0, 0.0, 0.0], dtype=np.float32)
+    w_mv = (syn * pol[np.clip(ent, 0, 6)] * 0.275).astype(np.float32)
+    nz = w_mv != 0.0
+    np.savez_compressed(out_blind, n_nodes=n_nodes, src=src[nz], dst=dst[nz], weight_mv=w_mv[nz])
+    print(f"Saved {out_blind} ({int(nz.sum()):,} signed edges, 0 metadata columns)", flush=True)
+    return out_blind
+
+
 if __name__ == "__main__":
     download_all()
     build_npz()
     build_xyz_npz()
+    build_blind_graph_only_npz()

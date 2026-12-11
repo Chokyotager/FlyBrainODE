@@ -21,6 +21,7 @@ STEPS = [
     ("Stage 3: Open-Ended Symbolic GP Equation Discovery", BLIND_DIR / "stage3_symbolic_gp.py"),
     ("Stage 4: Adversarial Probing & Live Spiking Swap-In", BLIND_DIR / "stage4_adversarial_swapin.py"),
     ("Stage 6: Blind Standalone Compiler & Untouched Verification", BLIND_DIR / "stage6_blind_compiler.py"),
+    ("Stage 6B: Blind Computational-Semantic Organ Compiler", BLIND_DIR / "stage6_blind_semantic_compiler.py"),
     ("Static Blindness Auditor (All Discovery + Compiled Files)", BLIND_DIR / "verify_blindness.py"),
     ("Stage 5: Post-Hoc Unblinding Scientific Audit (Frozen Results)", BLIND_DIR / "stage5_unblind_audit.py"),
 ]

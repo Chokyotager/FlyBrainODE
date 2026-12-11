@@ -24,6 +24,7 @@ import argparse
 import ctypes
 import datetime
 import json
+import math
 import os
 import platform
 import subprocess
@@ -96,6 +97,7 @@ def _load_shiu_lib(so_path: Optional[Path] = None):
         ctypes.c_int32, pi32, pf32,
         ctypes.c_int32, pi32, pi32,
     ]
+    lib.sim_run_binned.restype = ctypes.c_int32
     return lib
 
 
@@ -151,7 +153,9 @@ class ShiuSpikingSim:
 
         tm_arr = np.full(self.n, self.tau_m, dtype=np.float32)
         vt_arr = np.full(self.n, self.v_thr, dtype=np.float32)
-        rf_arr = np.full(self.n, max(1, int(round(self.tau_ref / self.dt))), dtype=np.int32)
+        # Brian2 2.10.1 `timestep(tau_ref, dt) - 1`: floor(tau_ref / dt + 1e-3) - 1
+        refr_ticks = max(0, int(math.floor(self.tau_ref / self.dt + 1e-3)) - 1)
+        rf_arr = np.full(self.n, refr_ticks, dtype=np.int32)
         self._h = self._lib.sim_create(
             self.n, len(dst),
             _ptr(ip, ctypes.c_int64), _ptr(dst, ctypes.c_int32),
@@ -191,13 +195,15 @@ class ShiuSpikingSim:
         r_idx = np.ascontiguousarray(rec_idx, dtype=np.int32)
         n_bins = (T + bin_steps - 1) // bin_steps
         out = np.zeros((n_bins, len(r_idx)), dtype=np.int32)
-        self._lib.sim_run_binned(
+        rc = self._lib.sim_run_binned(
             self._h, ctypes.c_int32(T), ctypes.c_int32(bin_steps),
             ctypes.c_int32(len(p_idx)), _ptr(p_idx, ctypes.c_int32), _ptr(p_hz, ctypes.c_float),
             ctypes.c_float(self.w_poi),
             ctypes.c_int32(0), _ptr(None, ctypes.c_int32), _ptr(None, ctypes.c_float),
             ctypes.c_int32(len(r_idx)), _ptr(r_idx, ctypes.c_int32), _ptr(out, ctypes.c_int32),
         )
+        if rc != 0:
+            raise RuntimeError(f"Native sim_run_binned failed (rc={rc}).")
         return out
 
 
@@ -488,7 +494,7 @@ def run_optogenetic_suite(sim: ShiuSpikingSim, exact_brain: FlyBrainODE, n_seeds
                     ex_ode._lib.fp_get_rates(ex_ode._h, len(all_rec), all_rec.ctypes.data_as(ex_ode._pi32), rbuf.ctypes.data_as(ex_ode._pf32))
                     rsum += rbuf
                 else:
-                    rsum += ex_ode._r[all_rec]
+                    rsum += ex_ode.rate[all_rec]
             hz_arr = (rsum / 250.0) * 1000.0
             return {g: round(float(np.mean([hz_arr[rmap[int(j)]] for j in idx])), 2) if len(idx) else 0.0 for g, idx in rec_groups.items()}
         finally:
@@ -556,7 +562,7 @@ def run_mammalian_cortex_transfer(n_seeds: int = 6) -> Tuple[Dict[str, object], 
     w_c = (syn_c * np.where(nt_c[s_c] == 0, 1.0, -1.0) * 1.90).astype(np.float32)
     dl_c = rng.integers(2, 7, size=len(s_c), dtype=np.int32)
 
-    sim_c = ShiuSpikingSim(custom_graph=dict(n=n_c, src=s_c, dst=d_c, w=w_c, dly=dl_c, dt=0.5, tau_m=10.0, tau_s=2.0, v_thr=15.0, tau_ref=1.5, w_poi=150.0))
+    sim_c = ShiuSpikingSim(custom_graph=dict(n=n_c, src=s_c, dst=d_c, w=w_c, dly=dl_c, dt=0.5, tau_m=10.0, tau_s=2.0, v_thr=15.0, tau_ref=2.0, w_poi=150.0))
     t_m = np.linspace(0.0, 1.0, 500)
     w_mam = {
         "c0": (180 * ((t_m > 0.08) & (t_m < 0.78))).astype(np.float32),
@@ -584,8 +590,11 @@ def run_mammalian_cortex_transfer(n_seeds: int = 6) -> Tuple[Dict[str, object], 
     lib.fp_destroy.argtypes = [ctypes.c_void_p]
     lib.fp_set_delta_eps.argtypes = [ctypes.c_void_p, ctypes.c_float, ctypes.c_float]
     lib.fp_set_biophysics.argtypes = [ctypes.c_void_p] + [ctypes.c_float] * 5
+    lib.fp_set_biophysics.restype = ctypes.c_int32
     lib.fp_set_params.argtypes = [ctypes.c_void_p] + [ctypes.c_float] * 11 + [pf32, pf32, pf32]
+    lib.fp_set_params.restype = ctypes.c_int32
     lib.fp_run_binned.argtypes = [ctypes.c_void_p, ctypes.c_int32, ctypes.c_int32, pf32, pf32]
+    lib.fp_run_binned.restype = ctypes.c_int32
 
     po = np.full(n_c, -1, dtype=np.int8)
     for k in range(4): po[sp_c[f"c{k}"]] = k
@@ -600,10 +609,11 @@ def run_mammalian_cortex_transfer(n_seeds: int = 6) -> Tuple[Dict[str, object], 
         ctypes.c_float(0.5), ctypes.c_float(1.0),
     )
     lib.fp_set_delta_eps(h, ctypes.c_float(5e-4), ctypes.c_float(0.02))
-    lib.fp_set_biophysics(h, ctypes.c_float(10.0), ctypes.c_float(2.0), ctypes.c_float(15.0), ctypes.c_float(2.0), ctypes.c_float(150.0))
+    if lib.fp_set_biophysics(h, ctypes.c_float(10.0), ctypes.c_float(2.0), ctypes.c_float(15.0), ctypes.c_float(2.0), ctypes.c_float(150.0)) != 0:
+        raise RuntimeError("Native fp_set_biophysics failed in mammalian generalization check.")
     ones4, zeros4 = np.ones(4, dtype=np.float32), np.zeros(4, dtype=np.float32)
     p = UNIVERSAL_PARAMS
-    lib.fp_set_params(
+    if lib.fp_set_params(
         h,
         ctypes.c_float(p["tau_base_ms"]), ctypes.c_float(p["c_adapt_tau"]),
         ctypes.c_float(p["c_bs"]), ctypes.c_float(p["c_res"]),
@@ -611,10 +621,12 @@ def run_mammalian_cortex_transfer(n_seeds: int = 6) -> Tuple[Dict[str, object], 
         ctypes.c_float(0.0), ctypes.c_float(1.0), ctypes.c_float(1.0), ctypes.c_float(0.0),
         ctypes.c_float(p["sigma_0"]),
         ones4.ctypes.data_as(pf32), zeros4.ctypes.data_as(pf32), ones4.ctypes.data_as(pf32),
-    )
+    ) != 0:
+        raise RuntimeError("Native fp_set_params failed in mammalian generalization check.")
     S_1ms = np.ascontiguousarray(np.column_stack([w_mam[f"c{k}"].reshape(250, 2).mean(1) for k in range(4)]), dtype=np.float32)
     pred = np.zeros((25, 4), dtype=np.float32)
-    lib.fp_run_binned(h, 250, 10, S_1ms.ctypes.data_as(pf32), pred.ctypes.data_as(pf32))
+    if lib.fp_run_binned(h, 250, 10, S_1ms.ctypes.data_as(pf32), pred.ctypes.data_as(pf32)) != 0:
+        raise RuntimeError("Native fp_run_binned failed in mammalian generalization check.")
     lib.fp_destroy(h)
 
     r20, e20 = corr_and_rel(gt_mean[2:], pred[2:])

@@ -323,7 +323,7 @@ end Q
 
 /-! ## Section 2: Formal Biophysical & Safety Theorems for `flybrain_ode.cpp` & `fly_brain.py` -/
 
-def rMax : Q := ⟨2, 5, by omega⟩
+def rMax : Q := ⟨5, 11, by omega⟩
 def vThr : Q := Q.ofInt 7
 def epspPeakFactor : Q := ⟨15749, 100000, by omega⟩
 
@@ -389,7 +389,7 @@ theorem zero_hallucination_fixed_point
          (Q.eqv_zero_iff _).mpr h4, (Q.eqv_zero_iff _).mpr h5, (Q.eqv_zero_iff _).mpr h6⟩
 
 /-- **THEOREM 2 (Refractory Firing-Rate Ceiling & Boundedness Invariant):**
-    For ALL raw rates `r_raw`, `0 ≤ rate ≤ 2/5 = 0.40 spk/ms` (`tau_ref = 2.5 ms`). -/
+    For ALL raw rates `r_raw`, `0 ≤ rate ≤ 5/11 ≈ 0.4545 spk/ms` (Shiu et al. 2024 `tau_ref = 2.2 ms`). -/
 theorem refractory_rate_ceiling (r_raw : Q) :
     Q.le Q.zero (Q.clampQ r_raw Q.zero rMax) ∧ Q.le (Q.clampQ r_raw Q.zero rMax) rMax :=
   Q.clampQ_bounds r_raw Q.zero rMax (by unfold Q.le Q.zero rMax; dsimp; omega)
@@ -727,7 +727,7 @@ theorem connectome_isomorphism_equivariance :
 
 /-- **THEOREM 18 (Universal Connectome-Topology Independence of All Biophysical Invariants):**
     Certifies that every core dynamical & safety guarantee of `fly_brain.py` —
-    zero-hallucination fixed point, refractory ceiling `[0, 0.40]`, availability `[1/25, 1]`,
+    zero-hallucination fixed point, refractory ceiling `[0, 5/11]`, availability `[1/25, 1]`,
     Campbell variance non-negativity, symmetric flux cycle passivity, unit readout conservation,
     exact delta-rate superposition + `ℓ_∞` error bound, and sub-threshold monotone decay —
     holds UNIVERSALLY over ALL arbitrary finite weighted connectomes (independent of FlyWire-783
@@ -881,10 +881,10 @@ theorem graph_embedding_and_zero_padding_invariance
     dsimp [List.cons_append, edgeAgg]
     exact Q.eqv_add_congr (Q.eqv_refl _) ih
 
-/-- Exact probabilistic union of two competing rate processes bounded by `rMax = 2/5`:
-    `rUnion a b = a + b - (a * b) * (5/2) = a + b - (a * b) / rMax`. -/
+/-- Exact probabilistic union of two competing rate processes bounded by `rMax = 5/11`:
+    `rUnion a b = a + b - (a * b) * (11/5) = a + b - (a * b) / rMax`. -/
 def rUnion (a b : Q) : Q :=
-  Q.sub (Q.add a b) (Q.mul (Q.mul a b) ⟨5, 2, by omega⟩)
+  Q.sub (Q.add a b) (Q.mul (Q.mul a b) ⟨11, 5, by omega⟩)
 
 /-- **THEOREM 23 (Probabilistic Union Jump-Diffusion Exact Algebraic Laws):**
     Proves all 4 exact invariants of the sub-threshold probabilistic union `r_u = a + b - a*b/rMax`:
@@ -898,20 +898,20 @@ theorem probabilistic_union_jump_exact_bounds
     Q.eqv (rUnion a Q.zero) a ∧
     (Q.nonneg (rUnion a b) ∧ Q.le (rUnion a b) rMax) ∧
     (Q.le (Q.maxQ a b) (rUnion a b) ∧ Q.le (rUnion a b) (Q.add a b)) := by
-  have ha_ub : 5 * a.num ≤ 2 * (a.den : Int) := by unfold Q.le rMax at ha1; dsimp at ha1; omega
-  have hb_ub : 5 * b.num ≤ 2 * (b.den : Int) := by unfold Q.le rMax at hb1; dsimp at hb1; omega
+  have ha_ub : 11 * a.num ≤ 5 * (a.den : Int) := by unfold Q.le rMax at ha1; dsimp at ha1; omega
+  have hb_ub : 11 * b.num ≤ 5 * (b.den : Int) := by unfold Q.le rMax at hb1; dsimp at hb1; omega
   have had := Q.den_pos a; have hbd := Q.den_pos b
   refine ⟨?_, ?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
   · unfold rUnion Q.eqv Q.sub Q.add Q.mul Q.neg Q.zero; dsimp; grind
   · unfold rUnion Q.eqv Q.sub Q.add Q.mul Q.neg Q.zero; dsimp; grind
   · unfold rUnion Q.nonneg Q.sub Q.add Q.mul Q.neg at *; dsimp
-    have h1 : 0 ≤ a.num * (2 * (b.den : Int) - 5 * b.num) := Int.mul_nonneg ha0 (by omega)
-    have h2 : 0 ≤ 2 * b.num * (a.den : Int) := Int.mul_nonneg (by omega) (Int.le_of_lt had)
+    have h1 : 0 ≤ a.num * (5 * (b.den : Int) - 11 * b.num) := Int.mul_nonneg ha0 (by omega)
+    have h2 : 0 ≤ 5 * b.num * (a.den : Int) := Int.mul_nonneg (by omega) (Int.le_of_lt had)
     have h3 : 0 ≤ (a.den : Int) * (b.den : Int) := Int.mul_nonneg (Int.le_of_lt had) (Int.le_of_lt hbd)
-    have h4 := Int.mul_nonneg (by omega : 0 ≤ a.num * (2 * (b.den : Int) - 5 * b.num) + 2 * b.num * (a.den : Int)) h3
+    have h4 := Int.mul_nonneg (by omega : 0 ≤ a.num * (5 * (b.den : Int) - 11 * b.num) + 5 * b.num * (a.den : Int)) h3
     grind
   · unfold rUnion Q.le rMax Q.sub Q.add Q.mul Q.neg at *; dsimp
-    have hprod : 0 ≤ (2 * (a.den : Int) - 5 * a.num) * (2 * (b.den : Int) - 5 * b.num) :=
+    have hprod : 0 ≤ (5 * (a.den : Int) - 11 * a.num) * (5 * (b.den : Int) - 11 * b.num) :=
       Int.mul_nonneg (by omega) (by omega)
     have hden : 0 ≤ (a.den : Int) * (b.den : Int) := Int.mul_nonneg (Int.le_of_lt had) (Int.le_of_lt hbd)
     have h1 := Int.mul_nonneg hprod hden
@@ -919,13 +919,13 @@ theorem probabilistic_union_jump_exact_bounds
   · unfold Q.maxQ
     split
     · unfold rUnion Q.le Q.sub Q.add Q.mul Q.neg at *; dsimp
-      have h1 : 0 ≤ a.num * (2 * (b.den : Int) - 5 * b.num) := Int.mul_nonneg ha0 (by omega)
+      have h1 : 0 ≤ a.num * (5 * (b.den : Int) - 11 * b.num) := Int.mul_nonneg ha0 (by omega)
       have hden : 0 ≤ (a.den : Int) * (b.den : Int) * (b.den : Int) :=
         Int.mul_nonneg (Int.mul_nonneg (Int.le_of_lt had) (Int.le_of_lt hbd)) (Int.le_of_lt hbd)
       have h2 := Int.mul_nonneg h1 hden
       grind
     · unfold rUnion Q.le Q.sub Q.add Q.mul Q.neg at *; dsimp
-      have h1 : 0 ≤ b.num * (2 * (a.den : Int) - 5 * a.num) := Int.mul_nonneg hb0 (by omega)
+      have h1 : 0 ≤ b.num * (5 * (a.den : Int) - 11 * a.num) := Int.mul_nonneg hb0 (by omega)
       have hden : 0 ≤ (a.den : Int) * (b.den : Int) * (a.den : Int) :=
         Int.mul_nonneg (Int.mul_nonneg (Int.le_of_lt had) (Int.le_of_lt hbd)) (Int.le_of_lt had)
       have h2 := Int.mul_nonneg h1 hden

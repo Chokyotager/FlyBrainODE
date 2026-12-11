@@ -949,9 +949,9 @@ def main():
         ("S04_burst_08_11", 250, 10, lambda t: {"MOD_08": 175.0 if (20 <= t < 90 or 140 <= t < 220) else 0.0, "MOD_11": 130.0 if 60 <= t < 160 else 0.0}),
         ("S05_quad_conflict", 250, 10, lambda t: {"MOD_02": 135.0, "MOD_04": 125.0 if t >= 70 else 0.0, "MOD_09": 145.0 if 110 <= t < 200 else 0.0, "MOD_13": 150.0 if t >= 130 else 0.0} if t >= 20 else {}),
         ("S06_sine_01_14", 250, 10, lambda t: {"MOD_01": 95.0 + 65.0 * math.cos(2.0 * math.pi * t / 100.0), "MOD_14": 110.0 + 50.0 * math.sin(2.0 * math.pi * t / 85.0)} if t >= 15 else {}),
-        ("S07_visual_10_15", 250, 10, lambda t: {"MOD_10": 150.0 if t >= 20 else 0.0, "MOD_15": 140.0 if 80 <= t < 200 else 0.0, "MOD_06": 120.0 if 120 <= t < 220 else 0.0}),
+        ("S07_pair_10_15", 250, 10, lambda t: {"MOD_10": 150.0 if t >= 20 else 0.0, "MOD_15": 140.0 if 80 <= t < 200 else 0.0, "MOD_06": 120.0 if 120 <= t < 220 else 0.0}),
         ("S08_low_amp_trio", 250, 10, lambda t: {"MOD_05": 75.0, "MOD_09": 80.0, "MOD_12": 85.0 if 95 <= t < 195 else 0.0} if t >= 20 else {}),
-        ("S09_staggered_five", 250, 10, lambda t: {"MOD_00": 130.0 if 15 <= t < 110 else 0.0, "MOD_03": 140.0 if 55 <= t < 155 else 0.0, "MOD_07": 125.0 if 95 <= t < 195 else 0.0, "MOD_11": 150.0 if 135 <= t < 235 else 0.0}),
+        ("S09_staggered_four", 250, 10, lambda t: {"MOD_00": 130.0 if 15 <= t < 110 else 0.0, "MOD_03": 140.0 if 55 <= t < 155 else 0.0, "MOD_07": 125.0 if 95 <= t < 195 else 0.0, "MOD_11": 150.0 if 135 <= t < 235 else 0.0}),
         ("S10_sealed_1000ms", 1000, 20, lambda t: {
             "MOD_02": 145.0 if (40 <= t < 450 or 650 <= t < 940) else 0.0,
             "MOD_08": 150.0 if 180 <= t < 560 else 0.0,

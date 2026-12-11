@@ -25,32 +25,32 @@
     "n_live_downstream_targets": 647,
     "eval_n_seeds": 3,
     "calibrated_params": {
-      "gain_e": 1.3494,
-      "gain_i": 0.8811,
-      "rec_scale": 0.713,
-      "theta_mv": 4.3652,
-      "K_mv": 22.8167,
-      "sigma_mv": 0.4172
+      "gain_e": 1.2077,
+      "gain_i": 0.991,
+      "rec_scale": 0.8188,
+      "theta_mv": 4.0927,
+      "K_mv": 22.0603,
+      "sigma_mv": 0.4086
     },
     "unseen_intact_ceiling": {
-      "r": 0.9777,
-      "rel_l2": 0.0879,
-      "r_30ms": 0.9875,
-      "rel_l2_30ms": 0.0549
+      "r": 0.9878,
+      "rel_l2": 0.0644,
+      "r_30ms": 0.9948,
+      "rel_l2_30ms": 0.035
     },
     "unseen_lesion": {
-      "r": 0.3493,
-      "rel_l2": 0.9752,
-      "rate_drop_pct": 97.79
+      "r": 0.3109,
+      "rel_l2": 0.9796,
+      "rate_drop_pct": 98.12
     },
     "unseen_live_swap_in": {
-      "r": 0.8863,
-      "rel_l2": 0.1976,
-      "r_30ms": 0.9568,
-      "rel_l2_30ms": 0.1207,
-      "rate_recovery_pct": 95.15
+      "r": 0.8685,
+      "rel_l2": 0.2427,
+      "r_30ms": 0.938,
+      "rel_l2_30ms": 0.1953,
+      "rate_recovery_pct": 85.57
     },
-    "symbolic_code": "# Symbolic Functional Module: sez_feeding_veto (1-stage topological pipeline)\n# Replaces 20 real FlyWire neurons (10 cell types: CB0553, CB0493, DNge031, CB0393, AN_GNG_30, DNge059, DNge080, CB0062)\n# Pool sizes (4 pools = 1 stages x [E_L,E_R,I_L,I_R]): [7, 7, 3, 3]\n# Live boundary: 20 excised inputs -> 4 ODE states -> 647 live downstream targets\ndef step_sez_feeding_veto(g, u, r, bin_in, dt=0.5):\n    g = exp(-dt/5.0) * g + pool_in(bin_in)                           # Live upstream synaptic arrivals\n    u = exp(-dt/12.0) * u + (1 - exp(-dt/12.0)) * (g + 0.713 * 5.0 * W_rec @ r)\n    drive = relu(u - 4.365)\n    r = clip(gain_EI * 0.40 * drive / (22.817 + drive), 0, 0.45)  # gain_E=1.349, gain_I=0.881\n    return W_out_boundary @ (delay_2ms(r) * dt)                      # Inject into live 139k brain\n"
+    "symbolic_code": "# Symbolic Functional Module: sez_feeding_veto (1-stage topological pipeline)\n# Replaces 20 real FlyWire neurons (10 cell types: CB0553, CB0493, DNge031, CB0393, AN_GNG_30, DNge059, DNge080, CB0062)\n# Pool sizes (4 pools = 1 stages x [E_L,E_R,I_L,I_R]): [7, 7, 3, 3]\n# Live boundary: 20 excised inputs -> 4 ODE states -> 647 live downstream targets\ndef step_sez_feeding_veto(g, u, r, bin_in, dt=0.5):\n    g = exp(-dt/5.0) * g + pool_in(bin_in)                           # Live upstream synaptic arrivals\n    u = exp(-dt/12.0) * u + (1 - exp(-dt/12.0)) * (g + 0.819 * 5.0 * W_rec @ r)\n    drive = relu(u - 4.093)\n    r = clip(gain_EI * 0.40 * drive / (22.060 + drive), 0, 0.45)  # gain_E=1.208, gain_I=0.991\n    return W_out_boundary @ (delay_2ms(r) * dt)                      # Inject into live 139k brain\n"
   },
   "bilateral_looming_escape": {
     "n_excised_neurons": 10,
@@ -61,32 +61,43 @@
       "PVLP122b",
       "PVLP022"
     ],
-    "pool_sizes_EL_ER_IL_IR": [
+    "grouping": "role_stage",
+    "n_pools": 4,
+    "pool_sizes": [
       2,
       2,
       3,
       3
     ],
     "n_live_downstream_targets": 793,
-    "calibrated_5_params": {
-      "gain_e": 1.2535,
-      "gain_i": 1.0114,
-      "rec_scale": 0.8021,
-      "theta_mv": 3.9741,
-      "K_mv": 22.1114,
-      "sigma_mv": 1.7865
+    "eval_n_seeds": 3,
+    "calibrated_params": {
+      "gain_e": 1.2042,
+      "gain_i": 0.9986,
+      "rec_scale": 0.8228,
+      "theta_mv": 3.9806,
+      "K_mv": 22.0764,
+      "sigma_mv": 0.3994
+    },
+    "unseen_intact_ceiling": {
+      "r": 0.9901,
+      "rel_l2": 0.099,
+      "r_30ms": 0.9978,
+      "rel_l2_30ms": 0.0445
     },
     "unseen_lesion": {
-      "r": 0.9869,
-      "rel_l2": 0.1402,
-      "rate_drop_pct": -9.38
+      "r": 0.9889,
+      "rel_l2": 0.1311,
+      "rate_drop_pct": -9.07
     },
     "unseen_live_swap_in": {
-      "r": 0.9913,
-      "rel_l2": 0.0932,
-      "rate_recovery_pct": 99.02
+      "r": 0.9903,
+      "rel_l2": 0.1084,
+      "r_30ms": 0.9972,
+      "rel_l2_30ms": 0.0657,
+      "rate_recovery_pct": 104.95
     },
-    "symbolic_code": "# Symbolic Functional Module: bilateral_looming_escape (1-stage topological pipeline)\n# Replaces 10 real FlyWire neurons (4 cell types: PVLP130, PVLP010, PVLP122b, PVLP022)\n# Pool sizes (4 pools = 1 stages x [E_L,E_R,I_L,I_R]): [2, 2, 3, 3]\n# Live boundary: 10 excised inputs -> 4 ODE states -> 793 live downstream targets\ndef step_bilateral_looming_escape(g, u, r, bin_in, dt=0.5):\n    g = exp(-dt/5.0) * g + pool_in(bin_in)                           # Live upstream synaptic arrivals\n    u = exp(-dt/12.0) * u + (1 - exp(-dt/12.0)) * (g + 0.802 * 5.0 * W_rec @ r)\n    drive = relu(u - 3.974)\n    r = clip(gain_EI * 0.40 * drive / (22.111 + drive), 0, 0.45)  # gain_E=1.254, gain_I=1.011\n    return W_out_boundary @ (delay_2ms(r) * dt)                      # Inject into live 139k brain\n"
+    "symbolic_code": "# Symbolic Functional Module: bilateral_looming_escape (1-stage topological pipeline)\n# Replaces 10 real FlyWire neurons (4 cell types: PVLP130, PVLP010, PVLP122b, PVLP022)\n# Pool sizes (4 pools = 1 stages x [E_L,E_R,I_L,I_R]): [2, 2, 3, 3]\n# Live boundary: 10 excised inputs -> 4 ODE states -> 793 live downstream targets\ndef step_bilateral_looming_escape(g, u, r, bin_in, dt=0.5):\n    g = exp(-dt/5.0) * g + pool_in(bin_in)                           # Live upstream synaptic arrivals\n    u = exp(-dt/12.0) * u + (1 - exp(-dt/12.0)) * (g + 0.823 * 5.0 * W_rec @ r)\n    drive = relu(u - 3.981)\n    r = clip(gain_EI * 0.40 * drive / (22.076 + drive), 0, 0.45)  # gain_E=1.204, gain_I=0.999\n    return W_out_boundary @ (delay_2ms(r) * dt)                      # Inject into live 139k brain\n"
   },
   "bilateral_odour_steering": {
     "n_excised_neurons": 48,
@@ -160,32 +171,32 @@
     "n_live_downstream_targets": 2209,
     "eval_n_seeds": 6,
     "calibrated_params": {
-      "gain_e": 1.0186,
-      "gain_i": 0.9931,
-      "rec_scale": 0.9843,
-      "theta_mv": 4.4696,
-      "K_mv": 25.4641,
-      "sigma_mv": 1.1994
+      "gain_e": 1.0021,
+      "gain_i": 1.0001,
+      "rec_scale": 1.0007,
+      "theta_mv": 4.6072,
+      "K_mv": 25.0442,
+      "sigma_mv": 1.2298
     },
     "unseen_intact_ceiling": {
-      "r": 0.7571,
-      "rel_l2": 0.4403,
-      "r_30ms": 0.8946,
-      "rel_l2_30ms": 0.2573
+      "r": 0.8068,
+      "rel_l2": 0.3949,
+      "r_30ms": 0.9268,
+      "rel_l2_30ms": 0.2182
     },
     "unseen_lesion": {
-      "r": -0.0554,
-      "rel_l2": 0.9938,
-      "rate_drop_pct": 93.92
+      "r": -0.1466,
+      "rel_l2": 1.0059,
+      "rate_drop_pct": 94.12
     },
     "unseen_live_swap_in": {
-      "r": 0.5948,
-      "rel_l2": 0.6533,
-      "r_30ms": 0.6492,
-      "rel_l2_30ms": 0.5569,
-      "rate_recovery_pct": 100.16
+      "r": 0.4593,
+      "rel_l2": 0.7182,
+      "r_30ms": 0.5676,
+      "rel_l2_30ms": 0.5891,
+      "rate_recovery_pct": 92.35
     },
-    "symbolic_code": "# Symbolic Functional Module: bilateral_odour_steering (1-stage topological pipeline)\n# Replaces 48 real FlyWire neurons (20 cell types: SMP177, CRE011, LAL081, LAL112, VES041, v2LN30, LAL131b, PS013)\n# Pool sizes (40 pools = 1 stages x [E_L,E_R,I_L,I_R]): [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]\n# Live boundary: 48 excised inputs -> 40 ODE states -> 2209 live downstream targets\ndef step_bilateral_odour_steering(g, u, r, bin_in, dt=0.5):\n    g = exp(-dt/5.0) * g + pool_in(bin_in)                           # Live upstream synaptic arrivals\n    u = exp(-dt/12.0) * u + (1 - exp(-dt/12.0)) * (g + 0.984 * 5.0 * W_rec @ r)\n    drive = relu(u - 4.470)\n    r = clip(gain_EI * 0.40 * drive / (25.464 + drive), 0, 0.45)  # gain_E=1.019, gain_I=0.993\n    return W_out_boundary @ (delay_2ms(r) * dt)                      # Inject into live 139k brain\n"
+    "symbolic_code": "# Symbolic Functional Module: bilateral_odour_steering (1-stage topological pipeline)\n# Replaces 48 real FlyWire neurons (20 cell types: SMP177, CRE011, LAL081, LAL112, VES041, v2LN30, LAL131b, PS013)\n# Pool sizes (40 pools = 1 stages x [E_L,E_R,I_L,I_R]): [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]\n# Live boundary: 48 excised inputs -> 40 ODE states -> 2209 live downstream targets\ndef step_bilateral_odour_steering(g, u, r, bin_in, dt=0.5):\n    g = exp(-dt/5.0) * g + pool_in(bin_in)                           # Live upstream synaptic arrivals\n    u = exp(-dt/12.0) * u + (1 - exp(-dt/12.0)) * (g + 1.001 * 5.0 * W_rec @ r)\n    drive = relu(u - 4.607)\n    r = clip(gain_EI * 0.40 * drive / (25.044 + drive), 0, 0.45)  # gain_E=1.002, gain_I=1.000\n    return W_out_boundary @ (delay_2ms(r) * dt)                      # Inject into live 139k brain\n"
   },
   "antennal_grooming": {
     "n_excised_neurons": 33,
@@ -198,7 +209,9 @@
       "CB0344",
       "PS052"
     ],
-    "pool_sizes_EL_ER_IL_IR": [
+    "grouping": "role_stage",
+    "n_pools": 8,
+    "pool_sizes": [
       0,
       0,
       8,
@@ -209,24 +222,33 @@
       8
     ],
     "n_live_downstream_targets": 1492,
-    "calibrated_5_params": {
-      "gain_e": 1.2709,
-      "gain_i": 0.9062,
-      "rec_scale": 0.7978,
-      "theta_mv": 4.1762,
-      "K_mv": 22.0868,
-      "sigma_mv": 1.782
+    "eval_n_seeds": 3,
+    "calibrated_params": {
+      "gain_e": 1.275,
+      "gain_i": 0.91,
+      "rec_scale": 0.815,
+      "theta_mv": 4.0057,
+      "K_mv": 22.8641,
+      "sigma_mv": 0.3974
+    },
+    "unseen_intact_ceiling": {
+      "r": 0.9786,
+      "rel_l2": 0.1465,
+      "r_30ms": 0.995,
+      "rel_l2_30ms": 0.0657
     },
     "unseen_lesion": {
-      "r": 0.8986,
-      "rel_l2": 0.3663,
-      "rate_drop_pct": -15.17
+      "r": 0.9062,
+      "rel_l2": 0.3643,
+      "rate_drop_pct": -17.69
     },
     "unseen_live_swap_in": {
-      "r": 0.9415,
-      "rel_l2": 0.2443,
-      "rate_recovery_pct": 93.91
+      "r": 0.941,
+      "rel_l2": 0.252,
+      "r_30ms": 0.9667,
+      "rel_l2_30ms": 0.1907,
+      "rate_recovery_pct": 90.97
     },
-    "symbolic_code": "# Symbolic Functional Module: antennal_grooming (2-stage topological pipeline)\n# Replaces 33 real FlyWire neurons (6 cell types: CB0478, CB1231, CB0443, AMMC028, CB0344, PS052)\n# Pool sizes (8 pools = 2 stages x [E_L,E_R,I_L,I_R]): [0, 0, 8, 8, 1, 1, 7, 8]\n# Live boundary: 33 excised inputs -> 8 ODE states -> 1492 live downstream targets\ndef step_antennal_grooming(g, u, r, bin_in, dt=0.5):\n    g = exp(-dt/5.0) * g + pool_in(bin_in)                           # Live upstream synaptic arrivals\n    u = exp(-dt/12.0) * u + (1 - exp(-dt/12.0)) * (g + 0.798 * 5.0 * W_rec @ r)\n    drive = relu(u - 4.176)\n    r = clip(gain_EI * 0.40 * drive / (22.087 + drive), 0, 0.45)  # gain_E=1.271, gain_I=0.906\n    return W_out_boundary @ (delay_2ms(r) * dt)                      # Inject into live 139k brain\n"
+    "symbolic_code": "# Symbolic Functional Module: antennal_grooming (2-stage topological pipeline)\n# Replaces 33 real FlyWire neurons (6 cell types: CB0478, CB1231, CB0443, AMMC028, CB0344, PS052)\n# Pool sizes (8 pools = 2 stages x [E_L,E_R,I_L,I_R]): [0, 0, 8, 8, 1, 1, 7, 8]\n# Live boundary: 33 excised inputs -> 8 ODE states -> 1492 live downstream targets\ndef step_antennal_grooming(g, u, r, bin_in, dt=0.5):\n    g = exp(-dt/5.0) * g + pool_in(bin_in)                           # Live upstream synaptic arrivals\n    u = exp(-dt/12.0) * u + (1 - exp(-dt/12.0)) * (g + 0.815 * 5.0 * W_rec @ r)\n    drive = relu(u - 4.006)\n    r = clip(gain_EI * 0.40 * drive / (22.864 + drive), 0, 0.45)  # gain_E=1.275, gain_I=0.910\n    return W_out_boundary @ (delay_2ms(r) * dt)                      # Inject into live 139k brain\n"
   }
 }

@@ -650,8 +650,8 @@ def discover_recurrent_odes(oracle: BlindConnectomeOracle, s1: dict, s2: dict) -
                     tt, tp, _, _ = _rollout_ast(t_work, cv, tr_trajs, dt_bin)
                     # Enforce physical rest-state equilibrium at (x=0, u=0)
                     d0 = t_work.eval_scalar((0.0, 0.0), cv)
-                    pen = 40.0 * max(0.0, d0) ** 2
-                    return float(np.mean(((tt - tp) / 100.0) ** 2)) + pen
+                    penalty = 40.0 * max(0.0, d0) ** 2
+                    return float(np.mean(((tt - tp) / 100.0) ** 2)) + penalty
 
                 c_best = cand_c.copy()
                 l_best = _train_rollout_loss(c_best)
