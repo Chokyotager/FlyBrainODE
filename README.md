@@ -1,6 +1,6 @@
 # FlyBrainODE
 
-**Decompile a 139,255-neuron spiking fruit-fly brain into 557 lines of readable Python — with zero biological labels.**
+**Decompile a 139,255-neuron spiking fruit-fly brain into 747 lines of readable Python — with zero biological labels.**
 
 Give FlyBrainODE an unlabelled wiring diagram (just node IDs and signed synapse weights). It simulates the full spiking brain, probes how signals flow through it, discovers functional circuits automatically, and compiles the whole system into a standalone Python file you can read, run, and perturb in milliseconds.
 

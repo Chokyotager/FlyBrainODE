@@ -1,6 +1,6 @@
 {
   "emitted_file": "/home/hilbert/FlyBrainODE/decompilers/blind/blind_semantic_brain.py",
-  "emitted_source_sha256": "954bf9b95644d536cac5db465c5858ad784dcccd6f83e55beeb668b1192940fb",
+  "emitted_source_sha256": "fbb84dc275c1ac84f5a66a22c9aa617e00f189cfad301eb7c3de6fe5b0bd2888",
   "blind_graph_sha256": "209788a7f216eb30b8d4236c9227f0cba28c62d79db4ab91caf2a9bff7cb2254",
   "upstream_artifact_sha256": {
     "stage1_blind_circuits": "4f9e5ea55c77cded810f85a9340ac8be14367380e1ff9b9e0d1c51def6b242fd",
@@ -12,7 +12,7 @@
     "stage2_blind_topology": "legacy_unhashed_dimensions_checked_only",
     "stage3_symbolic_gp_results": "legacy_unhashed_dimensions_checked_only"
   },
-  "emitted_lines": 557,
+  "emitted_lines": 747,
   "teacher_note": "Fitted with 2-stage decomposition (binned pathway weights + exact 1 ms bin-averaged asymmetric tau) on the deterministic blind ODE (oracle.run_ode), gated on internal validation (val_r >= 0.85), then evaluated on held-out Blind-10, Fixed Holdout-10, 3-seed live-spiking LIF spot-check, and 8-module KO audit (pooled KO includes Stage-1 calibrated self-lesions; off-diagonal strata isolate cross-pathway predictions). standalone_organ_validation verifies RingIntegrator against Stage-3 GP curves (correlation + scale-sensitive Hz RMSE) + algebraic consistency, and DivisiveNormalizer for algebraic 100 Hz KO-ratio consistency.",
   "internal_val_gate": {
     "min_val_r": 0.85,
@@ -435,5 +435,5 @@
     "omp_holdout10_r": 0.9636,
     "omp_ko8_delta_r": 0.9872
   },
-  "elapsed_s": 220.99
+  "elapsed_s": 305.11
 }

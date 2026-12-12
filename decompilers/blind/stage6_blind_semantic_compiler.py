@@ -606,7 +606,98 @@ def _build_semantic_brain_source(
     ring_specs: List[dict],
     norm_specs: List[dict],
 ) -> str:
-    """Emit a clean, human-readable, array-free Python module (`blind_semantic_brain.py`)."""
+    """Emit a clean, human-readable, equation-only Python module (`blind_semantic_brain.py`)."""
+    for mid in mod_ids:
+        _validate_ident(mid, "module_id")
+
+    validated_latches: List[dict] = []
+    for ls in latch_specs:
+        oid = _validate_ident(ls["organ_id"], "latch.organ_id")
+        role = _validate_ident(ls.get("role", "persistent_bistable_latch"), "latch.role")
+        exc_d = [(_validate_ident(m, "latch.exc_driver"), _validate_finite(w, "latch.exc_w", 0.0)) for m, w in ls["exc_drivers"]]
+        rst_d = [(_validate_ident(m, "latch.reset_driver"), _validate_finite(w, "latch.rst_w", 0.0)) for m, w in ls["reset_drivers"]]
+        validated_latches.append({
+            "organ_id": oid,
+            "role": role,
+            "hysteresis_hz": _validate_finite(ls["hysteresis_hz"], "latch.hyst"),
+            "tau_ms": _validate_finite(ls["tau_ms"], "latch.tau", 1e-3),
+            "g_fb": _validate_finite(ls["g_fb"], "latch.g_fb", 0.0),
+            "theta": _validate_finite(ls["theta"], "latch.theta", 1e-3),
+            "bias": _validate_finite(ls["bias"], "latch.bias", 0.0),
+            "exc_drivers": exc_d,
+            "reset_drivers": rst_d,
+        })
+
+    validated_rings: List[dict] = []
+    for rs in ring_specs:
+        validated_rings.append({
+            "organ_id": _validate_ident(rs["organ_id"], "ring.organ_id"),
+            "n_nodes": _require_exact_int(rs["n_nodes"], "ring.n_nodes"),
+            "circular_tracking_r": _validate_finite(rs["circular_tracking_r"], "ring.r"),
+            "bump_persist": _validate_finite(rs["bump_persist"], "ring.persist", 0.0),
+            "readout_amp_hz": _validate_finite(rs["readout_amp_hz"], "ring.amp", 0.0),
+            "readout_offset_hz": _validate_finite(rs["readout_offset_hz"], "ring.off"),
+            "preferred_phi": _validate_finite(rs["preferred_phi"], "ring.phi"),
+        })
+
+    validated_norms: List[dict] = []
+    for ns in norm_specs:
+        validated_norms.append({
+            "organ_id": _validate_ident(ns["organ_id"], "normalizer.organ_id"),
+            "role": _validate_ident(ns["role"], "normalizer.role"),
+            "n_inh": _require_exact_int(ns["n_inh"], "norm.n_inh"),
+            "n_partners": _require_exact_int(ns["n_partners"], "norm.n_partners"),
+            "expansion_ratio": _validate_finite(ns["expansion_ratio"], "norm.exp", 0.0),
+            "ko_gain_explosion": _validate_finite(ns["ko_gain_explosion"], "norm.ko", 0.0),
+            "intact_sparseness": _validate_finite(ns["intact_sparseness"], "norm.sp", 0.0),
+        })
+
+    validated_pathways: List[dict] = []
+    for ps in pathway_specs:
+        mid = _validate_ident(ps["module_id"], "pathway.module_id")
+        role = _validate_ident(ps["role"], "pathway.role")
+        exc_d = [(_validate_ident(m, "pathway.exc"), _validate_finite(w, "pathway.exc_w", 0.0)) for m, w in ps["exc_drivers"]]
+        lat_d = [(_validate_ident(l, "pathway.latch"), _validate_finite(w, "pathway.lat_w", 0.0)) for l, w in ps["latch_drivers"]]
+        syn_d = [(_validate_ident(a, "pathway.syn_a"), _validate_ident(b, "pathway.syn_b"), _validate_finite(w, "pathway.syn_w", 0.0)) for a, b, w in ps["synergies"]]
+        vet_d = [(_validate_ident(v, "pathway.veto"), _validate_finite(w, "pathway.vet_w", 0.0)) for v, w in ps["vetoes"]]
+        shb_d = [(_validate_ident(p, "pathway.shared"), _validate_finite(f, "pathway.shb_f", 0.0)) for p, f in ps["shared_bottlenecks"]]
+        validated_pathways.append({
+            "module_id": mid,
+            "role": role,
+            "lesion_drop_frac": _validate_finite(ps["lesion_drop_frac"], "pw.drop", 0.0),
+            "r_max_hz": _validate_finite(ps["r_max_hz"], "pw.rmax", 0.0),
+            "tau_rise_ms": _validate_finite(ps["tau_rise_ms"], "pw.tr", 1e-3),
+            "tau_fall_ms": _validate_finite(ps["tau_fall_ms"], "pw.tf", 1e-3),
+            "exc_drivers": exc_d,
+            "latch_drivers": lat_d,
+            "synergies": syn_d,
+            "vetoes": vet_d,
+            "shared_bottlenecks": shb_d,
+        })
+
+    def _emit_sum(var_name: str, terms: List[str], base: Optional[str] = None, per_line: int = 3) -> List[str]:
+        all_terms = ([base] if base is not None else []) + terms
+        if not all_terms:
+            return [f"    {var_name} = 0.0"]
+        if len(all_terms) <= per_line:
+            return [f"    {var_name} = " + " + ".join(all_terms)]
+        out_l = [f"    {var_name} = ("]
+        for i in range(0, len(all_terms), per_line):
+            chunk = " + ".join(all_terms[i:i + per_line])
+            prefix = "        " if i == 0 else "        + "
+            out_l.append(f"{prefix}{chunk}")
+        out_l.append("    )")
+        return out_l
+
+    def _short_terms(terms: List[Tuple[str, float]], limit: int = 4) -> str:
+        if not terms:
+            return "0"
+        parts = [f"{w:g}*{m}" for m, w in terms[:limit]]
+        if len(terms) > limit:
+            parts.append(f"+{len(terms) - limit} more")
+        return " + ".join(parts)
+
+    latch_ids_list = [ls["organ_id"] for ls in validated_latches]
     lines: List[str] = [
         '#!/usr/bin/env python3',
         '"""AUTO-GENERATED STRICTLY BLIND COMPUTATIONAL-SEMANTIC BRAIN (`BlindSemanticBrain`).',
@@ -614,23 +705,24 @@ def _build_semantic_brain_source(
         'Generated automatically by `decompilers/blind/stage6_blind_semantic_compiler.py` strictly',
         'blindly from anonymous graph topology (Stage 1), dynamical probing (Stage 2), symbolic laws',
         '(Stage 3), and 260 train + 40 internal-validation teacher rollouts on `BlindConnectomeOracle`',
-        '— ZERO biological labels, ZERO dense matrices, ZERO NMF vectors, ZERO polynomial feature arrays.',
+        '— ZERO biological labels, ZERO dense matrices, ZERO weight lists, ZERO NMF/polynomial arrays.',
         '',
-        'Every circuit is represented as an explicit typed computational organ:',
+        'Every circuit is represented as an explicit scalar Python equation and typed organ:',
         '  - `BistableLatch`       : Hill/saddle-node persistent memory latches',
         '  - `RingIntegrator`      : S^1 angular phase integrators with cosine readouts',
-        '  - `DivisiveNormalizer`  : Inhibitory gain-control normalizers with KO explosion law',
-        '  - `SensorimotorPathway` : Role-classified pathways (`drive * synergy / (1 + veto)`)',
+        '  - `DivisiveNormalizer`  : Inhibitory gain-control normalisers with KO explosion law',
+        '  - `SensorimotorPathway` : Role-classified pathways (`drive * synergy / veto`)',
         '"""',
         'from __future__ import annotations',
         '',
-        'from dataclasses import dataclass, field',
+        'from dataclasses import dataclass',
         'import math',
         'from math import cos, exp, pi',
         'import threading',
-        'from typing import Dict, List, Optional, Set, Tuple',
+        'from typing import Callable, Dict, List, Optional, Set, Tuple',
         '',
         f'MODULE_IDS: List[str] = {json.dumps(mod_ids)}',
+        f'LATCH_IDS: List[str] = {json.dumps(latch_ids_list)}',
         f'TAU_IN_MS: float = {TAU_IN_MS}',
         f'K_HALF_SAT: float = {K_HALF_SAT}',
         '',
@@ -649,8 +741,8 @@ def _build_semantic_brain_source(
         '    g_fb: float',
         '    theta: float',
         '    bias: float',
-        '    exc_drivers: List[Tuple[str, float]] = field(default_factory=list)',
-        '    reset_drivers: List[Tuple[str, float]] = field(default_factory=list)',
+        '    drive_fn: Callable[[Dict[str, float]], Tuple[float, float]]',
+        '    equation: str',
         '    state: float = 0.0',
         '',
         '    def reset(self) -> None:',
@@ -661,18 +753,13 @@ def _build_semantic_brain_source(
         '            raise ValueError(f"dt_ms must be finite and non-negative, got {dt_ms!r}.")',
         '        if not math.isfinite(self.state):',
         '            raise ValueError(f"Non-finite latch state in {self.organ_id}: {self.state!r}")',
-        '        exc = 0.0',
-        '        for m, w in self.exc_drivers:',
+        '        u: Dict[str, float] = {}',
+        '        for m in MODULE_IDS:',
         '            v = float(sat_ports.get(m, 0.0))',
         '            if not math.isfinite(v):',
         '                raise ValueError(f"Non-finite sat_ports[{m!r}]={v!r} in latch {self.organ_id}.")',
-        '            exc += w * v',
-        '        rst = 0.0',
-        '        for m, w in self.reset_drivers:',
-        '            v = float(sat_ports.get(m, 0.0))',
-        '            if not math.isfinite(v):',
-        '                raise ValueError(f"Non-finite sat_ports[{m!r}]={v!r} in latch {self.organ_id}.")',
-        '            rst += w * v',
+        '            u[m] = v',
+        '        exc, rst = self.drive_fn(u)',
         '        if not (math.isfinite(exc) and math.isfinite(rst)) or rst < -1.0 + 1e-9:',
         '            raise ValueError(f"Invalid latch drive/reset ({exc!r}, {rst!r}) in {self.organ_id}.")',
         '        if dt_ms == 0.0:',
@@ -771,60 +858,36 @@ def _build_semantic_brain_source(
         '',
         '@dataclass',
         'class SensorimotorPathway:',
-        '    """Role-classified pathway with explicit excitatory, latch, synergy, and shunting-veto links."""',
+        '    """Role-classified pathway driven by an explicit scalar target equation."""',
         '    module_id: str',
         '    role: str',
         '    lesion_drop_frac: float',
         '    r_max_hz: float',
         '    tau_rise_ms: float',
         '    tau_fall_ms: float',
-        '    exc_drivers: List[Tuple[str, float]] = field(default_factory=list)',
-        '    latch_drivers: List[Tuple[str, float]] = field(default_factory=list)',
-        '    synergies: List[Tuple[str, str, float]] = field(default_factory=list)',
-        '    vetoes: List[Tuple[str, float]] = field(default_factory=list)',
-        '    shared_bottlenecks: List[Tuple[str, float]] = field(default_factory=list)',
+        '    target_fn: Callable[[Dict[str, float], Dict[str, float], Set[str]], float]',
+        '    equation: str',
         '    rate_hz: float = 0.0',
         '',
         '    def reset(self) -> None:',
         '        self.rate_hz = 0.0',
         '',
         '    def target_hz(self, sat_ports: Dict[str, float], latch_states: Dict[str, float], silenced: Set[str]) -> float:',
-        '        drive = 0.0',
-        '        for m, w in self.exc_drivers:',
+        '        u: Dict[str, float] = {}',
+        '        for m in MODULE_IDS:',
         '            v = float(sat_ports.get(m, 0.0))',
         '            if not math.isfinite(v):',
         '                raise ValueError(f"Non-finite sat_ports[{m!r}]={v!r} in pathway {self.module_id}.")',
-        '            drive += w * v',
-        '        for lid, w in self.latch_drivers:',
+        '            u[m] = v',
+        '        x: Dict[str, float] = {}',
+        '        for lid in LATCH_IDS:',
         '            v = float(latch_states.get(lid, 0.0))',
         '            if not math.isfinite(v):',
         '                raise ValueError(f"Non-finite latch_states[{lid!r}]={v!r} in pathway {self.module_id}.")',
-        '            drive += w * v',
-        '        boost = 1.0',
-        '        for a, b, w in self.synergies:',
-        '            va = float(sat_ports.get(a, 0.0))',
-        '            vb = float(sat_ports.get(b, 0.0))',
-        '            if not (math.isfinite(va) and math.isfinite(vb)):',
-        '                raise ValueError(f"Non-finite synergy input ({a!r}={va!r}, {b!r}={vb!r}) in pathway {self.module_id}.")',
-        '            boost += w * va * vb',
-        '        shunt = 1.0',
-        '        for v_id, w in self.vetoes:',
-        '            vv = float(sat_ports.get(v_id, 0.0))',
-        '            if not math.isfinite(vv):',
-        '                raise ValueError(f"Non-finite veto input sat_ports[{v_id!r}]={vv!r} in pathway {self.module_id}.")',
-        '            shunt += w * vv',
-        '        if not (math.isfinite(drive) and math.isfinite(boost) and math.isfinite(shunt)) or shunt <= 0.0:',
-        '            raise ValueError(f"Invalid pathway terms (drive={drive!r}, boost={boost!r}, shunt={shunt!r}) in {self.module_id}.")',
-        '        raw_tgt = drive * boost / shunt',
-        '        if not math.isfinite(raw_tgt):',
+        '            x[lid] = v',
+        '        tgt = self.target_fn(u, x, silenced)',
+        '        if not math.isfinite(tgt):',
         '            raise ValueError(f"Non-finite pathway target in {self.module_id}.")',
-        '        tgt = max(0.0, min(self.r_max_hz, raw_tgt))',
-        '        if self.module_id in silenced:',
-        '            eff_drop = self.lesion_drop_frac',
-        '        else:',
-        '            # Single-KO calibrated overlap bound: use max peer overlap (never double-counts overlapping peers)',
-        '            eff_drop = min(self.lesion_drop_frac, max((frac for peer, frac in self.shared_bottlenecks if peer in silenced), default=0.0))',
-        '        tgt *= max(0.0, 1.0 - eff_drop)',
         '        return tgt',
         '',
         '    def step(self, sat_ports: Dict[str, float], latch_states: Dict[str, float], silenced: Set[str], dt_ms: float) -> float:',
@@ -840,74 +903,123 @@ def _build_semantic_brain_source(
         '',
         '',
         '# =============================================================================',
-        '# 2. Auto-Discovered Blind Computational Brain (Declarative Organ Wiring)',
+        '# 2. Auto-Discovered Scalar Circuit Equations (Zero Weight Lists)',
+        '# =============================================================================',
+        '',
+    ]
+
+    # Emit explicit scalar drive/reset equations for every bistable latch
+    for ls in validated_latches:
+        oid = ls["organ_id"]
+        exc_terms = [f'{w!r} * u[{m!r}]' for m, w in ls["exc_drivers"]]
+        rst_terms = [f'{w!r} * u[{m!r}]' for m, w in ls["reset_drivers"]]
+        lines.append(f'def _latch_{oid}_drive(u: Dict[str, float]) -> Tuple[float, float]:')
+        lines.extend(_emit_sum("exc", exc_terms))
+        lines.extend(_emit_sum("rst", rst_terms))
+        lines.append('    return exc, rst')
+        lines.append('')
+
+    # Emit explicit scalar target equations for every sensorimotor pathway
+    for ps in validated_pathways:
+        mid = ps["module_id"]
+        drop = ps["lesion_drop_frac"]
+        rmax = ps["r_max_hz"]
+        drive_terms = [f'{w!r} * u[{m!r}]' for m, w in ps["exc_drivers"]] + [f'{w!r} * x[{lid!r}]' for lid, w in ps["latch_drivers"]]
+        syn_terms = [f'{w!r} * u[{a!r}] * u[{b!r}]' for a, b, w in ps["synergies"]]
+        vet_terms = [f'{w!r} * u[{v!r}]' for v, w in ps["vetoes"]]
+        lines.append(f'def _pathway_{mid}_target_hz(u: Dict[str, float], x: Dict[str, float], silenced: Set[str]) -> float:')
+        lines.extend(_emit_sum("drive", drive_terms))
+        if syn_terms:
+            lines.extend(_emit_sum("synergy", syn_terms, base="1.0"))
+        if vet_terms:
+            lines.extend(_emit_sum("veto", vet_terms, base="1.0"))
+        if syn_terms and vet_terms:
+            raw_expr = "drive * synergy / veto"
+        elif syn_terms:
+            raw_expr = "drive * synergy"
+        elif vet_terms:
+            raw_expr = "drive / veto"
+        else:
+            raw_expr = "drive"
+        lines.append(f'    tgt = max(0.0, min({rmax!r}, {raw_expr}))')
+        # Single-KO attenuation: self-lesion first, then shared-bottleneck peers sorted by descending overlap
+        peers_sorted = sorted(
+            ((p, min(drop, f)) for p, f in ps["shared_bottlenecks"] if min(drop, f) > 0.0),
+            key=lambda kv: (-kv[1], kv[0]),
+        )
+        ko_branches: List[Tuple[str, float]] = []
+        if drop > 0.0:
+            ko_branches.append((mid, drop))
+        ko_branches.extend(peers_sorted)
+        for bi, (ko_m, ko_drop) in enumerate(ko_branches):
+            kw = "if" if bi == 0 else "elif"
+            scale = max(0.0, round(1.0 - ko_drop, 6))
+            lines.append(f'    {kw} {ko_m!r} in silenced:')
+            lines.append(f'        tgt *= {scale!r}')
+        lines.append('    return tgt')
+        lines.append('')
+
+    lines.extend([
+        '# =============================================================================',
+        '# 3. Auto-Discovered Blind Computational Brain (Typed Organ Assembly)',
         '# =============================================================================',
         '',
         'class BlindSemanticBrain:',
-        '    """Strictly blind, array-free computational-semantic fly brain (zero biological labels)."""',
+        '    """Strictly blind, equation-only computational-semantic fly brain (zero biological labels)."""',
         '',
         '    def __init__(self):',
         '        self.latches: Dict[str, BistableLatch] = {',
-    ]
+    ])
 
-    for mid in mod_ids:
-        _validate_ident(mid, "module_id")
-    for ls in latch_specs:
-        oid = _validate_ident(ls["organ_id"], "latch.organ_id")
-        role = _validate_ident(ls.get("role", "persistent_bistable_latch"), "latch.role")
-        exc_d = [(_validate_ident(m, "latch.exc_driver"), _validate_finite(w, "latch.exc_w", 0.0)) for m, w in ls["exc_drivers"]]
-        rst_d = [(_validate_ident(m, "latch.reset_driver"), _validate_finite(w, "latch.rst_w", 0.0)) for m, w in ls["reset_drivers"]]
+    for ls in validated_latches:
+        oid = ls["organ_id"]
+        eq_str = f"exc={_short_terms(ls['exc_drivers'])}; reset={_short_terms(ls['reset_drivers'])}"
         lines.append(
             f'            {oid!r}: BistableLatch('
-            f'organ_id={oid!r}, role={role!r}, '
-            f'hysteresis_hz={_validate_finite(ls["hysteresis_hz"], "latch.hyst")!r}, tau_ms={_validate_finite(ls["tau_ms"], "latch.tau", 1e-3)!r}, '
-            f'g_fb={_validate_finite(ls["g_fb"], "latch.g_fb", 0.0)!r}, theta={_validate_finite(ls["theta"], "latch.theta", 1e-3)!r}, bias={_validate_finite(ls["bias"], "latch.bias", 0.0)!r}, '
-            f'exc_drivers={exc_d!r}, reset_drivers={rst_d!r}),'
+            f'organ_id={oid!r}, role={ls["role"]!r}, '
+            f'hysteresis_hz={ls["hysteresis_hz"]!r}, tau_ms={ls["tau_ms"]!r}, '
+            f'g_fb={ls["g_fb"]!r}, theta={ls["theta"]!r}, bias={ls["bias"]!r}, '
+            f'drive_fn=_latch_{oid}_drive, equation={eq_str!r}),'
         )
     lines.append('        }')
     lines.append('        self.rings: Dict[str, RingIntegrator] = {')
-    for rs in ring_specs:
-        oid = _validate_ident(rs["organ_id"], "ring.organ_id")
+    for rs in validated_rings:
+        oid = rs["organ_id"]
         lines.append(
             f'            {oid!r}: RingIntegrator('
             f'organ_id={oid!r}, role={"s1_ring_integrator"!r}, '
-            f'n_nodes={_require_exact_int(rs["n_nodes"], "ring.n_nodes")!r}, circular_tracking_r={_validate_finite(rs["circular_tracking_r"], "ring.r")!r}, '
-            f'bump_persist={_validate_finite(rs["bump_persist"], "ring.persist", 0.0)!r}, readout_amp_hz={_validate_finite(rs["readout_amp_hz"], "ring.amp", 0.0)!r}, '
-            f'readout_offset_hz={_validate_finite(rs["readout_offset_hz"], "ring.off")!r}, preferred_phi={_validate_finite(rs["preferred_phi"], "ring.phi")!r}),'
+            f'n_nodes={rs["n_nodes"]!r}, circular_tracking_r={rs["circular_tracking_r"]!r}, '
+            f'bump_persist={rs["bump_persist"]!r}, readout_amp_hz={rs["readout_amp_hz"]!r}, '
+            f'readout_offset_hz={rs["readout_offset_hz"]!r}, preferred_phi={rs["preferred_phi"]!r}),'
         )
     lines.append('        }')
     lines.append('        self.normalizers: Dict[str, DivisiveNormalizer] = {')
-    for ns in norm_specs:
-        oid = _validate_ident(ns["organ_id"], "normalizer.organ_id")
-        role = _validate_ident(ns["role"], "normalizer.role")
+    for ns in validated_norms:
+        oid = ns["organ_id"]
         lines.append(
             f'            {oid!r}: DivisiveNormalizer('
-            f'organ_id={oid!r}, role={role!r}, '
-            f'n_inh={_require_exact_int(ns["n_inh"], "norm.n_inh")!r}, n_partners={_require_exact_int(ns["n_partners"], "norm.n_partners")!r}, '
-            f'expansion_ratio={_validate_finite(ns["expansion_ratio"], "norm.exp", 0.0)!r}, ko_gain_explosion={_validate_finite(ns["ko_gain_explosion"], "norm.ko", 0.0)!r}, '
-            f'intact_sparseness={_validate_finite(ns["intact_sparseness"], "norm.sp", 0.0)!r}),'
+            f'organ_id={oid!r}, role={ns["role"]!r}, '
+            f'n_inh={ns["n_inh"]!r}, n_partners={ns["n_partners"]!r}, '
+            f'expansion_ratio={ns["expansion_ratio"]!r}, ko_gain_explosion={ns["ko_gain_explosion"]!r}, '
+            f'intact_sparseness={ns["intact_sparseness"]!r}),'
         )
     lines.append('        }')
     lines.append('        self.pathways: Dict[str, SensorimotorPathway] = {')
-    for ps in pathway_specs:
-        mid = _validate_ident(ps["module_id"], "pathway.module_id")
-        role = _validate_ident(ps["role"], "pathway.role")
-        exc_d = [(_validate_ident(m, "pathway.exc"), _validate_finite(w, "pathway.exc_w", 0.0)) for m, w in ps["exc_drivers"]]
-        lat_d = [(_validate_ident(l, "pathway.latch"), _validate_finite(w, "pathway.lat_w", 0.0)) for l, w in ps["latch_drivers"]]
-        syn_d = [(_validate_ident(a, "pathway.syn_a"), _validate_ident(b, "pathway.syn_b"), _validate_finite(w, "pathway.syn_w", 0.0)) for a, b, w in ps["synergies"]]
-        vet_d = [(_validate_ident(v, "pathway.veto"), _validate_finite(w, "pathway.vet_w", 0.0)) for v, w in ps["vetoes"]]
-        shb_d = [(_validate_ident(p, "pathway.shared"), _validate_finite(f, "pathway.shb_f", 0.0)) for p, f in ps["shared_bottlenecks"]]
+    for ps in validated_pathways:
+        mid = ps["module_id"]
+        all_drv = ps["exc_drivers"] + ps["latch_drivers"]
+        eq_parts = [f"drive=({_short_terms(all_drv)})"]
+        if ps["synergies"]:
+            eq_parts.append("synergy=(" + " + ".join(f"{w:g}*{a}*{b}" for a, b, w in ps["synergies"]) + ")")
+        if ps["vetoes"]:
+            eq_parts.append(f"veto=(1 + {_short_terms(ps['vetoes'])})")
+        eq_str = " | ".join(eq_parts)
         lines.append(
-            f'            {mid!r}: SensorimotorPathway(\n'
-            f'                module_id={mid!r}, role={role!r}, '
-            f'lesion_drop_frac={_validate_finite(ps["lesion_drop_frac"], "pw.drop", 0.0)!r}, r_max_hz={_validate_finite(ps["r_max_hz"], "pw.rmax", 0.0)!r},\n'
-            f'                tau_rise_ms={_validate_finite(ps["tau_rise_ms"], "pw.tr", 1e-3)!r}, tau_fall_ms={_validate_finite(ps["tau_fall_ms"], "pw.tf", 1e-3)!r},\n'
-            f'                exc_drivers={exc_d!r},\n'
-            f'                latch_drivers={lat_d!r},\n'
-            f'                synergies={syn_d!r},\n'
-            f'                vetoes={vet_d!r},\n'
-            f'                shared_bottlenecks={shb_d!r},\n'
-            f'            ),'
+            f'            {mid!r}: SensorimotorPathway('
+            f'module_id={mid!r}, role={ps["role"]!r}, '
+            f'lesion_drop_frac={ps["lesion_drop_frac"]!r}, r_max_hz={ps["r_max_hz"]!r}, '
+            f'tau_rise_ms={ps["tau_rise_ms"]!r}, tau_fall_ms={ps["tau_fall_ms"]!r}, '
+            f'target_fn=_pathway_{mid}_target_hz, equation={eq_str!r}),'
         )
     lines.extend([
         '        }',
@@ -1048,15 +1160,15 @@ def _build_semantic_brain_source(
         '',
         '    def describe(self) -> str:',
         '        """Return a concise human-readable schematic of every discovered blind organ."""',
-        '        out = [f"BlindSemanticBrain ({len(self.pathways)} pathways, {len(self.latches)} latches, {len(self.rings)} rings, {len(self.normalizers)} normalizers)"]',
+        '        out = [f"BlindSemanticBrain ({len(self.pathways)} pathways, {len(self.latches)} latches, {len(self.rings)} rings, {len(self.normalizers)} normalisers)"]',
         '        for lid, l in self.latches.items():',
-        '            out.append(f"  [Latch] {lid}: hyst={l.hysteresis_hz:.0f}Hz, exc={l.exc_drivers}, reset={l.reset_drivers}")',
+        '            out.append(f"  [Latch] {lid}: hyst={l.hysteresis_hz:.0f}Hz | {l.equation}")',
         '        for rid, rg in self.rings.items():',
         '            out.append(f"  [Ring ] {rid}: n={rg.n_nodes}, circ_r={rg.circular_tracking_r:.3f}, readout=max(0, amp*({rg.readout_amp_hz:.1f}*cos(phi-{rg.preferred_phi:.2f})+{rg.readout_offset_hz:.1f}))Hz")',
         '        for nid, nm in self.normalizers.items():',
         '            out.append(f"  [Norm ] {nid} ({nm.role}): {nm.n_inh}->{nm.n_partners}n, KO={nm.ko_gain_explosion:.2f}x")',
         '        for mid, pw in self.pathways.items():',
-        '            out.append(f"  [Path ] {mid} ({pw.role}, drop={pw.lesion_drop_frac*100:.0f}%): exc={pw.exc_drivers}, veto={pw.vetoes}, syn={pw.synergies}, latch={pw.latch_drivers}")',
+        '            out.append(f"  [Path ] {mid} ({pw.role}, drop={pw.lesion_drop_frac*100:.0f}%): {pw.equation}")',
         '        return "\\n".join(out)',
         '',
         '',

@@ -930,14 +930,18 @@ class TestReducedModelsAndAPI(unittest.TestCase):
         self.assertEqual(sum(bb.step({}).values()), 0.0)
 
     def test_blind_semantic_brain_typed_organs_and_laws(self):
+        import inspect
+        import re
         b = BlindSemanticBrain()
         # Zero-rest fixed point
         self.assertEqual(sum(b.step({}).values()), 0.0)
-        # All 4 computational organ families are instantiated and readable, and ZERO dead latches are emitted
+        # All 4 computational organ families are instantiated as explicit scalar equations (no weight tuple lists)
         self.assertEqual(len(b.pathways), 16)
         self.assertGreaterEqual(len(b.latches), 2)
-        used_latches = {lid for pw in b.pathways.values() for lid, _ in pw.latch_drivers}
-        self.assertEqual(set(b.latches.keys()), used_latches)
+        pw_srcs = "\n".join(inspect.getsource(pw.target_fn) for pw in b.pathways.values())
+        used_latches = set(re.findall(r"x\['(REC_\d+)'\]|x\[\"(REC_\d+)\"\]", pw_srcs))
+        used_latch_ids = {a or b_id for a, b_id in used_latches}
+        self.assertEqual(set(b.latches.keys()), used_latch_ids)
         self.assertGreaterEqual(len(b.rings), 1)
         self.assertGreaterEqual(len(b.normalizers), 3)
         desc = b.describe()
@@ -946,12 +950,16 @@ class TestReducedModelsAndAPI(unittest.TestCase):
         self.assertIn("[Norm ]", desc)
         self.assertIn("[Path ]", desc)
 
-        # BistableLatch ignites under strong drive of its own excitatory drivers and persists after drive ends
-        bistable_latches = [l for l in b.latches.values() if l.g_fb > 1.0 and l.exc_drivers]
+        # BistableLatch ignites under strong drive of its excitatory ports and persists after drive ends
+        bistable_latches = [l for l in b.latches.values() if l.g_fb > 1.0]
         self.assertGreaterEqual(len(bistable_latches), 1)
         lt = bistable_latches[0]
+        lt_src = inspect.getsource(lt.drive_fn)
+        exc_line = lt_src.split("rst =")[0]
+        exc_mods = sorted(set(re.findall(r"MOD_\d+", exc_line)))
+        self.assertGreaterEqual(len(exc_mods), 1)
         b.reset()
-        drive_dict = {m: 180.0 for m, _ in lt.exc_drivers}
+        drive_dict = {m: 180.0 for m in exc_mods}
         for _ in range(150):
             b.step(drive_dict, dt_ms=1.0)
         self.assertGreater(lt.state, 0.5)
@@ -960,13 +968,16 @@ class TestReducedModelsAndAPI(unittest.TestCase):
         self.assertGreater(lt.state, 0.5)
 
         # Verify shunting reset strongly suppresses REC_00 when its reset ports are driven
-        if "REC_00" in b.latches and b.latches["REC_00"].reset_drivers:
+        if "REC_00" in b.latches:
             l0 = b.latches["REC_00"]
-            l0.state = 1.0
-            rst_ports = {m: 0.9 for m, _ in l0.reset_drivers}
-            for _ in range(150):
-                l0.step(rst_ports, dt_ms=1.0)
-            self.assertLess(l0.state, 0.5)
+            rst_line = inspect.getsource(l0.drive_fn).split("rst =")[1]
+            rst_mods = sorted(set(re.findall(r"MOD_\d+", rst_line)))
+            if rst_mods:
+                l0.state = 1.0
+                rst_ports = {m: 0.9 for m in rst_mods}
+                for _ in range(150):
+                    l0.step(rst_ports, dt_ms=1.0)
+                self.assertLess(l0.state, 0.5)
 
         # RingIntegrator tracks angular velocity and produces phase-tuned cosine readout
         ring = b.rings["RING_03"]

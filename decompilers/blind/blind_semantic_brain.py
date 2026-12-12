@@ -4,23 +4,24 @@
 Generated automatically by `decompilers/blind/stage6_blind_semantic_compiler.py` strictly
 blindly from anonymous graph topology (Stage 1), dynamical probing (Stage 2), symbolic laws
 (Stage 3), and 260 train + 40 internal-validation teacher rollouts on `BlindConnectomeOracle`
-— ZERO biological labels, ZERO dense matrices, ZERO NMF vectors, ZERO polynomial feature arrays.
+— ZERO biological labels, ZERO dense matrices, ZERO weight lists, ZERO NMF/polynomial arrays.
 
-Every circuit is represented as an explicit typed computational organ:
+Every circuit is represented as an explicit scalar Python equation and typed organ:
   - `BistableLatch`       : Hill/saddle-node persistent memory latches
   - `RingIntegrator`      : S^1 angular phase integrators with cosine readouts
-  - `DivisiveNormalizer`  : Inhibitory gain-control normalizers with KO explosion law
-  - `SensorimotorPathway` : Role-classified pathways (`drive * synergy / (1 + veto)`)
+  - `DivisiveNormalizer`  : Inhibitory gain-control normalisers with KO explosion law
+  - `SensorimotorPathway` : Role-classified pathways (`drive * synergy / veto`)
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 import math
 from math import cos, exp, pi
 import threading
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Callable, Dict, List, Optional, Set, Tuple
 
 MODULE_IDS: List[str] = ["MOD_00", "MOD_01", "MOD_02", "MOD_03", "MOD_04", "MOD_05", "MOD_06", "MOD_07", "MOD_08", "MOD_09", "MOD_10", "MOD_11", "MOD_12", "MOD_13", "MOD_14", "MOD_15"]
+LATCH_IDS: List[str] = ["REC_00", "REC_02", "REC_09", "REC_13", "REC_19"]
 TAU_IN_MS: float = 18.0
 K_HALF_SAT: float = 60.0
 
@@ -39,8 +40,8 @@ class BistableLatch:
     g_fb: float
     theta: float
     bias: float
-    exc_drivers: List[Tuple[str, float]] = field(default_factory=list)
-    reset_drivers: List[Tuple[str, float]] = field(default_factory=list)
+    drive_fn: Callable[[Dict[str, float]], Tuple[float, float]]
+    equation: str
     state: float = 0.0
 
     def reset(self) -> None:
@@ -51,18 +52,13 @@ class BistableLatch:
             raise ValueError(f"dt_ms must be finite and non-negative, got {dt_ms!r}.")
         if not math.isfinite(self.state):
             raise ValueError(f"Non-finite latch state in {self.organ_id}: {self.state!r}")
-        exc = 0.0
-        for m, w in self.exc_drivers:
+        u: Dict[str, float] = {}
+        for m in MODULE_IDS:
             v = float(sat_ports.get(m, 0.0))
             if not math.isfinite(v):
                 raise ValueError(f"Non-finite sat_ports[{m!r}]={v!r} in latch {self.organ_id}.")
-            exc += w * v
-        rst = 0.0
-        for m, w in self.reset_drivers:
-            v = float(sat_ports.get(m, 0.0))
-            if not math.isfinite(v):
-                raise ValueError(f"Non-finite sat_ports[{m!r}]={v!r} in latch {self.organ_id}.")
-            rst += w * v
+            u[m] = v
+        exc, rst = self.drive_fn(u)
         if not (math.isfinite(exc) and math.isfinite(rst)) or rst < -1.0 + 1e-9:
             raise ValueError(f"Invalid latch drive/reset ({exc!r}, {rst!r}) in {self.organ_id}.")
         if dt_ms == 0.0:
@@ -161,60 +157,36 @@ class DivisiveNormalizer:
 
 @dataclass
 class SensorimotorPathway:
-    """Role-classified pathway with explicit excitatory, latch, synergy, and shunting-veto links."""
+    """Role-classified pathway driven by an explicit scalar target equation."""
     module_id: str
     role: str
     lesion_drop_frac: float
     r_max_hz: float
     tau_rise_ms: float
     tau_fall_ms: float
-    exc_drivers: List[Tuple[str, float]] = field(default_factory=list)
-    latch_drivers: List[Tuple[str, float]] = field(default_factory=list)
-    synergies: List[Tuple[str, str, float]] = field(default_factory=list)
-    vetoes: List[Tuple[str, float]] = field(default_factory=list)
-    shared_bottlenecks: List[Tuple[str, float]] = field(default_factory=list)
+    target_fn: Callable[[Dict[str, float], Dict[str, float], Set[str]], float]
+    equation: str
     rate_hz: float = 0.0
 
     def reset(self) -> None:
         self.rate_hz = 0.0
 
     def target_hz(self, sat_ports: Dict[str, float], latch_states: Dict[str, float], silenced: Set[str]) -> float:
-        drive = 0.0
-        for m, w in self.exc_drivers:
+        u: Dict[str, float] = {}
+        for m in MODULE_IDS:
             v = float(sat_ports.get(m, 0.0))
             if not math.isfinite(v):
                 raise ValueError(f"Non-finite sat_ports[{m!r}]={v!r} in pathway {self.module_id}.")
-            drive += w * v
-        for lid, w in self.latch_drivers:
+            u[m] = v
+        x: Dict[str, float] = {}
+        for lid in LATCH_IDS:
             v = float(latch_states.get(lid, 0.0))
             if not math.isfinite(v):
                 raise ValueError(f"Non-finite latch_states[{lid!r}]={v!r} in pathway {self.module_id}.")
-            drive += w * v
-        boost = 1.0
-        for a, b, w in self.synergies:
-            va = float(sat_ports.get(a, 0.0))
-            vb = float(sat_ports.get(b, 0.0))
-            if not (math.isfinite(va) and math.isfinite(vb)):
-                raise ValueError(f"Non-finite synergy input ({a!r}={va!r}, {b!r}={vb!r}) in pathway {self.module_id}.")
-            boost += w * va * vb
-        shunt = 1.0
-        for v_id, w in self.vetoes:
-            vv = float(sat_ports.get(v_id, 0.0))
-            if not math.isfinite(vv):
-                raise ValueError(f"Non-finite veto input sat_ports[{v_id!r}]={vv!r} in pathway {self.module_id}.")
-            shunt += w * vv
-        if not (math.isfinite(drive) and math.isfinite(boost) and math.isfinite(shunt)) or shunt <= 0.0:
-            raise ValueError(f"Invalid pathway terms (drive={drive!r}, boost={boost!r}, shunt={shunt!r}) in {self.module_id}.")
-        raw_tgt = drive * boost / shunt
-        if not math.isfinite(raw_tgt):
+            x[lid] = v
+        tgt = self.target_fn(u, x, silenced)
+        if not math.isfinite(tgt):
             raise ValueError(f"Non-finite pathway target in {self.module_id}.")
-        tgt = max(0.0, min(self.r_max_hz, raw_tgt))
-        if self.module_id in silenced:
-            eff_drop = self.lesion_drop_frac
-        else:
-            # Single-KO calibrated overlap bound: use max peer overlap (never double-counts overlapping peers)
-            eff_drop = min(self.lesion_drop_frac, max((frac for peer, frac in self.shared_bottlenecks if peer in silenced), default=0.0))
-        tgt *= max(0.0, 1.0 - eff_drop)
         return tgt
 
     def step(self, sat_ports: Dict[str, float], latch_states: Dict[str, float], silenced: Set[str], dt_ms: float) -> float:
@@ -230,19 +202,365 @@ class SensorimotorPathway:
 
 
 # =============================================================================
-# 2. Auto-Discovered Blind Computational Brain (Declarative Organ Wiring)
+# 2. Auto-Discovered Scalar Circuit Equations (Zero Weight Lists)
+# =============================================================================
+
+def _latch_REC_00_drive(u: Dict[str, float]) -> Tuple[float, float]:
+    exc = 0.62 * u['MOD_04'] + 0.598 * u['MOD_09']
+    rst = 0.601 * u['MOD_06'] + 0.596 * u['MOD_07'] + 0.565 * u['MOD_15']
+    return exc, rst
+
+def _latch_REC_02_drive(u: Dict[str, float]) -> Tuple[float, float]:
+    exc = (
+        0.625 * u['MOD_14'] + 0.687 * u['MOD_12'] + 0.37 * u['MOD_13']
+        + 0.078 * u['MOD_09']
+    )
+    rst = 0.0
+    return exc, rst
+
+def _latch_REC_09_drive(u: Dict[str, float]) -> Tuple[float, float]:
+    exc = (
+        0.696 * u['MOD_14'] + 1.284 * u['MOD_12'] + 0.873 * u['MOD_13']
+        + 0.063 * u['MOD_09']
+    )
+    rst = 0.0
+    return exc, rst
+
+def _latch_REC_13_drive(u: Dict[str, float]) -> Tuple[float, float]:
+    exc = 1.708 * u['MOD_13'] + 0.804 * u['MOD_14'] + 1.212 * u['MOD_12']
+    rst = 0.0
+    return exc, rst
+
+def _latch_REC_19_drive(u: Dict[str, float]) -> Tuple[float, float]:
+    exc = 0.7 * u['MOD_04'] + 0.313 * u['MOD_07'] + 0.314 * u['MOD_06']
+    rst = 0.772 * u['MOD_03'] + 0.252 * u['MOD_05'] + 0.054 * u['MOD_08']
+    return exc, rst
+
+def _pathway_MOD_00_target_hz(u: Dict[str, float], x: Dict[str, float], silenced: Set[str]) -> float:
+    drive = (
+        55.9 * u['MOD_00'] + 4.01 * u['MOD_14'] + 18.92 * u['MOD_07']
+        + 9.27 * u['MOD_11'] + 44.85 * x['REC_00'] + 2.99 * x['REC_09']
+    )
+    veto = (
+        1.0 + 0.279 * u['MOD_06'] + 1.891 * u['MOD_09']
+        + 0.481 * u['MOD_04']
+    )
+    tgt = max(0.0, min(138.7, drive / veto))
+    if 'MOD_00' in silenced:
+        tgt *= 0.921
+    elif 'MOD_07' in silenced:
+        tgt *= 0.966
+    return tgt
+
+def _pathway_MOD_01_target_hz(u: Dict[str, float], x: Dict[str, float], silenced: Set[str]) -> float:
+    drive = (
+        35.01 * u['MOD_01'] + 77.88 * u['MOD_04'] + 71.18 * u['MOD_06']
+        + 41.37 * u['MOD_09'] + 16.53 * u['MOD_14'] + 20.15 * u['MOD_10']
+        + 25.17 * u['MOD_05'] + 21.86 * u['MOD_03'] + 26.19 * x['REC_19']
+        + 12.34 * x['REC_02']
+    )
+    synergy = 1.0 + 0.157 * u['MOD_01'] * u['MOD_05'] + 0.184 * u['MOD_01'] * u['MOD_10']
+    veto = 1.0 + 0.479 * u['MOD_14']
+    tgt = max(0.0, min(154.8, drive * synergy / veto))
+    if 'MOD_01' in silenced:
+        tgt *= 0.077
+    elif 'MOD_05' in silenced:
+        tgt *= 0.604
+    elif 'MOD_02' in silenced:
+        tgt *= 0.631
+    elif 'MOD_03' in silenced:
+        tgt *= 0.684
+    elif 'MOD_06' in silenced:
+        tgt *= 0.684
+    elif 'MOD_04' in silenced:
+        tgt *= 0.71
+    elif 'MOD_09' in silenced:
+        tgt *= 0.842
+    elif 'MOD_12' in silenced:
+        tgt *= 0.842
+    elif 'MOD_13' in silenced:
+        tgt *= 0.842
+    elif 'MOD_14' in silenced:
+        tgt *= 0.842
+    return tgt
+
+def _pathway_MOD_02_target_hz(u: Dict[str, float], x: Dict[str, float], silenced: Set[str]) -> float:
+    drive = (
+        26.45 * u['MOD_02'] + 48.54 * u['MOD_04'] + 48.69 * u['MOD_06']
+        + 8.39 * u['MOD_09'] + 11.96 * u['MOD_07'] + 7.73 * u['MOD_10']
+        + 12.72 * u['MOD_03'] + 9.54 * u['MOD_01'] + 8.71 * u['MOD_11']
+        + 17.49 * x['REC_19'] + 2.29 * x['REC_02']
+    )
+    veto = (
+        1.0 + 0.289 * u['MOD_12'] + 0.364 * u['MOD_14']
+        + 0.708 * u['MOD_07'] + 0.21 * u['MOD_13']
+    )
+    tgt = max(0.0, min(97.5, drive / veto))
+    if 'MOD_02' in silenced:
+        tgt *= 0.261
+    elif 'MOD_03' in silenced:
+        tgt *= 0.837
+    elif 'MOD_06' in silenced:
+        tgt *= 0.842
+    elif 'MOD_07' in silenced:
+        tgt *= 0.887
+    return tgt
+
+def _pathway_MOD_03_target_hz(u: Dict[str, float], x: Dict[str, float], silenced: Set[str]) -> float:
+    drive = (
+        90.55 * u['MOD_03'] + 20.52 * u['MOD_06'] + 8.5 * u['MOD_04']
+        + 6.04 * u['MOD_09'] + 5.5 * u['MOD_07'] + 4.09 * x['REC_02']
+        + 12.22 * x['REC_19']
+    )
+    veto = 1.0 + 0.32 * u['MOD_14']
+    tgt = max(0.0, min(121.7, drive / veto))
+    if 'MOD_03' in silenced:
+        tgt *= 0.713
+    elif 'MOD_02' in silenced:
+        tgt *= 0.937
+    return tgt
+
+def _pathway_MOD_04_target_hz(u: Dict[str, float], x: Dict[str, float], silenced: Set[str]) -> float:
+    drive = (
+        131.62 * u['MOD_04'] + 17.83 * u['MOD_14'] + 57.3 * u['MOD_06']
+        + 17.33 * u['MOD_09'] + 16.37 * u['MOD_10'] + 19.26 * u['MOD_01']
+        + 22.65 * u['MOD_05'] + 11.45 * u['MOD_11'] + 20.18 * x['REC_02']
+        + 42.0 * x['REC_19']
+    )
+    veto = (
+        1.0 + 0.512 * u['MOD_07'] + 0.422 * u['MOD_14']
+        + 0.217 * u['MOD_12']
+    )
+    tgt = max(0.0, min(250.6, drive / veto))
+    if 'MOD_04' in silenced:
+        tgt *= 0.337
+    elif 'MOD_06' in silenced:
+        tgt *= 0.819
+    elif 'MOD_09' in silenced:
+        tgt *= 0.872
+    elif 'MOD_13' in silenced:
+        tgt *= 0.881
+    elif 'MOD_14' in silenced:
+        tgt *= 0.881
+    elif 'MOD_12' in silenced:
+        tgt *= 0.885
+    return tgt
+
+def _pathway_MOD_05_target_hz(u: Dict[str, float], x: Dict[str, float], silenced: Set[str]) -> float:
+    drive = (
+        57.56 * u['MOD_05'] + 52.52 * u['MOD_04'] + 26.52 * u['MOD_10']
+        + 23.51 * u['MOD_06'] + 29.23 * u['MOD_09'] + 9.69 * u['MOD_14']
+        + 15.22 * u['MOD_01'] + 7.11 * u['MOD_12'] + 9.1 * u['MOD_07']
+        + 8.81 * x['REC_19'] + 4.45 * x['REC_02']
+    )
+    veto = (
+        1.0 + 0.711 * u['MOD_09'] + 0.414 * u['MOD_07']
+        + 0.615 * u['MOD_12'] + 0.636 * u['MOD_14']
+    )
+    tgt = max(0.0, min(97.4, drive / veto))
+    if 'MOD_05' in silenced:
+        tgt *= 0.277
+    return tgt
+
+def _pathway_MOD_06_target_hz(u: Dict[str, float], x: Dict[str, float], silenced: Set[str]) -> float:
+    drive = (
+        117.01 * u['MOD_06'] + 72.44 * u['MOD_04'] + 55.13 * u['MOD_09']
+        + 16.57 * u['MOD_14'] + 15.65 * u['MOD_10'] + 26.61 * u['MOD_01']
+        + 20.1 * x['REC_02'] + 38.2 * x['REC_19']
+    )
+    veto = (
+        1.0 + 0.542 * u['MOD_13'] + 0.618 * u['MOD_14']
+        + 0.372 * u['MOD_12']
+    )
+    tgt = max(0.0, min(205.6, drive / veto))
+    if 'MOD_06' in silenced:
+        tgt *= 0.202
+    elif 'MOD_04' in silenced:
+        tgt *= 0.782
+    elif 'MOD_02' in silenced:
+        tgt *= 0.83
+    return tgt
+
+def _pathway_MOD_07_target_hz(u: Dict[str, float], x: Dict[str, float], silenced: Set[str]) -> float:
+    drive = (
+        69.0 * u['MOD_07'] + 53.28 * u['MOD_00'] + 60.03 * u['MOD_04']
+        + 17.48 * u['MOD_09'] + 30.47 * u['MOD_11'] + 50.6 * u['MOD_06']
+        + 8.31 * u['MOD_10'] + 22.79 * x['REC_02'] + 2.01 * x['REC_13']
+    )
+    veto = (
+        1.0 + 0.797 * u['MOD_09'] + 0.204 * u['MOD_14']
+        + 0.224 * u['MOD_12'] + 1.019 * u['MOD_04'] + 0.778 * u['MOD_06']
+    )
+    tgt = max(0.0, min(160.6, drive / veto))
+    if 'MOD_07' in silenced:
+        tgt *= 0.443
+    elif 'MOD_00' in silenced:
+        tgt *= 0.762
+    elif 'MOD_02' in silenced:
+        tgt *= 0.915
+    return tgt
+
+def _pathway_MOD_08_target_hz(u: Dict[str, float], x: Dict[str, float], silenced: Set[str]) -> float:
+    drive = 152.14 * u['MOD_08']
+    veto = (
+        1.0 + 1.322 * u['MOD_11'] + 0.359 * u['MOD_15']
+        + 0.237 * u['MOD_13']
+    )
+    tgt = max(0.0, min(179.5, drive / veto))
+    return tgt
+
+def _pathway_MOD_09_target_hz(u: Dict[str, float], x: Dict[str, float], silenced: Set[str]) -> float:
+    drive = (
+        70.26 * u['MOD_09'] + 75.67 * u['MOD_04'] + 43.6 * u['MOD_06']
+        + 32.49 * x['REC_02'] + 3.59 * x['REC_13']
+    )
+    veto = (
+        1.0 + 0.344 * u['MOD_13'] + 0.27 * u['MOD_14']
+        + 0.261 * u['MOD_12']
+    )
+    tgt = max(0.0, min(196.0, drive / veto))
+    if 'MOD_09' in silenced:
+        tgt *= 0.195
+    elif 'MOD_12' in silenced:
+        tgt *= 0.667
+    elif 'MOD_04' in silenced:
+        tgt *= 0.689
+    elif 'MOD_14' in silenced:
+        tgt *= 0.689
+    elif 'MOD_13' in silenced:
+        tgt *= 0.699
+    elif 'MOD_06' in silenced:
+        tgt *= 0.775
+    return tgt
+
+def _pathway_MOD_10_target_hz(u: Dict[str, float], x: Dict[str, float], silenced: Set[str]) -> float:
+    drive = (
+        167.4 * u['MOD_10'] + 11.36 * u['MOD_04'] + 7.71 * u['MOD_01']
+        + 11.4 * u['MOD_07'] + 22.82 * u['MOD_09'] + 10.22 * u['MOD_05']
+        + 11.63 * u['MOD_14'] + 4.24 * x['REC_19'] + 7.98 * x['REC_00']
+    )
+    veto = (
+        1.0 + 0.791 * u['MOD_09'] + 0.342 * u['MOD_12']
+        + 0.556 * u['MOD_14'] + 0.095 * u['MOD_06'] + 0.233 * u['MOD_04']
+    )
+    tgt = max(0.0, min(183.2, drive / veto))
+    if 'MOD_10' in silenced:
+        tgt *= 0.003
+    return tgt
+
+def _pathway_MOD_11_target_hz(u: Dict[str, float], x: Dict[str, float], silenced: Set[str]) -> float:
+    drive = (
+        109.35 * u['MOD_11'] + 4.52 * u['MOD_13'] + 21.97 * u['MOD_00']
+        + 31.44 * u['MOD_07'] + 22.66 * u['MOD_04'] + 4.68 * u['MOD_09']
+        + 4.62 * u['MOD_10'] + 8.01 * x['REC_02']
+    )
+    veto = (
+        1.0 + 0.819 * u['MOD_04'] + 0.726 * u['MOD_07']
+        + 0.316 * u['MOD_09']
+    )
+    tgt = max(0.0, min(152.0, drive / veto))
+    if 'MOD_11' in silenced:
+        tgt *= 0.109
+    elif 'MOD_00' in silenced:
+        tgt *= 0.822
+    return tgt
+
+def _pathway_MOD_12_target_hz(u: Dict[str, float], x: Dict[str, float], silenced: Set[str]) -> float:
+    drive = (
+        50.75 * u['MOD_09'] + 153.02 * u['MOD_04'] + 94.76 * u['MOD_06']
+        + 24.43 * u['MOD_10'] + 26.37 * u['MOD_01'] + 47.9 * x['REC_02']
+    )
+    veto = 1.0 + 0.108 * u['MOD_13']
+    tgt = max(0.0, min(240.3, drive / veto))
+    if 'MOD_12' in silenced:
+        tgt *= 0.109
+    elif 'MOD_14' in silenced:
+        tgt *= 0.185
+    elif 'MOD_09' in silenced:
+        tgt *= 0.211
+    elif 'MOD_13' in silenced:
+        tgt *= 0.287
+    elif 'MOD_04' in silenced:
+        tgt *= 0.338
+    elif 'MOD_06' in silenced:
+        tgt *= 0.644
+    elif 'MOD_01' in silenced:
+        tgt *= 0.847
+    return tgt
+
+def _pathway_MOD_13_target_hz(u: Dict[str, float], x: Dict[str, float], silenced: Set[str]) -> float:
+    drive = (
+        21.28 * u['MOD_09'] + 76.99 * u['MOD_04'] + 55.14 * u['MOD_06']
+        + 28.64 * u['MOD_11'] + 23.12 * u['MOD_07'] + 21.27 * u['MOD_10']
+        + 41.95 * x['REC_02']
+    )
+    veto = 1.0 + 0.123 * u['MOD_14'] + 0.116 * u['MOD_12']
+    tgt = max(0.0, min(213.9, drive / veto))
+    if 'MOD_13' in silenced:
+        tgt *= 0.089
+    elif 'MOD_14' in silenced:
+        tgt *= 0.193
+    elif 'MOD_09' in silenced:
+        tgt *= 0.271
+    elif 'MOD_12' in silenced:
+        tgt *= 0.271
+    elif 'MOD_04' in silenced:
+        tgt *= 0.297
+    elif 'MOD_06' in silenced:
+        tgt *= 0.636
+    elif 'MOD_01' in silenced:
+        tgt *= 0.844
+    return tgt
+
+def _pathway_MOD_14_target_hz(u: Dict[str, float], x: Dict[str, float], silenced: Set[str]) -> float:
+    drive = (
+        21.47 * u['MOD_09'] + 82.74 * u['MOD_04'] + 57.96 * u['MOD_06']
+        + 26.11 * u['MOD_11'] + 21.08 * u['MOD_07'] + 19.2 * u['MOD_10']
+        + 41.26 * x['REC_02']
+    )
+    veto = 1.0 + 0.099 * u['MOD_12']
+    tgt = max(0.0, min(210.3, drive / veto))
+    if 'MOD_14' in silenced:
+        tgt *= 0.087
+    elif 'MOD_12' in silenced:
+        tgt *= 0.165
+    elif 'MOD_13' in silenced:
+        tgt *= 0.191
+    elif 'MOD_09' in silenced:
+        tgt *= 0.244
+    elif 'MOD_04' in silenced:
+        tgt *= 0.296
+    elif 'MOD_06' in silenced:
+        tgt *= 0.661
+    elif 'MOD_01' in silenced:
+        tgt *= 0.843
+    return tgt
+
+def _pathway_MOD_15_target_hz(u: Dict[str, float], x: Dict[str, float], silenced: Set[str]) -> float:
+    drive = 87.93 * u['MOD_15']
+    veto = (
+        1.0 + 1.186 * u['MOD_03'] + 0.716 * u['MOD_12']
+        + 0.4 * u['MOD_00']
+    )
+    tgt = max(0.0, min(113.2, drive / veto))
+    if 'MOD_15' in silenced:
+        tgt *= 0.878
+    return tgt
+
+# =============================================================================
+# 3. Auto-Discovered Blind Computational Brain (Typed Organ Assembly)
 # =============================================================================
 
 class BlindSemanticBrain:
-    """Strictly blind, array-free computational-semantic fly brain (zero biological labels)."""
+    """Strictly blind, equation-only computational-semantic fly brain (zero biological labels)."""
 
     def __init__(self):
         self.latches: Dict[str, BistableLatch] = {
-            'REC_00': BistableLatch(organ_id='REC_00', role='persistent_bistable_latch', hysteresis_hz=319.5, tau_ms=20.03, g_fb=2.664, theta=0.364, bias=0.331, exc_drivers=[('MOD_04', 0.62), ('MOD_09', 0.598)], reset_drivers=[('MOD_06', 0.601), ('MOD_07', 0.596), ('MOD_15', 0.565)]),
-            'REC_02': BistableLatch(organ_id='REC_02', role='persistent_bistable_latch', hysteresis_hz=365.9, tau_ms=20.05, g_fb=3.547, theta=0.198, bias=0.0, exc_drivers=[('MOD_14', 0.625), ('MOD_12', 0.687), ('MOD_13', 0.37), ('MOD_09', 0.078)], reset_drivers=[]),
-            'REC_09': BistableLatch(organ_id='REC_09', role='persistent_bistable_latch', hysteresis_hz=290.9, tau_ms=20.15, g_fb=2.738, theta=0.17, bias=0.0, exc_drivers=[('MOD_14', 0.696), ('MOD_12', 1.284), ('MOD_13', 0.873), ('MOD_09', 0.063)], reset_drivers=[]),
-            'REC_13': BistableLatch(organ_id='REC_13', role='persistent_bistable_latch', hysteresis_hz=247.3, tau_ms=19.93, g_fb=1.891, theta=0.08, bias=0.0, exc_drivers=[('MOD_13', 1.708), ('MOD_14', 0.804), ('MOD_12', 1.212)], reset_drivers=[]),
-            'REC_19': BistableLatch(organ_id='REC_19', role='persistent_bistable_latch', hysteresis_hz=155.1, tau_ms=20.09, g_fb=1.441, theta=0.601, bias=0.013, exc_drivers=[('MOD_04', 0.7), ('MOD_07', 0.313), ('MOD_06', 0.314)], reset_drivers=[('MOD_03', 0.772), ('MOD_05', 0.252), ('MOD_08', 0.054)]),
+            'REC_00': BistableLatch(organ_id='REC_00', role='persistent_bistable_latch', hysteresis_hz=319.5, tau_ms=20.03, g_fb=2.664, theta=0.364, bias=0.331, drive_fn=_latch_REC_00_drive, equation='exc=0.62*MOD_04 + 0.598*MOD_09; reset=0.601*MOD_06 + 0.596*MOD_07 + 0.565*MOD_15'),
+            'REC_02': BistableLatch(organ_id='REC_02', role='persistent_bistable_latch', hysteresis_hz=365.9, tau_ms=20.05, g_fb=3.547, theta=0.198, bias=0.0, drive_fn=_latch_REC_02_drive, equation='exc=0.625*MOD_14 + 0.687*MOD_12 + 0.37*MOD_13 + 0.078*MOD_09; reset=0'),
+            'REC_09': BistableLatch(organ_id='REC_09', role='persistent_bistable_latch', hysteresis_hz=290.9, tau_ms=20.15, g_fb=2.738, theta=0.17, bias=0.0, drive_fn=_latch_REC_09_drive, equation='exc=0.696*MOD_14 + 1.284*MOD_12 + 0.873*MOD_13 + 0.063*MOD_09; reset=0'),
+            'REC_13': BistableLatch(organ_id='REC_13', role='persistent_bistable_latch', hysteresis_hz=247.3, tau_ms=19.93, g_fb=1.891, theta=0.08, bias=0.0, drive_fn=_latch_REC_13_drive, equation='exc=1.708*MOD_13 + 0.804*MOD_14 + 1.212*MOD_12; reset=0'),
+            'REC_19': BistableLatch(organ_id='REC_19', role='persistent_bistable_latch', hysteresis_hz=155.1, tau_ms=20.09, g_fb=1.441, theta=0.601, bias=0.013, drive_fn=_latch_REC_19_drive, equation='exc=0.7*MOD_04 + 0.313*MOD_07 + 0.314*MOD_06; reset=0.772*MOD_03 + 0.252*MOD_05 + 0.054*MOD_08'),
         }
         self.rings: Dict[str, RingIntegrator] = {
             'RING_03': RingIntegrator(organ_id='RING_03', role='s1_ring_integrator', n_nodes=41, circular_tracking_r=0.9722, bump_persist=0.1773, readout_amp_hz=53.73, readout_offset_hz=49.27, preferred_phi=0.0),
@@ -256,150 +574,22 @@ class BlindSemanticBrain:
             'INH_06': DivisiveNormalizer(organ_id='INH_06', role='divisive_gain_normaliser', n_inh=3, n_partners=302, expansion_ratio=3.77, ko_gain_explosion=1.66, intact_sparseness=0.942),
         }
         self.pathways: Dict[str, SensorimotorPathway] = {
-            'MOD_00': SensorimotorPathway(
-                module_id='MOD_00', role='recurrent_modulated_relay', lesion_drop_frac=0.079, r_max_hz=138.7,
-                tau_rise_ms=2.51, tau_fall_ms=2.0,
-                exc_drivers=[('MOD_00', 55.9), ('MOD_14', 4.01), ('MOD_07', 18.92), ('MOD_11', 9.27)],
-                latch_drivers=[('REC_00', 44.85), ('REC_09', 2.99)],
-                synergies=[],
-                vetoes=[('MOD_06', 0.279), ('MOD_09', 1.891), ('MOD_04', 0.481)],
-                shared_bottlenecks=[('MOD_07', 0.034)],
-            ),
-            'MOD_01': SensorimotorPathway(
-                module_id='MOD_01', role='synergy_integrator', lesion_drop_frac=0.923, r_max_hz=154.8,
-                tau_rise_ms=6.85, tau_fall_ms=25.35,
-                exc_drivers=[('MOD_01', 35.01), ('MOD_04', 77.88), ('MOD_06', 71.18), ('MOD_09', 41.37), ('MOD_14', 16.53), ('MOD_10', 20.15), ('MOD_05', 25.17), ('MOD_03', 21.86)],
-                latch_drivers=[('REC_19', 26.19), ('REC_02', 12.34)],
-                synergies=[('MOD_01', 'MOD_05', 0.157), ('MOD_01', 'MOD_10', 0.184)],
-                vetoes=[('MOD_14', 0.479)],
-                shared_bottlenecks=[('MOD_02', 0.369), ('MOD_03', 0.316), ('MOD_04', 0.29), ('MOD_05', 0.396), ('MOD_06', 0.316), ('MOD_09', 0.158), ('MOD_12', 0.158), ('MOD_13', 0.158), ('MOD_14', 0.158)],
-            ),
-            'MOD_02': SensorimotorPathway(
-                module_id='MOD_02', role='persistent_modulated_pathway', lesion_drop_frac=0.739, r_max_hz=97.5,
-                tau_rise_ms=5.16, tau_fall_ms=6.59,
-                exc_drivers=[('MOD_02', 26.45), ('MOD_04', 48.54), ('MOD_06', 48.69), ('MOD_09', 8.39), ('MOD_07', 11.96), ('MOD_10', 7.73), ('MOD_03', 12.72), ('MOD_01', 9.54), ('MOD_11', 8.71)],
-                latch_drivers=[('REC_19', 17.49), ('REC_02', 2.29)],
-                synergies=[],
-                vetoes=[('MOD_12', 0.289), ('MOD_14', 0.364), ('MOD_07', 0.708), ('MOD_13', 0.21)],
-                shared_bottlenecks=[('MOD_03', 0.163), ('MOD_06', 0.158), ('MOD_07', 0.113)],
-            ),
-            'MOD_03': SensorimotorPathway(
-                module_id='MOD_03', role='recurrent_modulated_relay', lesion_drop_frac=0.287, r_max_hz=121.7,
-                tau_rise_ms=4.8, tau_fall_ms=2.0,
-                exc_drivers=[('MOD_03', 90.55), ('MOD_06', 20.52), ('MOD_04', 8.5), ('MOD_09', 6.04), ('MOD_07', 5.5)],
-                latch_drivers=[('REC_02', 4.09), ('REC_19', 12.22)],
-                synergies=[],
-                vetoes=[('MOD_14', 0.32)],
-                shared_bottlenecks=[('MOD_02', 0.063)],
-            ),
-            'MOD_04': SensorimotorPathway(
-                module_id='MOD_04', role='persistent_modulated_pathway', lesion_drop_frac=0.663, r_max_hz=250.6,
-                tau_rise_ms=4.19, tau_fall_ms=12.8,
-                exc_drivers=[('MOD_04', 131.62), ('MOD_14', 17.83), ('MOD_06', 57.3), ('MOD_09', 17.33), ('MOD_10', 16.37), ('MOD_01', 19.26), ('MOD_05', 22.65), ('MOD_11', 11.45)],
-                latch_drivers=[('REC_02', 20.18), ('REC_19', 42.0)],
-                synergies=[],
-                vetoes=[('MOD_07', 0.512), ('MOD_14', 0.422), ('MOD_12', 0.217)],
-                shared_bottlenecks=[('MOD_06', 0.181), ('MOD_09', 0.128), ('MOD_12', 0.115), ('MOD_13', 0.119), ('MOD_14', 0.119)],
-            ),
-            'MOD_05': SensorimotorPathway(
-                module_id='MOD_05', role='persistent_modulated_pathway', lesion_drop_frac=0.723, r_max_hz=97.4,
-                tau_rise_ms=5.79, tau_fall_ms=2.65,
-                exc_drivers=[('MOD_05', 57.56), ('MOD_04', 52.52), ('MOD_10', 26.52), ('MOD_06', 23.51), ('MOD_09', 29.23), ('MOD_14', 9.69), ('MOD_01', 15.22), ('MOD_12', 7.11), ('MOD_07', 9.1)],
-                latch_drivers=[('REC_19', 8.81), ('REC_02', 4.45)],
-                synergies=[],
-                vetoes=[('MOD_09', 0.711), ('MOD_07', 0.414), ('MOD_12', 0.615), ('MOD_14', 0.636)],
-                shared_bottlenecks=[],
-            ),
-            'MOD_06': SensorimotorPathway(
-                module_id='MOD_06', role='persistent_modulated_pathway', lesion_drop_frac=0.798, r_max_hz=205.6,
-                tau_rise_ms=6.84, tau_fall_ms=41.76,
-                exc_drivers=[('MOD_06', 117.01), ('MOD_04', 72.44), ('MOD_09', 55.13), ('MOD_14', 16.57), ('MOD_10', 15.65), ('MOD_01', 26.61)],
-                latch_drivers=[('REC_02', 20.1), ('REC_19', 38.2)],
-                synergies=[],
-                vetoes=[('MOD_13', 0.542), ('MOD_14', 0.618), ('MOD_12', 0.372)],
-                shared_bottlenecks=[('MOD_02', 0.17), ('MOD_04', 0.218)],
-            ),
-            'MOD_07': SensorimotorPathway(
-                module_id='MOD_07', role='persistent_modulated_pathway', lesion_drop_frac=0.557, r_max_hz=160.6,
-                tau_rise_ms=8.11, tau_fall_ms=75.31,
-                exc_drivers=[('MOD_07', 69.0), ('MOD_00', 53.28), ('MOD_04', 60.03), ('MOD_09', 17.48), ('MOD_11', 30.47), ('MOD_06', 50.6), ('MOD_10', 8.31)],
-                latch_drivers=[('REC_02', 22.79), ('REC_13', 2.01)],
-                synergies=[],
-                vetoes=[('MOD_09', 0.797), ('MOD_14', 0.204), ('MOD_12', 0.224), ('MOD_04', 1.019), ('MOD_06', 0.778)],
-                shared_bottlenecks=[('MOD_00', 0.238), ('MOD_02', 0.085)],
-            ),
-            'MOD_08': SensorimotorPathway(
-                module_id='MOD_08', role='direct_feedforward', lesion_drop_frac=0.0, r_max_hz=179.5,
-                tau_rise_ms=3.5, tau_fall_ms=2.0,
-                exc_drivers=[('MOD_08', 152.14)],
-                latch_drivers=[],
-                synergies=[],
-                vetoes=[('MOD_11', 1.322), ('MOD_15', 0.359), ('MOD_13', 0.237)],
-                shared_bottlenecks=[],
-            ),
-            'MOD_09': SensorimotorPathway(
-                module_id='MOD_09', role='persistent_modulated_pathway', lesion_drop_frac=0.805, r_max_hz=196.0,
-                tau_rise_ms=5.41, tau_fall_ms=120.0,
-                exc_drivers=[('MOD_09', 70.26), ('MOD_04', 75.67), ('MOD_06', 43.6)],
-                latch_drivers=[('REC_02', 32.49), ('REC_13', 3.59)],
-                synergies=[],
-                vetoes=[('MOD_13', 0.344), ('MOD_14', 0.27), ('MOD_12', 0.261)],
-                shared_bottlenecks=[('MOD_04', 0.311), ('MOD_06', 0.225), ('MOD_12', 0.333), ('MOD_13', 0.301), ('MOD_14', 0.311)],
-            ),
-            'MOD_10': SensorimotorPathway(
-                module_id='MOD_10', role='persistent_modulated_pathway', lesion_drop_frac=0.997, r_max_hz=183.2,
-                tau_rise_ms=11.18, tau_fall_ms=29.64,
-                exc_drivers=[('MOD_10', 167.4), ('MOD_04', 11.36), ('MOD_01', 7.71), ('MOD_07', 11.4), ('MOD_09', 22.82), ('MOD_05', 10.22), ('MOD_14', 11.63)],
-                latch_drivers=[('REC_19', 4.24), ('REC_00', 7.98)],
-                synergies=[],
-                vetoes=[('MOD_09', 0.791), ('MOD_12', 0.342), ('MOD_14', 0.556), ('MOD_06', 0.095), ('MOD_04', 0.233)],
-                shared_bottlenecks=[],
-            ),
-            'MOD_11': SensorimotorPathway(
-                module_id='MOD_11', role='persistent_modulated_pathway', lesion_drop_frac=0.891, r_max_hz=152.0,
-                tau_rise_ms=7.03, tau_fall_ms=2.0,
-                exc_drivers=[('MOD_11', 109.35), ('MOD_13', 4.52), ('MOD_00', 21.97), ('MOD_07', 31.44), ('MOD_04', 22.66), ('MOD_09', 4.68), ('MOD_10', 4.62)],
-                latch_drivers=[('REC_02', 8.01)],
-                synergies=[],
-                vetoes=[('MOD_04', 0.819), ('MOD_07', 0.726), ('MOD_09', 0.316)],
-                shared_bottlenecks=[('MOD_00', 0.178)],
-            ),
-            'MOD_12': SensorimotorPathway(
-                module_id='MOD_12', role='persistent_modulated_pathway', lesion_drop_frac=0.891, r_max_hz=240.3,
-                tau_rise_ms=7.73, tau_fall_ms=120.0,
-                exc_drivers=[('MOD_09', 50.75), ('MOD_04', 153.02), ('MOD_06', 94.76), ('MOD_10', 24.43), ('MOD_01', 26.37)],
-                latch_drivers=[('REC_02', 47.9)],
-                synergies=[],
-                vetoes=[('MOD_13', 0.108)],
-                shared_bottlenecks=[('MOD_01', 0.153), ('MOD_04', 0.662), ('MOD_06', 0.356), ('MOD_09', 0.789), ('MOD_13', 0.713), ('MOD_14', 0.815)],
-            ),
-            'MOD_13': SensorimotorPathway(
-                module_id='MOD_13', role='persistent_modulated_pathway', lesion_drop_frac=0.911, r_max_hz=213.9,
-                tau_rise_ms=5.29, tau_fall_ms=120.0,
-                exc_drivers=[('MOD_09', 21.28), ('MOD_04', 76.99), ('MOD_06', 55.14), ('MOD_11', 28.64), ('MOD_07', 23.12), ('MOD_10', 21.27)],
-                latch_drivers=[('REC_02', 41.95)],
-                synergies=[],
-                vetoes=[('MOD_14', 0.123), ('MOD_12', 0.116)],
-                shared_bottlenecks=[('MOD_01', 0.156), ('MOD_04', 0.703), ('MOD_06', 0.364), ('MOD_09', 0.729), ('MOD_12', 0.729), ('MOD_14', 0.807)],
-            ),
-            'MOD_14': SensorimotorPathway(
-                module_id='MOD_14', role='persistent_modulated_pathway', lesion_drop_frac=0.913, r_max_hz=210.3,
-                tau_rise_ms=7.32, tau_fall_ms=120.0,
-                exc_drivers=[('MOD_09', 21.47), ('MOD_04', 82.74), ('MOD_06', 57.96), ('MOD_11', 26.11), ('MOD_07', 21.08), ('MOD_10', 19.2)],
-                latch_drivers=[('REC_02', 41.26)],
-                synergies=[],
-                vetoes=[('MOD_12', 0.099)],
-                shared_bottlenecks=[('MOD_01', 0.157), ('MOD_04', 0.704), ('MOD_06', 0.339), ('MOD_09', 0.756), ('MOD_12', 0.835), ('MOD_13', 0.809)],
-            ),
-            'MOD_15': SensorimotorPathway(
-                module_id='MOD_15', role='direct_feedforward', lesion_drop_frac=0.122, r_max_hz=113.2,
-                tau_rise_ms=4.93, tau_fall_ms=2.0,
-                exc_drivers=[('MOD_15', 87.93)],
-                latch_drivers=[],
-                synergies=[],
-                vetoes=[('MOD_03', 1.186), ('MOD_12', 0.716), ('MOD_00', 0.4)],
-                shared_bottlenecks=[],
-            ),
+            'MOD_00': SensorimotorPathway(module_id='MOD_00', role='recurrent_modulated_relay', lesion_drop_frac=0.079, r_max_hz=138.7, tau_rise_ms=2.51, tau_fall_ms=2.0, target_fn=_pathway_MOD_00_target_hz, equation='drive=(55.9*MOD_00 + 4.01*MOD_14 + 18.92*MOD_07 + 9.27*MOD_11 + +2 more) | veto=(1 + 0.279*MOD_06 + 1.891*MOD_09 + 0.481*MOD_04)'),
+            'MOD_01': SensorimotorPathway(module_id='MOD_01', role='synergy_integrator', lesion_drop_frac=0.923, r_max_hz=154.8, tau_rise_ms=6.85, tau_fall_ms=25.35, target_fn=_pathway_MOD_01_target_hz, equation='drive=(35.01*MOD_01 + 77.88*MOD_04 + 71.18*MOD_06 + 41.37*MOD_09 + +6 more) | synergy=(0.157*MOD_01*MOD_05 + 0.184*MOD_01*MOD_10) | veto=(1 + 0.479*MOD_14)'),
+            'MOD_02': SensorimotorPathway(module_id='MOD_02', role='persistent_modulated_pathway', lesion_drop_frac=0.739, r_max_hz=97.5, tau_rise_ms=5.16, tau_fall_ms=6.59, target_fn=_pathway_MOD_02_target_hz, equation='drive=(26.45*MOD_02 + 48.54*MOD_04 + 48.69*MOD_06 + 8.39*MOD_09 + +7 more) | veto=(1 + 0.289*MOD_12 + 0.364*MOD_14 + 0.708*MOD_07 + 0.21*MOD_13)'),
+            'MOD_03': SensorimotorPathway(module_id='MOD_03', role='recurrent_modulated_relay', lesion_drop_frac=0.287, r_max_hz=121.7, tau_rise_ms=4.8, tau_fall_ms=2.0, target_fn=_pathway_MOD_03_target_hz, equation='drive=(90.55*MOD_03 + 20.52*MOD_06 + 8.5*MOD_04 + 6.04*MOD_09 + +3 more) | veto=(1 + 0.32*MOD_14)'),
+            'MOD_04': SensorimotorPathway(module_id='MOD_04', role='persistent_modulated_pathway', lesion_drop_frac=0.663, r_max_hz=250.6, tau_rise_ms=4.19, tau_fall_ms=12.8, target_fn=_pathway_MOD_04_target_hz, equation='drive=(131.62*MOD_04 + 17.83*MOD_14 + 57.3*MOD_06 + 17.33*MOD_09 + +6 more) | veto=(1 + 0.512*MOD_07 + 0.422*MOD_14 + 0.217*MOD_12)'),
+            'MOD_05': SensorimotorPathway(module_id='MOD_05', role='persistent_modulated_pathway', lesion_drop_frac=0.723, r_max_hz=97.4, tau_rise_ms=5.79, tau_fall_ms=2.65, target_fn=_pathway_MOD_05_target_hz, equation='drive=(57.56*MOD_05 + 52.52*MOD_04 + 26.52*MOD_10 + 23.51*MOD_06 + +7 more) | veto=(1 + 0.711*MOD_09 + 0.414*MOD_07 + 0.615*MOD_12 + 0.636*MOD_14)'),
+            'MOD_06': SensorimotorPathway(module_id='MOD_06', role='persistent_modulated_pathway', lesion_drop_frac=0.798, r_max_hz=205.6, tau_rise_ms=6.84, tau_fall_ms=41.76, target_fn=_pathway_MOD_06_target_hz, equation='drive=(117.01*MOD_06 + 72.44*MOD_04 + 55.13*MOD_09 + 16.57*MOD_14 + +4 more) | veto=(1 + 0.542*MOD_13 + 0.618*MOD_14 + 0.372*MOD_12)'),
+            'MOD_07': SensorimotorPathway(module_id='MOD_07', role='persistent_modulated_pathway', lesion_drop_frac=0.557, r_max_hz=160.6, tau_rise_ms=8.11, tau_fall_ms=75.31, target_fn=_pathway_MOD_07_target_hz, equation='drive=(69*MOD_07 + 53.28*MOD_00 + 60.03*MOD_04 + 17.48*MOD_09 + +5 more) | veto=(1 + 0.797*MOD_09 + 0.204*MOD_14 + 0.224*MOD_12 + 1.019*MOD_04 + +1 more)'),
+            'MOD_08': SensorimotorPathway(module_id='MOD_08', role='direct_feedforward', lesion_drop_frac=0.0, r_max_hz=179.5, tau_rise_ms=3.5, tau_fall_ms=2.0, target_fn=_pathway_MOD_08_target_hz, equation='drive=(152.14*MOD_08) | veto=(1 + 1.322*MOD_11 + 0.359*MOD_15 + 0.237*MOD_13)'),
+            'MOD_09': SensorimotorPathway(module_id='MOD_09', role='persistent_modulated_pathway', lesion_drop_frac=0.805, r_max_hz=196.0, tau_rise_ms=5.41, tau_fall_ms=120.0, target_fn=_pathway_MOD_09_target_hz, equation='drive=(70.26*MOD_09 + 75.67*MOD_04 + 43.6*MOD_06 + 32.49*REC_02 + +1 more) | veto=(1 + 0.344*MOD_13 + 0.27*MOD_14 + 0.261*MOD_12)'),
+            'MOD_10': SensorimotorPathway(module_id='MOD_10', role='persistent_modulated_pathway', lesion_drop_frac=0.997, r_max_hz=183.2, tau_rise_ms=11.18, tau_fall_ms=29.64, target_fn=_pathway_MOD_10_target_hz, equation='drive=(167.4*MOD_10 + 11.36*MOD_04 + 7.71*MOD_01 + 11.4*MOD_07 + +5 more) | veto=(1 + 0.791*MOD_09 + 0.342*MOD_12 + 0.556*MOD_14 + 0.095*MOD_06 + +1 more)'),
+            'MOD_11': SensorimotorPathway(module_id='MOD_11', role='persistent_modulated_pathway', lesion_drop_frac=0.891, r_max_hz=152.0, tau_rise_ms=7.03, tau_fall_ms=2.0, target_fn=_pathway_MOD_11_target_hz, equation='drive=(109.35*MOD_11 + 4.52*MOD_13 + 21.97*MOD_00 + 31.44*MOD_07 + +4 more) | veto=(1 + 0.819*MOD_04 + 0.726*MOD_07 + 0.316*MOD_09)'),
+            'MOD_12': SensorimotorPathway(module_id='MOD_12', role='persistent_modulated_pathway', lesion_drop_frac=0.891, r_max_hz=240.3, tau_rise_ms=7.73, tau_fall_ms=120.0, target_fn=_pathway_MOD_12_target_hz, equation='drive=(50.75*MOD_09 + 153.02*MOD_04 + 94.76*MOD_06 + 24.43*MOD_10 + +2 more) | veto=(1 + 0.108*MOD_13)'),
+            'MOD_13': SensorimotorPathway(module_id='MOD_13', role='persistent_modulated_pathway', lesion_drop_frac=0.911, r_max_hz=213.9, tau_rise_ms=5.29, tau_fall_ms=120.0, target_fn=_pathway_MOD_13_target_hz, equation='drive=(21.28*MOD_09 + 76.99*MOD_04 + 55.14*MOD_06 + 28.64*MOD_11 + +3 more) | veto=(1 + 0.123*MOD_14 + 0.116*MOD_12)'),
+            'MOD_14': SensorimotorPathway(module_id='MOD_14', role='persistent_modulated_pathway', lesion_drop_frac=0.913, r_max_hz=210.3, tau_rise_ms=7.32, tau_fall_ms=120.0, target_fn=_pathway_MOD_14_target_hz, equation='drive=(21.47*MOD_09 + 82.74*MOD_04 + 57.96*MOD_06 + 26.11*MOD_11 + +3 more) | veto=(1 + 0.099*MOD_12)'),
+            'MOD_15': SensorimotorPathway(module_id='MOD_15', role='direct_feedforward', lesion_drop_frac=0.122, r_max_hz=113.2, tau_rise_ms=4.93, tau_fall_ms=2.0, target_fn=_pathway_MOD_15_target_hz, equation='drive=(87.93*MOD_15) | veto=(1 + 1.186*MOD_03 + 0.716*MOD_12 + 0.4*MOD_00)'),
         }
         self._run_lock = threading.Lock()
         self._reset_unlocked()
@@ -538,15 +728,15 @@ class BlindSemanticBrain:
 
     def describe(self) -> str:
         """Return a concise human-readable schematic of every discovered blind organ."""
-        out = [f"BlindSemanticBrain ({len(self.pathways)} pathways, {len(self.latches)} latches, {len(self.rings)} rings, {len(self.normalizers)} normalizers)"]
+        out = [f"BlindSemanticBrain ({len(self.pathways)} pathways, {len(self.latches)} latches, {len(self.rings)} rings, {len(self.normalizers)} normalisers)"]
         for lid, l in self.latches.items():
-            out.append(f"  [Latch] {lid}: hyst={l.hysteresis_hz:.0f}Hz, exc={l.exc_drivers}, reset={l.reset_drivers}")
+            out.append(f"  [Latch] {lid}: hyst={l.hysteresis_hz:.0f}Hz | {l.equation}")
         for rid, rg in self.rings.items():
             out.append(f"  [Ring ] {rid}: n={rg.n_nodes}, circ_r={rg.circular_tracking_r:.3f}, readout=max(0, amp*({rg.readout_amp_hz:.1f}*cos(phi-{rg.preferred_phi:.2f})+{rg.readout_offset_hz:.1f}))Hz")
         for nid, nm in self.normalizers.items():
             out.append(f"  [Norm ] {nid} ({nm.role}): {nm.n_inh}->{nm.n_partners}n, KO={nm.ko_gain_explosion:.2f}x")
         for mid, pw in self.pathways.items():
-            out.append(f"  [Path ] {mid} ({pw.role}, drop={pw.lesion_drop_frac*100:.0f}%): exc={pw.exc_drivers}, veto={pw.vetoes}, syn={pw.synergies}, latch={pw.latch_drivers}")
+            out.append(f"  [Path ] {mid} ({pw.role}, drop={pw.lesion_drop_frac*100:.0f}%): {pw.equation}")
         return "\n".join(out)
 
 
